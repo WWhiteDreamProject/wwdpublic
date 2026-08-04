@@ -1,9 +1,9 @@
-ent-BaseWeaponLauncher = Пусковая Установка
+ent-BaseWeaponLauncher = пусковая установка
     .desc = Дерзай — налетай, целься и стреляй.
     .suffix = debug
 
 
-ent-WeaponLauncherChinaLake = «Чайна Лейк»
+ent-WeaponLauncherChinaLake = Чайна-Лейк
     .desc = БЛУП
     .suffix = Гранатомёт
 

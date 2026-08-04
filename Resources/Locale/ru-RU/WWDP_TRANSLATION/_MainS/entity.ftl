@@ -943,9 +943,9 @@ ent-GunSafeEnergyGunMini = сейф компактных энергописто�
 
 ent-PaperWrittenNoteFromMumGeneric = записка от мамы
 
-ent-PaperWrittenNoteFromMumHealthy = { ent-PaperWrittenNoteFromMumHealthy }
+ent-PaperWrittenNoteFromMumHealthy = { ent-PaperWrittenNoteFromMumGeneric }
 
-ent-PaperWrittenNoteFromMumUnhealthy = { ent-PaperWrittenNoteFromMumUnhealthy }
+ent-PaperWrittenNoteFromMumUnhealthy = { ent-PaperWrittenNoteFromMumGeneric }
 
 ent-ClothingBeltCeremonial = церемониальный пояс
     .desc = Бело-синий пояс с множеством кармашков и отделений.
@@ -7457,7 +7457,7 @@ ent-PaperScrap = скомканная бумага
 
 
 ent-PaperArtifactAnalyzer = распечатка анализатора артефактов
-    .desc = Отчёт какого-то забытого прибора. Шрифт «дискета 97».
+    .desc = Отчёт какого-то забытого прибора. Шрифт "дискета 97".
 
 
 ent-PaperWrittenPunpunNote = записка
@@ -8247,7 +8247,7 @@ ent-PenLightBase = фонарик-перо
 
 
 ent-CMOPenLight = фонарик главврача
-    .desc = Личный световой инструмент Главного Медицинского Офицера. Повышение = круче ручка.
+    .desc = Личный световой инструмент Главного Врача. Повышение = круче ручка.
 
 
 ent-ToolboxThief = ящик вора
@@ -8702,96 +8702,96 @@ ent-DecorFloorBoard1 = доска пола
     .desc = Чтобы грязь осталась за дверью.
 
 
-ent-DecorFloorBoard2 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard2 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard3 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard3 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard4 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard4 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard5 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard5 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard6 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard6 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard7 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard7 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard8 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard8 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard9 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard9 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard10 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard10 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard11 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard11 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard12 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard12 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard13 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard13 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard14 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard14 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard15 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard15 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard16 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard16 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard17 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard17 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard18 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard18 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard19 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard19 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard20 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard20 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard21 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard21 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard22 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard22 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard23 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard23 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard24 = { ent-DecorFloor1 }
-    .desc = { ent-DecorFloor1.desc }
+ent-DecorFloorBoard24 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
 ent-DecorStalagmite1 = сталагмит
@@ -12953,7 +12953,8 @@ ent-SpawnPointMagistrate = магистрат
 ent-SpawnMechRipley2 = спавн: мех Рипли MK-II
 
 ent-SpawnMechHonkerFilled = спавн: Х.О.Н.К.
-    .suffix = Заряженный
+   .desc = { "" }
+   .suffix = Заряженный
 
 ent-SpawnMechClarke = спавн: мех Кларк
 
@@ -12964,22 +12965,26 @@ ent-SpawnMechDurand = спавн: мех Дюранд
 ent-SpawnMechMarauder = спавн: мех Мародёр
 
 ent-SpawnMechMarauderFilled = спавн: мех Мародёр
-    .suffix = Заряженный
+   .desc = { "" }
+   .suffix = Заряженный
 
 ent-SpawnMechSeraph = спавн: мех Серафим
 
 ent-SpawnMechSeraphFilled = спавн: мех Серафим
-    .suffix = Заряженный
+   .desc = { "" }
+   .suffix = Заряженный
 
 ent-SpawnMechGygaxSyndie = спавн: мех тёмный Гигакс
 
 ent-SpawnMechGygaxSyndieFilled = спавн: мех тёмный Гигакс
-    .suffix = Заряженный
+   .desc = { "" }
+   .suffix = Заряженный
 
 ent-SpawnMechMaulerSyndie = спавн: мех Маулер
 
 ent-SpawnMechMaulerSyndieFilled = спавн: мех Маулер
-    .suffix = Заряженный
+   .desc = { "" }
+   .suffix = Заряженный
 
 
 ent-SpawnVehicleWheelchair = спавн: инвалидное кресло
@@ -13008,10 +13013,12 @@ ent-MobBingleUpgraded = бинглест
 
 
 ent-MobTajaranRandom = Урист МакТаяран
-    .suffix = Случайная внешность
+   .desc = { "" }
+   .suffix = Случайная внешность
 
 ent-MobVulpkaninRandom = Урист МакВулп
-    .suffix = Случайная внешность
+   .desc = { "" }
+   .suffix = Случайная внешность
 
 
 ent-BaseLockerTeleporter = телепортатор спецснаряжения
@@ -14425,67 +14432,67 @@ ent-N14DecorFloorBoard8 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard9 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard9 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard10 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard10 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard11 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard11 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard12 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard12 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard13 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard13 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard14 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard14 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard15 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard15 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard16 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard16 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard17 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard17 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard18 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard18 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard19 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard19 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard20 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard20 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard21 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard21 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard22 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard22 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard23 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard23 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard24 = { N14DecorFloorBoard1 }
+ent-N14DecorFloorBoard24 = { ent-N14DecorFloorBoard1 }
     .desc = { ent-N14DecorFloorBoard1.desc }
 
 

@@ -2,10 +2,10 @@
 
 view-variables = Посмотреть переменные
 view-variable-instance-entity-server-components-add-component-button-placeholder = Добавить компонент
-view-variable-instance-entity-client-variables-tab-title = Переменные клиента
-view-variable-instance-entity-client-components-tab-title = Компоненты клиента
-view-variable-instance-entity-server-variables-tab-title = Переменные сервера
-view-variable-instance-entity-server-components-tab-title = Компоненты сервера
+view-variable-instance-entity-client-variables-tab-title = Client vars
+view-variable-instance-entity-client-components-tab-title = Client comps
+view-variable-instance-entity-server-variables-tab-title = Server vars
+view-variable-instance-entity-server-components-tab-title = Server comps
 view-variable-instance-entity-client-components-search-bar-placeholder = Поиск [Клиент]
 view-variable-instance-entity-server-components-search-bar-placeholder = Поиск [Сервер]
 view-variable-instance-entity-add-window-server-components = Добавить компонент [Сервер]
@@ -18,7 +18,7 @@ vv-sound-collection = Коллекция
 
 vv-sound-volume = громкость
 vv-sound-pitch = Высота звука
-vv-sound-max-distance = Максимальная дистанция
+vv-sound-max-distance = Макс. дистанция
 vv-sound-rolloff-factor = Коэффициент спада
 vv-sound-reference-distance = Опорное расстояние
 vv-sound-loop = Цикл

@@ -46,7 +46,7 @@ steal-target-lamps = ЛАМПЫ
 
 steal-target-forensic-scanner = криминалистический сканер
 
-steal-target-lighter = гравированная зажигалка «Флиппо»
+steal-target-lighter = гравированная зажигалка "Флиппо"
 
 steal-target-ammo-techfab = печатная плата техфаба патронов
 

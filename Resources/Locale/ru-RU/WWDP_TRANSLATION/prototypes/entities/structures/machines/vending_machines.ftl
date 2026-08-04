@@ -82,7 +82,7 @@ ent-VendingMachineNutri = БотаМакс
     .suffix = { "" }
 
 ent-VendingMachineSec = СБТех
-    .desc = Торговый автомат с экпипировкой СБ. На табличке написано «ТОЛЬКО ДЛЯ СОТРУДНИКОВ СЛУЖБЫ БЕЗОПАСНОСТИ».
+    .desc = Торговый автомат с экпипировкой СБ. На табличке написано "ТОЛЬКО ДЛЯ СОТРУДНИКОВ СЛУЖБЫ БЕЗОПАСНОСТИ".
     .suffix = { "" }
 
 ent-VendingMachineSmartFridge = Умный холодильник
@@ -101,7 +101,7 @@ ent-VendingMachineTheater = ТеатроШкаф
     .desc = Торговый автомат с костюмами.
     .suffix = { "" }
 
-ent-VendingMachineVendomat = Торгомат
+ent-VendingMachineVendomat = ТоргоМат
     .desc = Только лучшее надежное оборудование в космосе!
     .suffix = { "" }
 
