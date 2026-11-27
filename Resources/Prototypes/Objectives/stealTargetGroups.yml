@@ -94,13 +94,6 @@
 # Thief Collection
 
 - type: stealTargetGroup
-  id: Figurines
-  name: steal-target-groups-figurines
-  sprite:
-    sprite: Objects/Fun/figurines.rsi
-    state: figurine_spawner
-
-- type: stealTargetGroup
   id: HeadCloak
   name: steal-target-groups-heads-cloaks
   sprite:
@@ -406,3 +399,5 @@
   sprite:
     sprite: Mobs/Animals/crab.rsi
     state: crab
+
+
