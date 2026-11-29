@@ -1,3 +1,4 @@
+using Content.Shared._White.StatusEffects.Systems;
 using Content.Shared.Blocking;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -5,10 +6,10 @@ using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._White.Blocking;
@@ -19,7 +20,9 @@ public sealed class MeleeBlockSystem : EntitySystem
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
+    [Dependency] private readonly WhiteStatusEffectsSystem _statusEffects = default!;
+
+    private static readonly EntProtoId RecentlyBlockedStatusEffect = "StatusEffectRecentlyBlocked";
 
     public override void Initialize()
     {
@@ -62,10 +65,7 @@ public sealed class MeleeBlockSystem : EntitySystem
 
     private void OnBlockAttempt(Entity<HandsComponent> ent, ref MeleeBlockAttemptEvent args)
     {
-        if (args.Handled || HasComp<BlockBlockerComponent>(ent))
-            return;
-
-        if (!TryComp(ent, out StatusEffectsComponent? statusEffects))
+        if (args.Handled || _statusEffects.HasStatusEffect<BlockBlockerStatusEffectComponent>(ent.Owner))
             return;
 
         var uid = ent.Comp.ActiveHandEntity;
@@ -78,18 +78,24 @@ public sealed class MeleeBlockSystem : EntitySystem
         _audio.PlayPredicted(block.BlockSound, ent, args.Attacker);
         _popupSystem.PopupPredicted(Loc.GetString("melee-block-event-blocked"), ent, args.Attacker);
         _damageable.TryChangeDamage(uid.Value, args.Damage);
-        TryBlockBlocking(ent, block.Delay, true, statusEffects);
+        TryBlockBlocking(ent, block.Delay, true);
         args.Handled = true;
     }
 
-    public bool TryBlockBlocking(EntityUid uid, TimeSpan time, bool refresh, StatusEffectsComponent? status = null)
+    /// <summary>
+    /// Attempts to prevent given entity from blocking melee attacks for the specified time.
+    /// </summary>
+    /// <param name="uid">The entity that should be prevented from blocking.</param>
+    /// <param name="time">How long the entity cannot block.</param>
+    /// <param name="refresh">If true, the remaining time is replaced with <paramref name="time"/>, otherwise <paramref name="time"/> is added to it.</param>
+    /// <returns>True if the status effect was added or updated, false otherwise.</returns>
+    public bool TryBlockBlocking(EntityUid uid, TimeSpan time, bool refresh)
     {
         if (time <= TimeSpan.Zero)
             return false;
 
-        if (!Resolve(uid, ref status, false))
-            return false;
-
-        return _statusEffect.TryAddStatusEffect<BlockBlockerComponent>(uid, "RecentlyBlocked", time, refresh);
+        return refresh
+            ? _statusEffects.TrySetStatusEffectDuration(uid, RecentlyBlockedStatusEffect, time)
+            : _statusEffects.TryAddStatusEffectDuration(uid, RecentlyBlockedStatusEffect, time);
     }
 }

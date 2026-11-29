@@ -1,0 +1,11 @@
+- type: entity
+  parent: StatusEffectBase
+  id: StatusEffectBlurryVision
+  components:
+  - type: BlurryVisionStatusEffect
+    magnitude: 4
+  - type: RejuvenateRemovedStatusEffect
+  - type: StatusEffect
+    whitelist:
+      components:
+      - Blindable

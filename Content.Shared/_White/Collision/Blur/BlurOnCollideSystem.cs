@@ -1,13 +1,15 @@
-using Content.Shared.Eye.Blinding.Components;
+using Content.Shared._White.StatusEffects.Systems;
 using Content.Shared.Projectiles;
-using Content.Shared.StatusEffect;
 using Content.Shared.Throwing;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._White.Collision.Blur;
 
 public sealed class BlurOnCollideSystem : EntitySystem
 {
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private readonly WhiteStatusEffectsSystem _statusEffects = default!;
+
+    private static readonly EntProtoId BlurryVisionStatusEffect = "StatusEffectBlurryVision";
 
     public override void Initialize()
     {
@@ -29,9 +31,6 @@ public sealed class BlurOnCollideSystem : EntitySystem
 
     private void ApplyEffects(EntityUid target, BlurOnCollideComponent component)
     {
-        _statusEffects.TryAddStatusEffect<BlurryVisionComponent>(target,
-            "BlurryVision",
-            TimeSpan.FromSeconds(component.BlurTime),
-            true);
+        _statusEffects.TrySetStatusEffectDuration(target, BlurryVisionStatusEffect, TimeSpan.FromSeconds(component.BlurTime));
     }
 }
