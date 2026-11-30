@@ -53,8 +53,8 @@ public sealed class PhysicsModifierTest : GameTest
 ";
 
     [SidedDependency(Side.Server)] private readonly PhysicsModifierSystem _physicsModifier = null!;
-    [SidedDependency(Side.Server)] private readonly SharedPhysicsSystem _physics = null!;
     [SidedDependency(Side.Server)] private readonly PhysicsModifierTestSystem _testSystem = null!;
+    [SidedDependency(Side.Server)] private readonly SharedPhysicsSystem _physics = null!;
 
     private EntityCoordinates _spawnCoords;
 
