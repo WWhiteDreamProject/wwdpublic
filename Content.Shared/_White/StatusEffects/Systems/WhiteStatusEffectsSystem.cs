@@ -212,14 +212,18 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="ent">The entity to which the effect should be added.</param>
     /// <param name="effectId">The prototype ID of the status effect. Must have <see cref="StatusEffectComponent"/>.</param>
     /// <param name="effect">The found or created status effect entity. Will be null if the effect could not be added.</param>
-    /// <param name="duration">The time to add to the effect duration. Must not be zero.</param>
+    /// <param name="duration">
+    /// Duration to add to the status effect (will attempt to add this to duration of existing status effect).
+    /// Leave null and the effect will be permanent until it is removed using <c>TryRemoveStatusEffect</c>.
+    /// Method will do nothing and return false if a value of zero is given.
+    /// </param>
     /// <param name="delay">The delay before the effect starts. If a start time already exists, the closest time takes precedence. If null, the effect starts immediately.</param>
     /// <returns>True if the effect exists and its duration was updated, false otherwise.</returns>
     public bool TryAddStatusEffectDuration(
         Entity<StatusEffectContainerComponent?> ent,
         EntProtoId effectId,
         [NotNullWhen(true)] out EntityUid? effect,
-        TimeSpan duration,
+        TimeSpan? duration = null,
         TimeSpan? delay = null
     )
     {
@@ -229,7 +233,6 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
             return false;
         }
 
-        // We check to make sure time is greater than zero here because sometimes you want to use TryAddStatusEffect to remove duration instead...
         if (!TryGetStatusEffect(ent, effectId, out effect))
             return TryAddStatusEffect(ent, effectId, out effect, duration, delay);
 
@@ -239,8 +242,8 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         return true;
     }
 
-    /// <inheritdoc cref="TryAddStatusEffectDuration(Entity{StatusEffectContainerComponent?},EntProtoId,out EntityUid?,TimeSpan,TimeSpan?)"/>
-    public bool TryAddStatusEffectDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan duration, TimeSpan? delay = null)
+    /// <inheritdoc cref="TryAddStatusEffectDuration(Entity{StatusEffectContainerComponent?},EntProtoId,out EntityUid?,TimeSpan?,TimeSpan?)"/>
+    public bool TryAddStatusEffectDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration, TimeSpan? delay = null)
     {
         return TryAddStatusEffectDuration(ent, effectId, out _, duration, delay);
     }
@@ -251,9 +254,9 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The entity on which the effect is applied.</param>
     /// <param name="effectId">The prototype ID of the status effect to modify.</param>
-    /// <param name="time">The time to add. Positive values extend the duration, negative values reduce it.</param>
+    /// <param name="time">The time to add. Positive values extend the duration, negative values reduce it. Null makes it permanent.</param>
     /// <returns>True if the effect was found, false otherwise.</returns>
-    public bool TryAddTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan time)
+    public bool TryAddTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? time)
     {
         if (!_containerQuery.Resolve(ent, ref ent.Comp))
             return false;
@@ -510,11 +513,52 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The entity on which the effect is applied.</param>
     /// <param name="effectId">The prototype ID of the status effect to modify.</param>
-    /// <param name="time">The time to remove. Positive values reduce the duration. If null, the effect is removed.</param>
+    /// <param name="time">
+    /// The time to remove. Positive values reduce the duration,
+    /// while negative values extend it. Null removes the status effect.
+    /// </param>
     /// <returns>True if the effect was found and modified or removed, false otherwise.</returns>
     public bool TryRemoveTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? time)
     {
         return time == null ? TryRemoveStatusEffect(ent, effectId) : TryAddTime(ent, effectId, - time.Value);
+    }
+
+    /// <summary>
+    /// Attempts to set a new duration for an existing status effect on an entity.
+    /// Does nothing if this effect is not present on the entity.
+    /// </summary>
+    /// <param name="ent">The entity on which the effect is applied.</param>
+    /// <param name="effectId">The prototype ID of the status effect.</param>
+    /// <param name="duration">The new duration for the status effect. Null makes the effect last indefinitely.</param>
+    /// <returns> True if end time was set successfully, false otherwise.</returns>
+    public bool TrySetDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration)
+    {
+        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+            return false;
+
+        if (ent.Comp.ActiveEffects is not { } container)
+            return false;
+
+        foreach (var effect in container.ContainedEntities)
+        {
+            var meta = MetaData(effect);
+            if (meta.EntityPrototype is null || meta.EntityPrototype != effectId)
+                continue;
+
+            if (duration is null)
+            {
+                SetStatusEffectEndTime(effect, null);
+                return true;
+            }
+
+            if (!_effectQuery.TryComp(effect, out var comp))
+                continue;
+
+            SetStatusEffectEndTime(effect, comp.StartEffectTime + duration.Value);
+            return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -564,9 +608,9 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The entity on which the effect is applied.</param>
     /// <param name="effectId">The prototype ID of the status effect to modify.</param>
-    /// <param name="time">The new end time of the effect, as an absolute game time (compared against <see cref="IGameTiming.CurTime"/>).</param>
-    /// <returns>True if the effect was found, false otherwise.</returns>
-    public bool TrySetTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan time)
+    /// <param name="time">The new end time for the status effect. Null makes the effect last indefinitely.</param>
+    /// <returns> True if end time was set successfully, false otherwise.</returns>
+    public bool TrySetTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? time)
     {
         if (!_containerQuery.Resolve(ent, ref ent.Comp))
             return false;
@@ -626,14 +670,14 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// Attempts to update the duration of a status effect on given entity to the larger of <paramref name="duration"/>
     /// and its remaining duration. If the effect is not yet present on the entity, attempts to add it with the given duration.
     /// </summary>
-    /// <param name="target">The entity to which the effect should be added.</param>
-    /// <param name="effectProto">The prototype ID of the status effect. Must have <see cref="StatusEffectComponent"/>.</param>
+    /// <param name="ent">The entity to which the effect should be added.</param>
+    /// <param name="effectId">The prototype ID of the status effect. Must have <see cref="StatusEffectComponent"/>.</param>
     /// <param name="duration">The duration of the effect. If null, the effect is permanent until removed with <see cref="TryRemoveStatusEffect"/>.</param>
     /// <param name="delay">The delay before the effect starts. If a start time already exists, the closest time takes precedence. If null, the effect starts immediately.</param>
     /// <returns>True if the effect exists and its duration was updated, false otherwise.</returns>
-    public bool TryUpdateStatusEffectDuration(EntityUid target, EntProtoId effectProto, TimeSpan? duration = null, TimeSpan? delay = null)
+    public bool TryUpdateStatusEffectDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration = null, TimeSpan? delay = null)
     {
-        return TryUpdateStatusEffectDuration(target, effectProto, out _, duration, delay);
+        return TryUpdateStatusEffectDuration(ent, effectId, out _, duration, delay);
     }
 
     /// <summary>
@@ -716,8 +760,8 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// Does nothing if the effect is infinite.
     /// </summary>
     /// <param name="ent">The status effect entity.</param>
-    /// <param name="delta">The time to add. Positive values extend the duration, negative values reduce it.</param>
-    public void AddStatusEffectTime(Entity<StatusEffectComponent?> ent, TimeSpan delta)
+    /// <param name="delta">Amount of time to add to the duration of the status effect. If null, effect will last indefinitely. No impact if effect is already indefinite.</param>
+    public void AddStatusEffectTime(Entity<StatusEffectComponent?> ent, TimeSpan? delta)
     {
         if (!_effectQuery.Resolve(ent, ref ent.Comp))
             return;
@@ -726,7 +770,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (ent.Comp.EndEffectTime is not { } endTime)
             return;
 
-        SetStatusEffectEndTime((ent, ent.Comp), endTime + delta);
+        SetStatusEffectEndTime(ent, delta is null ? null : endTime + delta.Value);
     }
 
     /// <summary>
