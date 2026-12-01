@@ -145,24 +145,19 @@ public abstract partial class InteractionTest : GameTest
 - type: entity
   id: InteractionTestMob
   components:
+  - type: Body
+    prototype: Aghost
   - type: DoAfter
   - type: Hands
-    hands:
-      hand_right: # only one hand, so that they do not accidentally pick up deconstruction products
-        location: Right
-    sortedHands:
-    - hand_right
   - type: ComplexInteraction
   - type: MindContainer
   - type: Stripping
   - type: Puller
   - type: Physics
-  - type: GravityAffected
   - type: Tag
     tags:
     - CanPilot
   - type: UserInterface
-  - type: CombatMode
 ";
 
     protected static PoolSettings Default => new()
