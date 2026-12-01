@@ -5497,3 +5497,10 @@ Entries:
   id: 575
   time: '2026-09-09T17:14:33.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1193
+- author: Spatison
+  changes:
+    - type: Add
+      message: Добавлен пак контентанта с виздена до 13.02.2025
+  id: 576
+  time: '2026-12-01T10:10:06.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1206
