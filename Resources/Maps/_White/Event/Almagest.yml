@@ -250,9 +250,7 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
-    - type: PhysicsMap
     - type: GridTree
-    - type: MovedGrids
     - type: Broadphase
     - type: OccluderTree
     - type: RestrictedRange
@@ -692188,7 +692186,7 @@ entities:
           hard: True
           restitution: 0
           friction: 0.4
-- proto: SurveillanceCameraWirelessRouterBase
+- proto: SurveillanceCameraWirelessRouterConstructed
   entities:
   - uid: 102333
     components:

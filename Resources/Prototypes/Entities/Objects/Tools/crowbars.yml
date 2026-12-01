@@ -47,11 +47,15 @@
   - type: StaticPrice
     price: 22
   - type: Prying
+  - type: Sprite
+    sprite: Objects/Tools/crowbar.rsi
   - type: Clothing
+    sprite: Objects/Tools/crowbar.rsi
     quickEquip: false
     slots:
     - Belt
   - type: Item
+    sprite: Objects/Tools/crowbar.rsi
     size: Normal
     shape:
     - 0,0,0,1
@@ -79,10 +83,8 @@
   description: A multipurpose tool to pry open doors and fight interdimensional invaders.
   components:
   - type: Sprite
-    sprite: Objects/Tools/crowbar.rsi
     state: icon
   - type: Item
-    sprite: Objects/Tools/crowbar.rsi
     storedSprite:
       sprite: Objects/Tools/crowbar.rsi
       state: storage
@@ -92,20 +94,18 @@
   name: emergency crowbar
   parent: BaseCrowbar
   id: CrowbarRed
-  description: A pocket crowbar designed to pry open doors and firelocks during power outages.
+  description: An emergency crowbar designed to pry open doors and firelocks during power outages.
   components:
   - type: Tag
     tags:
     - Crowbar
     - CrowbarRed
   - type: Sprite
-    sprite: Objects/Tools/crowbar.rsi
     layers:
     - state: icon
     - state: cover-icon
       color: "#990000"
   - type: Item
-    sprite: Objects/Tools/crowbar.rsi
     storedSprite:
       state: red-storage
       sprite: Objects/Tools/crowbar.rsi
@@ -119,7 +119,6 @@
       - state: cover-inhand-right
         color: "#990000"
   - type: Clothing
-    sprite: Objects/Tools/crowbar.rsi
     clothingVisuals:
       belt:
       - state: equipped-BELT
@@ -133,13 +132,11 @@
   description: A multipurpose tool to pry open doors and fight interdimensional invaders, printed from an autolathe.
   components:
   - type: Sprite
-    sprite: Objects/Tools/crowbar.rsi
     layers:
     - state: icon
     - state: cover-icon
       color: "#00621c"
   - type: Item
-    sprite: Objects/Tools/crowbar.rsi
     storedSprite:
       state: green-storage
       sprite: Objects/Tools/crowbar.rsi
@@ -153,7 +150,6 @@
       - state: cover-inhand-right
         color: "#00621c"
   - type: Clothing
-    sprite: Objects/Tools/crowbar.rsi
     clothingVisuals:
       belt:
       - state: equipped-BELT
@@ -167,13 +163,11 @@
   description: A multipurpose tool to pry open doors and fight interdimensional invaders, found in toolboxes.
   components:
   - type: Sprite
-    sprite: Objects/Tools/crowbar.rsi
     layers:
     - state: icon
     - state: cover-icon
       color: "#673800"
   - type: Item
-    sprite: Objects/Tools/crowbar.rsi
     storedSprite:
       state: orange-storage
       sprite: Objects/Tools/crowbar.rsi
@@ -187,7 +181,6 @@
       - state: cover-inhand-right
         color: "#673800"
   - type: Clothing
-    sprite: Objects/Tools/crowbar.rsi
     clothingVisuals:
       belt:
       - state: equipped-BELT
@@ -198,16 +191,14 @@
 - type: entity
   parent: BaseCrowbar
   id: CrowbarYellow
-  description: A pocket crowbar designed to pry open doors and firelocks during power outages, dispensed from Engineering.
+  description: A multipurpose tool to pry open doors and fight interdimensional invaders, dispensed from Engineering.
   components:
   - type: Sprite
-    sprite: Objects/Tools/crowbar.rsi
     layers:
     - state: icon
     - state: cover-icon
       color: "#968000"
   - type: Item
-    sprite: Objects/Tools/crowbar.rsi
     storedSprite:
       state: yellow-storage
       sprite: Objects/Tools/crowbar.rsi
@@ -221,7 +212,6 @@
       - state: cover-inhand-right
         color: "#968000"
   - type: Clothing
-    sprite: Objects/Tools/crowbar.rsi
     clothingVisuals:
       belt:
       - state: equipped-BELT

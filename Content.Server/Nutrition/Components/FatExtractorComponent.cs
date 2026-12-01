@@ -1,5 +1,5 @@
-﻿using Content.Server.Nutrition.EntitySystems;
-using Content.Shared.Construction.Prototypes;
+﻿using Content.Shared.Construction.Prototypes;
+using Content.Server.Nutrition.EntitySystems;
 using Content.Shared.Nutrition.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;

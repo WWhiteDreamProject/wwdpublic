@@ -118692,39 +118692,6 @@ entities:
     - type: Transform
       pos: 16.5,21.5
       parent: 2
-- proto: SpawnPointSeniorEngineer
-  entities:
-  - uid: 17881
-    components:
-    - type: Transform
-      pos: -0.5,-67.5
-      parent: 2
-- proto: SpawnPointSeniorOfficer
-  entities:
-  - uid: 17882
-    components:
-    - type: Transform
-      pos: -32.5,57.5
-      parent: 2
-- proto: SpawnPointSeniorPhysician
-  entities:
-  - uid: 17883
-    components:
-    - type: Transform
-      pos: -21.5,-30.5
-      parent: 2
-  - uid: 17884
-    components:
-    - type: Transform
-      pos: -12.5,36.5
-      parent: 2
-- proto: SpawnPointSeniorResearcher
-  entities:
-  - uid: 17885
-    components:
-    - type: Transform
-      pos: -6.5,-15.5
-      parent: 2
 - proto: SpawnPointServiceWorker
   entities:
   - uid: 17886
