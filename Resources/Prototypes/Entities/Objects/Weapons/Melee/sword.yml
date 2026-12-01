@@ -284,7 +284,7 @@
     sprite: Objects/Weapons/Melee/cutlass.rsi
 
 - type: entity
-  name: Throngler
+  name: throngler
   parent: [ BaseSword, BaseMajorContraband ]
   id: Throngler
   description: Why would someone make this?

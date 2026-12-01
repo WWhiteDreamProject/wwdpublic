@@ -1,8 +1,8 @@
 using System.Threading;
 using Content.Shared.Construction.Prototypes;
-using Content.Shared.Storage;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
+using Content.Shared.Storage;
 
 namespace Content.Server.Medical.BiomassReclaimer
 {
@@ -51,8 +51,8 @@ namespace Content.Server.Medical.BiomassReclaimer
         /// <summary>
         ///     How many units of biomass it produces for each unit of mass.
         /// </summary>
-        [ViewVariables(VVAccess.ReadWrite)]
-        public float YieldPerUnitMass = default;
+        [DataField, ViewVariables(VVAccess.ReadWrite)]
+        public float YieldPerUnitMass = 0.4f;
 
         /// <summary>
         ///     The base yield per mass unit when no components are upgraded.

@@ -1,3 +1,4 @@
+using Content.Shared.Zombies;
 using Content.Server.Zombies;
 using Content.Shared.EntityEffects;
 using Robust.Shared.Prototypes;
