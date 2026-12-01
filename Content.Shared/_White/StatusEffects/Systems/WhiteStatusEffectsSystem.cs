@@ -162,7 +162,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns>True if the status effect is present on the entity, false otherwise.</returns>
     public bool HasStatusEffect(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -188,7 +188,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns>True if a status effect with the component was found, false otherwise.</returns>
     public bool HasStatusEffect<T>(Entity<StatusEffectContainerComponent?> ent) where T : IComponent
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -258,7 +258,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns>True if the effect was found, false otherwise.</returns>
     public bool TryAddTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? time)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -322,7 +322,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     public bool TryGetStatusEffect(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, [NotNullWhen(true)] out EntityUid? effect)
     {
         effect = null;
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -350,7 +350,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     public bool TryGetStatusEffects(Entity<StatusEffectContainerComponent?> ent, [NotNullWhen(true)] out HashSet<Entity<StatusEffectComponent>>? effects)
     {
         effects = null;
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -378,7 +378,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     public bool TryGetStatusEffects<T>(Entity<StatusEffectContainerComponent?> ent, [NotNullWhen(true)] out HashSet<Entity<T, StatusEffectComponent>>? effects) where T : IComponent
     {
         effects = null;
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -409,7 +409,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     public bool TryGetStatusEffectsEndTime<T>(Entity<StatusEffectContainerComponent?> ent, out TimeSpan? endTime) where T : IComponent
     {
         endTime = null;
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -455,7 +455,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     )
     {
         time = default;
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -485,7 +485,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns>True if the status effect was found and queued for deletion, false otherwise.</returns>
     public bool TryRemoveStatusEffect(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -533,7 +533,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns> True if end time was set successfully, false otherwise.</returns>
     public bool TrySetDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -612,7 +612,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns> True if end time was set successfully, false otherwise.</returns>
     public bool TrySetTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? time)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             return false;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -687,7 +687,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns>An enumeration of found status effects.</returns>
     public IEnumerable<Entity<StatusEffectComponent>> EnumerateStatusEffects(Entity<StatusEffectContainerComponent?> ent)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             yield break;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -710,7 +710,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns>An enumeration of found status effects.</returns>
     public IEnumerable<Entity<StatusEffectComponent, T>> EnumerateStatusEffects<T>(Entity<StatusEffectContainerComponent?> ent) where T : Component
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             yield break;
 
         if (ent.Comp.ActiveEffects is not { } container)
@@ -737,7 +737,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns>An enumeration of found status effects.</returns>
     public IEnumerable<Entity<StatusEffectComponent, T>> EnumerateStatusEffects<T>(Entity<StatusEffectContainerComponent?> ent, EntityQuery<T> query) where T : Component
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp))
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
             yield break;
 
         if (ent.Comp.ActiveEffects is not { } container)
