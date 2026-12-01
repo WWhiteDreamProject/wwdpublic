@@ -1,4 +1,5 @@
 #nullable enable
+using System.Linq;
 using System.Numerics;
 using Content.Client.Construction;
 using Content.Client.Examine;
@@ -6,9 +7,11 @@ using Content.Client.Gameplay;
 using Content.Client.Interaction;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Server.Body.Systems;
 using Content.Server.Hands.Systems;
 using Content.Server.Stack;
 using Content.Server.Tools;
+using Content.Shared.Body.Part;
 using Content.Shared.CombatMode;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
@@ -225,6 +228,22 @@ public abstract partial class InteractionTest : GameTest
             if (SEntMan.TryGetEntity(old, out var uid))
                 SEntMan.DeleteEntity(uid);
         });
+
+        // WD EDIT START
+        // Ensure that the player only has one hand, so that they do not accidentally pick up deconstruction products
+        await Server.WaitPost(() =>
+        {
+            // I lost an hour of my life trying to track down how the hell interaction tests were breaking
+            // so greatz to this. Just make your own body prototype!
+            var bodySystem = SEntMan.System<BodySystem>();
+            var hands = bodySystem.GetBodyChildrenOfType(SPlayer, BodyPartType.Hand).ToArray();
+
+            for (var i = 1; i < hands.Length; i++)
+            {
+                SEntMan.DeleteEntity(hands[i].Id);
+            }
+        });
+        // WD EDIT END
 
         // Change UI state to in-game.
         var state = Client.ResolveDependency<IStateManager>();
