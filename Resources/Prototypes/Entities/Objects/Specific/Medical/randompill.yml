@@ -66,31 +66,32 @@
   - type: RandomFillSolution
     solution: food
     weightedRandomId: RandomFillStrangePill
-  - type: Sprite
-    sprite: Objects/Specific/Chemistry/pills.rsi
-    layers:
-    - state: pill1
-      map: [ "enum.DamageStateVisualLayers.Base" ]
-  - type: RandomSprite
-    available:
-      - enum.DamageStateVisualLayers.Base:
-          pill1: ""
-          pill2: ""
-          pill3: ""
-          pill4: ""
-          pill5: ""
-          pill6: ""
-          pill7: ""
-          pill8: ""
-          pill9: ""
-          pill10: ""
-          pill11: ""
-          pill12: ""
-          pill13: ""
-          pill14: ""
-          pill15: ""
-          pill16: ""
-          pill17: ""
-          pill18: ""
-          pill19: ""
-          pill20: ""
+# RandomSprite does not work with pill component
+  # - type: Sprite
+  #   sprite: Objects/Specific/Chemistry/pills.rsi
+  #   layers:
+  #   - state: pill1
+  #     map: [ "enum.DamageStateVisualLayers.Base" ]
+  # - type: RandomSprite
+  #   available:
+  #     - enum.DamageStateVisualLayers.Base:
+  #         pill1: ""
+  #         pill2: ""
+  #         pill3: ""
+  #         pill4: ""
+  #         pill5: ""
+  #         pill6: ""
+  #         pill7: ""
+  #         pill8: ""
+  #         pill9: ""
+  #         pill10: ""
+  #         pill11: ""
+  #         pill12: ""
+  #         pill13: ""
+  #         pill14: ""
+  #         pill15: ""
+  #         pill16: ""
+  #         pill17: ""
+  #         pill18: ""
+  #         pill19: ""
+  #         pill20: ""

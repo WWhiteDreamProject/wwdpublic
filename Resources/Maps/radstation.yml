@@ -132213,7 +132213,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -42.5,-7.5
       parent: 2
-- proto: SurveillanceCameraWirelessRouterBase
+- proto: SurveillanceCameraWirelessRouterConstructed
   entities:
   - uid: 19280
     components:

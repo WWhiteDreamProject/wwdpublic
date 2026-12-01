@@ -18,6 +18,8 @@
   Нажав [color=yellow][bold][keybind="OpenCharacterMenu"][/bold][/color], вы увидите свой личный код апплинк. [bold]Установка мелодии звонка вашего КПК в качестве этого кода откроет апплинк.[/bold]
   Нажатие [color=yellow][bold][keybind="OpenCharacterMenu"][/bold][/color] также позволяет просматривать ваши цели и кодовые слова.
 
+  If you do not have a PDA when you are activated, an [color=cyan]uplink implant[/color] is provided [bold]for the full [color=red]TC[/color] price of the implant.[/bold]
+  It can be accessed from your hotbar.
   <Box>
     <GuideEntityEmbed Entity="PassengerPDA" Caption="КПК"/>
     <GuideEntityEmbed Entity="Telecrystal" Caption="Телекристаллы"/>

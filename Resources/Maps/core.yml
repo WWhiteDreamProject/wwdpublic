@@ -125823,7 +125823,7 @@ entities:
     - type: Transform
       pos: 37.5,25.5
       parent: 2
-- proto: SurveillanceCameraWirelessRouterBase
+- proto: SurveillanceCameraWirelessRouterConstructed
   entities:
   - uid: 18272
     components:

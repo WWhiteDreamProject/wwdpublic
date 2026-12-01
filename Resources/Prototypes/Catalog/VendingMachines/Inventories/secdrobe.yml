@@ -28,3 +28,6 @@
     ClothingOuterArmorBasic: 2 # WWDP - moved body armour back to SecDrobe from SecTech
   contrabandInventory:
     ClothingMaskClownSecurity: 1
+    ToyFigurineSecurity: 1
+    ToyFigurineWarden: 1
+    ToyFigurineHeadOfSecurity: 1
