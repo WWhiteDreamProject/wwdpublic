@@ -5,6 +5,7 @@ using Content.Shared._White.StatusEffects.Systems;
 using NUnit.Framework.Constraints;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using static Content.IntegrationTests.Tests._White.StatusEffects.StatusEffectsTestPrototypes;
 
 namespace Content.IntegrationTests.Tests._White.StatusEffects;
@@ -13,6 +14,8 @@ namespace Content.IntegrationTests.Tests._White.StatusEffects;
 [TestOf(typeof(WhiteStatusEffectsSystem))]
 public sealed class StatusEffectsTest : InteractionTest
 {
+    [SidedDependency(Side.Server)] private readonly GameTiming _gameTiming = default!;
+
     [SidedDependency(Side.Server)] private readonly WhiteStatusEffectsSystem _statusEffects = default!;
 
     // Timespan offsets for use in these tests, should line up with the timing of the server's tickrate.
@@ -24,7 +27,7 @@ public sealed class StatusEffectsTest : InteractionTest
     /// <summary>
     /// Calculates duration of ten game ticks as a timespan, based on current tickrate.
     /// </summary>
-    private TimeSpan TenTicks => SGameTiming.TickPeriod * Ten;
+    private TimeSpan TenTicks => _gameTiming.TickPeriod * Ten;
 
     /// <summary>
     /// Duration of twenty game ticks as a timespan
@@ -49,7 +52,7 @@ public sealed class StatusEffectsTest : InteractionTest
     /// <summary>
     /// Wiggle room for tick-based duration comparisons (5 ticks of leniency, half the gap between the other timespans)
     /// </summary>
-    private TimeSpan WiggleRoom => SGameTiming.TickPeriod * (Ten / 2);
+    private TimeSpan WiggleRoom => _gameTiming.TickPeriod * (Ten / 2);
 
     #region Add status effects (no delay)
 
