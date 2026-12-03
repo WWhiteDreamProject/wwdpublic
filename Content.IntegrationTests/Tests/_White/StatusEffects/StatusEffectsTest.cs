@@ -83,16 +83,16 @@ public sealed class StatusEffectsTest : InteractionTest
         // check initial state
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusA), Is.True, "Status effect A was not found on the player");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusA), Is.True, "Status effect A was not found on the player");
             Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
             Assert.That(timeA.EndEffectTime, Is.Null, "Status effect A did not have an end time of null");
 
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusB), Is.True, "Status effect B was not found on the player");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusB), Is.True, "Status effect B was not found on the player");
             Assert.That(_statusEffects.TryGetTime(SPlayer, StatusB, out var timeB), Is.True, "Could not get time info for effect B");
             Assert.That(timeB.EndEffectTime, Is.EqualTo(curTime + TenTicks).Within(WiggleRoom), "Status effect B did not have an end time of 10 game ticks after start time");
 
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusC), Is.False, "Status effect C was found despite having zero duration");
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusD), Is.False, "Status effect D was found despite having a negative duration");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusC), Is.False, "Status effect C was found despite having zero duration");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusD), Is.False, "Status effect D was found despite having a negative duration");
         }
 
         // wait 10 ticks (B duration should be over)
@@ -101,27 +101,27 @@ public sealed class StatusEffectsTest : InteractionTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusA), Is.True, "Status effect A (indefinite) is no longer on the player after 10 ticks!");
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusB), Is.False, "Status effect B (10 tick duration) is still on the player after 10 ticks!");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusA), Is.True, "Status effect A (indefinite) is no longer on the player after 10 ticks!");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusB), Is.False, "Status effect B (10 tick duration) is still on the player after 10 ticks!");
         }
     }
 
     [Test, Description("Test that valid status effects can be added with TrySetStatusEffectDuration (and that invalid ones are rejected) - non-delay variant")]
     public async Task TrySetStatusEffectDuration_AddNewEffects_NoDelay()
     {
-        await TestAddStatusEffects_NoDelay(_statusEffects.TrySetStatusEffectDuration, "TrySetStatusEffectDuration");
+        await TestAddStatusEffects_NoDelay(_statusEffects.TrySetEffectDuration, "TrySetStatusEffectDuration");
     }
 
     [Test, Description("Test that valid status effects can be added with TryAddStatusEffectDuration (and that invalid ones are rejected) - non-delay variant")]
     public async Task TryAddStatusEffectDuration_AddNewEffects_NoDelay()
     {
-        await TestAddStatusEffects_NoDelay(_statusEffects.TryAddStatusEffectDuration, "TryAddStatusEffectDuration");
+        await TestAddStatusEffects_NoDelay(_statusEffects.TryAddEffectDuration, "TryAddStatusEffectDuration");
     }
 
     [Test, Description("Test that valid status effects can be added with TryUpdateStatusEffectDuration (and that invalid ones are rejected) - non-delay variant")]
     public async Task TryUpdateStatusEffectDuration_AddNewEffects_NoDelay()
     {
-        await TestAddStatusEffects_NoDelay(_statusEffects.TryUpdateStatusEffectDuration, "TryUpdateStatusEffectDuration");
+        await TestAddStatusEffects_NoDelay(_statusEffects.TryUpdateEffectDuration, "TryUpdateStatusEffectDuration");
     }
 
     #endregion Add status effects (no delay)
@@ -168,19 +168,19 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             // faffing around obtaining references
             Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A [null delay, 20 duration]");
-            Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusA, out var idStatusA),  Is.True, "Status effect A was not found on the player [null delay, 20 duration]");
+            Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusA, out var idStatusA),  Is.True, "Status effect A was not found on the player [null delay, 20 duration]");
             Assert.That(effectQuery.TryComp(idStatusA, out compStatusA), Is.True, "Status effect A component was not found on the player [null delay, 20 duration]");
 
             Assert.That(_statusEffects.TryGetTime(SPlayer, StatusB, out var timeB), Is.True, "Could not get time info for effect B [zero delay, 20 duration]");
-            Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusB, out var idStatusB),  Is.True, "Status effect B was not found on the player [zero delay, 20 duration]");
+            Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusB, out var idStatusB),  Is.True, "Status effect B was not found on the player [zero delay, 20 duration]");
             Assert.That(effectQuery.TryComp(idStatusB, out compStatusB), Is.True, "Status effect B component was not found on the player [zero delay, 20 duration]");
 
             Assert.That(_statusEffects.TryGetTime(SPlayer, StatusC, out var timeC), Is.True, "Could not get time info for effect C [10 delay, 10 duration]");
-            Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusC, out var idStatusC),  Is.True, "Status effect C was not found on the player [10 delay, 10 duration]");
+            Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusC, out var idStatusC),  Is.True, "Status effect C was not found on the player [10 delay, 10 duration]");
             Assert.That(effectQuery.TryComp(idStatusC, out compStatusC), Is.True, "Status effect C component was not found on the player [10 delay, 10 duration]");
 
             Assert.That(_statusEffects.TryGetTime(SPlayer, StatusD, out var timeD), Is.True, "Could not get time info for effect D [-10 delay, 30 duration]");
-            Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusD, out var idStatusD),  Is.True, "Status effect D was not found on the player [-10 delay, 30 duration]");
+            Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusD, out var idStatusD),  Is.True, "Status effect D was not found on the player [-10 delay, 30 duration]");
             Assert.That(effectQuery.TryComp(idStatusD, out compStatusD), Is.True, "Status effect D component was not found on the player [-10 delay, 30 duration]");
 
             // assertions about initial state of the status effects
@@ -208,16 +208,16 @@ public sealed class StatusEffectsTest : InteractionTest
         // taking a look after 10 ticks - ABD should still be applied, C should now be applied as delay is over.
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusA), Is.True, "Status effect A was no longer on the player after 10 ticks (should have remained until 20 ticks) [null delay, 20 duration]");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusA), Is.True, "Status effect A was no longer on the player after 10 ticks (should have remained until 20 ticks) [null delay, 20 duration]");
             Assert.That(compStatusA!.Applied, Is.True, "Status effect A ceased to be applied to the player earlier than expected (gone at 10 ticks, should have remained until 20) [null delay, 20 duration]");
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusB), Is.True, "Status effect B was no longer on the player after 10 ticks (should have remained until 20 ticks) [zero delay, 20 duration]");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusB), Is.True, "Status effect B was no longer on the player after 10 ticks (should have remained until 20 ticks) [zero delay, 20 duration]");
             Assert.That(compStatusB!.Applied, Is.True, "Status effect B ceased to be applied to the player earlier than expected (gone at 10 ticks, should have remained until 20) [zero delay, 20 duration]");
 
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusC), Is.True, "Status effect C was not on the player after 10 ticks (should have remained until 20 ticks) [10 delay, 10 duration]");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusC), Is.True, "Status effect C was not on the player after 10 ticks (should have remained until 20 ticks) [10 delay, 10 duration]");
             _statusEffects.TryGetTime(SPlayer, StatusC, out var latterTimeC);
             Assert.That(compStatusC!.Applied, Is.True, $"Status effect C had not been applied to the player after 10 ticks, despite its 10-tick delay being over. (cur time: {STiming.CurTime}, c delay: {latterTimeC.StartEffectTime?.ToString() ?? "unknown" }) [10 delay, 10 duration]");
 
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusD), Is.True, "Status effect D was no longer on the player after 10 ticks (should have remained until 20 ticks) [-10 delay, 30 duration]");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusD), Is.True, "Status effect D was no longer on the player after 10 ticks (should have remained until 20 ticks) [-10 delay, 30 duration]");
             Assert.That(compStatusD!.Applied, Is.True, "Status effect D ceased to be applied to the player earlier than expected (gone at 10 ticks, should have remained until 20) [-10 delay, 30 duration]");
         }
 
@@ -227,29 +227,29 @@ public sealed class StatusEffectsTest : InteractionTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusA), Is.False, "Status effect A [null delay, 20 duration] was still on the player after expected end time!");
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusB), Is.False, "Status effect B [zero delay, 20 duration] was still on the player after expected end time!");
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusC), Is.False, "Status effect C [10 delay, 10 duration] was still on the player after expected end time!");
-            Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusD), Is.False, "Status effect D [-10 delay, 30 duration] was still on the player after expected end time!");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusA), Is.False, "Status effect A [null delay, 20 duration] was still on the player after expected end time!");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusB), Is.False, "Status effect B [zero delay, 20 duration] was still on the player after expected end time!");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusC), Is.False, "Status effect C [10 delay, 10 duration] was still on the player after expected end time!");
+            Assert.That(_statusEffects.HasEffect(SPlayer, StatusD), Is.False, "Status effect D [-10 delay, 30 duration] was still on the player after expected end time!");
         }
     }
 
     [Test, Description("Test that valid status effects with delays can be added with TrySetStatusEffectDuration")]
     public async Task TrySetStatusEffectDuration_AddNewEffects_WithDelay()
     {
-        await TestAddStatusEffects_WithDelay(_statusEffects.TrySetStatusEffectDuration, "TrySetStatusEffectDuration");
+        await TestAddStatusEffects_WithDelay(_statusEffects.TrySetEffectDuration, "TrySetStatusEffectDuration");
     }
 
     [Test, Description("Test that valid status effects with delays can be added with TryAddStatusEffectDuration")]
     public async Task TryAddStatusEffectDuration_AddNewEffects_WithDelay()
     {
-        await TestAddStatusEffects_WithDelay(_statusEffects.TryAddStatusEffectDuration, "TryAddStatusEffectDuration");
+        await TestAddStatusEffects_WithDelay(_statusEffects.TryAddEffectDuration, "TryAddStatusEffectDuration");
     }
 
     [Test, Description("Test that valid status effects with delays can be added with TryUpdateStatusEffectDuration")]
     public async Task TryUpdateStatusEffectDuration_AddNewEffects_WithDelay()
     {
-        await TestAddStatusEffects_WithDelay(_statusEffects.TryUpdateStatusEffectDuration, "TryUpdateStatusEffectDuration");
+        await TestAddStatusEffects_WithDelay(_statusEffects.TryUpdateEffectDuration, "TryUpdateStatusEffectDuration");
     }
 
     #endregion Add status effects (with delay)
@@ -293,14 +293,14 @@ public sealed class StatusEffectsTest : InteractionTest
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, statusProto, duration, delay), Is.True, $"{statusProto.Id} ({delayText} delay, {durationText} duration) could not be added to player");
+            Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, statusProto, duration, delay), Is.True, $"{statusProto.Id} ({delayText} delay, {durationText} duration) could not be added to player");
             Assert.That(_statusEffects.TryGetTime(SPlayer, statusProto, out var statusTime), Is.True, $"Could not get time info for {statusProto.Id}");
             Assert.That(statusTime.StartEffectTime, delayConstraint, $"Delay of {statusProto.Id} is not {delayText}");
             Assert.That(statusTime.EndEffectTime, durationConstraint, $"End time of {statusProto.Id} is not {endTimeText}");
         }
     }
 
-    #region TryAddTime and TryRemoveTime
+    #region TryAddTime and TrySubtractTime
 
     [Test, Description("Testing TryAddTime to add status effect duration")]
     public async Task TryAddTime()
@@ -381,18 +381,18 @@ public sealed class StatusEffectsTest : InteractionTest
         });
     }
 
-    [Test, Description("Testing TryRemoveTime to remove status effect duration")]
-    public async Task TryRemoveTime()
+    [Test, Description("Testing TrySubtractTime to remove status effect duration")]
+    public async Task TrySubtractTime()
     {
         var curTime = await SetupStatusesSameLength(delay20:false,duration20:true);
         await Server.WaitAssertion(() =>
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusA, TenTicks), Is.True, "Using TryRemoveTime to subtract 10 ticks from finite duration of StatusA unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusB, -TenTicks), Is.True, "Using TryRemoveTime to subtract -10 ticks (add 10) from finite duration of StatusB unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusC, TimeSpan.Zero), Is.True, "Using TryRemoveTime to subtract zero from finite duration of StatusC unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusD, null), Is.True, "Using TryRemoveTime to subtract null from finite StatusD duration (to remove status) unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusA, TenTicks), Is.True, "Using TrySubtractTime to subtract 10 ticks from finite duration of StatusA unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusB, -TenTicks), Is.True, "Using TrySubtractTime to subtract -10 ticks (add 10) from finite duration of StatusB unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusC, TimeSpan.Zero), Is.True, "Using TrySubtractTime to subtract zero from finite duration of StatusC unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusD, null), Is.True, "Using TrySubtractTime to subtract null from finite StatusD duration (to remove status) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.EndEffectTime, Is.EqualTo(curTime + TenTicks).Within(WiggleRoom), "Subtracting 10 ticks from 20-tick status effect did not give duration 10");
@@ -404,21 +404,21 @@ public sealed class StatusEffectsTest : InteractionTest
         });
         // give the system time to handle the queued removal of status D
         await Pair.RunUntilSynced();
-        Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusD, out _), Is.False, "TryRemoveTime with null was supposed to remove the status effect; it was not removed.");
+        Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusD, out _), Is.False, "TrySubtractTime with null was supposed to remove the status effect; it was not removed.");
     }
 
-    [Test, Description("Testing TryRemoveTime to remove status effect duration from indefinite durations")]
-    public async Task TryRemoveTime_Null()
+    [Test, Description("Testing TrySubtractTime to remove status effect duration from indefinite durations")]
+    public async Task TrySubtractTime_Null()
     {
         await SetupStatusesSameLength(delay20:false,duration20:false);
         await Server.WaitAssertion(() =>
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusA, TenTicks), Is.True, "Using TryRemoveTime to subtract 10 ticks from indefinite duration of StatusA unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusB, -TenTicks), Is.True, "Using TryRemoveTime to subtract -10 ticks (add 10) from indefinite duration of StatusB unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusC, TimeSpan.Zero), Is.True, "Using TryRemoveTime to subtract zero from indefinite duration of StatusC unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusD, null), Is.True, "Using TryRemoveTime to subtract null from indefinite StatusD (to remove status) unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusA, TenTicks), Is.True, "Using TrySubtractTime to subtract 10 ticks from indefinite duration of StatusA unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusB, -TenTicks), Is.True, "Using TrySubtractTime to subtract -10 ticks (add 10) from indefinite duration of StatusB unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusC, TimeSpan.Zero), Is.True, "Using TrySubtractTime to subtract zero from indefinite duration of StatusC unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusD, null), Is.True, "Using TrySubtractTime to subtract null from indefinite StatusD (to remove status) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.EndEffectTime, Is.Null, "Subtracting 10 ticks from indefinite status effect made the duration non-indefinite");
@@ -430,21 +430,21 @@ public sealed class StatusEffectsTest : InteractionTest
         });
         // give the system time to handle the queued removal of status D
         await Pair.RunUntilSynced();
-        Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusD, out _), Is.False, "TryRemoveTime with null was supposed to remove the indefinite status effect; it was not removed.");
+        Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusD, out _), Is.False, "TrySubtractTime with null was supposed to remove the indefinite status effect; it was not removed.");
     }
 
-    [Test, Description("Testing TryRemoveTime to remove status effect duration from effects with delays")]
-    public async Task TryRemoveTime_Delays()
+    [Test, Description("Testing TrySubtractTime to remove status effect duration from effects with delays")]
+    public async Task TrySubtractTime_Delays()
     {
         var curTime = await SetupStatusesSameLength(delay20:true,duration20:true);
         await Server.WaitAssertion(() =>
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusA, TenTicks), Is.True, "Using TryRemoveTime to subtract 10 ticks from 20-delay 20-duration StatusA unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusB, -TenTicks), Is.True, "Using TryRemoveTime to subtract -10 ticks (add 10) from 20-delay 20-duration StatusB unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusC, TimeSpan.Zero), Is.True, "Using TryRemoveTime to subtract zero from 20-delay 20-duration StatusC unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusD, null), Is.True, "Using TryRemoveTime to subtract null from 20-delay 20-duration StatusD (to remove status) unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusA, TenTicks), Is.True, "Using TrySubtractTime to subtract 10 ticks from 20-delay 20-duration StatusA unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusB, -TenTicks), Is.True, "Using TrySubtractTime to subtract -10 ticks (add 10) from 20-delay 20-duration StatusB unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusC, TimeSpan.Zero), Is.True, "Using TrySubtractTime to subtract zero from 20-delay 20-duration StatusC unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusD, null), Is.True, "Using TrySubtractTime to subtract null from 20-delay 20-duration StatusD (to remove status) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime + TwentyTicks).Within(WiggleRoom), "Subtracting positive duration from status effect A somehow overwrote the delay!");
@@ -459,11 +459,11 @@ public sealed class StatusEffectsTest : InteractionTest
         });
         // give the system time to handle the queued removal of status D
         await Pair.RunUntilSynced();
-        Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusD, out _), Is.False, "TryRemoveTime with null was supposed to remove the status effect; it was not removed.");
+        Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusD, out _), Is.False, "TrySubtractTime with null was supposed to remove the status effect; it was not removed.");
     }
 
-    [Test, Description("This is what happens if you use TryAddTime and TryRemoveTime to edit status effects which aren't on the player")]
-    public async Task TryAddTime_TryRemoveTime_NonexistentStatuses()
+    [Test, Description("This is what happens if you use TryAddTime and TrySubtractTime to edit status effects which aren't on the player")]
+    public async Task TryAddTime_TrySubtractTime_NonexistentStatuses()
     {
         await Server.WaitAssertion(() =>
         {
@@ -471,44 +471,44 @@ public sealed class StatusEffectsTest : InteractionTest
             {
                 Assert.That(_statusEffects.TryAddTime(SPlayer, StatusA, TenTicks), Is.False, "Using TryAddTime to add ticks to nonexistent status effect somehow returned true");
                 Assert.That(_statusEffects.TryAddTime(SPlayer, StatusB, null), Is.False, "Using TryAddTime to make nonexistent status effect last indefinitely (by passing null) somehow returned true");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusC, TenTicks), Is.False, "Using TryRemoveTime to remove ticks from nonexistent status effect somehow returned true");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusD, null), Is.False, "Using TryRemoveTime to remove nonexistent status effect (by passing null) somehow returned true");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusC, TenTicks), Is.False, "Using TrySubtractTime to remove ticks from nonexistent status effect somehow returned true");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusD, null), Is.False, "Using TrySubtractTime to remove nonexistent status effect (by passing null) somehow returned true");
 
-                Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusA, out _), Is.False, "TryAddTime somehow added a new status effect (by adding 10 ticks)");
-                Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusB, out _), Is.False, "TryAddTime somehow added a new status effect (by making it indefinite via passing null)");
-                Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusC, out _), Is.False, "TryRemoveTime somehow added a new status effect (by removing 10 ticks)");
-                Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusD, out _), Is.False, "TryRemoveTime somehow added a new status effect (by passing null in an attempt to remove it)");
+                Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusA, out _), Is.False, "TryAddTime somehow added a new status effect (by adding 10 ticks)");
+                Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusB, out _), Is.False, "TryAddTime somehow added a new status effect (by making it indefinite via passing null)");
+                Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusC, out _), Is.False, "TrySubtractTime somehow added a new status effect (by removing 10 ticks)");
+                Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusD, out _), Is.False, "TrySubtractTime somehow added a new status effect (by passing null in an attempt to remove it)");
             }
         });
     }
 
-    [Test, Description("This is what happens if you use TryAddTime and TryRemoveTime to remove all duration of a status effect/make it negative (setting end time in the past)")]
-    public async Task TryAddTime_TryRemoveTime_RemoveAllDuration()
+    [Test, Description("This is what happens if you use TryAddTime and TrySubtractTime to remove all duration of a status effect/make it negative (setting end time in the past)")]
+    public async Task TryAddTime_TrySubtractTime_RemoveAllDuration()
     {
         await SetupStatusesSameLength(delay20:false,duration20:true);
         await Server.WaitAssertion(() =>
         {
             using (Assert.EnterMultipleScope())
             {
-                // using TryAddTime and TryRemoveTime to reduce remaining effect durations to zero/negative
+                // using TryAddTime and TrySubtractTime to reduce remaining effect durations to zero/negative
                 Assert.That(_statusEffects.TryAddTime(SPlayer, StatusA, -TwentyTicks), Is.True, "Using TryAddTime to add -20 ticks (subtract 20) to 20-tick duration of StatusA unexpectedly returned false");
                 Assert.That(_statusEffects.TryAddTime(SPlayer, StatusB, -ThirtyTicks), Is.True, "Using TryAddTime to add -30 ticks (subtract 30) to 20-tick duration of StatusB unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusC, TwentyTicks), Is.True, "Using TryRemoveTime to subtract 20 ticks from 20-tick duration of StatusC unexpectedly returned false");
-                Assert.That(_statusEffects.TryRemoveTime(SPlayer, StatusD, ThirtyTicks), Is.True, "Using TryRemoveTime to subtract 30 ticks from 20-tick duration of StatusD unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusC, TwentyTicks), Is.True, "Using TrySubtractTime to subtract 20 ticks from 20-tick duration of StatusC unexpectedly returned false");
+                Assert.That(_statusEffects.TrySubtractTime(SPlayer, StatusD, ThirtyTicks), Is.True, "Using TrySubtractTime to subtract 30 ticks from 20-tick duration of StatusD unexpectedly returned false");
             }
         });
         // give the system time to handle the queued removal of statuses
         await Pair.RunUntilSynced();
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusA, out _), Is.False, "TryAddTime to set remaining duration of StatusA to zero did not result in status getting removed.");
-            Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusB, out _), Is.False, "TryAddTime to set remaining duration of StatusB to negative did not result in status getting removed.");
-            Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusC, out _), Is.False, "TryRemoveTime to set remaining duration of StatusC to zero did not result in status getting removed.");
-            Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusD, out _), Is.False, "TryRemoveTime to set remaining duration of StatusD to zero did not result in status getting removed.");
+            Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusA, out _), Is.False, "TryAddTime to set remaining duration of StatusA to zero did not result in status getting removed.");
+            Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusB, out _), Is.False, "TryAddTime to set remaining duration of StatusB to negative did not result in status getting removed.");
+            Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusC, out _), Is.False, "TrySubtractTime to set remaining duration of StatusC to zero did not result in status getting removed.");
+            Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusD, out _), Is.False, "TrySubtractTime to set remaining duration of StatusD to zero did not result in status getting removed.");
         }
     }
 
-    #endregion TryAddTime and TryRemoveTime
+    #endregion TryAddTime and TrySubtractTime
 
     #region TrySetDuration
 
@@ -522,8 +522,8 @@ public sealed class StatusEffectsTest : InteractionTest
                 Assert.That(_statusEffects.TrySetDuration(SPlayer, StatusA, TenTicks), Is.False, "Trying to add a new status effect with finite length somehow returned true (it should fail)");
                 Assert.That(_statusEffects.TrySetDuration(SPlayer, StatusB, null), Is.False, "Trying to add a new status effect with indefinite length somehow returned true (it should fail)");
 
-                Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusA), Is.False, "Status effect A was found on the player (it should not have been added)");
-                Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusB), Is.False, "Status effect B was found on the player (it should not have been added)");
+                Assert.That(_statusEffects.HasEffect(SPlayer, StatusA), Is.False, "Status effect A was found on the player (it should not have been added)");
+                Assert.That(_statusEffects.HasEffect(SPlayer, StatusB), Is.False, "Status effect B was found on the player (it should not have been added)");
             }
         });
     }
@@ -552,8 +552,8 @@ public sealed class StatusEffectsTest : InteractionTest
         await Pair.RunUntilSynced();
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusB, out _), Is.False, "TrySetDuration to set remaining duration of StatusB to negative did not result in status getting removed.");
-            Assert.That(_statusEffects.TryGetStatusEffect(SPlayer, StatusC, out _), Is.False, "TrySetDuration to set remaining duration of StatusC to zero did not result in status getting removed.");
+            Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusB, out _), Is.False, "TrySetDuration to set remaining duration of StatusB to negative did not result in status getting removed.");
+            Assert.That(_statusEffects.TryGetEffect(SPlayer, StatusC, out _), Is.False, "TrySetDuration to set remaining duration of StatusC to zero did not result in status getting removed.");
         }
     }
 
@@ -624,10 +624,10 @@ public sealed class StatusEffectsTest : InteractionTest
             using (Assert.EnterMultipleScope())
             {
                 // using TrySetDuration to set durations
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration to 10 ticks unexpectedly returned false");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusB, TimeSpan.Zero), Is.False, "Using TrySetStatusEffectDuration to set duration to 0 ticks unexpectedly returned true");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusC, -TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration to -10 ticks unexpectedly returned true");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusD, null), Is.True, "Using TrySetStatusEffectDuration to set duration to null (indefinite) unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration to 10 ticks unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusB, TimeSpan.Zero), Is.False, "Using TrySetStatusEffectDuration to set duration to 0 ticks unexpectedly returned true");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusC, -TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration to -10 ticks unexpectedly returned true");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusD, null), Is.True, "Using TrySetStatusEffectDuration to set duration to null (indefinite) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.EndEffectTime, Is.EqualTo(curTime + TenTicks).Within(WiggleRoom), "Using TrySetStatusEffectDuration to set duration to 10 ticks did not set duration to 10 ticks.");
@@ -649,10 +649,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of indefinite length StatusA to 10 ticks unexpectedly returned false");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusB, -TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of indefinite length StatusB to -10 ticks unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero), Is.False, "Using TrySetStatusEffectDuration to set duration of indefinite length StatusC to zero unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusD, null), Is.True, "Using TrySetStatusEffectDuration to to set duration of indefinite length StatusB to null (making it indefinite again) unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of indefinite length StatusA to 10 ticks unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusB, -TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of indefinite length StatusB to -10 ticks unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusC, TimeSpan.Zero), Is.False, "Using TrySetStatusEffectDuration to set duration of indefinite length StatusC to zero unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusD, null), Is.True, "Using TrySetStatusEffectDuration to to set duration of indefinite length StatusB to null (making it indefinite again) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.EndEffectTime,Is.EqualTo(curTime + TenTicks).Within(WiggleRoom), "TrySetStatusEffectDuration could not overwrite indefinite effect A duration with a finite length of 10 ticks");
@@ -674,10 +674,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusA to 10 ticks unexpectedly returned false");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusB, -TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusB to -10 ticks unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusC to zero unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusD, null), Is.True, "Using TrySetStatusEffectDuration to to set duration of 20 length 20 delay StatusB to null (making it indefinite again) unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusA to 10 ticks unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusB, -TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusB to -10 ticks unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusC, TimeSpan.Zero), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusC to zero unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusD, null), Is.True, "Using TrySetStatusEffectDuration to to set duration of 20 length 20 delay StatusB to null (making it indefinite again) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime).Within(WiggleRoom), "TrySetStatusEffectDuration default behaviour with valid positive duration (null delay, 10 duration) somehow didn't overwrite the delay of Status A to zero.");
@@ -703,10 +703,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusA, TenTicks, null), Is.True, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusA to 10 ticks with null delay unexpectedly returned false");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusB, -TenTicks, null), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusB to -10 ticks with null delay unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero, null), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusC to zero with null delay unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusD, null, null), Is.True, "Using TrySetStatusEffectDuration to to set duration of 20 length 20 delay StatusB to null (making it indefinite again) with null delay unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusA, TenTicks, null), Is.True, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusA to 10 ticks with null delay unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusB, -TenTicks, null), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusB to -10 ticks with null delay unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusC, TimeSpan.Zero, null), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusC to zero with null delay unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusD, null, null), Is.True, "Using TrySetStatusEffectDuration to to set duration of 20 length 20 delay StatusB to null (making it indefinite again) with null delay unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime).Within(WiggleRoom), "TrySetStatusEffectDuration passing (null delay, 10 duration) somehow didn't overwrite the delay of Status A to zero.");
@@ -732,10 +732,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusA, TenTicks, TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusA to (10 delay, 10 duration) unexpectedly returned false");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusB, -TenTicks, TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusB to (10 delay, -10 duration) unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero, TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusC to (10 delay, 0 duration) unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusD, null, TenTicks), Is.True, "Using TrySetStatusEffectDuration to to set duration of (20 delay, 20 duration) StatusB to (10 delay, null duration) (making it indefinite again) unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusA, TenTicks, TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusA to (10 delay, 10 duration) unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusB, -TenTicks, TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusB to (10 delay, -10 duration) unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusC, TimeSpan.Zero, TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusC to (10 delay, 0 duration) unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusD, null, TenTicks), Is.True, "Using TrySetStatusEffectDuration to to set duration of (20 delay, 20 duration) StatusB to (10 delay, null duration) (making it indefinite again) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime + TenTicks).Within(WiggleRoom), "TrySetStatusEffectDuration passing (10 delay, 10 duration) somehow didn't overwrite the delay of Status A to 10.");
@@ -761,10 +761,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusA, FortyTicks, -TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusA to -10 delay 40 duration unexpectedly returned false");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusB, TenTicks, -TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusA to -10 delay 10 duration unexpectedly returned false");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusC, TwentyTicks, -TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusC to -10 delay 20 duration unexpectedly returned false");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusD, null, -TenTicks), Is.True, "Using TrySetStatusEffectDuration to to set duration of 20 length 20 delay StatusB to -10 delay null duration (making it indefinite again) with 10 delay unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusA, FortyTicks, -TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusA to -10 delay 40 duration unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusB, TenTicks, -TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusA to -10 delay 10 duration unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusC, TwentyTicks, -TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusC to -10 delay 20 duration unexpectedly returned false");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusD, null, -TenTicks), Is.True, "Using TrySetStatusEffectDuration to to set duration of 20 length 20 delay StatusB to -10 delay null duration (making it indefinite again) with 10 delay unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime - TenTicks).Within(WiggleRoom), "TrySetStatusEffectDuration passing (-10 delay, 40 duration) somehow didn't overwrite the delay of Status A to -10.");
@@ -796,10 +796,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusA, ThirtyTicks, ThirtyTicks), Is.True, "Weird TrySetStatusEffectDuration increase 20 length 20 delay StatusA to 30 delay 30 duration unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusB, -TenTicks, ThirtyTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusB to 30 delay -10 duration unexpectedly returned true (invalid duration input, it should do nothing)");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero, ThirtyTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusC to 30 delay 0 duration with 10 delay unexpectedly returned true (invalid duration input, it should do nothing)");
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusD, null, ThirtyTicks), Is.True, "Using TrySetStatusEffectDuration to to set duration of 20 length 20 delay StatusB to 30 delay null duration (making it indefinite again) unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusA, ThirtyTicks, ThirtyTicks), Is.True, "Weird TrySetStatusEffectDuration increase 20 length 20 delay StatusA to 30 delay 30 duration unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusB, -TenTicks, ThirtyTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusB to 30 delay -10 duration unexpectedly returned true (invalid duration input, it should do nothing)");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusC, TimeSpan.Zero, ThirtyTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of 20 length 20 delay StatusC to 30 delay 0 duration with 10 delay unexpectedly returned true (invalid duration input, it should do nothing)");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusD, null, ThirtyTicks), Is.True, "Using TrySetStatusEffectDuration to to set duration of 20 length 20 delay StatusB to 30 delay null duration (making it indefinite again) unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
 
                 // b and c are simple, should've done nothing.
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusB, out var timeB), Is.True, "Could not get time info for effect B");
@@ -834,10 +834,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to decrease duration from 20 ticks to 10 ticks unexpectedly returned false (should return true despite doing nothing, duration still >0)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusB, TimeSpan.Zero), Is.False, "Using TryUpdateStatusEffectDuration to set duration from 20 ticks to 0 ticks unexpectedly returned true (should return false, given duration ≤ 0)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusC, -TenTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration to -10 ticks unexpectedly returned true (should return false, given duration ≤ 0)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusD, TwentyTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration to twenty ticks (same as current) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to decrease duration from 20 ticks to 10 ticks unexpectedly returned false (should return true despite doing nothing, duration still >0)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusB, TimeSpan.Zero), Is.False, "Using TryUpdateStatusEffectDuration to set duration from 20 ticks to 0 ticks unexpectedly returned true (should return false, given duration ≤ 0)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusC, -TenTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration to -10 ticks unexpectedly returned true (should return false, given duration ≤ 0)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusD, TwentyTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration to twenty ticks (same as current) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.EndEffectTime, Is.EqualTo(curTime + TwentyTicks).Within(WiggleRoom), "TryUpdateStatusEffectDuration unexpectedly overwrote effect A duration from 20 ticks, despite being given an invalid (shorter) length of 10 ticks");
@@ -859,8 +859,8 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusA, ThirtyTicks), Is.True, "Using TryUpdateStatusEffectDuration to increase duration to 30 ticks unexpectedly returned false");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusB, null), Is.True, "Using TryUpdateStatusEffectDuration to set duration to null (indefinite) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusA, ThirtyTicks), Is.True, "Using TryUpdateStatusEffectDuration to increase duration to 30 ticks unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusB, null), Is.True, "Using TryUpdateStatusEffectDuration to set duration to null (indefinite) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.EndEffectTime, Is.EqualTo(curTime + ThirtyTicks).Within(WiggleRoom), "Using TryUpdateStatusEffectDuration to increase duration to 30 ticks did not set duration to 30 ticks.");
@@ -878,10 +878,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration of indefinite length StatusA to 10 ticks unexpectedly returned false (valid duration parameter, albeit no effect)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusB, -TenTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration of indefinite length StatusB to -10 ticks unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero), Is.False, "Using TryUpdateStatusEffectDuration to set duration of indefinite length StatusC to zero unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusD, null), Is.True, "Using TryUpdateStatusEffectDuration to to set duration of indefinite length StatusB to null (making it indefinite again) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration of indefinite length StatusA to 10 ticks unexpectedly returned false (valid duration parameter, albeit no effect)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusB, -TenTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration of indefinite length StatusB to -10 ticks unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusC, TimeSpan.Zero), Is.False, "Using TryUpdateStatusEffectDuration to set duration of indefinite length StatusC to zero unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusD, null), Is.True, "Using TryUpdateStatusEffectDuration to to set duration of indefinite length StatusB to null (making it indefinite again) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.EndEffectTime,Is.Null, "TryUpdateStatusEffectDuration unexpectedly overwrote indefinite effect A duration with a finite length!");
@@ -903,10 +903,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusA, FiftyTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusA to (null delay, 50 duration) unexpectedly returned false");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusB, TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusB to (null delay, 10 duration) unexpectedly returned false (shorter but valid duration arg, should return true)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusC, -TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusC to (null delay, -10 duration) unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusD, null), Is.True, "Using TrySetStatusEffectDuration to to set duration of (20 delay, 20 duration) StatusB to null (making it indefinite again) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusA, FiftyTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusA to (null delay, 50 duration) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusB, TenTicks), Is.True, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusB to (null delay, 10 duration) unexpectedly returned false (shorter but valid duration arg, should return true)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusC, -TenTicks), Is.False, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusC to (null delay, -10 duration) unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusD, null), Is.True, "Using TrySetStatusEffectDuration to to set duration of (20 delay, 20 duration) StatusB to null (making it indefinite again) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime).Within(WiggleRoom), "TryUpdateStatusEffectDuration default behaviour with valid positive duration (null delay, 50 duration) somehow didn't overwrite the delay of Status A to zero.");
@@ -932,10 +932,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusA, FiftyTicks, null), Is.True, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusA to (null delay, 50 duration) unexpectedly returned false");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusB, TenTicks, null), Is.True, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusB to (null delay, 10 duration) unexpectedly returned false (shorter but valid duration arg, should return true)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusC, -TenTicks, null), Is.False, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusC to (null delay, -10 duration) unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusD, null, null), Is.True, "Using TrySetStatusEffectDuration to to set duration of (20 delay, 20 duration) StatusB to null (making it indefinite again) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusA, FiftyTicks, null), Is.True, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusA to (null delay, 50 duration) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusB, TenTicks, null), Is.True, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusB to (null delay, 10 duration) unexpectedly returned false (shorter but valid duration arg, should return true)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusC, -TenTicks, null), Is.False, "Using TrySetStatusEffectDuration to set duration of (20 delay, 20 duration) StatusC to (null delay, -10 duration) unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusD, null, null), Is.True, "Using TrySetStatusEffectDuration to to set duration of (20 delay, 20 duration) StatusB to null (making it indefinite again) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime).Within(WiggleRoom), "TryUpdateStatusEffectDuration default behaviour with valid positive duration (null delay, 50 duration) somehow didn't overwrite the delay of Status A to zero.");
@@ -961,10 +961,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusA, FiftyTicks, TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusA to (10 delay, 50 duration) unexpectedly returned false");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusB, TenTicks, TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusB to (10 delay, 10 duration) unexpectedly returned false (shorter but valid duration arg, should return true)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusC, -TenTicks, TenTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusC to (10 delay, -10 duration) unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusD, null, TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to to set duration of (20 delay, 20 duration) StatusB to (10 delay, null duration) (making it indefinite again) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusA, FiftyTicks, TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusA to (10 delay, 50 duration) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusB, TenTicks, TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusB to (10 delay, 10 duration) unexpectedly returned false (shorter but valid duration arg, should return true)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusC, -TenTicks, TenTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusC to (10 delay, -10 duration) unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusD, null, TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to to set duration of (20 delay, 20 duration) StatusB to (10 delay, null duration) (making it indefinite again) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime + TenTicks).Within(WiggleRoom), "TryUpdateStatusEffectDuration default behaviour with valid positive duration from (20 delay, 20 duration) to (10 delay, 50 duration) somehow didn't reduce the delay of Status A to 10.");
@@ -990,10 +990,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusA, (ThirtyTicks * 2), -TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusA to (-10 delay, 60 duration) unexpectedly returned false");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusB, TenTicks, -TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusB to (-10 delay, 10 duration) unexpectedly returned false (shorter but valid duration arg, should return true)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusC, -TenTicks, -TenTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusC to (-10 delay, -10 duration) unexpectedly returned true (invalid input, it should do nothing)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusD, null, -TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to to set duration of (20 delay, 20 duration) StatusB to (-10 delay, null duration) (making it indefinite again) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusA, (ThirtyTicks * 2), -TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusA to (-10 delay, 60 duration) unexpectedly returned false");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusB, TenTicks, -TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusB to (-10 delay, 10 duration) unexpectedly returned false (shorter but valid duration arg, should return true)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusC, -TenTicks, -TenTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration of (20 delay, 20 duration) StatusC to (-10 delay, -10 duration) unexpectedly returned true (invalid input, it should do nothing)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusD, null, -TenTicks), Is.True, "Using TryUpdateStatusEffectDuration to to set duration of (20 delay, 20 duration) StatusB to (-10 delay, null duration) (making it indefinite again) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime - TenTicks).Within(WiggleRoom), "TryUpdateStatusEffectDuration passing (-10 delay, 60 duration) somehow didn't overwrite the delay of Status A to -10.");
@@ -1025,10 +1025,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusA, ThirtyTicks, ThirtyTicks), Is.True, "Weird TryUpdateStatusEffectDuration increase 20 length 20 delay StatusA to 30 delay 30 duration unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusB, -TenTicks, ThirtyTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration of 20 length 20 delay StatusB to 30 delay -10 duration unexpectedly returned true (invalid duration input, it should do nothing)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero, ThirtyTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration of 20 length 20 delay StatusC to 30 delay 0 duration with 10 delay unexpectedly returned true (invalid duration input, it should do nothing)");
-                Assert.That(_statusEffects.TryUpdateStatusEffectDuration(SPlayer, StatusD, null, ThirtyTicks), Is.True, "Using TryUpdateStatusEffectDuration to to set duration of 20 length 20 delay StatusB to 30 delay null duration (making it indefinite again) unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusA, ThirtyTicks, ThirtyTicks), Is.True, "Weird TryUpdateStatusEffectDuration increase 20 length 20 delay StatusA to 30 delay 30 duration unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusB, -TenTicks, ThirtyTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration of 20 length 20 delay StatusB to 30 delay -10 duration unexpectedly returned true (invalid duration input, it should do nothing)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusC, TimeSpan.Zero, ThirtyTicks), Is.False, "Using TryUpdateStatusEffectDuration to set duration of 20 length 20 delay StatusC to 30 delay 0 duration with 10 delay unexpectedly returned true (invalid duration input, it should do nothing)");
+                Assert.That(_statusEffects.TryUpdateEffectDuration(SPlayer, StatusD, null, ThirtyTicks), Is.True, "Using TryUpdateStatusEffectDuration to to set duration of 20 length 20 delay StatusB to 30 delay null duration (making it indefinite again) unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
 
                 // b and c are simple, should've done nothing.
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusB, out var timeB), Is.True, "Could not get time info for effect B");
@@ -1063,10 +1063,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using use TryAddStatusEffectDuration to add 10 ticks to finite duration of StatusA unexpectedly returned false");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusB, -TenTicks), Is.True, "Using use TryAddStatusEffectDuration to add -10 ticks to finite duration of StatusB unexpectedly returned false");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero), Is.False, "Using use TryAddStatusEffectDuration to add zero to finite duration of StatusC unexpectedly returned true (should return false if given duration of zero)");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusD, null), Is.True, "Using use TryAddStatusEffectDuration to add null to finite duration of StatusD (to make it indefinite) unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using use TryAddStatusEffectDuration to add 10 ticks to finite duration of StatusA unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusB, -TenTicks), Is.True, "Using use TryAddStatusEffectDuration to add -10 ticks to finite duration of StatusB unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusC, TimeSpan.Zero), Is.False, "Using use TryAddStatusEffectDuration to add zero to finite duration of StatusC unexpectedly returned true (should return false if given duration of zero)");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusD, null), Is.True, "Using use TryAddStatusEffectDuration to add null to finite duration of StatusD (to make it indefinite) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.EndEffectTime, Is.EqualTo(curTime + ThirtyTicks).Within(WiggleRoom), "Adding 10 ticks to 20-tick status effect did not give duration 30");
@@ -1088,10 +1088,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TryAddStatusEffectDuration to add 10 ticks to indefinite duration of StatusA unexpectedly returned false");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusB, -TenTicks), Is.True, "Using TryAddStatusEffectDuration to add -10 ticks (subtract 10) to indefinite duration of StatusB unexpectedly returned false");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero), Is.False, "Using TryAddStatusEffectDuration to add zero to indefinite duration of StatusC unexpectedly returned true (should return false if given duration of zero)");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusD, null), Is.True, "Using TryAddStatusEffectDuration to add null to indefinite duration of StatusD (making it indefinite again) unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusA, TenTicks), Is.True, "Using TryAddStatusEffectDuration to add 10 ticks to indefinite duration of StatusA unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusB, -TenTicks), Is.True, "Using TryAddStatusEffectDuration to add -10 ticks (subtract 10) to indefinite duration of StatusB unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusC, TimeSpan.Zero), Is.False, "Using TryAddStatusEffectDuration to add zero to indefinite duration of StatusC unexpectedly returned true (should return false if given duration of zero)");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusD, null), Is.True, "Using TryAddStatusEffectDuration to add null to indefinite duration of StatusD (making it indefinite again) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.EndEffectTime, Is.Null, "Adding 10 ticks to indefinite status effect made the duration non-indefinite");
@@ -1113,10 +1113,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusA, TenTicks, null), Is.True, "Using use TryAddStatusEffectDuration to add 10 ticks to 20-delay 20-duration StatusA unexpectedly returned false");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusB, -TenTicks, null), Is.True, "Using use TryAddStatusEffectDuration to add -10 ticks to 20-delay 20-duration StatusB unexpectedly returned false");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero, null), Is.False, "Using use TryAddStatusEffectDuration to add zero to 20-delay 20-duration StatusC unexpectedly returned true (should return false if given duration of zero)");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusD, null, null), Is.True, "Using use TryAddStatusEffectDuration to add null to 20-delay 20-duration StatusD (to make it indefinite) unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusA, TenTicks, null), Is.True, "Using use TryAddStatusEffectDuration to add 10 ticks to 20-delay 20-duration StatusA unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusB, -TenTicks, null), Is.True, "Using use TryAddStatusEffectDuration to add -10 ticks to 20-delay 20-duration StatusB unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusC, TimeSpan.Zero, null), Is.False, "Using use TryAddStatusEffectDuration to add zero to 20-delay 20-duration StatusC unexpectedly returned true (should return false if given duration of zero)");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusD, null, null), Is.True, "Using use TryAddStatusEffectDuration to add null to 20-delay 20-duration StatusD (to make it indefinite) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime).Within(WiggleRoom), "Passing null for TryAddStatusEffectDuration delay argument somehow did not overwrite the delay with current time!");
@@ -1142,10 +1142,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusA, TenTicks, TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set 10 delay and add 10 duration to 20-delay 20-duration StatusA unexpectedly returned false");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusB, -TenTicks, TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set 10 delay and add -10 duration ticks to 20-delay 20-duration StatusB unexpectedly returned false");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero, TenTicks), Is.False, "Using use TryAddStatusEffectDuration to set 10 delay and add zero length to 20-delay 20-duration StatusC unexpectedly returned true (should return false if given duration of zero)");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusD, null, TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set 10 delay and add null length to 20-delay 20-duration StatusD (to make it indefinite) unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusA, TenTicks, TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set 10 delay and add 10 duration to 20-delay 20-duration StatusA unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusB, -TenTicks, TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set 10 delay and add -10 duration ticks to 20-delay 20-duration StatusB unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusC, TimeSpan.Zero, TenTicks), Is.False, "Using use TryAddStatusEffectDuration to set 10 delay and add zero length to 20-delay 20-duration StatusC unexpectedly returned true (should return false if given duration of zero)");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusD, null, TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set 10 delay and add null length to 20-delay 20-duration StatusD (to make it indefinite) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime + TenTicks).Within(WiggleRoom), "Adding 10 duration and setting 10 delay for TryAddStatusEffectDuration delay argument somehow did not overwrite the delay with current time!");
@@ -1171,10 +1171,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusA, TenTicks, -TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set -10 delay and add 10 duration to 20-delay 20-duration StatusA unexpectedly returned false");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusB, -TenTicks, -TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set -10 delay and add -10 duration ticks to 20-delay 20-duration StatusB unexpectedly returned false");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero, -TenTicks), Is.False, "Using use TryAddStatusEffectDuration to set -10 delay and add zero length to 20-delay 20-duration StatusC unexpectedly returned true (should return false if given duration of zero)");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusD, null, -TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set -10 delay and add null length to 20-delay 20-duration StatusD (to make it indefinite) unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusA, TenTicks, -TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set -10 delay and add 10 duration to 20-delay 20-duration StatusA unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusB, -TenTicks, -TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set -10 delay and add -10 duration ticks to 20-delay 20-duration StatusB unexpectedly returned false");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusC, TimeSpan.Zero, -TenTicks), Is.False, "Using use TryAddStatusEffectDuration to set -10 delay and add zero length to 20-delay 20-duration StatusC unexpectedly returned true (should return false if given duration of zero)");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusD, null, -TenTicks), Is.True, "Using use TryAddStatusEffectDuration to set -10 delay and add null length to 20-delay 20-duration StatusD (to make it indefinite) unexpectedly returned false");
 
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
                 Assert.That(timeA.StartEffectTime, Is.EqualTo(curTime - TenTicks).Within(WiggleRoom), "TryAddStatusEffectDuration passing -10 delay and adding -10 duration somehow didn't overwrite the delay of Status A to -10.");
@@ -1206,10 +1206,10 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusA, TenTicks, ThirtyTicks), Is.True, "Weird TryAddStatusEffectDuration increase 20 length 20 delay StatusA to 30 delay +10 duration (20 delay, 50 end time result?) unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusB, -TenTicks, FortyTicks), Is.True, "Using TryAddStatusEffectDuration to increase duration of 20 length 20 delay StatusB to 40 delay -10 duration (20 delay, 30 end time result?) unexpectedly returned false - should(?) return true, weird edge case, see TODO in method");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusC, TimeSpan.Zero, ThirtyTicks), Is.False, "Using TryAddStatusEffectDuration to increase duration of 20 length 20 delay StatusC to 30 delay 0 duration unexpectedly returned true (invalid duration input, it should do nothing)");
-                Assert.That(_statusEffects.TryAddStatusEffectDuration(SPlayer, StatusD, null, ThirtyTicks), Is.True, "Using TryAddStatusEffectDuration to to set duration of 20 length 20 delay StatusB to 30 delay null duration (making it indefinite again, resulting delay should still be the shorter prior 20 delay) unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusA, TenTicks, ThirtyTicks), Is.True, "Weird TryAddStatusEffectDuration increase 20 length 20 delay StatusA to 30 delay +10 duration (20 delay, 50 end time result?) unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusB, -TenTicks, FortyTicks), Is.True, "Using TryAddStatusEffectDuration to increase duration of 20 length 20 delay StatusB to 40 delay -10 duration (20 delay, 30 end time result?) unexpectedly returned false - should(?) return true, weird edge case, see TODO in method");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusC, TimeSpan.Zero, ThirtyTicks), Is.False, "Using TryAddStatusEffectDuration to increase duration of 20 length 20 delay StatusC to 30 delay 0 duration unexpectedly returned true (invalid duration input, it should do nothing)");
+                Assert.That(_statusEffects.TryAddEffectDuration(SPlayer, StatusD, null, ThirtyTicks), Is.True, "Using TryAddStatusEffectDuration to to set duration of 20 length 20 delay StatusB to 30 delay null duration (making it indefinite again, resulting delay should still be the shorter prior 20 delay) unexpectedly(?) returned false - should(?) return true, weird edge case, see TODO in method");
 
                 // A. Calculated new end time should be 60 (30delay + 30length = 60). However, as 30delay > 20delay, current implementation is expected to leave delay as 20.
                 Assert.That(_statusEffects.TryGetTime(SPlayer, StatusA, out var timeA), Is.True, "Could not get time info for effect A");
@@ -1242,17 +1242,17 @@ public sealed class StatusEffectsTest : InteractionTest
         {
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(_statusEffects.TrySetStatusEffectDuration(SPlayer, StatusA), Is.True, "Status effect A could not be applied, unable to perform these tests :(");
+                Assert.That(_statusEffects.TrySetEffectDuration(SPlayer, StatusA), Is.True, "Status effect A could not be applied, unable to perform these tests :(");
 
-                Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusA), Is.True, "Status effect A was not found on the player");
-                Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusB), Is.False, "Status effect B was found on the player despite never being given");
+                Assert.That(_statusEffects.HasEffect(SPlayer, StatusA), Is.True, "Status effect A was not found on the player");
+                Assert.That(_statusEffects.HasEffect(SPlayer, StatusB), Is.False, "Status effect B was found on the player despite never being given");
 
-                Assert.That(_statusEffects.TryRemoveStatusEffect(SPlayer, StatusA), Is.True, "TryRemoveStatusEffect for Status A failed! (returned false, expected true)");
-                Assert.That(_statusEffects.TryRemoveStatusEffect(SPlayer, StatusB), Is.False, "TryRemoveStatusEffect for Status B (not on the player) somehow succeeded despite this effect not being on the player!? (returned true, expected false)");
+                Assert.That(_statusEffects.TryRemoveEffect(SPlayer, StatusA), Is.True, "TryRemoveStatusEffect for Status A failed! (returned false, expected true)");
+                Assert.That(_statusEffects.TryRemoveEffect(SPlayer, StatusB), Is.False, "TryRemoveStatusEffect for Status B (not on the player) somehow succeeded despite this effect not being on the player!? (returned true, expected false)");
             }
         });
         await Pair.RunUntilSynced(); // have to wait for queued deletion of status effects
-        Assert.That(_statusEffects.HasStatusEffect(SPlayer, StatusA), Is.False, "Status effect A was still on the player after being removed!");
+        Assert.That(_statusEffects.HasEffect(SPlayer, StatusA), Is.False, "Status effect A was still on the player after being removed!");
     }
 
     [Test, Description("Attempts to test using the TrySetTime method to set the actual end time of a status effect")]

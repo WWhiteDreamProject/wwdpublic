@@ -65,7 +65,7 @@ public sealed class MeleeBlockSystem : EntitySystem
 
     private void OnBlockAttempt(Entity<HandsComponent> ent, ref MeleeBlockAttemptEvent args)
     {
-        if (args.Handled || _statusEffects.HasStatusEffect<BlockBlockerStatusEffectComponent>(ent.Owner))
+        if (args.Handled || _statusEffects.HasEffect<PreventBlockingStatusEffectComponent>(ent.Owner))
             return;
 
         var uid = ent.Comp.ActiveHandEntity;
@@ -78,7 +78,7 @@ public sealed class MeleeBlockSystem : EntitySystem
         _audio.PlayPredicted(block.BlockSound, ent, args.Attacker);
         _popupSystem.PopupPredicted(Loc.GetString("melee-block-event-blocked"), ent, args.Attacker);
         _damageable.TryChangeDamage(uid.Value, args.Damage);
-        TryBlockBlocking(ent, block.Delay, true);
+        TryPreventBlocking(ent, block.Delay, true);
         args.Handled = true;
     }
 
@@ -89,13 +89,13 @@ public sealed class MeleeBlockSystem : EntitySystem
     /// <param name="time">How long the entity cannot block.</param>
     /// <param name="refresh">If true, the remaining time is replaced with <paramref name="time"/>, otherwise <paramref name="time"/> is added to it.</param>
     /// <returns>True if the status effect was added or updated, false otherwise.</returns>
-    public bool TryBlockBlocking(EntityUid uid, TimeSpan time, bool refresh)
+    public bool TryPreventBlocking(EntityUid uid, TimeSpan time, bool refresh)
     {
         if (time <= TimeSpan.Zero)
             return false;
 
         return refresh
-            ? _statusEffects.TrySetStatusEffectDuration(uid, RecentlyBlockedStatusEffect, time)
-            : _statusEffects.TryAddStatusEffectDuration(uid, RecentlyBlockedStatusEffect, time);
+            ? _statusEffects.TrySetEffectDuration(uid, RecentlyBlockedStatusEffect, time)
+            : _statusEffects.TryAddEffectDuration(uid, RecentlyBlockedStatusEffect, time);
     }
 }

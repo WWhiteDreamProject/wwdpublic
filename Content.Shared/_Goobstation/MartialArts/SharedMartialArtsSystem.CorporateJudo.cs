@@ -81,7 +81,7 @@ public partial class SharedMartialArtsSystem
             TimeSpan.FromSeconds(2),
             true,
             status);
-        _whiteStatus.TryAddStatusEffectDuration(target, "StatusEffectBlurryVision", TimeSpan.FromSeconds(5)); // WD EDIT
+        _whiteStatus.TryAddEffectDuration(target, "StatusEffectBlurryVision", TimeSpan.FromSeconds(5)); // WD EDIT
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
         ComboPopup(ent, target, proto.Name);

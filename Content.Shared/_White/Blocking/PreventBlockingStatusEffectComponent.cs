@@ -9,4 +9,4 @@ namespace Content.Shared._White.Blocking;
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 [EntityCategory("StatusEffects")]
-public sealed partial class BlockBlockerStatusEffectComponent : Component;
+public sealed partial class PreventBlockingStatusEffectComponent : Component;

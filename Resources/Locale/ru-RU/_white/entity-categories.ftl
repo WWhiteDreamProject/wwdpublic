@@ -1,1 +1,1 @@
-﻿entity-category-name-status-effects = Статус эффекты
+﻿entity-category-name-status-effects = Статусные эффекты

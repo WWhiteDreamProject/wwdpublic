@@ -14,7 +14,7 @@ public sealed partial class WhiteStatusEffectsSystem
 
     private void RelayEvent<T>(EntityUid uid, StatusEffectContainerComponent component, T args) where T : class
     {
-        if (!TryGetStatusEffects((uid, component), out var effects))
+        if (!TryGetEffects((uid, component), out var effects))
             return;
 
         var ev = new StatusEffectRelayedEvent<T>(args, uid);
@@ -27,7 +27,7 @@ public sealed partial class WhiteStatusEffectsSystem
 
     private void RelayEvent<T>(Entity<StatusEffectContainerComponent> ent, ref T args) where T : struct
     {
-        if (!TryGetStatusEffects(ent.AsNullable(), out var effects))
+        if (!TryGetEffects(ent.AsNullable(), out var effects))
             return;
 
         var ev = new StatusEffectRelayedEvent<T>(args, ent);

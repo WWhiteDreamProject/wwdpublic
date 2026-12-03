@@ -14,6 +14,11 @@ namespace Content.Shared._White.StatusEffects.Components;
 public sealed partial class StatusEffectContainerComponent : Component
 {
     /// <summary>
+    /// Container ID for status effects.
+    /// </summary>
+    public const string ContainerId = "status-effects";
+
+    /// <summary>
     /// The actual container holding references to the active status effects
     /// </summary>
     [ViewVariables]

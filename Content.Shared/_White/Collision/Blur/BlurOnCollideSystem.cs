@@ -31,6 +31,6 @@ public sealed class BlurOnCollideSystem : EntitySystem
 
     private void ApplyEffects(EntityUid target, BlurOnCollideComponent component)
     {
-        _statusEffects.TrySetStatusEffectDuration(target, BlurryVisionStatusEffect, TimeSpan.FromSeconds(component.BlurTime));
+        _statusEffects.TryUpdateEffectDuration(target, BlurryVisionStatusEffect, TimeSpan.FromSeconds(component.BlurTime));
     }
 }

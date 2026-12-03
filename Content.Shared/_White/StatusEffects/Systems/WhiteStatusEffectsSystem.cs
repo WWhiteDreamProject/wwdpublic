@@ -24,11 +24,6 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     private EntityQuery<StatusEffectComponent> _effectQuery;
     private EntityQuery<StatusEffectContainerComponent> _containerQuery;
 
-    /// <summary>
-    /// Container ID for status effects.
-    /// </summary>
-    public const string ContainerId = "status-effects";
-
     public override void Initialize()
     {
         base.Initialize();
@@ -49,7 +44,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
 
     private void OnInit(Entity<StatusEffectContainerComponent> ent, ref ComponentInit args)
     {
-        ent.Comp.ActiveEffects = _container.EnsureContainer<Container>(ent, ContainerId);
+        ent.Comp.ActiveEffects = _container.EnsureContainer<Container>(ent, StatusEffectContainerComponent.ContainerId);
 
         ent.Comp.ActiveEffects.ShowContents = true;
         ent.Comp.ActiveEffects.OccludesLight = false;
@@ -68,7 +63,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
-        if (args.Container.ID != ContainerId)
+        if (args.Container.ID != StatusEffectContainerComponent.ContainerId)
             return;
 
         if (!_effectQuery.TryComp(args.Entity, out var comp))
@@ -84,7 +79,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
 
     private void OnRemoved(Entity<StatusEffectContainerComponent> ent, ref EntRemovedFromContainerMessage args)
     {
-        if (args.Container.ID != ContainerId)
+        if (args.Container.ID != StatusEffectContainerComponent.ContainerId)
             return;
 
         if (!_effectQuery.TryComp(args.Entity, out var statusComp))
@@ -111,7 +106,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         var query = EntityQueryEnumerator<StatusEffectComponent>();
         while (query.MoveNext(out var ent, out var effect))
         {
-            TryApplyStatusEffect((ent, effect));
+            TryApplyEffect((ent, effect));
 
             if (effect.EndEffectTime is null)
                 continue;
@@ -137,7 +132,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="target">The entity to which the effect should be added.</param>
     /// <param name="effectId">The prototype ID of the status effect. Must have <see cref="StatusEffectComponent"/>.</param>
     /// <returns>True if the effect can be added, false otherwise.</returns>
-    public bool CanAddStatusEffect(EntityUid target, EntProtoId effectId)
+    public bool CanAddEffect(EntityUid target, EntProtoId effectId)
     {
         if (!_prototype.Resolve(effectId, out var prototype))
             return false;
@@ -160,24 +155,9 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="ent">The entity to search within.</param>
     /// <param name="effectId">The prototype ID of the status effect to search for.</param>
     /// <returns>True if the status effect is present on the entity, false otherwise.</returns>
-    public bool HasStatusEffect(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId)
+    public bool HasEffect(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
-            return false;
-
-        if (ent.Comp.ActiveEffects is not { } container)
-            return false;
-
-        foreach (var effect in container.ContainedEntities)
-        {
-            var meta = MetaData(effect);
-            if (meta.EntityPrototype is null || meta.EntityPrototype != effectId)
-                continue;
-
-            return true;
-        }
-
-        return false;
+        return TryGetEffect(ent, effectId, out _);
     }
 
     /// <summary>
@@ -186,12 +166,9 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <typeparam name="T">The component to search for on the status effects.</typeparam>
     /// <param name="ent">The entity to search within.</param>
     /// <returns>True if a status effect with the component was found, false otherwise.</returns>
-    public bool HasStatusEffect<T>(Entity<StatusEffectContainerComponent?> ent) where T : IComponent
+    public bool HasEffect<T>(Entity<StatusEffectContainerComponent?> ent) where T : IComponent
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
-            return false;
-
-        if (ent.Comp.ActiveEffects is not { } container)
+        if (!TryGetContainer(ent, out var container))
             return false;
 
         foreach (var effect in container.ContainedEntities)
@@ -219,7 +196,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </param>
     /// <param name="delay">The delay before the effect starts. If a start time already exists, the closest time takes precedence. If null, the effect starts immediately.</param>
     /// <returns>True if the effect exists and its duration was updated, false otherwise.</returns>
-    public bool TryAddStatusEffectDuration(
+    public bool TryAddEffectDuration(
         Entity<StatusEffectContainerComponent?> ent,
         EntProtoId effectId,
         [NotNullWhen(true)] out EntityUid? effect,
@@ -233,23 +210,25 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
             return false;
         }
 
-        if (!TryGetStatusEffect(ent, effectId, out effect))
-            return TryAddStatusEffect(ent, effectId, out effect, duration, delay);
+        if (!TryGetEffect(ent, effectId, out effect))
+            return TryAddEffect(ent, effectId, out effect, duration, delay);
 
-        AddStatusEffectTime(effect.Value, duration);
-        UpdateStatusEffectDelay(effect.Value, delay);
+        AddEffectTime(effect.Value, duration);
+        UpdateEffectDelay(effect.Value, delay);
 
         return true;
     }
 
-    /// <inheritdoc cref="TryAddStatusEffectDuration(Entity{StatusEffectContainerComponent?},EntProtoId,out EntityUid?,TimeSpan?,TimeSpan?)"/>
-    public bool TryAddStatusEffectDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration, TimeSpan? delay = null)
+    /// <inheritdoc cref="TryAddEffectDuration(Entity{StatusEffectContainerComponent?},EntProtoId,out EntityUid?,TimeSpan?,TimeSpan?)"/>
+    public bool TryAddEffectDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration, TimeSpan? delay = null)
     {
-        return TryAddStatusEffectDuration(ent, effectId, out _, duration, delay);
+        return TryAddEffectDuration(ent, effectId, out _, duration, delay);
     }
 
     /// <summary>
-    /// Attempts to change the remaining time of a status effect on given entity.
+    /// Attempts to change the remaining time of a status effect that is already present on given entity.
+    /// Unlike <see cref="TryAddEffectDuration(Entity{StatusEffectContainerComponent?}, EntProtoId, TimeSpan?, TimeSpan?)"/>,
+    /// never adds the effect if it is missing, and allows negative values to shorten the effect.
     /// Does nothing to effects with infinite duration.
     /// </summary>
     /// <param name="ent">The entity on which the effect is applied.</param>
@@ -258,23 +237,11 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns>True if the effect was found, false otherwise.</returns>
     public bool TryAddTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? time)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
+        if (!TryGetEffect(ent, effectId, out var effect))
             return false;
 
-        if (ent.Comp.ActiveEffects is not { } container)
-            return false;
-
-        foreach (var effect in container.ContainedEntities)
-        {
-            var meta = MetaData(effect);
-            if (meta.EntityPrototype is null || meta.EntityPrototype != effectId)
-                continue;
-
-            AddStatusEffectTime(effect, time);
-            return true;
-        }
-
-        return false;
+        AddEffectTime(effect.Value, time);
+        return true;
     }
 
     /// <summary>
@@ -290,7 +257,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     public bool TryGetMaxTime<T>(Entity<StatusEffectContainerComponent?> ent, out (EntityUid Effect, TimeSpan? EndEffectTime) time) where T : IComponent
     {
         time = default;
-        if (!TryGetStatusEffects<T>(ent, out var effects))
+        if (!TryGetEffects<T>(ent, out var effects))
             return false;
 
         time.EndEffectTime = TimeSpan.Zero;
@@ -319,19 +286,15 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="effectId">The prototype ID of the status effect to search for.</param>
     /// <param name="effect">The found status effect entity. Will be null if no effect is found.</param>
     /// <returns>True if the status effect was found, false otherwise.</returns>
-    public bool TryGetStatusEffect(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, [NotNullWhen(true)] out EntityUid? effect)
+    public bool TryGetEffect(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, [NotNullWhen(true)] out EntityUid? effect)
     {
         effect = null;
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
-            return false;
-
-        if (ent.Comp.ActiveEffects is not { } container)
+        if (!TryGetContainer(ent, out var container))
             return false;
 
         foreach (var possibleEffect in container.ContainedEntities)
         {
-            var meta = MetaData(possibleEffect);
-            if (meta.EntityPrototype is null || meta.EntityPrototype != effectId)
+            if (MetaData(possibleEffect).EntityPrototype?.ID != effectId.Id)
                 continue;
 
             effect = possibleEffect;
@@ -347,13 +310,10 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="ent">The entity to search within.</param>
     /// <param name="effects">A set of found status effects. Will be null if no effects are found.</param>
     /// <returns>True if any status effect was found, false otherwise.</returns>
-    public bool TryGetStatusEffects(Entity<StatusEffectContainerComponent?> ent, [NotNullWhen(true)] out HashSet<Entity<StatusEffectComponent>>? effects)
+    public bool TryGetEffects(Entity<StatusEffectContainerComponent?> ent, [NotNullWhen(true)] out HashSet<Entity<StatusEffectComponent>>? effects)
     {
         effects = null;
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
-            return false;
-
-        if (ent.Comp.ActiveEffects is not { } container)
+        if (!TryGetContainer(ent, out var container))
             return false;
 
         foreach (var effect in container.ContainedEntities)
@@ -375,13 +335,10 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="ent">The entity to search within.</param>
     /// <param name="effects">A set of found status effects. Will be null if no effects are found.</param>
     /// <returns>True if any status effect with the component was found, false otherwise.</returns>
-    public bool TryGetStatusEffects<T>(Entity<StatusEffectContainerComponent?> ent, [NotNullWhen(true)] out HashSet<Entity<T, StatusEffectComponent>>? effects) where T : IComponent
+    public bool TryGetEffects<T>(Entity<StatusEffectContainerComponent?> ent, [NotNullWhen(true)] out HashSet<Entity<T, StatusEffectComponent>>? effects) where T : IComponent
     {
         effects = null;
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
-            return false;
-
-        if (ent.Comp.ActiveEffects is not { } container)
+        if (!TryGetContainer(ent, out var container))
             return false;
 
         foreach (var effect in container.ContainedEntities)
@@ -406,13 +363,10 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="ent">The entity to search within.</param>
     /// <param name="endTime">The farthest end time among the found effects. Will be null if any of the effects is infinite.</param>
     /// <returns>True if status effects with the component were found, false otherwise.</returns>
-    public bool TryGetStatusEffectsEndTime<T>(Entity<StatusEffectContainerComponent?> ent, out TimeSpan? endTime) where T : IComponent
+    public bool TryGetEffectsEndTime<T>(Entity<StatusEffectContainerComponent?> ent, out TimeSpan? endTime) where T : IComponent
     {
         endTime = null;
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
-            return false;
-
-        if (ent.Comp.ActiveEffects is not { } container)
+        if (!TryGetContainer(ent, out var container))
             return false;
 
         foreach (var effect in container.ContainedEntities)
@@ -424,10 +378,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
                 continue;
 
             if (statusComp.EndEffectTime is null)
-            {
-                endTime = null;
                 return true; //This effect never ends, so we return null at endTime, but return true that there is time.
-            }
 
             if (statusComp.EndEffectTime <= endTime)
                 continue;
@@ -455,26 +406,11 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     )
     {
         time = default;
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
+        if (!TryGetEffect(ent, effectId, out var effect) || !_effectQuery.TryComp(effect, out var effectComp))
             return false;
 
-        if (ent.Comp.ActiveEffects is not { } container)
-            return false;
-
-        foreach (var effect in container.ContainedEntities)
-        {
-            var meta = MetaData(effect);
-            if (meta.EntityPrototype is null || meta.EntityPrototype != effectId)
-                continue;
-
-            if (!_effectQuery.TryComp(effect, out var effectComp))
-                return false;
-
-            time = (effect, effectComp.EndEffectTime, effectComp.StartEffectTime);
-            return true;
-        }
-
-        return false;
+        time = (effect.Value, effectComp.EndEffectTime, effectComp.StartEffectTime);
+        return true;
     }
 
     /// <summary>
@@ -483,33 +419,18 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="ent">The entity from which the effect should be removed.</param>
     /// <param name="effectId">The prototype ID of the status effect to remove.</param>
     /// <returns>True if the status effect was found and queued for deletion, false otherwise.</returns>
-    public bool TryRemoveStatusEffect(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId)
+    public bool TryRemoveEffect(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
+        if (!TryGetEffect(ent, effectId, out var effect) || !_effectQuery.HasComp(effect))
             return false;
 
-        if (ent.Comp.ActiveEffects is not { } container)
-            return false;
-
-        foreach (var effect in container.ContainedEntities)
-        {
-            var meta = MetaData(effect);
-            if (meta.EntityPrototype is null || meta.EntityPrototype != effectId)
-                continue;
-
-            if (!_effectQuery.HasComp(effect))
-                return false;
-
-            QueueDel(effect);
-            return true;
-        }
-
-        return false;
+        QueueDel(effect);
+        return true;
     }
 
     /// <summary>
-    /// Attempts to reduce the remaining time of a status effect on given entity.
-    /// If <paramref name="time"/> is null, removes the status effect entirely.
+    /// Attempts to reduce the remaining time of a status effect that is already present on given entity.
+    /// Never adds the effect if it is missing. If <paramref name="time"/> is null, removes the status effect entirely.
     /// </summary>
     /// <param name="ent">The entity on which the effect is applied.</param>
     /// <param name="effectId">The prototype ID of the status effect to modify.</param>
@@ -518,9 +439,9 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// while negative values extend it. Null removes the status effect.
     /// </param>
     /// <returns>True if the effect was found and modified or removed, false otherwise.</returns>
-    public bool TryRemoveTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? time)
+    public bool TrySubtractTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? time)
     {
-        return time == null ? TryRemoveStatusEffect(ent, effectId) : TryAddTime(ent, effectId, - time.Value);
+        return time == null ? TryRemoveEffect(ent, effectId) : TryAddTime(ent, effectId, -time.Value);
     }
 
     /// <summary>
@@ -533,32 +454,11 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns> True if end time was set successfully, false otherwise.</returns>
     public bool TrySetDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
+        if (!TryGetEffect(ent, effectId, out var effect) || !_effectQuery.TryComp(effect, out var comp))
             return false;
 
-        if (ent.Comp.ActiveEffects is not { } container)
-            return false;
-
-        foreach (var effect in container.ContainedEntities)
-        {
-            var meta = MetaData(effect);
-            if (meta.EntityPrototype is null || meta.EntityPrototype != effectId)
-                continue;
-
-            if (duration is null)
-            {
-                SetStatusEffectEndTime(effect, null);
-                return true;
-            }
-
-            if (!_effectQuery.TryComp(effect, out var comp))
-                continue;
-
-            SetStatusEffectEndTime(effect, comp.StartEffectTime + duration.Value);
-            return true;
-        }
-
-        return false;
+        SetEffectEndTime((effect.Value, comp), comp.StartEffectTime + duration);
+        return true;
     }
 
     /// <summary>
@@ -568,10 +468,10 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="ent">The entity to which the effect should be added.</param>
     /// <param name="effectId">The prototype ID of the status effect. Must have <see cref="StatusEffectComponent"/>.</param>
     /// <param name="effect">The found or created status effect entity. Will be null if the effect could not be added.</param>
-    /// <param name="duration">The new duration of the effect. If null, the effect is permanent until removed with <see cref="TryRemoveStatusEffect"/>.</param>
+    /// <param name="duration">The new duration of the effect. If null, the effect is permanent until removed with <see cref="TryRemoveEffect"/>.</param>
     /// <param name="delay">The delay before the effect starts. If a start time already exists, the closest time takes precedence. If null, the effect starts immediately.</param>
     /// <returns>True if the effect exists and its duration was set, false otherwise.</returns>
-    public bool TrySetStatusEffectDuration(
+    public bool TrySetEffectDuration(
         Entity<StatusEffectContainerComponent?> ent,
         EntProtoId effectId,
         [NotNullWhen(true)] out EntityUid? effect,
@@ -584,27 +484,29 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (duration <= TimeSpan.Zero)
             return false;
 
-        if (!TryGetStatusEffect(ent, effectId, out effect))
-            return TryAddStatusEffect(ent, effectId, out effect, duration, delay);
+        if (!TryGetEffect(ent, effectId, out effect))
+            return TryAddEffect(ent, effectId, out effect, duration, delay);
 
         if (!_effectQuery.TryComp(effect, out var comp))
             return false;
 
         var endTime = delay == null || comp.Applied ? _timing.CurTime + duration : _timing.CurTime + delay + duration;
-        SetStatusEffectEndTime(effect.Value, endTime);
-        UpdateStatusEffectDelay(effect.Value, delay);
+        SetEffectEndTime(effect.Value, endTime);
+        UpdateEffectDelay(effect.Value, delay);
 
         return true;
     }
 
-    /// <inheritdoc cref="TrySetStatusEffectDuration(Entity{StatusEffectContainerComponent?},EntProtoId,out EntityUid?,TimeSpan?,TimeSpan?)"/>
-    public bool TrySetStatusEffectDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration = null, TimeSpan? delay = null)
+    /// <inheritdoc cref="TrySetEffectDuration(Entity{StatusEffectContainerComponent?},EntProtoId,out EntityUid?,TimeSpan?,TimeSpan?)"/>
+    public bool TrySetEffectDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration = null, TimeSpan? delay = null)
     {
-        return TrySetStatusEffectDuration(ent, effectId, out _, duration, delay);
+        return TrySetEffectDuration(ent, effectId, out _, duration, delay);
     }
 
     /// <summary>
-    /// Attempts to set the end time of a status effect on given entity.
+    /// Attempts to set the absolute end time of a status effect that is already present on given entity.
+    /// Unlike <see cref="TrySetEffectDuration(Entity{StatusEffectContainerComponent?},EntProtoId,out EntityUid?,TimeSpan?,TimeSpan?)"/>,
+    /// never adds the effect if it is missing and takes an absolute game time instead of a duration.
     /// </summary>
     /// <param name="ent">The entity on which the effect is applied.</param>
     /// <param name="effectId">The prototype ID of the status effect to modify.</param>
@@ -612,23 +514,11 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <returns> True if end time was set successfully, false otherwise.</returns>
     public bool TrySetTime(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? time)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
+        if (!TryGetEffect(ent, effectId, out var effect))
             return false;
 
-        if (ent.Comp.ActiveEffects is not { } container)
-            return false;
-
-        foreach (var effect in container.ContainedEntities)
-        {
-            var meta = MetaData(effect);
-            if (meta.EntityPrototype is null || meta.EntityPrototype != effectId)
-                continue;
-
-            SetStatusEffectEndTime(effect, time);
-            return true;
-        }
-
-        return false;
+        SetEffectEndTime(effect.Value, time);
+        return true;
     }
 
     /// <summary>
@@ -638,10 +528,10 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="ent">The entity to which the effect should be added.</param>
     /// <param name="effectId">The prototype ID of the status effect. Must have <see cref="StatusEffectComponent"/>.</param>
     /// <param name="effect">The found or created status effect entity. Will be null if the effect could not be added.</param>
-    /// <param name="duration">The duration of the effect. If null, the effect is permanent until removed with <see cref="TryRemoveStatusEffect"/>.</param>
+    /// <param name="duration">The duration of the effect. If null, the effect is permanent until removed with <see cref="TryRemoveEffect"/>.</param>
     /// <param name="delay">The delay before the effect starts. If a start time already exists, the closest time takes precedence. If null, the effect starts immediately.</param>
     /// <returns>True if the effect exists and its duration was updated, false otherwise.</returns>
-    public bool TryUpdateStatusEffectDuration(
+    public bool TryUpdateEffectDuration(
         Entity<StatusEffectContainerComponent?> ent,
         EntProtoId effectId,
         [NotNullWhen(true)] out EntityUid? effect,
@@ -653,15 +543,15 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (duration <= TimeSpan.Zero)
             return false;
 
-        if (!TryGetStatusEffect(ent, effectId, out effect))
-            return TryAddStatusEffect(ent, effectId, out effect, duration, delay);
+        if (!TryGetEffect(ent, effectId, out effect))
+            return TryAddEffect(ent, effectId, out effect, duration, delay);
 
         if (!_effectQuery.TryComp(effect, out var comp))
             return false;
 
         var endTime = delay == null || comp.Applied ? duration : delay + duration;
-        UpdateStatusEffectTime(effect.Value, endTime);
-        UpdateStatusEffectDelay(effect.Value, delay);
+        UpdateEffectTime(effect.Value, endTime);
+        UpdateEffectDelay(effect.Value, delay);
 
         return true;
     }
@@ -672,12 +562,12 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The entity to which the effect should be added.</param>
     /// <param name="effectId">The prototype ID of the status effect. Must have <see cref="StatusEffectComponent"/>.</param>
-    /// <param name="duration">The duration of the effect. If null, the effect is permanent until removed with <see cref="TryRemoveStatusEffect"/>.</param>
+    /// <param name="duration">The duration of the effect. If null, the effect is permanent until removed with <see cref="TryRemoveEffect"/>.</param>
     /// <param name="delay">The delay before the effect starts. If a start time already exists, the closest time takes precedence. If null, the effect starts immediately.</param>
     /// <returns>True if the effect exists and its duration was updated, false otherwise.</returns>
-    public bool TryUpdateStatusEffectDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration = null, TimeSpan? delay = null)
+    public bool TryUpdateEffectDuration(Entity<StatusEffectContainerComponent?> ent, EntProtoId effectId, TimeSpan? duration = null, TimeSpan? delay = null)
     {
-        return TryUpdateStatusEffectDuration(ent, effectId, out _, duration, delay);
+        return TryUpdateEffectDuration(ent, effectId, out _, duration, delay);
     }
 
     /// <summary>
@@ -685,12 +575,9 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The entity to search within.</param>
     /// <returns>An enumeration of found status effects.</returns>
-    public IEnumerable<Entity<StatusEffectComponent>> EnumerateStatusEffects(Entity<StatusEffectContainerComponent?> ent)
+    public IEnumerable<Entity<StatusEffectComponent>> EnumerateEffects(Entity<StatusEffectContainerComponent?> ent)
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
-            yield break;
-
-        if (ent.Comp.ActiveEffects is not { } container)
+        if (!TryGetContainer(ent, out var container))
             yield break;
 
         foreach (var effect in container.ContainedEntities)
@@ -708,12 +595,9 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <typeparam name="T">The component to search for on the status effects.</typeparam>
     /// <param name="ent">The entity to search within.</param>
     /// <returns>An enumeration of found status effects.</returns>
-    public IEnumerable<Entity<StatusEffectComponent, T>> EnumerateStatusEffects<T>(Entity<StatusEffectContainerComponent?> ent) where T : Component
+    public IEnumerable<Entity<StatusEffectComponent, T>> EnumerateEffects<T>(Entity<StatusEffectContainerComponent?> ent) where T : Component
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
-            yield break;
-
-        if (ent.Comp.ActiveEffects is not { } container)
+        if (!TryGetContainer(ent, out var container))
             yield break;
 
         foreach (var effect in container.ContainedEntities)
@@ -735,12 +619,9 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="ent">The entity to search within.</param>
     /// <param name="query">The entity query used to look up the component.</param>
     /// <returns>An enumeration of found status effects.</returns>
-    public IEnumerable<Entity<StatusEffectComponent, T>> EnumerateStatusEffects<T>(Entity<StatusEffectContainerComponent?> ent, EntityQuery<T> query) where T : Component
+    public IEnumerable<Entity<StatusEffectComponent, T>> EnumerateEffects<T>(Entity<StatusEffectContainerComponent?> ent, EntityQuery<T> query) where T : Component
     {
-        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
-            yield break;
-
-        if (ent.Comp.ActiveEffects is not { } container)
+        if (!TryGetContainer(ent, out var container))
             yield break;
 
         foreach (var effect in container.ContainedEntities)
@@ -761,7 +642,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The status effect entity.</param>
     /// <param name="delta">Amount of time to add to the duration of the status effect. If null, effect will last indefinitely. No impact if effect is already indefinite.</param>
-    public void AddStatusEffectTime(Entity<StatusEffectComponent?> ent, TimeSpan? delta)
+    public void AddEffectTime(Entity<StatusEffectComponent?> ent, TimeSpan? delta)
     {
         if (!_effectQuery.Resolve(ent, ref ent.Comp))
             return;
@@ -770,7 +651,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (ent.Comp.EndEffectTime is not { } endTime)
             return;
 
-        SetStatusEffectEndTime(ent, delta is null ? null : endTime + delta.Value);
+        SetEffectEndTime(ent, delta is null ? null : endTime + delta.Value);
     }
 
     /// <summary>
@@ -779,7 +660,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The status effect entity.</param>
     /// <param name="endTime">The new end time, as an absolute game time. If null, the effect becomes infinite.</param>
-    public void SetStatusEffectEndTime(Entity<StatusEffectComponent?> ent, TimeSpan? endTime)
+    public void SetEffectEndTime(Entity<StatusEffectComponent?> ent, TimeSpan? endTime)
     {
         if (!_effectQuery.Resolve(ent, ref ent.Comp))
             return;
@@ -803,7 +684,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The status effect entity.</param>
     /// <param name="startTime">The new start time, as an absolute game time.</param>
-    public void SetStatusEffectStartTime(Entity<StatusEffectComponent?> ent, TimeSpan startTime)
+    public void SetEffectStartTime(Entity<StatusEffectComponent?> ent, TimeSpan startTime)
     {
         if (!_effectQuery.Resolve(ent, ref ent.Comp))
             return;
@@ -827,7 +708,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The status effect entity.</param>
     /// <param name="delay">The delay from now before the effect starts. If null, the effect starts immediately.</param>
-    public void UpdateStatusEffectDelay(Entity<StatusEffectComponent?> ent, TimeSpan? delay)
+    public void UpdateEffectDelay(Entity<StatusEffectComponent?> ent, TimeSpan? delay)
     {
         if (!_effectQuery.Resolve(ent, ref ent.Comp))
             return;
@@ -840,7 +721,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (delay is not null && ent.Comp.StartEffectTime < startTime)
             return;
 
-        SetStatusEffectStartTime(ent, startTime);
+        SetEffectStartTime(ent, startTime);
     }
 
     /// <summary>
@@ -849,7 +730,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The status effect entity.</param>
     /// <param name="duration">The duration from now. If null, the effect becomes infinite.</param>
-    public void UpdateStatusEffectTime(Entity<StatusEffectComponent?> ent, TimeSpan? duration)
+    public void UpdateEffectTime(Entity<StatusEffectComponent?> ent, TimeSpan? duration)
     {
         if (!_effectQuery.Resolve(ent, ref ent.Comp))
             return;
@@ -862,12 +743,25 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (duration is not null && ent.Comp.EndEffectTime >= endTime)
             return;
 
-        SetStatusEffectEndTime(ent, endTime);
+        SetEffectEndTime(ent, endTime);
     }
 
     #endregion
 
     #region Private API
+
+    /// <summary>
+    /// Resolves the status effect container of given entity.
+    /// </summary>
+    private bool TryGetContainer(Entity<StatusEffectContainerComponent?> ent, [NotNullWhen(true)] out Container? container)
+    {
+        container = null;
+        if (!_containerQuery.Resolve(ent, ref ent.Comp, false))
+            return false;
+
+        container = ent.Comp.ActiveEffects;
+        return container is not null;
+    }
 
     /// <summary>
     /// Attempts to add a status effect to the specified entity. Returns True if the effect is added, does not check if one
@@ -878,7 +772,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// <param name="effect">The EntityUid of the status effect we have just created or null if we couldn't create one.</param>
     /// <param name="duration">Duration of status effect. Leave null and the effect will be permanent until it is removed using <c>TryRemoveStatusEffect</c>.</param>
     /// <param name="delay">The delay of the effect. Leave null and the effect will be immediate.</param>
-    private bool TryAddStatusEffect(
+    private bool TryAddEffect(
         EntityUid target,
         EntProtoId effectId,
         [NotNullWhen(true)] out EntityUid? effect,
@@ -891,13 +785,13 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (duration <= TimeSpan.Zero)
             return false;
 
-        if (!CanAddStatusEffect(target, effectId))
+        if (!CanAddEffect(target, effectId))
             return false;
 
         EnsureComp<StatusEffectContainerComponent>(target);
 
         // And only if all checks passed we spawn the effect
-        if (!PredictedTrySpawnInContainer(effectId, target, ContainerId, out var possibleEffect))
+        if (!PredictedTrySpawnInContainer(effectId, target, StatusEffectContainerComponent.ContainerId, out var possibleEffect))
             return false;
 
         if (!_effectQuery.TryComp(possibleEffect, out var effectComp))
@@ -906,12 +800,12 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         effect = possibleEffect;
 
         var endTime = delay == null ? _timing.CurTime + duration : _timing.CurTime + delay + duration;
-        SetStatusEffectEndTime((effect.Value, effectComp), endTime);
+        SetEffectEndTime((effect.Value, effectComp), endTime);
 
         var startTime = delay == null ? _timing.CurTime : _timing.CurTime + delay.Value;
-        SetStatusEffectStartTime(effect.Value, startTime);
+        SetEffectStartTime(effect.Value, startTime);
 
-        TryApplyStatusEffect((effect.Value, effectComp));
+        TryApplyEffect((effect.Value, effectComp));
 
         return true;
     }
@@ -921,7 +815,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="ent">The status effect entity.</param>
     /// <returns>Returns true if the effect is applied.</returns>
-    private bool TryApplyStatusEffect(Entity<StatusEffectComponent> ent)
+    private bool TryApplyEffect(Entity<StatusEffectComponent> ent)
     {
         if (ent.Comp.Applied || ent.Comp.Target == null || _timing.CurTime < ent.Comp.StartEffectTime)
             return false;

@@ -2,6 +2,6 @@
   parent: StatusEffectBase
   id: StatusEffectRecentlyBlocked
   components:
-  - type: BlockBlockerStatusEffect
+  - type: PreventBlockingStatusEffect
   - type: StatusEffectAlert
     alert: RecentlyBlocked
