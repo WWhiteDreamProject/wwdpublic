@@ -85,7 +85,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (!_effectQuery.TryComp(args.Entity, out var statusComp))
             return;
 
-        var ev = new StatusEffectRemovedEvent(ent);
+        var ev = new StatusEffectRemovedEvent((args.Entity, statusComp), ent);
         RaiseLocalEvent(args.Entity, ref ev);
 
         // Clear AppliedTo after events are handled so event handlers can use it.
@@ -677,7 +677,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (ent.Comp.Target is not { } target)
             return;
 
-        var ev = new StatusEffectEndTimeUpdatedEvent(target, endTime);
+        var ev = new StatusEffectEndTimeUpdatedEvent((ent, ent.Comp), target, endTime);
         RaiseLocalEvent(ent, ref ev);
     }
 
@@ -701,7 +701,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (ent.Comp.Target is not { } target)
             return;
 
-        var ev = new StatusEffectStartTimeUpdatedEvent(target, startTime);
+        var ev = new StatusEffectStartTimeUpdatedEvent((ent, ent.Comp), target, startTime);
         RaiseLocalEvent(ent, ref ev);
     }
 
@@ -823,7 +823,7 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
         if (ent.Comp.Applied || ent.Comp.Target == null || _timing.CurTime < ent.Comp.StartEffectTime)
             return false;
 
-        var ev = new StatusEffectAppliedEvent(ent.Comp.Target.Value);
+        var ev = new StatusEffectAppliedEvent((ent, ent.Comp), ent.Comp.Target.Value);
         RaiseLocalEvent(ent, ref ev);
 
         ent.Comp.Applied = true;
@@ -836,16 +836,18 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
 /// <summary>
 /// Event raised on status effect, when it is applied to an entity.
 /// </summary>
+/// <param name="Effect">The status effect entity.</param>
 /// <param name="Target">The entity the effect is applied to.</param>
 [ByRefEvent]
-public readonly record struct StatusEffectAppliedEvent(EntityUid Target);
+public readonly record struct StatusEffectAppliedEvent(Entity<StatusEffectComponent> Effect, EntityUid Target);
 
 /// <summary>
 /// Event raised on status effect, when it is removed from an entity.
 /// </summary>
+/// <param name="Effect">The status effect entity.</param>
 /// <param name="Target">The entity the effect was removed from.</param>
 [ByRefEvent]
-public readonly record struct StatusEffectRemovedEvent(EntityUid Target);
+public readonly record struct StatusEffectRemovedEvent(Entity<StatusEffectComponent> Effect, EntityUid Target);
 
 /// <summary>
 /// Event raised on entity, before a status effect is added to it, to determine if adding it should be cancelled.
@@ -858,15 +860,17 @@ public record struct BeforeStatusEffectAddedEvent(EntProtoId EffectId, bool Canc
 /// <summary>
 /// Event raised on status effect, when its <see cref="StatusEffectComponent.EndEffectTime"/> is updated in any way.
 /// </summary>
+/// <param name="Effect">The status effect entity.</param>
 /// <param name="Target">The entity the effect is attached to.</param>
 /// <param name="EndTime">The new end time of the status effect, included for convenience.</param>
 [ByRefEvent]
-public record struct StatusEffectEndTimeUpdatedEvent(EntityUid Target, TimeSpan? EndTime);
+public record struct StatusEffectEndTimeUpdatedEvent(Entity<StatusEffectComponent> Effect, EntityUid Target, TimeSpan? EndTime);
 
 /// <summary>
 /// Event raised on status effect, when its <see cref="StatusEffectComponent.StartEffectTime"/> is updated in any way.
 /// </summary>
+/// <param name="Effect">The status effect entity.</param>
 /// <param name="Target">The entity the effect is attached to.</param>
 /// <param name="StartTime">The new start time of the status effect, included for convenience.</param>
 [ByRefEvent]
-public record struct StatusEffectStartTimeUpdatedEvent(EntityUid Target, TimeSpan? StartTime);
+public record struct StatusEffectStartTimeUpdatedEvent(Entity<StatusEffectComponent> Effect, EntityUid Target, TimeSpan? StartTime);

@@ -23,6 +23,7 @@ public sealed class BlurryVisionSystem : EntitySystem
 
     private void OnApplied(Entity<BlurryVisionStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
+        ent.Comp.Applied = true;
         _blurryVision.UpdateBlurMagnitude(args.Target);
     }
 
@@ -36,6 +37,9 @@ public sealed class BlurryVisionSystem : EntitySystem
 
     private void OnGetBlur(Entity<BlurryVisionStatusEffectComponent> ent, ref StatusEffectRelayedEvent<GetBlurEvent> args)
     {
+        if (!ent.Comp.Applied)
+            return;
+
         args.Args.Blur += ent.Comp.Magnitude;
     }
 }

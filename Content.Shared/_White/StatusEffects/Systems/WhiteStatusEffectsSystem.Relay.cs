@@ -43,7 +43,11 @@ public sealed partial class WhiteStatusEffectsSystem
 
 /// <summary>
 /// An event wrapper for passing events related to status effect.
+/// Raised on each status effect of the entity that received the original event.
 /// </summary>
+/// <typeparam name="TEvent">The type of the relayed event.</typeparam>
+/// <param name="Args">The relayed event.</param>
+/// <param name="Target">The entity the status effects are applied to, which received the original event.</param>
 [ByRefEvent]
 public record struct StatusEffectRelayedEvent<TEvent>(TEvent Args, EntityUid Target)
 {

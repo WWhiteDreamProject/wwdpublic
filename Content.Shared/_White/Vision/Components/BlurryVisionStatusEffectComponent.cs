@@ -19,4 +19,10 @@ public sealed partial class BlurryVisionStatusEffectComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public float Magnitude = 4f;
+
+    /// <summary>
+    /// If true, this status effect has been applied.
+    /// </summary>
+    [ViewVariables]
+    public bool Applied;
 }
