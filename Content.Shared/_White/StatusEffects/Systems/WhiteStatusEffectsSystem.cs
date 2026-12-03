@@ -378,7 +378,10 @@ public sealed partial class WhiteStatusEffectsSystem : EntitySystem
                 continue;
 
             if (statusComp.EndEffectTime is null)
+            {
+                endTime = null;
                 return true; //This effect never ends, so we return null at endTime, but return true that there is time.
+            }
 
             if (statusComp.EndEffectTime <= endTime)
                 continue;
