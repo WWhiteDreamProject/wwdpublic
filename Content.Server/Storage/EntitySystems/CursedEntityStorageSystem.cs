@@ -1,7 +1,9 @@
 using System.Linq;
+using Content.Server._White.Storages.Systems;
 using Content.Server.Storage.Components;
+using Content.Shared._White.Storages.Components;
+using Content.Shared._White.Storages.Systems;
 using Content.Shared.Audio;
-using Content.Shared.Storage.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -19,10 +21,10 @@ public sealed class CursedEntityStorageSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CursedEntityStorageComponent, StorageAfterCloseEvent>(OnClose);
+        SubscribeLocalEvent<CursedEntityStorageComponent, StorageClosedEvent>(OnClose);
     }
 
-    private void OnClose(EntityUid uid, CursedEntityStorageComponent component, ref StorageAfterCloseEvent args)
+    private void OnClose(EntityUid uid, CursedEntityStorageComponent component, ref StorageClosedEvent args)
     {
         if (!TryComp<EntityStorageComponent>(uid, out var storage))
             return;
@@ -47,7 +49,7 @@ public sealed class CursedEntityStorageSystem : EntitySystem
         foreach (var entity in storage.Contents.ContainedEntities.ToArray())
         {
             _container.Remove(entity, storage.Contents);
-            _entityStorage.AddToContents(entity, lockerEnt);
+            _entityStorage.Insert(lockerEnt, entity);
         }
 
         _audio.PlayPvs(component.CursedSound, uid, AudioHelpers.WithVariation(0.125f, _random));

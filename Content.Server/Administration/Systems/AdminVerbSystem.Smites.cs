@@ -1,4 +1,5 @@
 using System.Threading;
+using Content.Server._White.Storages.Systems;
 using Content.Server.Administration.Commands;
 using Content.Server.Administration.Components;
 using Content.Server.Atmos.Components;
@@ -14,10 +15,9 @@ using Content.Server.Pointing.Components;
 using Content.Server.Polymorph.Systems;
 using Content.Server.Popups;
 using Content.Server.Speech.Components;
-using Content.Server.Storage.Components;
-using Content.Server.Storage.EntitySystems;
 using Content.Server.Tabletop;
 using Content.Server.Tabletop.Components;
+using Content.Shared._White.Storages.Components;
 using Content.Shared.Administration;
 using Content.Shared.Administration.Components;
 using Content.Shared.Body.Components;
@@ -42,7 +42,6 @@ using Content.Shared.Slippery;
 using Content.Shared.Tabletop.Components;
 using Content.Shared.Tools.Systems;
 using Content.Shared.Verbs;
-using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -707,9 +706,11 @@ public sealed partial class AdminVerbSystem
                 var locker = Spawn("ClosetMaintenance", xform.Coordinates);
                 if (TryComp<EntityStorageComponent>(locker, out var storage))
                 {
-                    _entityStorageSystem.ToggleOpen(args.Target, locker, storage);
-                    _entityStorageSystem.Insert(args.Target, locker, storage);
-                    _entityStorageSystem.ToggleOpen(args.Target, locker, storage);
+                    // WD EDIT START
+                    _entityStorageSystem.TryOpen((locker, storage), args.Target, true);
+                    _entityStorageSystem.TryClose((locker, storage), args.Target, true);
+                    _entityStorageSystem.Insert((locker, storage), args.Target);
+                    // WD EDIT END
                 }
                 _weldableSystem.SetWeldedState(locker, true);
             },

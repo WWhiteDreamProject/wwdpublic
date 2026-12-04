@@ -1,9 +1,8 @@
 using System.Numerics;
-using Content.Server.Storage.EntitySystems;
+using Content.Server._White.Storages.Systems;
 using Robust.Client.GameObjects;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
-using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests
 {
@@ -52,7 +51,7 @@ namespace Content.IntegrationTests.Tests
                 var container = serverEntManager.SpawnEntity("ContainerOcclusionA", pos);
                 dummy = serverEntManager.SpawnEntity("ContainerOcclusionDummy", pos);
 
-                entStorage.Insert(dummy, container);
+                entStorage.Insert(container, dummy);
             });
 
             await pair.RunTicksSync(5);
@@ -95,7 +94,7 @@ namespace Content.IntegrationTests.Tests
                 var container = serverEntManager.SpawnEntity("ContainerOcclusionB", pos);
                 dummy = serverEntManager.SpawnEntity("ContainerOcclusionDummy", pos);
 
-                entStorage.Insert(dummy, container);
+                entStorage.Insert(container, dummy);
             });
 
             await pair.RunTicksSync(5);
@@ -141,8 +140,8 @@ namespace Content.IntegrationTests.Tests
                 var containerB = serverEntManager.SpawnEntity("ContainerOcclusionB", pos);
                 dummy = serverEntManager.SpawnEntity("ContainerOcclusionDummy", pos);
 
-                entStorage.Insert(containerB, containerA);
-                entStorage.Insert(dummy, containerB);
+                entStorage.Insert(containerA, containerB);
+                entStorage.Insert(containerB, dummy);
             });
 
             await pair.RunTicksSync(5);
