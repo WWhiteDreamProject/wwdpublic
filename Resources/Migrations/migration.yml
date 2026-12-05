@@ -456,6 +456,9 @@ LightTree06: LightTree
 ClothingMaskSexyClown: ClothingMaskBlushingClown
 ClothingMaskSexyMime: ClothingMaskBlushingMime
 
+# 2025-01-27
+FoodCondimentPacketFrostoil: FoodCondimentPacketColdsauce
+
 # 2025-02-11
 WallShuttleInterior: WallShuttle
 
@@ -504,3 +507,6 @@ ClothingNeckHeadphones: ClothingMultipleHeadphones
 SalvageMagnet: null
 SalvageLocator: null
 SalvageMagnetMachineCircuitboard: null
+
+# 2024-12-28 (upstream f4e60ff96e)
+DrinkIrishCarBomb: DrinkIrishSlammer

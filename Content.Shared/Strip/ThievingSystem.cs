@@ -1,5 +1,6 @@
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
+using Content.Shared.Strip;
 using Content.Shared.Strip.Components;
 using Robust.Shared.Serialization;
 

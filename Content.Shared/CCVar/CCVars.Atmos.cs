@@ -168,4 +168,11 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<bool> SpaceWindVisuals =
         CVarDef.Create("atmos.space_wind_visuals", true, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Maximum explosion radius for explosions caused by bursting a gas tank ("max caps").
+    ///     Setting this to zero disables the explosion but still allows the tank to burst and leak.
+    /// </summary>
+    public static readonly CVarDef<float> AtmosTankFragment =
+        CVarDef.Create("atmos.max_explosion_range", 26f, CVar.SERVERONLY);
 }

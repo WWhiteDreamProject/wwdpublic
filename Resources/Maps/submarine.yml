@@ -111776,7 +111776,7 @@ entities:
     - type: Transform
       pos: 6.9146633,54.812767
       parent: 2
-- proto: DrinkIrishCarBomb
+- proto: DrinkIrishSlammer
   entities:
   - uid: 36050
     components:
