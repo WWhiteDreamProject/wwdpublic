@@ -36,7 +36,7 @@ public sealed class SurplusBundleSystem : EntitySystem
         foreach (var item in content)
         {
             var dode = Spawn(item.ProductEntity, cords);
-            _entityStorage.Insert(dode, ent);
+            _entityStorage.Insert(ent.Owner, dode);
         }
     }
 
