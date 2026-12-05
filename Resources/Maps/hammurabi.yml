@@ -91476,7 +91476,6 @@ entities:
       parent: 1
     - type: EntityStorage
       open: True
-      removedMasks: 28
     - type: PlaceableSurface
       isPlaceable: True
 - proto: CrateNPCHamster

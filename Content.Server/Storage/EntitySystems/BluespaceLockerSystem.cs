@@ -1,7 +1,11 @@
 using System.Linq;
+using Content.Server._White.Storages.Systems;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Resist;
+using Content.Server.Shuttles.Components;
 using Content.Server.Storage.Components;
+using Content.Shared._White.Storages.Components;
+using Content.Shared._White.Storages.Systems;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Coordinates;
@@ -9,14 +13,12 @@ using Content.Shared.DoAfter;
 using Content.Shared.Lock;
 using Content.Shared.Mind.Components;
 using Content.Shared.Station.Components;
-using Content.Shared.Storage.Components;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Tools.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Prototypes;
-using Content.Server.Shuttles.Components;
 
 namespace Content.Server.Storage.EntitySystems;
 
@@ -37,8 +39,8 @@ public sealed class BluespaceLockerSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<BluespaceLockerComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<BluespaceLockerComponent, StorageBeforeOpenEvent>(PreOpen);
-        SubscribeLocalEvent<BluespaceLockerComponent, StorageAfterCloseEvent>(PostClose);
+        SubscribeLocalEvent<BluespaceLockerComponent, BeforeStorageOpenedEvent>(PreOpen);
+        SubscribeLocalEvent<BluespaceLockerComponent, StorageClosedEvent>(PostClose);
         SubscribeLocalEvent<BluespaceLockerComponent, BluespaceLockerDoAfterEvent>(OnDoAfter);
     }
 
@@ -67,7 +69,7 @@ public sealed class BluespaceLockerSystem : EntitySystem
         Spawn(effectSourceComponent.BehaviorProperties.BluespaceEffectPrototype, effectTargetUid.ToCoordinates());
     }
 
-    private void PreOpen(EntityUid uid, BluespaceLockerComponent component, ref StorageBeforeOpenEvent args)
+    private void PreOpen(EntityUid uid, BluespaceLockerComponent component, ref BeforeStorageOpenedEvent args)
     {
         EntityStorageComponent? entityStorageComponent = null;
         int transportedEntities = 0;
@@ -85,7 +87,7 @@ public sealed class BluespaceLockerSystem : EntitySystem
 
         // Close target if it is open
         if (target.Value.storageComponent.Open)
-            _entityStorage.CloseStorage(target.Value.uid, target.Value.storageComponent);
+            _entityStorage.TryClose((target.Value.uid, target.Value.storageComponent), force: true);
 
         // Apply bluespace effects if target is not a bluespace locker, otherwise let it handle it
         if (target.Value.bluespaceLockerComponent == null)
@@ -267,7 +269,7 @@ public sealed class BluespaceLockerSystem : EntitySystem
         }
     }
 
-    private void PostClose(EntityUid uid, BluespaceLockerComponent component, ref StorageAfterCloseEvent args)
+    private void PostClose(EntityUid uid, BluespaceLockerComponent component, ref StorageClosedEvent args)
     {
         PostClose(uid, component);
     }
@@ -336,8 +338,8 @@ public sealed class BluespaceLockerSystem : EntitySystem
         // Open and empty target
         if (target.Value.storageComponent.Open)
         {
-            _entityStorage.EmptyContents(target.Value.uid, target.Value.storageComponent);
-            _entityStorage.ReleaseGas(target.Value.uid, target.Value.storageComponent);
+            _entityStorage.EmptyContents((target.Value.uid, target.Value.storageComponent, null));
+            _entityStorage.ReleaseGas((target.Value.uid, target.Value.storageComponent));
         }
         else
         {
@@ -351,7 +353,7 @@ public sealed class BluespaceLockerSystem : EntitySystem
             if (Resolve(target.Value.uid, ref lockComponent, false) && lockComponent.Locked)
                 _lockSystem.Unlock(target.Value.uid, target.Value.uid, lockComponent);
 
-            _entityStorage.OpenStorage(target.Value.uid, target.Value.storageComponent);
+            _entityStorage.TryOpen((target.Value.uid, target.Value.storageComponent), force: true);
         }
 
         // Bluespace effects

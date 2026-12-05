@@ -75,26 +75,6 @@ entities:
       parent: 1
     - type: EntityStorage
       open: True
-      removedMasks: 85
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.45,-0.45
-            - 0.45,-0.45
-            - 0.45,0.45
-            - -0.45,0.45
-          mask:
-          - Impassable
-          - TableLayer
-          - LowImpassable
-          layer: []
-          density: 190
-          hard: True
-          restitution: 0
-          friction: 0.4
 - proto: CableApcExtension
   entities:
   - uid: 11
