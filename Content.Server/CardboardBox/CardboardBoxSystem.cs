@@ -1,5 +1,6 @@
-using Content.Server.Storage.Components;
-using Content.Server.Storage.EntitySystems;
+using Content.Server._White.Storages.Systems;
+using Content.Shared._White.Storages.Components;
+using Content.Shared._White.Storages.Systems;
 using Content.Shared.Access.Components;
 using Content.Shared.CardboardBox;
 using Content.Shared.CardboardBox.Components;
@@ -9,12 +10,8 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
-using Content.Shared.Storage.Components;
-using Robust.Server.GameObjects;
-using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
-using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 namespace Content.Server.CardboardBox;
@@ -31,9 +28,9 @@ public sealed class CardboardBoxSystem : SharedCardboardBoxSystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<CardboardBoxComponent, StorageAfterOpenEvent>(AfterStorageOpen);
-        SubscribeLocalEvent<CardboardBoxComponent, StorageBeforeOpenEvent>(BeforeStorageOpen);
-        SubscribeLocalEvent<CardboardBoxComponent, StorageAfterCloseEvent>(AfterStorageClosed);
+        SubscribeLocalEvent<CardboardBoxComponent, StorageOpenedEvent>(AfterStorageOpen);
+        SubscribeLocalEvent<CardboardBoxComponent, BeforeStorageOpenedEvent>(BeforeStorageOpen);
+        SubscribeLocalEvent<CardboardBoxComponent, StorageClosedEvent>(AfterStorageClosed);
         SubscribeLocalEvent<CardboardBoxComponent, GetAdditionalAccessEvent>(OnGetAdditionalAccess);
         SubscribeLocalEvent<CardboardBoxComponent, ActivateInWorldEvent>(OnInteracted);
         SubscribeLocalEvent<CardboardBoxComponent, EntInsertedIntoContainerMessage>(OnEntInserted);
@@ -57,7 +54,7 @@ public sealed class CardboardBoxSystem : SharedCardboardBoxSystem
         }
 
         args.Handled = true;
-        _storage.ToggleOpen(args.User, uid, box);
+        _storage.ToggleOpen((uid, box), args.User);
 
         if (box.Contents.Contains(args.User) && !box.Open)
         {
@@ -73,7 +70,7 @@ public sealed class CardboardBoxSystem : SharedCardboardBoxSystem
         args.Entities.Add(component.Mover.Value);
     }
 
-    private void BeforeStorageOpen(EntityUid uid, CardboardBoxComponent component, ref StorageBeforeOpenEvent args)
+    private void BeforeStorageOpen(EntityUid uid, CardboardBoxComponent component, ref BeforeStorageOpenedEvent args)
     {
         if (component.Quiet)
             return;
@@ -90,13 +87,13 @@ public sealed class CardboardBoxSystem : SharedCardboardBoxSystem
         }
     }
 
-    private void AfterStorageOpen(EntityUid uid, CardboardBoxComponent component, ref StorageAfterOpenEvent args)
+    private void AfterStorageOpen(EntityUid uid, CardboardBoxComponent component, ref StorageOpenedEvent args)
     {
         // If this box has a stealth/chameleon effect, disable the stealth effect while the box is open.
         _stealth.SetEnabled(uid, false);
     }
 
-    private void AfterStorageClosed(EntityUid uid, CardboardBoxComponent component, ref StorageAfterCloseEvent args)
+    private void AfterStorageClosed(EntityUid uid, CardboardBoxComponent component, ref StorageClosedEvent args)
     {
         // If this box has a stealth/chameleon effect, enable the stealth effect.
         if (TryComp(uid, out StealthComponent? stealth))

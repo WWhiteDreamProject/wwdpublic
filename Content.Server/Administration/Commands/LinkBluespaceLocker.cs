@@ -1,4 +1,5 @@
 ﻿using Content.Server.Storage.Components;
+using Content.Shared._White.Storages.Components;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
 

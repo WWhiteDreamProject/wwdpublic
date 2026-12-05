@@ -1,6 +1,6 @@
 using System.Linq;
 using Content.Server.Spawners.Components;
-using Content.Server.Storage.Components;
+using Content.Shared._White.Storages.Components;
 using Content.Shared.Item;
 using Content.Shared.Prototypes;
 using Content.Shared.Storage;
@@ -104,7 +104,7 @@ public sealed partial class StorageSystem
             var ent = Spawn(item, coordinates);
 
             // handle depending on storage component, again this should be unified after ECS
-            if (entityStorageComp != null && EntityStorage.Insert(ent, uid, entityStorageComp))
+            if (entityStorageComp != null && EntityStorage.Insert((uid, entityStorageComp), ent))
                 continue;
 
             Log.Error($"Tried to StorageFill {item} inside {ToPrettyString(uid)} but can't.");

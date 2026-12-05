@@ -57158,7 +57158,6 @@ entities:
       parent: 2
     - type: EntityStorage
       open: True
-      removedMasks: 28
 - proto: CratePlastic
   entities:
   - uid: 8653

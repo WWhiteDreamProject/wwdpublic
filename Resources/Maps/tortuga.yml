@@ -65659,7 +65659,6 @@ entities:
       parent: 33
     - type: EntityStorage
       open: True
-      removedMasks: 28
 - proto: CrateNPCDuck
   entities:
   - uid: 6081
@@ -65669,7 +65668,6 @@ entities:
       parent: 33
     - type: EntityStorage
       open: True
-      removedMasks: 28
 - proto: CrateNPCMouse
   entities:
   - uid: 10335

@@ -8,8 +8,8 @@ using Content.Shared.Emp;
 using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._White.Storages.Systems;
 using Content.Shared.Inventory;
-using Content.Shared.Storage.Components;
 using Robust.Server.Containers;
 using Content.Shared.Whitelist;
 
@@ -32,7 +32,7 @@ internal sealed class ChargerSystem : EntitySystem
         SubscribeLocalEvent<ChargerComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<ChargerComponent, EntRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<ChargerComponent, ContainerIsInsertingAttemptEvent>(OnInsertAttempt);
-        SubscribeLocalEvent<ChargerComponent, InsertIntoEntityStorageAttemptEvent>(OnEntityStorageInsertAttempt);
+        SubscribeLocalEvent<ChargerComponent, AttemptGotInsertedIntoStorageEvent>(OnEntityStorageInsertAttempt);
         SubscribeLocalEvent<ChargerComponent, ExaminedEvent>(OnChargerExamine);
 
         SubscribeLocalEvent<ChargerComponent, EmpPulseEvent>(OnEmpPulse);
@@ -138,7 +138,7 @@ internal sealed class ChargerSystem : EntitySystem
             args.Cancel();
     }
 
-    private void OnEntityStorageInsertAttempt(EntityUid uid, ChargerComponent component, ref InsertIntoEntityStorageAttemptEvent args)
+    private void OnEntityStorageInsertAttempt(EntityUid uid, ChargerComponent component, ref AttemptGotInsertedIntoStorageEvent args)
     {
         if (!component.Initialized || args.Cancelled)
             return;
