@@ -164,7 +164,7 @@ namespace Content.Client._White.AltExamine
                 if (_protoMan.TryIndex<ShaderPrototype>(comp.OutlineShader, out var outlineProto))
                 {
                     var outline = outlineProto.InstanceUnique();
-                    outline.SetParameter("outline_color", new Robust.Shared.Maths.Vector4(
+                    outline.SetParameter("outline_color", new Vector4(
                         comp.OutlineColor.Value.R,
                         comp.OutlineColor.Value.G,
                         comp.OutlineColor.Value.B,
