@@ -1,0 +1,7 @@
+- type: entity
+  parent: StatusEffectBase
+  id: StatusEffectRecentlyBlocked
+  components:
+  - type: PreventBlockingStatusEffect
+  - type: StatusEffectAlert
+    alert: RecentlyBlocked
