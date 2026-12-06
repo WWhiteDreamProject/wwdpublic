@@ -15,9 +15,9 @@
   - type: ContentEye
     maxZoom: 50, 50 # WD EDIT
   # WD EDIT START
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 20
-    baseWalkSpeed: 10
+  - type: InputMover
+    sprintSpeed: 20
+    walkSpeed: 10
   # WD EDIT END
   - type: Tag
     tags:

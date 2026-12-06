@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Components;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.Body.Components;
@@ -702,9 +703,9 @@ public partial class SharedBodySystem
     public void UpdateMovementSpeed(
         EntityUid bodyId,
         BodyComponent? body = null,
-        MovementSpeedModifierComponent? movement = null)
+        MovementModifierComponent? movement = null)
     {
-        if (!Resolve(bodyId, ref body, ref movement, logMissing: false)
+        if (!Resolve(bodyId, ref body, logMissing: false) // WD EDIT
             || body.RequiredLegs <= 0)
         {
             return;
@@ -718,7 +719,7 @@ public partial class SharedBodySystem
 
         if (HasComp<LegsParalyzedComponent>(bodyId))
         {
-            Movement.ChangeBaseSpeed(bodyId, minspeed, minspeed, MovementSpeedModifierComponent.DefaultAcceleration, movement);
+            Movement.ChangeBaseSpeed((bodyId, null, movement), MovementBodyPartComponent.DefaultAcceleration, minspeed, minspeed); // WD EDIT
             return;
         }
 
@@ -735,7 +736,7 @@ public partial class SharedBodySystem
         sprintSpeed = Math.Max(minspeed, sprintSpeed / body.RequiredLegs);
         // WWDP edit end
         acceleration /= body.RequiredLegs;
-        Movement.ChangeBaseSpeed(bodyId, walkSpeed, sprintSpeed, acceleration, movement);
+        Movement.ChangeBaseSpeed((bodyId, null, movement), acceleration, sprintSpeed, walkSpeed); // WD EDIT
     }
 
     #endregion

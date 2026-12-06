@@ -11,10 +11,9 @@
     drawFov: false
   - type: Input
     context: "ghost"
-  - type: InputMover
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 12
-    baseWalkSpeed: 8
+  - type: InputMover # WD EDIT
+    sprintSpeed: 12
+    walkSpeed: 8
   - type: Visibility
     layer: 2
   - type: Spectral
@@ -35,6 +34,6 @@
     noRot: true
     overrideContainerOcclusion: true
     drawdepth: Ghosts
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 6
-    baseWalkSpeed: 4
+  - type: InputMover # WD EDIT
+    sprintSpeed: 6
+    walkSpeed: 4

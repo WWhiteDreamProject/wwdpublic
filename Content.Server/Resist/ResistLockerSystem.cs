@@ -1,9 +1,10 @@
 using Content.Server.Popups;
 using Content.Server.Storage.Components;
 using Content.Server.Storage.EntitySystems;
+using Content.Shared._White.Containers;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.DoAfter;
 using Content.Shared.Lock;
-using Content.Shared.Movement.Events;
 using Content.Shared.Popups;
 using Content.Shared.Resist;
 using Content.Shared.Tools.Components;
@@ -24,12 +25,17 @@ public sealed class ResistLockerSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<ResistLockerComponent, ContainerRelayMovementEntityEvent>(OnRelayMovement);
+        SubscribeLocalEvent<ResistLockerComponent, ContainerRelayedEvent<MoveInputEvent>>(OnRelayMovement); // WD EDIT
         SubscribeLocalEvent<ResistLockerComponent, ResistLockerDoAfterEvent>(OnDoAfter);
     }
 
-    private void OnRelayMovement(EntityUid uid, ResistLockerComponent component, ref ContainerRelayMovementEntityEvent args)
+    private void OnRelayMovement(EntityUid uid, ResistLockerComponent component, ref ContainerRelayedEvent<MoveInputEvent> args) // WD EDIT
     {
+        // WD EDIT START
+        if (!args.Args.HasDirectionalMovement)
+            return;
+        // WD EDIT END
+
         if (component.IsResisting)
             return;
 

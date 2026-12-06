@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Managers;
@@ -10,8 +12,6 @@ using Content.Shared.Intellicard;
 using Content.Shared.Interaction;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Mind;
-using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
@@ -204,8 +204,8 @@ public abstract partial class SharedStationAiSystem : EntitySystem
 
         // Shitmed - Starlight Abductors Change Start
         var target = args.Target;
-        if (ent.Comp.AllowCrossGrid && TryComp(ent, out RelayInputMoverComponent? relay))
-            target = relay.RelayEntity;
+        if (ent.Comp.AllowCrossGrid && TryComp(ent, out InputMoverRelayComponent? relay))
+            target = relay.Target;
         // Shitmed Change End
 
         var targetXform = Transform(target);
@@ -500,7 +500,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         _metadata.SetEntityName(ent.Owner, Prototype(ent.Owner)?.Name ?? string.Empty);
 
         // Remove eye relay
-        RemCompDeferred<RelayInputMoverComponent>(args.Entity);
+        RemCompDeferred<InputMoverRelayComponent>(args.Entity);
 
         if (TryComp(args.Entity, out EyeComponent? eyeComp))
         {

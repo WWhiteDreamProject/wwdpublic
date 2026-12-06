@@ -18,9 +18,11 @@
       visible: false
       map: [ "speaking" ]
   # footstep sounds wile waddling onto the screen. 
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    sound:
       collection: FootstepClown
+  # WD EDIT END
   # visuals for the speech bubble.
   # only supports background image.
   - type: PaperVisuals

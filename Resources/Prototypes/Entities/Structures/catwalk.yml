@@ -18,11 +18,14 @@
   - type: IconSmooth
     key: catwalk
     base: catwalk_
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepCatwalk
       params:
         volume: 8
+  # WD EDIT END
   - type: Tag
     tags:
       - Catwalk
@@ -56,3 +59,20 @@
     cost: 2
     delay: 2
     fx: EffectRCDDeconstruct2
+  # WD EDIT START
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        mask:
+          - SlipLayer
+        layer:
+          - Impassable
+          - MidImpassable
+          - LowImpassable
+        hard: false
+  # WD EDIT END

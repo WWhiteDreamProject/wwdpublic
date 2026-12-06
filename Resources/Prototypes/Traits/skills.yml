@@ -160,9 +160,11 @@
   functions:
     - !type:TraitReplaceComponent
       components:
-        - type: FootstepVolumeModifier
-          sprintVolumeModifier: -10
-          walkVolumeModifier: -10
+        # WD EDIT START: FootstepVolumeModifier -> FootstepSound
+        - type: FootstepSound
+          sprintVolume: -10
+          walkVolume: -10
+        # WD EDIT END
   requirements:
     - !type:CharacterSpeciesRequirement
       inverted: true

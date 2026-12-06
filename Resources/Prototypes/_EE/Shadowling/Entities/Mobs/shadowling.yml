@@ -16,13 +16,11 @@
       state: shadowling_ascend
   - type: Damageable
     damageContainer: Biological
-  - type: MobMover
-  - type: InputMover
-  - type: InteractionOutline
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3
-    baseSprintSpeed: 5
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 5
     weightlessModifier: 1.5
+  - type: InteractionOutline
   - type: NoSlip
   - type: Clickable
   - type: Physics

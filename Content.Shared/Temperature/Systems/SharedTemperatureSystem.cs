@@ -1,6 +1,6 @@
 using System.Linq;
-using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Temperature.Components;
 using Robust.Shared.Timing;
 
@@ -12,7 +12,7 @@ namespace Content.Shared.Temperature.Systems;
 public sealed class SharedTemperatureSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifier = default!;
 
     /// <summary>
     /// Band-aid for unpredicted atmos. Delays the application for a short period so that laggy clients can get the replicated temperature.
@@ -63,7 +63,7 @@ public sealed class SharedTemperatureSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<TemperatureSpeedComponent, MovementSpeedModifierComponent>();
+        var query = EntityQueryEnumerator<TemperatureSpeedComponent, MovementModifierComponent>();
         while (query.MoveNext(out var uid, out var temp, out var movement))
         {
             if (temp.NextSlowdownUpdate == null)
@@ -73,7 +73,7 @@ public sealed class SharedTemperatureSystem : EntitySystem
                 continue;
 
             temp.NextSlowdownUpdate = null;
-            _movementSpeedModifier.RefreshMovementSpeedModifiers(uid, movement);
+            _movementSpeedModifier.RefreshMovementSpeedModifiers(uid);
             Dirty(uid, temp);
         }
     }

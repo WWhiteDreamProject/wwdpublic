@@ -8,9 +8,9 @@
   - type: PointLight
     color: "#793a80dd"
     radius: 1.1
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 2
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 2
   - type: Fixtures
     fixtures:
       fix1:

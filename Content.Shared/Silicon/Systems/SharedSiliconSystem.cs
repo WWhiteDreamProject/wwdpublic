@@ -1,8 +1,8 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Silicon.Components;
 using Content.Shared.Alert;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Containers.ItemSlots;
-using Content.Shared.Movement.Systems;
 using Content.Shared.PowerCell.Components;
 using Robust.Shared.Serialization;
 
@@ -68,7 +68,7 @@ public sealed class SharedSiliconChargeSystem : EntitySystem
         _alertsSystem.ShowAlert(uid, component.BatteryAlert, ev.ChargePercent);
     }
 
-    private void OnRefreshMovespeed(EntityUid uid, SiliconComponent component, RefreshMovementSpeedModifiersEvent args)
+    private void OnRefreshMovespeed(EntityUid uid, SiliconComponent component, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (!component.BatteryPowered)
             return;

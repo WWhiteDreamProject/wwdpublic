@@ -1,7 +1,7 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Server.Actions;
 using Content.Server.Stealth;
 using Content.Shared._EE.Shadowling;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Stealth.Components;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
@@ -19,7 +19,7 @@ public sealed class ShadowlingShadowWalkSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly StealthSystem _stealth = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifier = default!;
     [Dependency] private readonly ActionsSystem _actions = default!;
     [Dependency] private  readonly TransformSystem _transform = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
@@ -66,7 +66,7 @@ public sealed class ShadowlingShadowWalkSystem : EntitySystem
         }
     }
 
-    private void OnMove(EntityUid uid, ShadowlingShadowWalkComponent comp, RefreshMovementSpeedModifiersEvent args)
+    private void OnMove(EntityUid uid, ShadowlingShadowWalkComponent comp, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (comp.IsActive)
         {

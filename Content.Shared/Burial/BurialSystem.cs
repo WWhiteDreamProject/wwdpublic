@@ -1,9 +1,10 @@
+using Content.Shared._White.Containers;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Burial;
 using Content.Shared.Burial.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
-using Content.Shared.Movement.Events;
 using Content.Shared.Placeable;
 using Content.Shared.Popups;
 using Content.Shared.Storage.Components;
@@ -34,7 +35,7 @@ public sealed class BurialSystem : EntitySystem
         SubscribeLocalEvent<GraveComponent, StorageAfterOpenEvent>(OnAfterOpen);
         SubscribeLocalEvent<GraveComponent, StorageAfterCloseEvent>(OnAfterClose);
 
-        SubscribeLocalEvent<GraveComponent, ContainerRelayMovementEntityEvent>(OnRelayMovement);
+        SubscribeLocalEvent<GraveComponent, ContainerRelayedEvent<MoveInputEvent>>(OnRelayMovement); // WD EDIT
     }
 
     private void OnInteractUsing(EntityUid uid, GraveComponent component, InteractUsingEvent args)
@@ -155,8 +156,13 @@ public sealed class BurialSystem : EntitySystem
         component.DiggingComplete = false;
     }
 
-    private void OnRelayMovement(EntityUid uid, GraveComponent component, ref ContainerRelayMovementEntityEvent args)
+    private void OnRelayMovement(EntityUid uid, GraveComponent component, ref ContainerRelayedEvent<MoveInputEvent> args) // WD EDIT
     {
+        // WD EDIT START
+        if (!args.Args.HasDirectionalMovement)
+            return;
+        // WD EDIT END
+
         // We track a separate doAfter here, as we want someone with a shovel to
         // be able to come along and help someone trying to claw their way out
         if (_doAfterSystem.IsRunning(component.HandDiggingDoAfter))

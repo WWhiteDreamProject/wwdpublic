@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Buckle;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Damage;
@@ -6,7 +7,6 @@ using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Random;
 using Content.Shared.Standing;
 using Robust.Shared.Audio.Systems;
@@ -54,7 +54,7 @@ public abstract partial class SharedBodySystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] protected readonly IPrototypeManager Prototypes = default!;
     [Dependency] protected readonly DamageableSystem Damageable = default!;
-    [Dependency] protected readonly MovementSpeedModifierSystem Movement = default!;
+    [Dependency] protected readonly MovementModifierSystem Movement = default!;
     [Dependency] protected readonly SharedContainerSystem Containers = default!;
     [Dependency] protected readonly SharedTransformSystem SharedTransform = default!;
     [Dependency] protected readonly StandingStateSystem Standing = default!;

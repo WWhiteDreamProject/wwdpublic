@@ -242,7 +242,6 @@
   - type: Tag
     tags:
     - CanPilot
-    - FootstepSound
     - DoorBumpOpener
     - AnomalyHost
   - type: Targeting
@@ -258,6 +257,7 @@
     allowMovementWhileCrit: true
     allowMovementWhileSoftCrit: true
   - type: MobThresholdSounds
+  - type: FootstepSound
   # WD EDIT END
 
 - type: entity

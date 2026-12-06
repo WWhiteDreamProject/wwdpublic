@@ -31,8 +31,7 @@
       - type: Animate
       - type: MindContainer
       - type: InputMover
-      - type: MobMover
-      - type: MovementSpeedModifier
+        canMoveInAir: true # WD EDIT
       - type: HTN
         rootTask:
           task: SimpleHostileCompound
@@ -52,7 +51,6 @@
         - Wizard
       - type: NoSlip
       - type: MovementAlwaysTouching
-      - type: CanMoveInAir
       - type: Damageable
         damageContainer: ManifestedSpirit
         damageModifierSet: ManifestedSpirit

@@ -1,8 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
-using Content.IntegrationTests.Tests.Interaction;
-using Content.Shared.CCVar;
-using Content.Shared.Movement.Components;
+using Content.Shared._White.CCVar;
 using Content.Shared.Slippery;
 using Content.Shared.Stunnable;
 using Robust.Shared.Configuration;
@@ -34,7 +32,7 @@ public sealed class SlippingTest : MovementTest
     public async Task BananaSlipTest()
     {
         var sys = SEntMan.System<SlipTestSystem>();
-        var sprintWalks = sys.Config.GetCVar(CCVars.DefaultWalk);
+        var sprintWalks = sys.Config.GetCVar(WhiteCVars.DefaultSprinting);
         await SpawnTarget("TrashBananaPeel");
 
         // var modifier = Comp<MovementSpeedModifierComponent>(Player).SprintSpeedModifier;

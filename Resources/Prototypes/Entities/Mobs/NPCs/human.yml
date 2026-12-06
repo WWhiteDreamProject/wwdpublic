@@ -5,7 +5,6 @@
   description: A miserable pile of secrets.
   components:
   - type: InputMover
-  - type: MobMover
   - type: Loadout
     prototypes: [LimitedPassengerGear]
   - type: NpcFactionMember
@@ -24,7 +23,6 @@
       prototypes:
         - SalvageSpecialistGear
     - type: InputMover
-    - type: MobMover
     - type: HTN
       rootTask:
         task: SimpleHumanoidHostileCompound
@@ -42,7 +40,6 @@
     prototypes:
       - PirateGear
   - type: InputMover
-  - type: MobMover
   - type: HTN
     rootTask:
       task: SimpleHumanoidHostileCompound
@@ -59,7 +56,6 @@
       prototypes:
         - SyndicateFootsoldierGearRuin
     - type: InputMover
-    - type: MobMover
     - type: HTN
       rootTask:
         task: SimpleHumanoidHostileCompound

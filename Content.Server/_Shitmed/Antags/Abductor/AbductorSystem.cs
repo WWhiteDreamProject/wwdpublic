@@ -1,11 +1,11 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Controllers;
 using Content.Server.Actions;
 using Content.Server.DoAfter;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._Shitmed.Antags.Abductor;
 using Content.Shared.Eye;
-using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Pinpointer;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Interaction.Components;
@@ -112,10 +112,10 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private void OnCameraExit(EntityUid actor)
     {
-        if (TryComp<RelayInputMoverComponent>(actor, out var comp)
+        if (TryComp<InputMoverRelayComponent>(actor, out var comp)
             && TryComp<AbductorScientistComponent>(actor, out var abductorComp))
         {
-            var relay = comp.RelayEntity;
+            var relay = comp.Target;
             RemComp(actor, comp);
 
             if (abductorComp.Console != null)

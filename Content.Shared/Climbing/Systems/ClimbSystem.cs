@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared._White.Physics.Systems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Buckle.Components;
@@ -9,7 +10,6 @@ using Content.Shared.DragDrop;
 using Content.Shared.Hands.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
-using Content.Shared.Movement.Events;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Stunnable;
@@ -41,6 +41,7 @@ public sealed partial class ClimbSystem : VirtualController
     [Dependency] private readonly SharedStunSystem _stunSystem = default!;
     [Dependency] private readonly SharedTransformSystem _xformSystem = default!;
     [Dependency] private readonly PhysicsModifierSystem _physicsModifier = default!; // WD EDIT
+    [Dependency] private readonly SharedMoverController _mover = default!; // WD EDIT
 
     private const string ClimbingFixtureName = "climb";
     private const int ClimbingCollisionGroup = (int) (CollisionGroup.TableLayer | CollisionGroup.LowImpassable);
@@ -98,7 +99,7 @@ public sealed partial class ClimbSystem : VirtualController
     {
         // TODO: Validate climb here
         comp.NextTransition = null;
-        _actionBlockerSystem.UpdateCanMove(uid);
+        _mover.RefreshCanMove(uid); // WD EDIT
         Dirty(uid, comp);
 
         // Stop if necessary.
@@ -131,11 +132,11 @@ public sealed partial class ClimbSystem : VirtualController
         return false;
     }
 
-    private void OnMoveAttempt(EntityUid uid, ClimbingComponent component, UpdateCanMoveEvent args)
+    private void OnMoveAttempt(EntityUid uid, ClimbingComponent component, ref UpdateCanMoveEvent args)
     {
         // Can't move when transition.
         if (component.NextTransition != null)
-            args.Cancel();
+            args.CanMove = false;
     }
 
     private void OnParentChange(EntityUid uid, ClimbingComponent component, ref EntParentChangedMessage args)
@@ -297,7 +298,7 @@ public sealed partial class ClimbSystem : VirtualController
             climbing.NextTransition = _timing.CurTime + climbDuration;
 
             climbing.Direction = localDirection.Normalized() * climbing.TransitionRate;
-            _actionBlockerSystem.UpdateCanMove(uid);
+            _mover.RefreshCanMove(uid); // WD EDIT
         }
 
         climbing.IsClimbing = true;

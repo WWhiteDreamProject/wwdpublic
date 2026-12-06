@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Controllers;
 using Content.Server.Storage.Components;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Access.Components;
@@ -6,15 +8,11 @@ using Content.Shared.CardboardBox.Components;
 using Content.Shared.Damage;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Storage.Components;
-using Robust.Server.GameObjects;
-using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
-using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 namespace Content.Server.CardboardBox;
@@ -117,9 +115,6 @@ public sealed class CardboardBoxSystem : SharedCardboardBoxSystem
 
     private void OnEntInserted(EntityUid uid, CardboardBoxComponent component, EntInsertedIntoContainerMessage args)
     {
-        if (!TryComp(args.Entity, out MobMoverComponent? mover))
-            return;
-
         if (component.Mover == null)
         {
             _mover.SetRelay(args.Entity, uid);
@@ -136,7 +131,7 @@ public sealed class CardboardBoxSystem : SharedCardboardBoxSystem
         if (args.Entity != component.Mover)
             return;
 
-        RemComp<RelayInputMoverComponent>(component.Mover.Value);
+        RemComp<InputMoverRelayComponent>(component.Mover.Value);
         component.Mover = null;
     }
 }

@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Components;
 using Content.Server.Administration;
 using Content.Server.Language;
 using Content.Shared.Administration;
@@ -50,8 +51,6 @@ namespace Content.Server.Mind.Commands
             if (allowMovement)
             {
                 entityManager.EnsureComponent<InputMoverComponent>(uid);
-                entityManager.EnsureComponent<MobMoverComponent>(uid);
-                entityManager.EnsureComponent<MovementSpeedModifierComponent>(uid);
             }
 
             if (allowSpeech)

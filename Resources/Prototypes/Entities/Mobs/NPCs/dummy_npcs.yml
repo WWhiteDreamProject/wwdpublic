@@ -7,4 +7,3 @@
   suffix: AI
   components:
   - type: InputMover
-  - type: MobMover
