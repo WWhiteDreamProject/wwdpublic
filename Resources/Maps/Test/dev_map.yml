@@ -503,9 +503,7 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
-    - type: PhysicsMap
     - type: GridTree
-    - type: MovedGrids
     - type: Broadphase
     - type: OccluderTree
     - type: LoadedMap
@@ -6752,13 +6750,6 @@ entities:
     components:
     - type: Transform
       pos: 3.5,8.5
-      parent: 179
-- proto: SpawnMobCrabAtmos
-  entities:
-  - uid: 729
-    components:
-    - type: Transform
-      pos: 15.5,-10.5
       parent: 179
 - proto: SpawnMobHuman
   entities:

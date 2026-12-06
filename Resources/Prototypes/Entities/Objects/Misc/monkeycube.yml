@@ -56,7 +56,7 @@
   - type: StorageFill
     contents:
       - id: KoboldCubeWrapped
-        amount: 6
+        amount: 8
   - type: Sprite
     layers: # WWDP edit start
     - state: box_steel_small_rib_base
@@ -78,9 +78,9 @@
   - type: StorageFill
     contents:
       - id: KoboldCubeWrapped
-        amount: 3
+        amount: 4
       - id: MonkeyCubeWrapped
-        amount: 3
+        amount: 4
   - type: Sprite
     layers: # WWDP edit start
     - state: box_steel_small_rib_base

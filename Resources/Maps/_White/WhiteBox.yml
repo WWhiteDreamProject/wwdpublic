@@ -71,9 +71,7 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
-    - type: PhysicsMap
     - type: GridTree
-    - type: MovedGrids
     - type: Broadphase
     - type: OccluderTree
     - type: LoadedMap
@@ -158834,27 +158832,6 @@ entities:
     components:
     - type: Transform
       pos: 6.5,37.5
-      parent: 2
-- proto: SpawnPointSeniorOfficer
-  entities:
-  - uid: 22657
-    components:
-    - type: Transform
-      pos: 9.5,38.5
-      parent: 2
-- proto: SpawnPointSeniorPhysician
-  entities:
-  - uid: 22658
-    components:
-    - type: Transform
-      pos: 34.5,-39.5
-      parent: 2
-- proto: SpawnPointSeniorResearcher
-  entities:
-  - uid: 22659
-    components:
-    - type: Transform
-      pos: 73.5,-28.5
       parent: 2
 - proto: SpawnPointServiceWorker
   entities:

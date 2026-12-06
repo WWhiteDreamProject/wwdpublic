@@ -19,6 +19,7 @@ using Content.Shared.Effects;
 using Content.Shared.Gravity;
 using Content.Shared.Hands;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Input;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.VirtualItem;
@@ -76,7 +77,6 @@ public sealed class PullingSystem : EntitySystem
     [Dependency] private readonly StaminaSystem _stamina = default!;
     [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
     [Dependency] private readonly SharedVirtualItemSystem _virtualSystem = default!;
     [Dependency] private readonly GrabThrownSystem _grabThrown = default!;
     [Dependency] private readonly SharedCombatModeSystem _combatMode = default!;
@@ -139,7 +139,7 @@ public sealed class PullingSystem : EntitySystem
             && TryComp<PullableComponent>(ent.Comp.Pulling, out var comp)
             && ent.Comp.Pulling != null)
         {
-            if(_netManager.IsServer)
+            if(_net.IsServer)
                 StopPulling(ent.Comp.Pulling.Value, comp);
         }
     }
@@ -556,7 +556,7 @@ public sealed class PullingSystem : EntitySystem
         if (TryComp<PullerComponent>(oldPuller, out var pullerComp))
         {
             var pullerUid = oldPuller.Value;
-            if (_netManager.IsServer)
+            if (_net.IsServer)
                 _alertsSystem.ClearAlert(pullerUid, pullerComp.PullingAlert);
             pullerComp.Pulling = null;
             pullerComp.GrabStage = GrabStage.No;
@@ -577,7 +577,7 @@ public sealed class PullingSystem : EntitySystem
         }
 
 
-        if (_netManager.IsServer)
+        if (_net.IsServer)
             _alertsSystem.ClearAlert(pullableUid, pullableComp.PulledAlert);
     }
 
@@ -711,7 +711,7 @@ public sealed class PullingSystem : EntitySystem
         if (!CanPull(pullerUid, pullableUid))
             return false;
 
-        if (!HasComp<PhysicsComponent>(pullerUid) || !TryComp(pullableUid, out PhysicsComponent? pullablePhysics))
+        if (!TryComp(pullerUid, out PhysicsComponent? pullerPhysics) || !TryComp(pullableUid, out PhysicsComponent? pullablePhysics))
             return false;
 
         // Ensure that the puller is not currently pulling anything.
@@ -729,7 +729,7 @@ public sealed class PullingSystem : EntitySystem
             if (!TryStopPull(pullableUid, pullableComp, pullableComp.Puller))
             {
                 // Not succeed to retake grabbed entity
-                if (_netManager.IsServer)
+                if (_net.IsServer)
                 {
                     _popup.PopupEntity(Loc.GetString("popup-grab-retake-fail",
                             ("puller", Identity.Entity(pullableComp.Puller.Value, EntityManager)),
@@ -746,7 +746,7 @@ public sealed class PullingSystem : EntitySystem
             else if (pullableComp.GrabStage != GrabStage.No)
             {
                 // Successful retake
-                if (_netManager.IsServer)
+                if (_net.IsServer)
                 {
                     _popup.PopupEntity(Loc.GetString("popup-grab-retake-success",
                             ("puller", Identity.Entity(pullableComp.Puller.Value, EntityManager)),
@@ -792,17 +792,19 @@ public sealed class PullingSystem : EntitySystem
         // joint state handling will manage its own state
         if (!_timing.ApplyingState)
         {
-            // Joint startup
-            var union = _physics.GetHardAABB(pullerUid).Union(_physics.GetHardAABB(pullableUid, body: pullablePhysics));
-            var length = Math.Max(union.Size.X, union.Size.Y) * 0.75f;
-
-            var joint = _joints.CreateDistanceJoint(pullableUid, pullerUid, id: pullableComp.PullJointId);
+            var joint = _joints.CreateDistanceJoint(pullableUid, pullerUid,
+                    pullablePhysics.LocalCenter, pullerPhysics.LocalCenter,
+                    id: pullableComp.PullJointId);
             joint.CollideConnected = false;
             // This maximum has to be there because if the object is constrained too closely, the clamping goes backwards and asserts.
-            joint.MaxLength = Math.Max(1.0f, length);
-            joint.Length = length * 0.75f;
+            // Internally, the joint length has been set to the distance between the pivots.
+            // Add an additional 15cm (pretty arbitrary) to the maximum length for the hard limit.
+            joint.MaxLength = joint.Length + 0.15f;
             joint.MinLength = 0f;
-            joint.Stiffness = 1f;
+            // Set the spring stiffness to zero. The joint won't have any effect provided
+            // the current length is beteen MinLength and MaxLength. At those limits, the
+            // joint will have infinite stiffness.
+            joint.Stiffness = 0f;
 
             _physics.SetFixedRotation(pullableUid, pullableComp.FixedRotationOnPull, body: pullablePhysics);
         }
@@ -818,6 +820,10 @@ public sealed class PullingSystem : EntitySystem
 
         Dirty(pullerUid, pullerComp);
         Dirty(pullableUid, pullableComp);
+
+        var pullingMessage =
+            Loc.GetString("getting-pulled-popup", ("puller", Identity.Entity(pullerUid, EntityManager)));
+        _popup.PopupEntity(pullingMessage, pullableUid, pullableUid);
 
         _adminLogger.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(pullerUid):user} started pulling {ToPrettyString(pullableUid):target}");
@@ -849,7 +855,7 @@ public sealed class PullingSystem : EntitySystem
 
         if (!ignoreGrab)
         {
-            if (_netManager.IsServer && user != null && user.Value == pullableUid)
+            if (_net.IsServer && user != null && user.Value == pullableUid)
             {
                 if (!AttemptGrabRelease(pullableUid)) // WWDP edit
                     return false;
@@ -987,7 +993,7 @@ public sealed class PullingSystem : EntitySystem
         _modifierSystem.RefreshMovementSpeedModifiers(puller);
 
         // I'm lazy to write client code
-        if (!_netManager.IsServer)
+        if (!_net.IsServer)
             return true;
 
         _popup.PopupEntity(Loc.GetString($"popup-grab-{puller.Comp.GrabStage.ToString().ToLower()}-target", ("puller", Identity.Entity(puller, EntityManager))), pullable, pullable, popupType);
@@ -1026,7 +1032,7 @@ public sealed class PullingSystem : EntitySystem
                 var emptyHand = _handsSystem.TryGetEmptyHand(puller, out _);
                 if (!emptyHand)
                 {
-                    if (_netManager.IsServer)
+                    if (_net.IsServer)
                         _popup.PopupEntity(Loc.GetString("popup-grab-need-hand"), puller, puller, PopupType.Medium);
 
                     return false;
@@ -1035,7 +1041,7 @@ public sealed class PullingSystem : EntitySystem
                 if (!_virtualSystem.TrySpawnVirtualItemInHand(pullable, puller.Owner, out var item, true))
                 {
                     // I'm lazy write client code
-                    if (_netManager.IsServer)
+                    if (_net.IsServer)
                         _popup.PopupEntity(Loc.GetString("popup-grab-need-hand"), puller, puller, PopupType.Medium);
 
                     return false;

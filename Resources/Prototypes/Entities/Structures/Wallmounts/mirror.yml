@@ -5,6 +5,7 @@
   components:
   - type: WallMount
   - type: Sprite
+    drawdepth: WallMountedItems
     sprite: Structures/Wallmounts/mirror.rsi
     state: mirror
   - type: InteractionOutline
@@ -19,7 +20,11 @@
     changeSlotTime: 0
   - type: ActivatableUI
     key: enum.MagicMirrorUiKey.Key
+    singleUser: true
   - type: UserInterface
     interfaces:
       enum.MagicMirrorUiKey.Key:
         type: MagicMirrorBoundUserInterface
+  - type: AltExamine # WWDP edit
+    useAltCalc: true # WWDP edit
+
