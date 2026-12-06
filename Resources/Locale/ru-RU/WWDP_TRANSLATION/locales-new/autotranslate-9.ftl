@@ -49,8 +49,14 @@ ent-SpawnPointResearchAssistant = точка спавна научного ас�
 ent-SpawnPointBoxer = точка спавна боксёра
    .desc = { "" }
 
+ent-SpawnPointSeniorEngineer = точка спавна бригадира
+   .desc = { "" }
 
+ent-SpawnPointSeniorPhysician = точка спавна медицинского офицера
+   .desc = { "" }
 
+ent-SpawnPointSeniorSalvageSpecialist = точка спавна охотника карго
+   .desc = { "" }
 
 ent-SpawnPointParamedic = точка спавна парамедика
    .desc = { "" }

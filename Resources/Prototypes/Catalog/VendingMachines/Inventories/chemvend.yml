@@ -22,9 +22,6 @@
     JugSodium: 2
     JugSugar: 3
     JugSulfur: 1
-  contrabandInventory:
-    DrinkLithiumFlask: 1
-    StrangePill: 3
   emaggedInventory:
     VestineChemistryVial: 1 #WWDP edit
 
@@ -53,9 +50,6 @@
     JugSugar: 3
     JugSulfur: 1
     JugWeldingFuel: 1
-  contrabandInventory:
-    DrinkLithiumFlask: 1
-    StrangePill: 3
   emaggedInventory:
     PaxChemistryBottle: 3
     MuteToxinChemistryBottle: 3

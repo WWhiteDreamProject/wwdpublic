@@ -21,6 +21,7 @@ public sealed class ClimbingTest : MovementTest
         Assert.Multiple(() =>
         {
             Assert.That(comp.IsClimbing, Is.False);
+            Assert.That(comp.DisabledFixtureMasks, Has.Count.EqualTo(0));
         });
 
         // Attempt (and fail) to walk past the table.
@@ -36,6 +37,7 @@ public sealed class ClimbingTest : MovementTest
         Assert.Multiple(() =>
         {
             Assert.That(comp.IsClimbing, Is.True);
+            Assert.That(comp.DisabledFixtureMasks, Has.Count.GreaterThan(0));
         });
 
         // Can now walk over the table.
@@ -47,6 +49,7 @@ public sealed class ClimbingTest : MovementTest
 
             // After walking away from the table, player should have stopped climbing.
             Assert.That(comp.IsClimbing, Is.False);
+            Assert.That(comp.DisabledFixtureMasks, Has.Count.EqualTo(0));
         });
 
         // Try to walk back to the other side (and fail).
@@ -60,6 +63,7 @@ public sealed class ClimbingTest : MovementTest
         Assert.Multiple(() =>
         {
             Assert.That(comp.IsClimbing, Is.True);
+            Assert.That(comp.DisabledFixtureMasks, Has.Count.GreaterThan(0));
         });
 
         // Walk past table and stop climbing again.
@@ -68,6 +72,7 @@ public sealed class ClimbingTest : MovementTest
         {
             Assert.That(Delta(), Is.GreaterThan(0));
             Assert.That(comp.IsClimbing, Is.False);
+            Assert.That(comp.DisabledFixtureMasks, Has.Count.EqualTo(0));
         });
     }
 }

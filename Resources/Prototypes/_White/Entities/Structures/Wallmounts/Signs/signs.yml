@@ -6,11 +6,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: ame
-    - state: ame
-      color: "#ffffff05"
-      shader: unshaded
+    state: ame
 
 - type: entity
   parent: BaseSign
@@ -20,11 +16,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: arrivals
-    - state: arrivals
-      color: "#ffffff05"
-      shader: unshaded
+    state: arrivals
 
 - type: entity
   parent: BaseSign
@@ -34,11 +26,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: anchor
-    - state: anchor
-      color: "#ffffff05"
-      shader: unshaded
+    state: anchor
 
 - type: entity
   parent: BaseSign
@@ -48,11 +36,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: boxing
-    - state: boxing
-      color: "#ffffff05"
-      shader: unshaded
+    state: boxing
 
 - type: entity
   parent: BaseSign
@@ -62,11 +46,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: brig
-    - state: brig
-      color: "#ffffff05"
-      shader: unshaded
+    state: brig
 
 - type: entity
   parent: BaseSign
@@ -76,11 +56,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: captain
-    - state: captain
-      color: "#ffffff05"
-      shader: unshaded
+    state: captain
 
 - type: entity
   parent: BaseSign
@@ -90,11 +66,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: dorms
-    - state: dorms
-      color: "#ffffff05"
-      shader: unshaded
+    state: dorms
 
 - type: entity
   parent: BaseSign
@@ -104,11 +76,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: equip
-    - state: equip
-      color: "#ffffff05"
-      shader: unshaded
+    state: equip
 
 - type: entity
   parent: BaseSign
@@ -118,11 +86,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: evac
-    - state: evac
-      color: "#ffffff05"
-      shader: unshaded
+    state: evac
 
 - type: entity
   parent: BaseSign
@@ -132,11 +96,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: gate
-    - state: gate
-      color: "#ffffff05"
-      shader: unshaded
+    state: gate
 
 - type: entity
   parent: BaseSign
@@ -146,11 +106,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: genetics
-    - state: genetics
-      color: "#ffffff05"
-      shader: unshaded
+    state: genetics
 
 - type: entity
   parent: BaseSign
@@ -160,11 +116,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: hydro
-    - state: hydro
-      color: "#ffffff05"
-      shader: unshaded
+    state: hydro
 
 - type: entity
   parent: BaseSign
@@ -174,11 +126,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: hop
-    - state: hop
-      color: "#ffffff05"
-      shader: unshaded
+    state: hop
 
 - type: entity
   parent: BaseSign
@@ -188,11 +136,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: check
-    - state: check
-      color: "#ffffff05"
-      shader: unshaded
+    state: check
 
 - type: entity
   parent: BaseSign
@@ -202,11 +146,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: court
-    - state: court
-      color: "#ffffff05"
-      shader: unshaded
+    state: court
 
 - type: entity
   parent: BaseSign
@@ -216,11 +156,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: nukevault
-    - state: nukevault
-      color: "#ffffff05"
-      shader: unshaded
+    state: nukevault
 
 - type: entity
   parent: BaseSign
@@ -230,11 +166,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: pa
-    - state: pa
-      color: "#ffffff05"
-      shader: unshaded
+    state: pa
 
 - type: entity
   parent: BaseSign
@@ -244,11 +176,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: smes
-    - state: smes
-      color: "#ffffff05"
-      shader: unshaded
+    state: smes
 
 - type: entity
   parent: BaseSign
@@ -258,11 +186,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: solar
-    - state: solar
-      color: "#ffffff05"
-      shader: unshaded
+    state: solar
 
 - type: entity
   parent: BaseSign
@@ -272,11 +196,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: storage
-    - state: storage
-      color: "#ffffff05"
-      shader: unshaded
+    state: storage
 
 - type: entity
   parent: BaseSign
@@ -286,11 +206,7 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: theatre
-    - state: theatre
-      color: "#ffffff05"
-      shader: unshaded
+    state: theatre
 
 - type: entity
   parent: BaseSign
@@ -300,8 +216,4 @@
   components:
   - type: Sprite
     sprite: _White/Structures/Wallmounts/Signs/34x34.rsi
-    layers:
-    - state: toilet
-    - state: toilet
-      color: "#ffffff05"
-      shader: unshaded
+    state: toilet

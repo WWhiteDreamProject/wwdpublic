@@ -39,11 +39,8 @@
     damageContainer: Inorganic
   - type: Explosive
     explosionType: Default
-    intensitySlope: 2
+    intensitySlope: 4
     maxIntensity: 100
-    maxTileBreak: 1
-    tileBreakScale: 2
-
 
 - type: entity
   parent: BaseMeteor
@@ -102,12 +99,12 @@
         - Impassable
         - BulletImpassable
   - type: Explosive
-    totalIntensity: 50
+    totalIntensity: 100
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 300
+        damage: 1250
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
@@ -142,12 +139,12 @@
         - Impassable
         - BulletImpassable
   - type: Explosive
-    totalIntensity: 100
+    totalIntensity: 200
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 500
+        damage: 1750
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
@@ -170,12 +167,12 @@
   - type: Sprite
     state: big
   - type: Explosive
-    totalIntensity: 150
+    totalIntensity: 300
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 1200
+        damage: 2500
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]

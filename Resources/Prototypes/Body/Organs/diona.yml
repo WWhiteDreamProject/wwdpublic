@@ -38,9 +38,6 @@
   name: brain
   description: "The central hub of a diona's pseudo-neurological activity, its root-like tendrils search for its former body."
   components:
-  - type: Item
-    size: Small
-    heldPrefix: brain
   - type: Sprite
     state: brain
   - type: Organ # Shitmed
@@ -112,9 +109,6 @@
       - id: Narcotic
       - id: Alcohol
         rateModifier: 0.1
-  - type: Item
-    size: Small
-    heldPrefix: stomach
 
 - type: entity
   id: OrganDionaLungs

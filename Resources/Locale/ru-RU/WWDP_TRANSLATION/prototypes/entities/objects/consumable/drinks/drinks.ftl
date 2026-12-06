@@ -230,8 +230,8 @@ ent-DrinkIceCreamGlass = вазочка мороженого
     .desc = Вазочка, наполненная старым добрым мороженым. Может понадобиться ложка.
     .suffix = { "" }
 
-ent-DrinkIrishSlammer = ирландский слэммер
-    .desc = Ирландский слэммер.
+ent-DrinkIrishCarBomb = ирландская автомобильная бомба
+    .desc = Ирландская автомобильная бомба.
     .suffix = { "" }
 
 ent-DrinkIrishCoffeeGlass = бокал ирландского кофе

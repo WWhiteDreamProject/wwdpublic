@@ -1,4 +1,8 @@
+ent-SpawnPointSeniorResearcher = точка спавна ведущего исследователя
+   .desc = { "" }
 
+ent-SpawnPointSeniorOfficer = точка спавна ветерана СБ
+   .desc = { "" }
 
 ent-SpawnPointBrigmedic = точка спавна бригмедика
    .desc = { "" }

@@ -18,6 +18,10 @@ ent-FoodCondimentPacketCornoil = кукурузное масло
     .desc = Кукурузное масло. Вкусное масло, используемое в готовке. Изготавливается из кукурузы.
     .suffix = { "" }
 
+ent-FoodCondimentPacketFrostoil = холодный соус
+    .desc = Холодный соус. Заставляет язык онеметь.
+    .suffix = { "" }
+
 ent-FoodCondimentPacketHorseradish = хрен
     .desc = Пакетик душистого хрена.
     .suffix = { "" }

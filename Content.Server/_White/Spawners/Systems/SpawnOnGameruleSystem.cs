@@ -1,9 +1,9 @@
-using Content.Server._White.Spawners.Components;
-using Content.Server._White.Spawners.Events;
+using Content.Shared._White.SpawnOnGamerule.Components;
+using Content.Shared._White.SpawnOnGamerule.Events;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 
-namespace Content.Server._White.Spawners.Systems;
+namespace Content.Server._White.SpawnOnGamerule;
 
 public sealed class SpawnOnGameruleSystem : EntitySystem
 {

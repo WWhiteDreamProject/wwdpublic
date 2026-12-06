@@ -12,7 +12,7 @@ namespace Content.Server.Medical.Components
         public ContainerSlot BodyContainer = default!;
         public EntityUid? ConnectedConsole;
 
-        [DataField, ViewVariables(VVAccess.ReadWrite)]
+        [ViewVariables(VVAccess.ReadWrite)]
         public float CloningFailChanceMultiplier = 1f;
 
         public float MetemKarmaBonus = 0.25f;

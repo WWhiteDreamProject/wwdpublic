@@ -46,22 +46,26 @@
           Janitor: [ 2, 2 ]
           Mime: [ 1, 1 ]
           #engineering
+          # SeniorEngineer: [ 1, 1 ] - WD EDIT
           AtmosphericTechnician: [ 1, 2 ]
           StationEngineer: [ 2, 3 ]
           TechnicalAssistant: [ 2, 2 ]
           #medical
+          # SeniorPhysician: [ 1, 1 ] - WD EDIT
           Chemist: [ 1, 2 ]
           Paramedic: [ 1, 2 ]
           Psychologist: [ 1, 1 ]
           MedicalDoctor: [ 2, 3 ]
           MedicalIntern: [ 2, 2 ]
           #science
+          # SeniorResearcher: [ 1, 1 ] - WD EDIT
           Chaplain: [ 1, 1 ]
           ForensicMantis: [ 1, 1 ]
           Scientist: [ 2, 3 ]
           ResearchAssistant: [ 2, 2 ]
           Librarian: [ 1, 1 ]
           #security
+          # SeniorOfficer: [ 1, 1 ] - WD EDIT
           Warden: [ 1, 1 ]
           Detective: [ 1, 1 ]
           SecurityOfficer: [ 3, 4 ]

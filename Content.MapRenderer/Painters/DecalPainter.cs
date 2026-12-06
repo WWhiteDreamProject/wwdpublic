@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Content.Shared.Decals;
-using Robust.Client.ResourceManagement;
 using Robust.Client.Utility;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Prototypes;
@@ -86,16 +85,13 @@ public sealed class DecalPainter
 
         image.Mutate(o => o.Rotate((float) -decal.Angle.Degrees));
         var coloredImage = new Image<Rgba32>(image.Width, image.Height);
-        Color color = decal.Color?.WithAlpha(byte.MaxValue).ConvertImgSharp() ?? Color.White; // remove the encoded color alpha here
-        var alpha = decal.Color?.A ?? 1; // get the alpha separately so we can use it in DrawImage
+        Color color = decal.Color?.ConvertImgSharp() ?? Color.White;
         coloredImage.Mutate(o => o.BackgroundColor(color));
 
         image.Mutate(o => o
             .DrawImage(coloredImage, PixelColorBlendingMode.Multiply, PixelAlphaCompositionMode.SrcAtop, 1.0f)
             .Flip(FlipMode.Vertical));
 
-        // Very unsure why the - 1 is needed in the first place but all decals are off by exactly one pixel otherwise
-        // Woohoo!
-        canvas.Mutate(o => o.DrawImage(image, new Point((int) data.X, (int) data.Y - 1), alpha));
+        canvas.Mutate(o => o.DrawImage(image, new Point((int) data.X, (int) data.Y), 1.0f));
     }
 }

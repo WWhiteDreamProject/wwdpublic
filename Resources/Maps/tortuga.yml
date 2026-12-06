@@ -12842,7 +12842,9 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
+    - type: PhysicsMap
     - type: GridTree
+    - type: MovedGrids
     - type: Parallax
       parallax: TortugaStation
     - type: Broadphase
@@ -75109,7 +75111,7 @@ entities:
     - type: Transform
       pos: -65.10573,16.631021
       parent: 33
-- proto: DrinkIrishSlammer
+- proto: DrinkIrishCarBomb
   entities:
   - uid: 5616
     components:

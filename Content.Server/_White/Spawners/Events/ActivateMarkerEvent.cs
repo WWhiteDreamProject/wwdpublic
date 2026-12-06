@@ -1,3 +1,4 @@
-namespace Content.Server._White.Spawners.Events;
+namespace Content.Shared._White.SpawnOnGamerule.Events;
 
-public sealed class ActivateMarkerEvent : EntityEventArgs;
+public sealed class ActivateMarkerEvent : EntityEventArgs
+{ }

@@ -116,12 +116,6 @@
   id: BoxZiptie
   description: A box full of zipties.
   components:
-  - type: Storage
-    grid:
-    - 0,0,4,3
-    whitelist:
-      components:
-      - Handcuff
   - type: StorageFill
     contents:
       - id: Zipties
@@ -150,9 +144,6 @@
   id: BoxForensicPad
   description: A box of forensic pads.
   components:
-  - type: Item
-    shape:
-    - 0,0,1,1
   - type: StorageFill
     contents:
     - id: ForensicPad

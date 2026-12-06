@@ -1057,6 +1057,70 @@
     listNumber: false
 
 - type: entity
+  parent: EngineeringIDCard
+  id: SeniorEngineerIDCard
+  name: senior engineer ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: department
+      color: "#F39F27"
+    - state: subdepartment
+      color: "#F39F27"
+    - state: senior
+  - type: PresetIdCard
+    job: SeniorEngineer
+
+- type: entity
+  parent: ResearchIDCard
+  id: SeniorResearcherIDCard
+  name: senior researcher ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: department
+      color: "#C96DBF"
+    - state: subdepartment
+      color: "#C96DBF"
+    - state: senior
+  - type: PresetIdCard
+    job: SeniorResearcher
+
+- type: entity
+  parent: MedicalIDCard
+  id: SeniorPhysicianIDCard
+  name: senior physician ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: department
+      color: "#5B97BC"
+    - state: subdepartment
+      color: "#5B97BC"
+    - state: senior
+  - type: PresetIdCard
+    job: SeniorPhysician
+
+- type: entity
+  parent: SecurityIDCard
+  id: SeniorOfficerIDCard
+  name: senior officer ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: department
+      color: "#CB0000"
+    - state: subdepartment
+      color: "#CB0000"
+    - state: senior
+  - type: PresetIdCard
+    job: SeniorOfficer
+
+- type: entity
   parent: IDCardStandard
   id: AdminAssistantIDCard
   name: administrative assistant ID card

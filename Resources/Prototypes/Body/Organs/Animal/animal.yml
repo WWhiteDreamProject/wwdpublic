@@ -61,9 +61,6 @@
         reagents:
         - ReagentId: UncookedAnimalProteins
           Quantity: 5
-  - type: Item
-    size: Small
-    heldPrefix: lungs
 
 - type: entity
   id: OrganAnimalStomach
@@ -91,9 +88,6 @@
     groups:
     - id: Food
     - id: Drink
-  - type: Item
-    size: Small
-    heldPrefix: stomach
 
 - type: entity
   id: OrganMouseStomach
@@ -105,9 +99,6 @@
     solutions:
       stomach:
         maxVol: 30
-  - type: Item
-    size: Small
-    heldPrefix: stomach
 
 - type: entity
   id: OrganAnimalLiver

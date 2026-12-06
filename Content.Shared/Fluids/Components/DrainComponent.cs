@@ -24,10 +24,10 @@ public sealed partial class DrainComponent : Component
     public Entity<SolutionComponent>? Solution = null;
 
     /// <summary>
-    /// If true, automatically transfers solutions from nearby puddles and drains them. True for floor drains;
-    /// false for things like toilets and sinks.
+    /// Does this drain automatically absorb surrouding puddles? Or is it a drain designed to empty
+    /// solutions in it manually?
     /// </summary>
-    [DataField]
+    [DataField("autoDrain"), ViewVariables(VVAccess.ReadOnly)]
     public bool AutoDrain = true;
 
     /// <summary>
@@ -35,40 +35,40 @@ public sealed partial class DrainComponent : Component
     /// Divided by puddles, so if there are 5 puddles this will take 1/5 from each puddle.
     /// This will stay fixed to 1 second no matter what DrainFrequency is.
     /// </summary>
-    [DataField]
+    [DataField("unitsPerSecond")]
     public float UnitsPerSecond = 6f;
 
     /// <summary>
     /// How many units are ejected from the buffer per second.
     /// </summary>
-    [DataField]
+    [DataField("unitsDestroyedPerSecond")]
     public float UnitsDestroyedPerSecond = 3f;
 
     /// <summary>
     /// How many (unobstructed) tiles away the drain will
     /// drain puddles from.
     /// </summary>
-    [DataField]
-    public float Range = 2.5f;
+    [DataField("range"), ViewVariables(VVAccess.ReadWrite)]
+    public float Range = 2f;
 
     /// <summary>
     /// How much time it takes to unclog it with a plunger
     /// </summary>
-    [DataField]
+    [DataField("unclogDuration"), ViewVariables(VVAccess.ReadWrite)]
     public float UnclogDuration = 1f;
 
     /// <summary>
     /// What's the probability of uncloging on each try
     /// </summary>
-    [DataField]
+    [DataField("unclogProbability"), ViewVariables(VVAccess.ReadWrite)]
     public float UnclogProbability = 0.75f;
 
-    [DataField]
+    [DataField("manualDrainSound"), ViewVariables(VVAccess.ReadOnly)]
     public SoundSpecifier ManualDrainSound = new SoundPathSpecifier("/Audio/Effects/Fluids/slosh.ogg");
 
-    [DataField]
+    [DataField("plungerSound"), ViewVariables(VVAccess.ReadOnly)]
     public SoundSpecifier PlungerSound = new SoundPathSpecifier("/Audio/Items/Janitor/plunger.ogg");
 
-    [DataField]
+    [DataField("unclogSound"), ViewVariables(VVAccess.ReadOnly)]
     public SoundSpecifier UnclogSound = new SoundPathSpecifier("/Audio/Effects/Fluids/glug.ogg");
 }

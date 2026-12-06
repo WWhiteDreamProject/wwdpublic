@@ -56,9 +56,9 @@
       types:
         Blunt: 5 # getting shutters closed on you probably doesn't hurt that much
     openSound:
-      path: /Audio/Machines/shutter.ogg
+      path: /Audio/Machines/blastdoor.ogg
     closeSound:
-      path: /Audio/Machines/shutter.ogg
+      path: /Audio/Machines/blastdoor.ogg
   - type: Weldable
     time: 3
   - type: Appearance

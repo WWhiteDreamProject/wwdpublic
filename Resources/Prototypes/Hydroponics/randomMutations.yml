@@ -6,18 +6,15 @@
       effect: !type:Glow
     - name: Sentient
       baseOdds: 0.0072
-      appliesToProduce: false
-      persists: false
+      appliesToPlant: false # makes the botany tray sentient if true
       effect: !type:MakeSentient # existing effect.
     - name: Slippery
       baseOdds: 0.036
-      appliesToPlant: false
       effect: !type:Slipify
     - name: ChangeSpecies
       baseOdds: 0.036
       appliesToProduce: false
       effect: !type:PlantSpeciesChange
-      persists: false
     - name: Unviable
       baseOdds: 0.109
       persists: false

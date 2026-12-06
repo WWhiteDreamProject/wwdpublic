@@ -147,6 +147,19 @@ character-item-group-LoadoutChiefEngineerShoes = Chief Engineer Shoes
 character-item-group-LoadoutChiefEngineerUniforms = Chief Engineer Uniforms
 
 # Engineering - Senior Engineer
+character-item-group-LoadoutSeniorEngineerBackpacks = Senior Engineer Backpacks
+character-item-group-LoadoutSeniorEngineerBelt = Senior Engineer Belt
+character-item-group-LoadoutSeniorEngineerEars = Senior Engineer Ears
+character-item-group-LoadoutSeniorEngineerEquipment = Senior Engineer Equipment
+character-item-group-LoadoutSeniorEngineerEyes = Senior Engineer Eyewear
+character-item-group-LoadoutSeniorEngineerGloves = Senior Engineer Gloves
+character-item-group-LoadoutSeniorEngineerHead = Senior Engineer Headgear
+character-item-group-LoadoutSeniorEngineerId = Senior Engineer Id
+character-item-group-LoadoutSeniorEngineerNeck = Senior Engineer Neckwear
+character-item-group-LoadoutSeniorEngineerMask = Senior Engineer Masks
+character-item-group-LoadoutSeniorEngineerOuter = Senior Engineer Outerwear
+character-item-group-LoadoutSeniorEngineerShoes = Senior Engineer Shoes
+character-item-group-LoadoutSeniorEngineerUniforms = Senior Engineer Uniforms
 
 # Engineering - Station Engineer
 character-item-group-LoadoutStationEngineerBackpacks = Station Engineer Backpacks
@@ -269,6 +282,19 @@ character-item-group-LoadoutMystagogueShoes = Mystagogue Shoes
 character-item-group-LoadoutMystagogueUniforms = Mystagogue Uniforms
 
 # Epistemics - Mystic
+character-item-group-LoadoutMysticBackpacks = Mystic Backpacks
+character-item-group-LoadoutMysticBelt = Mystic Belt
+character-item-group-LoadoutMysticEars = Mystic Ears
+character-item-group-LoadoutMysticEquipment = Mystic Equipment
+character-item-group-LoadoutMysticEyes = Mystic Eyewear
+character-item-group-LoadoutMysticGloves = Mystic Gloves
+character-item-group-LoadoutMysticHead = Mystic Headgear
+character-item-group-LoadoutMysticId = Mystic Id
+character-item-group-LoadoutMysticNeck = Mystic Neckwear
+character-item-group-LoadoutMysticMask = Mystic Masks
+character-item-group-LoadoutMysticOuter = Mystic Outerwear
+character-item-group-LoadoutMysticShoes = Mystic Shoes
+character-item-group-LoadoutMysticUniforms = Mystic Uniforms
 
 # Epistemics - Noviciate
 character-item-group-LoadoutNoviciateBackpacks = Noviciate Backpacks
@@ -482,6 +508,19 @@ character-item-group-LoadoutPsychologistShoes = Psychologist Shoes
 character-item-group-LoadoutPsychologistUniforms = Psychologist Uniforms
 
 # Medical - Senior Physician
+character-item-group-LoadoutSeniorPhysicianBackpacks = Senior Physician Backpacks
+character-item-group-LoadoutSeniorPhysicianBelt = Senior Physician Belt
+character-item-group-LoadoutSeniorPhysicianEars = Senior Physician Ears
+character-item-group-LoadoutSeniorPhysicianEquipment = Senior Physician Equipment
+character-item-group-LoadoutSeniorPhysicianEyes = Senior Physician Eyewear
+character-item-group-LoadoutSeniorPhysicianGloves = Senior Physician Gloves
+character-item-group-LoadoutSeniorPhysicianHead = Senior Physician Headgear
+character-item-group-LoadoutSeniorPhysicianId = Senior Physician Id
+character-item-group-LoadoutSeniorPhysicianNeck = Senior Physician Neckwear
+character-item-group-LoadoutSeniorPhysicianMask = Senior Physician Masks
+character-item-group-LoadoutSeniorPhysicianOuter = Senior Physician Outerwear
+character-item-group-LoadoutSeniorPhysicianShoes = Senior Physician Shoes
+character-item-group-LoadoutSeniorPhysicianUniforms = Senior Physician Uniforms
 
 # Security
 character-item-group-LoadoutSecurityBackpacks = Security Backpacks
@@ -577,6 +616,19 @@ character-item-group-LoadoutSecurityOfficerShoes = Security Officer Shoes
 character-item-group-LoadoutSecurityOfficerUniforms = Security Officer Uniforms
 
 # Security - Senior Officer
+character-item-group-LoadoutSeniorOfficerBackpacks = Senior Officer Backpacks
+character-item-group-LoadoutSeniorOfficerBelt = Senior Officer Belt
+character-item-group-LoadoutSeniorOfficerEars = Senior Officer Ears
+character-item-group-LoadoutSeniorOfficerEquipment = Senior Officer Equipment
+character-item-group-LoadoutSeniorOfficerEyes = Senior Officer Eyewear
+character-item-group-LoadoutSeniorOfficerGloves = Senior Officer Gloves
+character-item-group-LoadoutSeniorOfficerHead = Senior Officer Headgear
+character-item-group-LoadoutSeniorOfficerId = Senior Officer Id
+character-item-group-LoadoutSeniorOfficerNeck = Senior Officer Neckwear
+character-item-group-LoadoutSeniorOfficerMask = Senior Officer Masks
+character-item-group-LoadoutSeniorOfficerOuter = Senior Officer Outerwear
+character-item-group-LoadoutSeniorOfficerShoes = Senior Officer Shoes
+character-item-group-LoadoutSeniorOfficerUniforms = Senior Officer Uniforms
 
 # Security - Warden
 character-item-group-LoadoutWardenBackpacks = Warden Backpacks

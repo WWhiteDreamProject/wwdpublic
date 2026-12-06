@@ -95,18 +95,13 @@ namespace Content.Server.Power.EntitySystems
                 if (!comp.AutoRecharge || IsFull(uid, batt))
                     continue;
 
-                // WWDP edit start
-                if (!(comp.AutoRechargePause && comp.NextAutoRecharge > Timing.CurTime))
+                if (comp.AutoRechargePause)
                 {
-                    SetCharge(uid, batt.CurrentCharge + comp.AutoRechargeRate * frameTime, batt);
+                    if (comp.NextAutoRecharge > Timing.CurTime)
+                        continue;
                 }
 
-                if (comp.CyclicRechargeInterval > 0 && Timing.CurTime >= comp.NextCyclicRecharge)
-                {
-                    SetCharge(uid, batt.CurrentCharge + comp.CyclicRechargeAmount, batt);
-                    comp.NextCyclicRecharge = Timing.CurTime + TimeSpan.FromSeconds(comp.CyclicRechargeInterval);
-                }
-                // WWDP edit end
+                SetCharge(uid, batt.CurrentCharge + comp.AutoRechargeRate * frameTime, batt);
             }
         }
 

@@ -126,6 +126,7 @@
       - id: ClothingHandsGlovesLatex
       - id: ClothingHeadsetMedical
       - id: ClothingEyesHudMedical
+      - id: ClothingBeltMedical
       - id: ClothingHeadHatSurgcapGreen
         prob: 0.1
         orGroup: Surgcaps
@@ -162,7 +163,6 @@
       - id: BoxPillCanister
       - id: BoxBottle
       - id: BoxVial
-      - id: PlasmaChemistryVial
       - id: ChemBag
       - id: Dropper # WWDP
       - id: ClothingEyesGlassesChemist # WWDP

@@ -64,13 +64,5 @@ namespace Content.Server.Damage.Systems
             args.Message.PushNewline();
             args.Message.AddMessage(staminaCostMarkup);
         }
-
-        /// <summary>
-        /// Prevent players with the Pacified status effect from throwing things that deal damage.
-        /// </summary>
-        private void OnAttemptPacifiedThrow(Entity<DamageOtherOnHitComponent> ent, ref AttemptPacifiedThrowEvent args)
-        {
-            args.Cancel("pacified-cannot-throw");
-        }
     }
 }

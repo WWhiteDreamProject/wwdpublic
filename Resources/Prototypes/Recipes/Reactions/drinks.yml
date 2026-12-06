@@ -85,7 +85,7 @@
   reactants:
     Cognac:
       amount: 1
-    IrishSlammer:
+    IrishCarBomb:
       amount: 1
     CoffeeLiqueur:
       amount: 1
@@ -519,7 +519,7 @@
   reactants:
     Beer:
       amount: 10
-    FrostOil:
+    Frostoil:
       amount: 1
   products:
     IcedBeer: 10
@@ -559,20 +559,20 @@
   reactants:
     EnergyDrink:
       amount: 1
-    IrishSlammer:
+    IrishCarBomb:
       amount: 1
   products:
     IrishBool: 2
 
 - type: reaction
-  id: IrishSlammer
+  id: IrishCarBomb
   reactants:
     Ale:
       amount: 1
     IrishCream:
       amount: 1
   products:
-    IrishSlammer: 2
+    IrishCarBomb: 2
 
 - type: reaction
   id: IrishCoffee
@@ -1232,4 +1232,3 @@
       amount: 1
   products:
     ZombieCocktail: 4
-

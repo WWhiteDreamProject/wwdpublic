@@ -33,16 +33,4 @@ public sealed partial class NpcFactionMemberComponent : Component
     /// </summary>
     public HashSet<EntityUid> ExceptionalFriendlies = new();
     // Nyano - End modified code block.
-
-    /// <summary>
-    /// Used to add friendly factions in prototypes.
-    /// </summary>
-    [DataField, ViewVariables]
-    public HashSet<ProtoId<NpcFactionPrototype>>? AddFriendlyFactions;
-
-    /// <summary>
-    /// Used to add hostile factions in prototypes.
-    /// </summary>
-    [DataField, ViewVariables]
-    public HashSet<ProtoId<NpcFactionPrototype>>? AddHostileFactions;
 }

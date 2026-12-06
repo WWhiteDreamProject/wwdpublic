@@ -24,14 +24,14 @@ namespace Content.Shared.Storage.Components
         ///     Minimal amount of entities that are valid for whitelist.
         ///     If it's smaller than minimal amount, layer will be hidden.
         /// </summary>
-        [DataField]
+        [DataField("minCount")]
         public int MinCount = 1;
 
         /// <summary>
         ///     Max amount of entities that are valid for whitelist.
         ///     If it's bigger than max amount, layer will be hidden.
         /// </summary>
-        [DataField]
+        [DataField("maxCount")]
         public int MaxCount = int.MaxValue;
     }
 

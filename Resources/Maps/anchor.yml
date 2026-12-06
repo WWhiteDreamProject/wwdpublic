@@ -127,7 +127,9 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
+    - type: PhysicsMap
     - type: GridTree
+    - type: MovedGrids
     - type: Broadphase
     - type: OccluderTree
   - uid: 2
@@ -140887,6 +140889,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 46.5,27.5
       parent: 2
+    - type: Timer
   - uid: 21530
     components:
     - type: Transform
@@ -154784,6 +154787,49 @@ entities:
     components:
     - type: Transform
       pos: -44.5,-49.5
+      parent: 2
+- proto: SpawnPointSeniorEngineer
+  entities:
+  - uid: 24006
+    components:
+    - type: Transform
+      pos: 71.5,-42.5
+      parent: 2
+  - uid: 24007
+    components:
+    - type: Transform
+      pos: 71.5,-43.5
+      parent: 2
+- proto: SpawnPointSeniorOfficer
+  entities:
+  - uid: 24008
+    components:
+    - type: Transform
+      pos: -54.5,-58.5
+      parent: 2
+- proto: SpawnPointSeniorPhysician
+  entities:
+  - uid: 24009
+    components:
+    - type: Transform
+      pos: 56.5,19.5
+      parent: 2
+  - uid: 24010
+    components:
+    - type: Transform
+      pos: 55.5,19.5
+      parent: 2
+- proto: SpawnPointSeniorResearcher
+  entities:
+  - uid: 24011
+    components:
+    - type: Transform
+      pos: -8.5,-52.5
+      parent: 2
+  - uid: 24012
+    components:
+    - type: Transform
+      pos: -7.5,-52.5
       parent: 2
 - proto: SpawnPointServiceWorker
   entities:

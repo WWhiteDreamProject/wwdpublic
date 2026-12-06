@@ -17,9 +17,8 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 public abstract partial class SharedGunSystem
 {
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private readonly IPrototypeManager _proto = default!; // WWDP
     [Dependency] private readonly SharedHandsSystem _handsSystem = default!; // WWDP
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-
 
     protected virtual void InitializeBallistic()
     {
@@ -88,7 +87,7 @@ public abstract partial class SharedGunSystem
         component.Cycled = true;
         UpdateAmmoCount(uid);
         UpdateBallisticAppearance(uid, component);
-        DirtyField(uid, component, nameof(BallisticAmmoProviderComponent.Entities));
+        Dirty(uid, component);
     }
 
     private void OnBallisticAfterInteract(EntityUid uid, BallisticAmmoProviderComponent component, AfterInteractEvent args)
@@ -142,8 +141,8 @@ public abstract partial class SharedGunSystem
 
         void SimulateInsertAmmo(EntityUid ammo, EntityUid ammoProvider, EntityCoordinates coordinates)
         {
-            // We call SharedInteractionSystem to raise contact events. Checks are already done by this point.
-            _interaction.InteractUsing(args.User, ammo, ammoProvider, coordinates, checkCanInteract: false, checkCanUse: false);
+            var evInsert = new InteractUsingEvent(args.User, ammo, ammoProvider, coordinates);
+            RaiseLocalEvent(ammoProvider, evInsert);
         }
 
         List<(EntityUid? Entity, IShootable Shootable)> ammo = new();
@@ -250,7 +249,7 @@ public abstract partial class SharedGunSystem
             }
             else if (component.UnspawnedCount > 0)
             {
-                if (!ProtoManager.TryIndex(component.Proto, out var round))
+                if (!_proto.TryIndex(component.Proto, out var round))
                     return;
 
                 args.PushMarkup(
@@ -267,7 +266,7 @@ public abstract partial class SharedGunSystem
         }
         else if (component.UnspawnedCount > 0 && component.Proto != null)
         {
-            var cartridge = ProtoManager.Index<EntityPrototype>(component.Proto);
+            var cartridge = _proto.Index<EntityPrototype>(component.Proto);
             args.PushMarkup(Loc.GetString("gun-chamber-examine", ("color", ModeExamineColor),
                 ("cartridge", cartridge.Name)), -1);
         }
@@ -354,7 +353,7 @@ public abstract partial class SharedGunSystem
         {
             component.UnspawnedCount = Math.Max(0, component.Capacity - component.Container.ContainedEntities.Count);
             UpdateBallisticAppearance(uid, component);
-            DirtyField(uid, component, nameof(BallisticAmmoProviderComponent.UnspawnedCount));
+            Dirty(uid, component);
         }
     }
 
@@ -392,13 +391,11 @@ public abstract partial class SharedGunSystem
                     break;
                 }
                 component.Entities.RemoveAt(component.Entities.Count - 1);
-                DirtyField(uid, component, nameof(BallisticAmmoProviderComponent.Entities));
                 Containers.Remove(entity, component.Container);
             }
             else if (component.UnspawnedCount > 0)
             {
                 component.UnspawnedCount--;
-                DirtyField(uid, component, nameof(BallisticAmmoProviderComponent.UnspawnedCount));
                 entity = Spawn(component.Proto, args.Coordinates);
                 args.Ammo.Add((entity, EnsureShootable(entity)));
 
@@ -421,6 +418,7 @@ public abstract partial class SharedGunSystem
         }
 
         UpdateBallisticAppearance(uid, component);
+        Dirty(uid, component);
     }
 
     // WD EDIT START

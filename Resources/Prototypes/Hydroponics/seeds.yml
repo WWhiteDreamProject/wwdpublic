@@ -1138,7 +1138,7 @@
   idealLight: 9
   idealHeat: 298
   chemicals:
-    FrostOil:
+    Frostoil:
       Min: 1
       Max: 10
       PotencyDivisor: 10

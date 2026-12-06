@@ -2,10 +2,8 @@ using Content.Server.GameTicking.Rules.Components;
 using Content.Server.StationEvents.Components;
 using Content.Server.Traits.Assorted;
 using Content.Shared.GameTicking.Components;
-using Content.Shared.Humanoid;
 using Content.Shared.Mind.Components;
 using Content.Shared.Traits.Assorted.Components;
-
 
 namespace Content.Server.StationEvents.Events;
 
@@ -16,17 +14,16 @@ public sealed class MassHallucinationsRule : StationEventSystem<MassHallucinatio
     protected override void Started(EntityUid uid, MassHallucinationsRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, component, gameRule, args);
-
-        var query = EntityQueryEnumerator<MindContainerComponent, HumanoidAppearanceComponent>();
-        while (query.MoveNext(out var ent, out _, out _))
+        var query = EntityQueryEnumerator<MindContainerComponent>();
+        while (query.MoveNext(out var ent, out _))
         {
-            if (!EnsureComp<ParacusiaComponent>(ent, out var paracusia))
+            if (!HasComp<ParacusiaComponent>(ent))
             {
+                EnsureComp<MassHallucinationsComponent>(ent);
+                var paracusia = EnsureComp<ParacusiaComponent>(ent);
                 _paracusia.SetSounds(ent, component.Sounds, paracusia);
                 _paracusia.SetTime(ent, component.MinTimeBetweenIncidents, component.MaxTimeBetweenIncidents, paracusia);
                 _paracusia.SetDistance(ent, component.MaxSoundDistance);
-
-                component.AffectedEntities.Add(ent);
             }
         }
     }
@@ -34,12 +31,10 @@ public sealed class MassHallucinationsRule : StationEventSystem<MassHallucinatio
     protected override void Ended(EntityUid uid, MassHallucinationsRuleComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
     {
         base.Ended(uid, component, gameRule, args);
-
-        foreach (var ent in component.AffectedEntities)
+        var query = EntityQueryEnumerator<MassHallucinationsComponent>();
+        while (query.MoveNext(out var ent, out _))
         {
             RemComp<ParacusiaComponent>(ent);
         }
-
-        component.AffectedEntities.Clear();
     }
 }

@@ -49,8 +49,10 @@ public sealed partial class CargoSystem
                 console != args.OrderConsole.Owner)
                 continue;
 
-            tele.CurrentOrders.Add(args.Order);
-
+            for (var i = 0; i < args.Order.OrderQuantity; i++)
+            {
+                tele.CurrentOrders.Add(args.Order);
+            }
             tele.Accumulator = tele.Delay;
             args.Handled = true;
             args.FulfillmentEntity = uid;
@@ -92,24 +94,14 @@ public sealed partial class CargoSystem
 
             var xform = Transform(uid);
             var currentOrder = comp.CurrentOrders.First();
-            if (currentOrder.NumDispatched >= currentOrder.OrderQuantity)
+            if (FulfillOrder(currentOrder, xform.Coordinates, comp.PrinterOutput))
             {
-                comp.CurrentOrders.Remove(currentOrder);
-            }
-            else if (FulfillOrder(currentOrder, xform.Coordinates, comp.PrinterOutput))
-            {
-                currentOrder.NumDispatched++;
-                if (currentOrder.NumDispatched >= currentOrder.OrderQuantity)
-                    comp.CurrentOrders.Remove(currentOrder);
-
-                var teleportSound = comp.TeleportSound;
-                var audioParams = teleportSound?.Params ?? AudioParams.Default;
-                audioParams = audioParams.AddVolume(-8f);
-                _audio.PlayPvs(_audio.ResolveSound(comp.TeleportSound), uid, audioParams);
+                _audio.PlayPvs(_audio.ResolveSound(comp.TeleportSound), uid, AudioParams.Default.WithVolume(-8f));
 
                 if (_station.GetOwningStation(uid) is { } station)
                     UpdateOrders(station);
 
+                comp.CurrentOrders.Remove(currentOrder);
                 comp.CurrentState = CargoTelepadState.Teleporting;
                 _appearance.SetData(uid, CargoTelepadVisuals.State, CargoTelepadState.Teleporting, appearance);
             }

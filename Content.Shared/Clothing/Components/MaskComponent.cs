@@ -20,21 +20,6 @@ public sealed partial class MaskComponent : Component
     [DataField, AutoNetworkedField]
     public bool IsToggled;
 
-    /// <summary>
-    /// Equipped prefix to use after the mask was pulled down.
-    /// </summary>
     [DataField, AutoNetworkedField]
-    public string EquippedPrefix = "up";
-
-    /// <summary>
-    /// When <see langword="true"/> will function normally, otherwise will not react to events
-    /// </summary>
-    [DataField("enabled"), AutoNetworkedField]
-    public bool IsEnabled = true;
-
-    /// <summary>
-    /// When <see langword="true"/> will disable <see cref="IsEnabled"/> when folded
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public bool DisableOnFolded;
+    public string EquippedPrefix = "toggled";
 }

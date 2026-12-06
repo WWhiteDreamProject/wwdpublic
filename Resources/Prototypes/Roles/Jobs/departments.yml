@@ -105,6 +105,7 @@
   roles:
   - AtmosphericTechnician
   - ChiefEngineer
+  - SeniorEngineer
   - StationEngineer
   - TechnicalAssistant
 
@@ -121,6 +122,7 @@
   - MedicalIntern
   - Psychologist
   - Paramedic
+  - SeniorPhysician
   - MedicalBorg
 
 - type: department
@@ -133,6 +135,7 @@
   - HeadOfSecurity
   - SecurityCadet
   - SecurityOfficer
+  - SeniorOfficer
   - Detective
   - Warden
   - PrisonGuard
@@ -147,6 +150,7 @@
   weight: -8 # WD EDIT
   roles:
   - ResearchDirector
+  - SeniorResearcher
   - Scientist
   - ResearchAssistant
   - Chaplain

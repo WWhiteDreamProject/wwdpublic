@@ -44,6 +44,8 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: Slippery
+    paralyzeTime: 2
+    launchForwardsMultiplier: 1.5
   - type: StepTrigger
     triggerGroups:
       types:

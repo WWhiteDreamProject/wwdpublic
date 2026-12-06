@@ -1,19 +1,15 @@
 using Content.Shared.Radio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.List;
+
+namespace Content.Shared.Implants.Components;
 
 [RegisterComponent, NetworkedComponent]
 public sealed partial class RattleComponent : Component
 {
-    // The radio channels the message will be sent to
+    // The radio channel the message will be sent to
     [DataField]
-    public List<ProtoId<RadioChannelPrototype>> RadioChannel = new() { "Syndicate" }; //WWDP edit
-
-    // WWDP edit start
-    [DataField]
-    public LocId ReviveMessage = "deathrattle-implant-revive-message";
-    // WWDP edit end
+    public ProtoId<RadioChannelPrototype> RadioChannel = "Syndicate";
 
     // The message that the implant will send when crit
     [DataField]
