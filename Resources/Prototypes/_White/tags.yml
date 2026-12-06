@@ -70,6 +70,9 @@
 - type: Tag
   id: MortarGrenade
 
+- type: Tag
+  id: AlmagestFlare
+
 - type: Tag # For FixDirRotations start
   id: ForceDirectionFixRotations
 
@@ -81,3 +84,4 @@
 
 - type: Tag
   id: Table # For FixDirRotations end
+

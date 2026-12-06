@@ -79,9 +79,9 @@
   specificHeat: 40
   heatCapacityRatio: 1.3
   molarMass: 44
-  color: 2887E8
+  color: 8F00FF
   reagent: NitrousOxide
-  pricePerMole: 1
+  pricePerMole: 0.1
 
 - type: gas
   id: 8

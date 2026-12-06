@@ -14859,9 +14859,7 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
-    - type: PhysicsMap
     - type: GridTree
-    - type: MovedGrids
     - type: Broadphase
     - type: OccluderTree
     - type: LoadedMap
@@ -111778,7 +111776,7 @@ entities:
     - type: Transform
       pos: 6.9146633,54.812767
       parent: 2
-- proto: DrinkIrishCarBomb
+- proto: DrinkIrishSlammer
   entities:
   - uid: 36050
     components:

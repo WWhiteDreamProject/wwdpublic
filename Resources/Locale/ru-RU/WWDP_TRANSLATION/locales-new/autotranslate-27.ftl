@@ -13,17 +13,9 @@ ent-ParamedicIDCard = ID карта парамедика
 ent-BrigmedicIDCard = ID карта бригмедика
     .desc = { ent-IDCardStandard.desc }
 
-ent-SeniorEngineerIDCard = ID карта бригадира
-    .desc = { ent-IDCardStandard.desc }
 
-ent-SeniorResearcherIDCard = ID карта ведущего исследователя
-    .desc = { ent-IDCardStandard.desc }
 
-ent-SeniorPhysicianIDCard = ID карта медицинского офицера
-    .desc = { ent-IDCardStandard.desc }
 
-ent-SeniorOfficerIDCard = ID карта ветерана СБ
-    .desc = { ent-IDCardStandard.desc }
 
 ent-SeniorSalvageSpecialistIDCard = ID карта охотника карго
     .desc = { ent-IDCardStandard.desc }
