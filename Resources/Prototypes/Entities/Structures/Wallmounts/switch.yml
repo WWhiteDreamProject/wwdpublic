@@ -37,7 +37,7 @@
     - Status
     lastSignals:
       Status: false
-  - type: AltExamine # WWDP edit
+  - type: AltExamine # WWDP edit 
     useAltCalc: true # WWDP edit
   - type: Tag
     tags:
