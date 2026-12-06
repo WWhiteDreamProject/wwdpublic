@@ -15,7 +15,7 @@
   - type: Physics
     canCollide: false
   - type: Sprite
-    drawdepth: SmallObjects
+    drawdepth: WallMountedItems # WWDP edit
     sprite: Structures/Wallmounts/switch.rsi
     state: on
   - type: SignalSwitch
@@ -37,6 +37,8 @@
     - Status
     lastSignals:
       Status: false
+  - type: AltExamine # WWDP edit 
+    useAltCalc: true # WWDP edit
   - type: Tag
     tags:
     - Structure
@@ -58,7 +60,7 @@
   - type: Physics
     canCollide: false
   - type: Sprite
-    drawdepth: SmallObjects
+    drawdepth: WallMountedItems # WWDP edit
     sprite: Structures/Wallmounts/switch.rsi
     state: dead
   - type: UseDelay
@@ -101,6 +103,8 @@
               collection: MetalBreak
               params:
                 volume: -8
+  - type: AltExamine # WWDP edit
+    useAltCalc: true # WWDP edit
   - type: Tag
     tags:
     - Structure
@@ -250,9 +254,11 @@
     sprite: Structures/Wallmounts/locked_switch.rsi
     layers:
     - state: base
+    - state: locked-unshaded
+      map: [ "enum.LockVisualLayers.Highlight" ]
+      shader: unshaded
     - state: locked
       map: ["enum.LockVisualLayers.Lock"]
-      shader: unshaded
 
 - type: entity
   id: LockableButtonCaptain
@@ -497,7 +503,7 @@
 - type: entity
   id: ButtonFrame
   name: button frame
-  categories: [ HideSpawnMenu ]
+  abstract: true
   description: It's a frame to help distinguish switches visually.
   placement:
     mode: SnapgridCenter
@@ -511,8 +517,10 @@
     canCollide: false
   - type: Sprite
     drawdepth: SmallObjects
-    sprite: _White/Structures/Wallmounts/switch_frame/f1.rsi # WD EDIT
+    sprite: _White/Structures/Wallmounts/SwitchFrames/f1.rsi # WD EDIT
     state: grey
   - type: Rotatable
   - type: Fixtures
+  - type: AltExamine # WWDP edit
+    useAltCalc: true # WWDP edit
 
