@@ -3,6 +3,7 @@ using Content.Shared.Rejuvenate;
 using Content.Shared.Slippery;
 using Content.Shared.StatusEffect;
 using Content.Shared.Body.Systems; // Shitmed Change
+using WhiteBeforeStatusEffectAddedEvent = Content.Shared._White.StatusEffects.Systems.BeforeStatusEffectAddedEvent; // WD EDIT
 
 namespace Content.Shared.Damage.Systems;
 
@@ -18,6 +19,7 @@ public abstract class SharedGodmodeSystem : EntitySystem
 
         SubscribeLocalEvent<GodmodeComponent, BeforeDamageChangedEvent>(OnBeforeDamageChanged);
         SubscribeLocalEvent<GodmodeComponent, BeforeStatusEffectAddedEvent>(OnBeforeStatusEffect);
+        SubscribeLocalEvent<GodmodeComponent, WhiteBeforeStatusEffectAddedEvent>(OnBeforeWhiteStatusEffect); // WD EDIT
         SubscribeLocalEvent<GodmodeComponent, BeforeStaminaDamageEvent>(OnBeforeStaminaDamage);
         SubscribeLocalEvent<GodmodeComponent, SlipAttemptEvent>(OnSlipAttempt);
     }
@@ -37,6 +39,13 @@ public abstract class SharedGodmodeSystem : EntitySystem
         args.Cancelled = true;
     }
 
+    // WD EDIT START
+    private void OnBeforeWhiteStatusEffect(Entity<GodmodeComponent> ent, ref WhiteBeforeStatusEffectAddedEvent args)
+    {
+        args.Cancelled = true;
+    }
+    // WD EDIT END
+
     private void OnBeforeStaminaDamage(EntityUid uid, GodmodeComponent component, ref BeforeStaminaDamageEvent args)
     {
         args.Cancelled = true;
@@ -52,7 +61,7 @@ public abstract class SharedGodmodeSystem : EntitySystem
         }
 
         // Rejuv to cover other stuff
-        
+
         RaiseLocalEvent(uid, new RejuvenateEvent());
         foreach (var (id, _) in _bodySystem.GetBodyChildren(uid)) // Shitmed Change
             EnableGodmode(id);
