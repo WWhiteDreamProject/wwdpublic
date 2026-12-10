@@ -19,6 +19,12 @@ public static class Identity
         if (meta.EntityLifeStage <= EntityLifeStage.Initializing)
             return meta.EntityName; // Identity component and such will not yet have initialized and may throw NREs
 
+        // WD EDIT START
+        if (ent.HasComponent<AnonymousIdentityComponent>(uid)
+            && (viewer == null || !CanSeeThroughIdentity(uid, viewer.Value, ent)))
+            return Loc.GetString("identity-anonymous");
+
+        // WD EDIT END
         var uidName = meta.EntityName;
 
         if (!ent.TryGetComponent<IdentityComponent>(uid, out var identity))
@@ -53,6 +59,12 @@ public static class Identity
 
         return identity.IdentityEntitySlot.ContainedEntity ?? uid;
     }
+
+    // WD EDIT START
+    public static bool HidesIdSlot(EntityUid wearer, string slot, IEntityManager ent)
+        => slot == "id" && ent.TryGetComponent<AnonymousIdentityComponent>(wearer, out var mask)
+            && mask.LifeStage < ComponentLifeStage.Stopping;
+    // WD EDIT END
 
     public static bool CanSeeThroughIdentity(EntityUid uid, EntityUid viewer, IEntityManager ent)
     {

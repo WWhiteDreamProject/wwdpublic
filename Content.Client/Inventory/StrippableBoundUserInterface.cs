@@ -66,7 +66,6 @@ namespace Content.Client.Inventory
 
             _strippingMenu = this.CreateWindowCenteredLeft<StrippingMenu>();
             _strippingMenu.OnDirty += UpdateMenu;
-            _strippingMenu.Title = Loc.GetString("strippable-bound-user-interface-stripping-menu-title", ("ownerName", Identity.Name(Owner, EntMan)));
         }
 
         protected override void Dispose(bool disposing)
@@ -93,6 +92,10 @@ namespace Content.Client.Inventory
                 return;
 
             _strippingMenu.ClearButtons();
+
+            // WD EDIT START
+            _strippingMenu.Title = Loc.GetString("strippable-bound-user-interface-stripping-menu-title", ("ownerName", Identity.Name(Owner, EntMan)));
+            // WD EDIT END
 
             if (EntMan.TryGetComponent<InventoryComponent>(Owner, out var inv))
             {
@@ -204,6 +207,11 @@ namespace Content.Client.Inventory
             if (!_inv.TryGetSlotContainer(invUid, slotId, out var container, out var slotDef, inv))
                 return;
 
+            // WD EDIT START
+            if (Identity.HidesIdSlot(invUid, slotId, EntMan))
+                return;
+
+            // WD EDIT END
             var entity = container.ContainedEntity;
 
             // If this is a full pocket, obscure the real entity
@@ -240,11 +248,16 @@ namespace Content.Client.Inventory
                 return;
             }
 
-            if (EntMan.HasComponent<StripMenuHideIconComponent>(entity.Value)) // WD EDIT
+            // WD EDIT START
+            if (EntMan.TryGetComponent<StripMenuHideIconComponent>(entity.Value, out var hideIcon))
             {
-                button.SetEntity(EntMan.SpawnEntity(HiddenPocketEntityId, MapCoordinates.Nullspace));
+                var showIcon = !hideIcon.ShowHiddenIconWhenCuffed
+                    || (EntMan.TryGetComponent<CuffableComponent>(Owner, out var cuffable)
+                        && _cuffable.GetAllCuffs(cuffable).Count > 0);
+                button.SetEntity(showIcon ? _virtualHiddenEntity : null);
                 return;
             }
+            // WD EDIT END
 
             EntityUid? viewEnt;
             if (EntMan.TryGetComponent<VirtualItemComponent>(entity, out var virt))

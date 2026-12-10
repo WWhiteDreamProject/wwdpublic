@@ -1,3 +1,6 @@
+// WD EDIT START
+using Content.Shared.IdentityManagement.Components;
+// WD EDIT END
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Verbs;
@@ -18,8 +21,11 @@ namespace Content.Server.DetailExaminable
 
         private void OnGetExamineVerbs(EntityUid uid, DetailExaminableComponent component, GetVerbsEvent<ExamineVerb> args)
         {
-            if (Identity.Name(args.Target, EntityManager) != MetaData(args.Target).EntityName)
+            // WD EDIT START
+            if (HasComp<AnonymousIdentityComponent>(uid)
+                || Identity.Name(args.Target, EntityManager) != MetaData(args.Target).EntityName)
                 return;
+            // WD EDIT END
 
             var detailsRange = _examineSystem.IsInDetailsRange(args.User, uid);
 

@@ -150,6 +150,11 @@ public abstract class SharedStrippableSystem : EntitySystem
         EntityUid held,
         string slot)
     {
+        // WD EDIT START
+        if (Identity.HidesIdSlot(target, slot, EntityManager))
+            return false;
+        // WD EDIT END
+
         if (!Resolve(user, ref user.Comp))
             return false;
 
@@ -257,6 +262,11 @@ public abstract class SharedStrippableSystem : EntitySystem
         EntityUid item,
         string slot)
     {
+        // WD EDIT START
+        if (Identity.HidesIdSlot(target, slot, EntityManager))
+            return false;
+
+        // WD EDIT END
         if (!_inventorySystem.TryGetSlotEntity(target, slot, out var slotItem))
         {
             _popupSystem.PopupCursor(Loc.GetString("strippable-component-item-slot-free-message", ("owner", target)));

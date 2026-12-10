@@ -1,3 +1,6 @@
+// WD EDIT START
+using Content.Shared.IdentityManagement;
+// WD EDIT END
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -299,6 +302,11 @@ public sealed class ClientClothingSystem : ClothingSystem
             inventorySlots.VisualLayerKeys[slot] = revealedLayers;
         }
 
+        // WD EDIT START
+        if (Identity.HidesIdSlot(equipee, slot, EntityManager))
+            return;
+
+        // WD EDIT END
         var ev = new GetEquipmentVisualsEvent(equipee, slot);
         RaiseLocalEvent(equipment, ev);
 

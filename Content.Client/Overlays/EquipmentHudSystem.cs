@@ -1,3 +1,6 @@
+// WD EDIT START
+using Content.Shared.IdentityManagement.Components;
+// WD EDIT END
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
@@ -18,6 +21,10 @@ public abstract class EquipmentHudSystem<T> : EntitySystem where T : IComponent
     [ViewVariables]
     protected bool IsActive;
     protected virtual SlotFlags TargetSlots => ~SlotFlags.POCKET;
+
+    // WD EDIT START
+    protected bool CanShowIdentityIcons(EntityUid target) => IsActive && !HasComp<AnonymousIdentityComponent>(target);
+    // WD EDIT END
 
     public override void Initialize()
     {
