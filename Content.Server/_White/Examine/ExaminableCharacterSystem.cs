@@ -1,4 +1,5 @@
 ﻿using Content.Shared.Examine;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 
 namespace Content.Server._White.Examine
@@ -44,6 +45,9 @@ namespace Content.Server._White.Examine
             {
                 var slotName = slotEntry.Key;
                 var slotLabel = slotEntry.Value;
+
+                if (!selfaware && Identity.HidesIdSlot(uid, slotName, EntityManager))
+                    continue;
 
                 slotLabel += "examine";
 

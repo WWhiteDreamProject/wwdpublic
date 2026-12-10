@@ -6,3 +6,7 @@ identity-age-old = пожилого возраста
 identity-gender-feminine = женщина
 identity-gender-masculine = мужчина
 identity-gender-person = персона
+
+# WD EDIT START
+identity-anonymous = Неизвестный
+# WD EDIT END

@@ -137,6 +137,11 @@ public sealed class IdentitySystem : SharedIdentitySystem
 
     private string GetIdentityName(EntityUid target, IdentityRepresentation representation)
     {
+        // WD EDIT START
+        if (HasComp<AnonymousIdentityComponent>(target))
+            return Loc.GetString("identity-anonymous");
+
+        // WD EDIT END
         var ev = new SeeIdentityAttemptEvent();
 
         RaiseLocalEvent(target, ev);

@@ -4,6 +4,9 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Hands.Components;
 using Content.Shared.IdentityManagement;
+// WD EDIT START
+using Content.Shared.IdentityManagement.Components;
+// WD EDIT END
 using Content.Shared.Inventory;
 using Content.Shared.PDA;
 using Content.Shared.Roles;
@@ -54,10 +57,12 @@ public abstract class SharedIdCardSystem : EntitySystem
         }
 
         string? title = null;
-        if (TryFindIdCard(ev.ForActor, out var idCard) && !(ev.RequestForAccessLogging && idCard.Comp.BypassLogging))
-        {
+        // WD EDIT START
+        if (HasComp<AnonymousIdentityComponent>(ev.ForActor))
+            title = Loc.GetString("identity-anonymous");
+        else if (TryFindIdCard(ev.ForActor, out var idCard) && !(ev.RequestForAccessLogging && idCard.Comp.BypassLogging))
             title = ExtractFullTitle(idCard);
-        }
+        // WD EDIT END
 
         ev.Title = title;
         ev.Handled = true;

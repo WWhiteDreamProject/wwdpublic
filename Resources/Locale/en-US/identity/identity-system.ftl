@@ -7,3 +7,7 @@ identity-age-old = old
 identity-gender-feminine = woman
 identity-gender-masculine = man
 identity-gender-person = person
+
+# WD EDIT START
+identity-anonymous = Unknown
+# WD EDIT END
