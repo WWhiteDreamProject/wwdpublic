@@ -75,7 +75,7 @@ trait-description-SpanishAccent = Вы чуствуете острую необ�
 
 trait-name-PainNumbness = Анальгезия
 trait-description-PainNumbness = Вам не хватает чувства боли, и вы не осознаете, насколько вам может быть больно.
-# Южный говор дублируется, по этому будет «Восточный»
+# Южный говор дублируется, по этому будет "Восточный"
 trait-name-SouthernAccent = Восточный говор
 trait-description-SouthernAccent = У вас другой способ говорить.
 

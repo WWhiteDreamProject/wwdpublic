@@ -56,7 +56,7 @@ uplink-c4-name = C4
 uplink-c4-desc = Используйте его для взлома стен, воздушных шлюзов или саботажа оборудования. Он может быть прикреплен практически ко всем объектам и имеет изменяемый таймер с минимальной настройкой в 10 секунд.
 
 uplink-c4-bundle-name = Набор C4
-uplink-c4-bundle-desc = Потому что иногда количество — это качество. Содержит 8 пластичных взрывчатых веществ C4.
+uplink-c4-bundle-desc = Потому что иногда количество - это качество. Содержит 8 пластичных взрывчатых веществ C4.
 
 uplink-grenadier-rig-name = гренадерский нагрудник
 uplink-grenadier-rig-desc = Все, что нужно для шумной вечеринки: 4 разрывные гранаты, 2 ЭМИ-гранаты и 2 мини-бомбы в сундуке.
@@ -275,7 +275,7 @@ uplink-ammo-bundle-name = Набор патронов
 uplink-ammo-bundle-desc = Перезарядка! Содержит 4 магазина для C-20r, 4 барабана для Bulldog и 2 ящика с боеприпасами для L6 SAW.
 
 uplink-ammo-bundle-rubber-name = Комплект боеприпасов (резиновый)
-uplink-ammo-bundle-rubber-desc = Перезарядка! Содержит 4 магазина для «C-20r», 4 барабана для Bulldog и 2 коробки с патронами для L6 SAW.
+uplink-ammo-bundle-rubber-desc = Перезарядка! Содержит 4 магазина для "C-20r", 4 барабана для Bulldog и 2 коробки с патронами для L6 SAW.
 
 uplink-ammo-bundle-incendiary-name = Набор патронов (зажигательные)
 uplink-ammo-bundle-incendiary-desc = Перезарядка! Содержит 4 зажигательных магазина для C-20r, 4 барабана с зажигательными патронами для Bulldog и 2 ящика с зажигательными боеприпасами для L6 SAW.
@@ -396,7 +396,7 @@ uplink-hardsuit-syndie-desc = Хорошо известный бронирова
 uplink-hardsuit-syndie-medic-name = Кроваво-красный медицинский костюм
 uplink-hardsuit-syndie-medic-desc = Вариант кроваво-красного комбинезона с медицинской маркировкой.
 
-uplink-hardsuit-syndie-commander-name = Кроваво-красный тактический костюм «Командир»
+uplink-hardsuit-syndie-commander-name = Кроваво-красный тактический костюм "Командир"
 uplink-hardsuit-syndie-commander-desc = Усиленный вариант культового комбинезона кроваво-красного цвета.
 
 uplink-syndie-raid-name = Рейдерский костюм Синдиката

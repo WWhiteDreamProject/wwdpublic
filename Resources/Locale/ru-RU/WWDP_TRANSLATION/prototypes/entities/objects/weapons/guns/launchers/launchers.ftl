@@ -7,7 +7,7 @@ ent-WeaponLauncherChinaLake = Чайна-Лейк
     .desc = БЛУП
     .suffix = Гранатомёт
 
-ent-WeaponLauncherRocket = «RPG-7»
+ent-WeaponLauncherRocket = "RPG-7"
     .desc = Древний ручной реактивный гранатомёт.
     .suffix = Гранатомёт
 

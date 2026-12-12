@@ -11,7 +11,7 @@ public sealed partial class SkeletonAccentSystem : EntitySystem
     [GeneratedRegex(@"(?<!\w)[^aeiou]one", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex BoneRegex();
     // WWDP EDIT START
-    // Replace «-ость» with «-КОСТЬ» (радость → радКОСТЬ, крутость → крутКОСТЬ)
+    // Replace "-ость" with "-КОСТЬ" (радость → радКОСТЬ, крутость → крутКОСТЬ)
     [GeneratedRegex(@"ость\b", RegexOptions.IgnoreCase)]
     private static partial Regex RuBoneRegex();
     // WWDP EDIT END

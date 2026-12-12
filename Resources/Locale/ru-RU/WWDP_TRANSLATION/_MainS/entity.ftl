@@ -13427,28 +13427,28 @@ ent-MechRipley2Battery = мех Рипли МК-II
     .desc = { ent-MechRipley2.desc }
     .suffix = С батарейкой
 
-ent-MechClarke = мех «Кларк»
+ent-MechClarke = мех "Кларк"
     .desc = Быстрый мех для перемещений в космосе. Оснащён встроенными ускорителями. Скорость — его стиль.
 
 ent-MechClarkeBattery = { ent-MechClarke }
     .desc = { ent-MechClarke.desc }
     .suffix = С батарейкой
 
-ent-MechGygax = мех «Гигакс»
+ent-MechGygax = мех "Гигакс"
     .desc = Лёгкая броня, но бешеная подвижность. Ломает стены, как бумагу. Настоящий таран.
 
 ent-MechGygaxBattery = { ent-MechGygax }
     .desc = { ent-MechGygax.desc }
     .suffix = С батарейкой
 
-ent-MechDurand = мех «Дюранд»
+ent-MechDurand = мех "Дюранд"
     .desc = Медленный, но неумолимый боевой мех. В узких коридорах он становится ночным кошмаром ксеносов.
 
 ent-MechDurandBattery = { ent-MechDurand }
     .desc = { ent-MechDurand.desc }
     .suffix = С батарейкой
 
-ent-MechMarauder = мех «Мародёр»
+ent-MechMarauder = мех "Мародёр"
     .desc = Кажется, мы спасены. Или обречены. Зависит от того, в чьих руках он окажется.
 
 ent-MechMarauderBattery = { ent-MechMarauder }
@@ -13459,7 +13459,7 @@ ent-MechMarauderFilled = { ent-MechMarauder }
     .desc = { ent-MechMarauder.desc }
     suffix = Полный
 
-ent-MechSeraph = мех «Серафим»
+ent-MechSeraph = мех "Серафим"
     .desc = Последнее, что ты увидишь. И, пожалуй, не самое приятное.
 
 ent-MechSeraphBattery = { ent-MechSeraph }
@@ -13470,7 +13470,7 @@ ent-MechSeraphFilled = { ent-MechSeraph }
     .desc = { ent-MechSeraph.desc }
     suffix = Полный
 
-ent-MechGygaxSyndie = мех «тёмный Гигакс»
+ent-MechGygaxSyndie = мех "тёмный Гигакс"
     .desc = Модифицированный Гигакс для мрачных дел. На броне выгравировано: «Cybersun Inc.».
 
 ent-MechGygaxSyndieBattery = { ent-MechGygaxSyndie }
@@ -13481,7 +13481,7 @@ ent-MechGygaxSyndieFilled = { ent-MechGygaxSyndie }
     .desc = { ent-MechGygaxSyndie.desc }
     suffix = Полный
 
-ent-MechMaulerSyndie = мех «Маулер»
+ent-MechMaulerSyndie = мех "Маулер"
     .desc = Тяжеловес от Синдиката. Меньше манёвренности, но больше брони и грубой силы. На броне — логотип «Cybersun Inc.».
 
 ent-MechMaulerSyndieBattery = { ent-MechMaulerSyndie }
@@ -13617,19 +13617,19 @@ ent-WeaponMechCombatShotgunIncendiary = карабин FNX-99 «Аид»
     .desc = Карабин с зажигательными патронами. После него не только больно, но и горячо.
 
 
-ent-WeaponMechCombatUltraRifle = карабин «Ультра AC-2»
+ent-WeaponMechCombatUltraRifle = карабин "Ультра AC-2"
     .desc = Тоже карабин. Тоже горячий. Вдвойне ультра.
 
 
-ent-WeaponMechCombatMissileRack8 = ракетная установка «SRM-8»
+ent-WeaponMechCombatMissileRack8 = ракетная установка "SRM-8"
     .desc = Пускает маломощные штурмовые ракеты, срабатывающие только при контакте с прочной целью.
 
 
-ent-WeaponMechCombatMissileRack6 = ракетная установка «BRM-6»
+ent-WeaponMechCombatMissileRack6 = ракетная установка "BRM-6"
     .desc = Заряжается только вручную и только снаружи. Надеемся, у вас есть минутка.
 
 
-ent-WeaponMechCombatFlashbangLauncher = гранатомёт «SGL-6»
+ent-WeaponMechCombatFlashbangLauncher = гранатомёт "SGL-6"
     .desc = Стреляет штурмовыми светошумовыми боеприпасами. Слепит и бесит.
 
 
