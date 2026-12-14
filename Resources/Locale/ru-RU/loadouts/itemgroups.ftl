@@ -164,19 +164,6 @@ character-item-group-LoadoutChiefEngineerUniforms = униформа Старш�
 
 # Инженерный Отдел - Бригадир
 # Engineering - Senior Engineer
-character-item-group-LoadoutSeniorEngineerBackpacks = рюкзаки Бригадира
-character-item-group-LoadoutSeniorEngineerBelt = пояса Бригадира
-character-item-group-LoadoutSeniorEngineerEars = ушные гарнитуры Бригадира
-character-item-group-LoadoutSeniorEngineerEquipment = снаряжение Бригадира
-character-item-group-LoadoutSeniorEngineerEyes = очки Бригадира
-character-item-group-LoadoutSeniorEngineerGloves = перчатки Бригадира
-character-item-group-LoadoutSeniorEngineerHead = головные уборы Бригадира
-character-item-group-LoadoutSeniorEngineerId = ID Бригадира
-character-item-group-LoadoutSeniorEngineerNeck = шейная одежда Бригадира
-character-item-group-LoadoutSeniorEngineerMask = маски Бригадира
-character-item-group-LoadoutSeniorEngineerOuter = верхняя одежда Бригадира
-character-item-group-LoadoutSeniorEngineerShoes = ботинки Бригадира
-character-item-group-LoadoutSeniorEngineerUniforms = униформа Бригадира
 
 # Инженерный Отдел - Инженер
 # Engineering - Station Engineer
@@ -308,19 +295,6 @@ character-item-group-LoadoutMystagogueUniforms = униформа Мистаго
 
 # Научный Отдел - Mystic
 # Epistemics - Mystic
-character-item-group-LoadoutMysticBackpacks = рюкзаки Ведущего Исследователя
-character-item-group-LoadoutMysticBelt = пояса Ведущего Исследователя
-character-item-group-LoadoutMysticEars = ушные гарнитуры Ведущего Исследователя
-character-item-group-LoadoutMysticEquipment = снаряжение Ведущего Исследователя
-character-item-group-LoadoutMysticEyes = очки Ведущего Исследователя
-character-item-group-LoadoutMysticGloves = перчатки Ведущего Исследователя
-character-item-group-LoadoutMysticHead = головные уборы Ведущего Исследователя
-character-item-group-LoadoutMysticId = ID Ведущего Исследователя
-character-item-group-LoadoutMysticNeck = шейная одежда Ведущего Исследователя
-character-item-group-LoadoutMysticMask = маски Ведущего Исследователя
-character-item-group-LoadoutMysticOuter = верхняя одежда Ведущего Исследователя
-character-item-group-LoadoutMysticShoes = ботинки Ведущего Исследователя
-character-item-group-LoadoutMysticUniforms = униформа Ведущего Исследователя
 
 # Научный Отдел - Научный Ассистент
 # Epistemics - Noviciate
@@ -549,19 +523,6 @@ character-item-group-LoadoutPsychologistUniforms = униформа Психол
 
 # Медицинский Отдел - Медицинский Офицер
 # Medical - Senior Physician
-character-item-group-LoadoutSeniorPhysicianBackpacks = рюкзаки Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianBelt = пояса Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianEars = ушные гарнитуры Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianEquipment = снаряжение Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianEyes = очки Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianGloves = перчатки Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianHead = головные уборы Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianId = ID Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianNeck = шейная одежда Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianMask = маски Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianOuter = верхняя одежда Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianShoes = ботинки Медицинского Офицера
-character-item-group-LoadoutSeniorPhysicianUniforms = униформа Медицинского Офицера
 
 # Служба Безопасности
 # Security
@@ -664,19 +625,6 @@ character-item-group-LoadoutSecurityOfficerUniforms = униформа Офиц�
 
 # Служба Безопасности - Ветеран СБ
 # Security - Senior Officer
-character-item-group-LoadoutSeniorOfficerBackpacks = рюкзаки Ветерана СБ
-character-item-group-LoadoutSeniorOfficerBelt = пояса Ветерана СБ
-character-item-group-LoadoutSeniorOfficerEars = ушные гарнитуры Ветерана СБ
-character-item-group-LoadoutSeniorOfficerEquipment = снаряжение Ветерана СБ
-character-item-group-LoadoutSeniorOfficerEyes = очки Ветерана СБ
-character-item-group-LoadoutSeniorOfficerGloves = перчатки Ветерана СБ
-character-item-group-LoadoutSeniorOfficerHead = головные уборы Ветерана СБ
-character-item-group-LoadoutSeniorOfficerId = ID Ветерана СБ
-character-item-group-LoadoutSeniorOfficerNeck = шейная одежда Ветерана СБ
-character-item-group-LoadoutSeniorOfficerMask = маски Ветерана СБ
-character-item-group-LoadoutSeniorOfficerOuter = верхняя одежда Ветерана СБ
-character-item-group-LoadoutSeniorOfficerShoes = ботинки Ветерана СБ
-character-item-group-LoadoutSeniorOfficerUniforms = униформа Ветерана СБ
 
 # Служба Безопасности - Смотритель
 # Security - Warden

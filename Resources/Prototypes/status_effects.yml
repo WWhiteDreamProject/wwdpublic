@@ -75,14 +75,3 @@
 - type: statusEffect
   id: Adrenaline
   alert: Adrenaline
-
-# WD EDIT START
-- type: statusEffect
-  id: RecentlyBlocked
-  alwaysAllowed: true
-  alert: RecentlyBlocked
-
-- type: statusEffect
-  id: BlurryVision
-  alwaysAllowed: true
-# WD EDIT END

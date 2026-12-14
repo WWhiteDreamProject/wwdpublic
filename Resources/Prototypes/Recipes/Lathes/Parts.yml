@@ -12,9 +12,10 @@
   abstract: true
   completetime: 1
   materials:
-    Steel: 50
-    Plastic: 50
+    Steel: 300
+    Plastic: 200
 
+# Stackable part with no function
 - type: latheRecipe
   id: CapacitorStockPart
   parent: BaseStockPartRecipe

@@ -107662,34 +107662,6 @@ entities:
     - type: Transform
       pos: -5.5,19.5
       parent: 2
-- proto: SpawnPointSeniorEngineer
-  entities:
-  - uid: 17998
-    components:
-    - type: Transform
-      pos: 13.5,53.5
-      parent: 2
-- proto: SpawnPointSeniorOfficer
-  entities:
-  - uid: 17999
-    components:
-    - type: Transform
-      pos: -22.5,33.5
-      parent: 2
-- proto: SpawnPointSeniorPhysician
-  entities:
-  - uid: 14949
-    components:
-    - type: Transform
-      pos: 7.5,-11.5
-      parent: 2
-- proto: SpawnPointSeniorResearcher
-  entities:
-  - uid: 17997
-    components:
-    - type: Transform
-      pos: 39.5,-27.5
-      parent: 2
 - proto: SpawnPointServiceWorker
   entities:
   - uid: 6495

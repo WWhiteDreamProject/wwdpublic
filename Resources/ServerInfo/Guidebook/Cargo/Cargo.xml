@@ -27,7 +27,8 @@
   ## Пилотирование шаттла
 
   <Box>
-    <GuideEntityEmbed Entity="ComputerCargoShuttle"/>
+    <GuideEntityEmbed Entity="CargoPalletBuy"/>
+    <GuideEntityEmbed Entity="PaperCargoInvoice"/>
   </Box>
 
   Все заказы доставляются через [color=#a4885c]Торговую Станцию[/color] с помощью [bold]карго-шаттла[/bold] — гордости логистов. Он может и не самый быстрый, зато надёжен как бульдозер и звучит при запуске как утюг, переживший войну.
@@ -46,8 +47,7 @@
   На станции почти всё имеет цену. С помощью [italic]оценочного инструмента[/italic] ты узнаешь, сколько стоит каждый ящик, статуэтка или ненужный хлам.
 
   <Box>
-    <GuideEntityEmbed Entity="AppraisalTool"/>
-    <GuideEntityEmbed Entity="CargoPallet"/>
+    <GuideEntityEmbed Entity="ComputerCargoShuttle"/>
   </Box>
 
   Погружаешь добычу на шаттл, летишь на Торговую и [bold]продаёшь[/bold]. Деньги капают на счёт, и можно заказывать больше. Бонус? [textlink="Контракты" link="CargoBounties"] и [textlink="Трофеи с обломков" link="Salvage"] принесут тебе мешки спессо.

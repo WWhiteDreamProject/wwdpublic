@@ -4,18 +4,25 @@ using System.Numerics;
 using Content.Client.Construction;
 using Content.Client.Examine;
 using Content.Client.Gameplay;
-using Content.IntegrationTests.Pair;
+using Content.Client.Interaction;
+using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Body.Systems;
 using Content.Server.Hands.Systems;
 using Content.Server.Stack;
 using Content.Server.Tools;
 using Content.Shared.Body.Part;
+using Content.Shared.CombatMode;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
+using Content.Shared.Item.ItemToggle;
 using Content.Shared.Mind;
 using Content.Shared.Players;
+using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Client.Input;
+using Robust.Client.State;
+using Robust.Client.Timing;
 using Robust.Client.UserInterface;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Log;
@@ -23,9 +30,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
-using Robust.UnitTesting;
-using Content.Shared.Item.ItemToggle;
-using Robust.Client.State;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests.Interaction;
 
@@ -38,15 +43,21 @@ namespace Content.IntegrationTests.Tests.Interaction;
 /// </summary>
 [TestFixture]
 [FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
-public abstract partial class InteractionTest
+public abstract partial class InteractionTest : GameTest
 {
+    /// <summary>
+    /// The prototype that will be spawned for the player entity at <see cref="PlayerCoords"/>.
+    /// This is not a full humanoid and only has one hand by default.
+    /// </summary>
     protected virtual string PlayerPrototype => "InteractionTestMob";
 
-    protected TestPair Pair = default!;
-    protected TestMapData MapData => Pair.TestMap!;
+    /// <summary>
+    /// The map path to load for the integration test.
+    /// If null an empty map with a single 1x1 plating grid will be generated.
+    /// </summary>
+    protected virtual ResPath? TestMapPath => null;
 
-    protected RobustIntegrationTest.ServerIntegrationInstance Server => Pair.Server;
-    protected RobustIntegrationTest.ClientIntegrationInstance Client => Pair.Client;
+    protected TestMapData MapData => TestMap!;
 
     protected MapId MapId => MapData.MapId;
 
@@ -70,7 +81,6 @@ public abstract partial class InteractionTest
     protected EntityUid CPlayer;
 
     protected ICommonSession ClientSession = default!;
-    protected ICommonSession ServerSession = default!;
 
     /// <summary>
     /// The current target entity. This is the default entity for various helper functions.
@@ -92,42 +102,45 @@ public abstract partial class InteractionTest
     protected int ConstructionGhostId;
 
     // SERVER dependencies
-    protected IEntityManager SEntMan = default!;
-    protected ITileDefinitionManager TileMan = default!;
-    protected IMapManager MapMan = default!;
-    protected IPrototypeManager ProtoMan = default!;
-    protected IGameTiming STiming = default!;
-    protected IComponentFactory Factory = default!;
-    protected HandsSystem HandSys = default!;
-    protected StackSystem Stack = default!;
-    protected SharedInteractionSystem InteractSys = default!;
-    protected Content.Server.Construction.ConstructionSystem SConstruction = default!;
-    protected SharedDoAfterSystem DoAfterSys = default!;
-    protected ToolSystem ToolSys = default!;
-    protected ItemToggleSystem ItemToggleSys = default!;
-    protected InteractionTestSystem STestSystem = default!;
-    protected SharedTransformSystem Transform = default!;
-    protected SharedMapSystem MapSystem = default!;
+    [SidedDependency(Side.Server)] protected ITileDefinitionManager TileMan = default!;
+    [SidedDependency(Side.Server)] protected IMapManager MapMan = default!;
+    protected IPrototypeManager ProtoMan => SProtoMan;
+    protected IGameTiming STiming => SGameTiming;
+    [SidedDependency(Side.Server)] protected IComponentFactory Factory = default!;
+    [SidedDependency(Side.Server)] protected HandsSystem HandSys = default!;
+    [SidedDependency(Side.Server)] protected StackSystem Stack = default!;
+    [SidedDependency(Side.Server)] protected SharedInteractionSystem InteractSys = default!;
+    [SidedDependency(Side.Server)] protected Content.Server.Construction.ConstructionSystem SConstruction = default!;
+    [SidedDependency(Side.Server)] protected SharedDoAfterSystem DoAfterSys = default!;
+    [SidedDependency(Side.Server)] protected ToolSystem ToolSys = default!;
+    [SidedDependency(Side.Server)] protected ItemToggleSystem ItemToggleSys = default!;
+    [SidedDependency(Side.Server)] protected InteractionTestSystem STestSystem = default!;
+    [SidedDependency(Side.Server)] protected SharedTransformSystem Transform = default!;
+    [SidedDependency(Side.Server)] protected SharedMapSystem MapSystem = default!;
+    [SidedDependency(Side.Server)] protected ILogManager SLogMan = default!;
     protected ISawmill SLogger = default!;
-    protected SharedUserInterfaceSystem SUiSys = default!;
+    [SidedDependency(Side.Server)] protected SharedUserInterfaceSystem SUiSys = default!;
+    [SidedDependency(Side.Server)] protected SharedCombatModeSystem SCombatMode = default!;
+    [SidedDependency(Side.Server)] protected SharedGunSystem SGun = default!;
 
     // CLIENT dependencies
-    protected IEntityManager CEntMan = default!;
-    protected IGameTiming CTiming = default!;
-    protected IUserInterfaceManager UiMan = default!;
-    protected IInputManager InputManager = default!;
-    protected Robust.Client.GameObjects.InputSystem InputSystem = default!;
-    protected ConstructionSystem CConSys = default!;
-    protected ExamineSystem ExamineSys = default!;
-    protected InteractionTestSystem CTestSystem = default!;
+    protected IClientGameTiming CTiming => CGameTiming;
+    [SidedDependency(Side.Client)] protected IUserInterfaceManager UiMan = default!;
+    [SidedDependency(Side.Client)] protected IInputManager InputManager = default!;
+    [SidedDependency(Side.Client)] protected Robust.Client.GameObjects.InputSystem InputSystem = default!;
+    [SidedDependency(Side.Client)] protected ConstructionSystem CConSys = default!;
+    [SidedDependency(Side.Client)] protected ExamineSystem ExamineSys = default!;
+    [SidedDependency(Side.Client)] protected InteractionTestSystem CTestSystem = default!;
+    [SidedDependency(Side.Client)] protected ILogManager CLogMan = default!;
     protected ISawmill CLogger = default!;
-    protected SharedUserInterfaceSystem CUiSys = default!;
+    [SidedDependency(Side.Client)] protected SharedUserInterfaceSystem CUiSys = default!;
+    [SidedDependency(Side.Client)] protected DragDropSystem CDragDropSys = default!;
 
     // player components
     protected HandsComponent Hands = default!;
     protected DoAfterComponent DoAfters = default!;
 
-    public float TickPeriod => (float) STiming.TickPeriod.TotalSeconds;
+    public float TickPeriod => (float)STiming.TickPeriod.TotalSeconds;
 
     // Simple mob that has one hand and can perform misc interactions.
     [TestPrototypes]
@@ -150,42 +163,26 @@ public abstract partial class InteractionTest
   - type: UserInterface
 ";
 
-    [SetUp]
+    protected static PoolSettings Default => new()
+    {
+        Connected = true,
+        Dirty = true
+    };
+
+    public override PoolSettings PoolSettings => Default;
+
+    /// <summary>
+    /// This is here for backward-compatibility.
+    /// You probably should switch to <see cref="DoSetup"/>.
+    /// </summary>
     public virtual async Task Setup()
     {
-        Pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        //
+    }
 
-        // server dependencies
-        SEntMan = Server.ResolveDependency<IEntityManager>();
-        TileMan = Server.ResolveDependency<ITileDefinitionManager>();
-        MapMan = Server.ResolveDependency<IMapManager>();
-        ProtoMan = Server.ResolveDependency<IPrototypeManager>();
-        Factory = Server.ResolveDependency<IComponentFactory>();
-        STiming = Server.ResolveDependency<IGameTiming>();
-        HandSys = SEntMan.System<HandsSystem>();
-        InteractSys = SEntMan.System<SharedInteractionSystem>();
-        ToolSys = SEntMan.System<ToolSystem>();
-        ItemToggleSys = SEntMan.System<ItemToggleSystem>();
-        DoAfterSys = SEntMan.System<SharedDoAfterSystem>();
-        Transform = SEntMan.System<SharedTransformSystem>();
-        MapSystem = SEntMan.System<SharedMapSystem>();
-        SConstruction = SEntMan.System<Server.Construction.ConstructionSystem>();
-        STestSystem = SEntMan.System<InteractionTestSystem>();
-        Stack = SEntMan.System<StackSystem>();
-        SLogger = Server.ResolveDependency<ILogManager>().RootSawmill;
-        SUiSys = Client.System<SharedUserInterfaceSystem>();
-
-        // client dependencies
-        CEntMan = Client.ResolveDependency<IEntityManager>();
-        UiMan = Client.ResolveDependency<IUserInterfaceManager>();
-        CTiming = Client.ResolveDependency<IGameTiming>();
-        InputManager = Client.ResolveDependency<IInputManager>();
-        InputSystem = CEntMan.System<Robust.Client.GameObjects.InputSystem>();
-        CTestSystem = CEntMan.System<InteractionTestSystem>();
-        CConSys = CEntMan.System<ConstructionSystem>();
-        ExamineSys = CEntMan.System<ExamineSystem>();
-        CLogger = Client.ResolveDependency<ILogManager>().RootSawmill;
-        CUiSys = Client.System<SharedUserInterfaceSystem>();
+    public override async Task DoSetup()
+    {
+        await base.DoSetup();
 
         // Setup map.
         await Pair.CreateTestMap();
@@ -200,17 +197,19 @@ public abstract partial class InteractionTest
         if (Client.Session == null)
             Assert.Fail("No player");
         ClientSession = Client.Session!;
-        ServerSession = sPlayerMan.GetSessionById(ClientSession.UserId);
+
+        SLogger = SLogMan.RootSawmill;
+        CLogger = CLogMan.RootSawmill;
 
         // Spawn player entity & attach
-        EntityUid? old = default;
+        NetEntity? old = default;
         await Server.WaitPost(() =>
         {
             // Fuck you mind system I want an hour of my life back
             // Mind system is a time vampire
-            SEntMan.System<SharedMindSystem>().WipeMind(ServerSession.ContentData()?.Mind);
+            SEntMan.System<SharedMindSystem>().WipeMind(ServerSession!.ContentData()?.Mind);
 
-            old = cPlayerMan.LocalEntity;
+            CEntMan.TryGetNetEntity(cPlayerMan.LocalEntity, out old);
             SPlayer = SEntMan.SpawnEntity(PlayerPrototype, SEntMan.GetCoordinates(PlayerCoords));
             Player = SEntMan.GetNetEntity(SPlayer);
             Server.PlayerMan.SetAttachedEntity(ServerSession, SPlayer);
@@ -226,23 +225,25 @@ public abstract partial class InteractionTest
         // Delete old player entity.
         await Server.WaitPost(() =>
         {
-            if (old != null)
-                SEntMan.DeleteEntity(old.Value);
+            if (SEntMan.TryGetEntity(old, out var uid))
+                SEntMan.DeleteEntity(uid);
         });
 
+        // WD EDIT START
         // Ensure that the player only has one hand, so that they do not accidentally pick up deconstruction products
         await Server.WaitPost(() =>
         {
             // I lost an hour of my life trying to track down how the hell interaction tests were breaking
             // so greatz to this. Just make your own body prototype!
             var bodySystem = SEntMan.System<BodySystem>();
-            var hands = bodySystem.GetBodyChildrenOfType(SEntMan.GetEntity(Player), BodyPartType.Hand).ToArray();
+            var hands = bodySystem.GetBodyChildrenOfType(SPlayer, BodyPartType.Hand).ToArray();
 
             for (var i = 1; i < hands.Length; i++)
             {
                 SEntMan.DeleteEntity(hands[i].Id);
             }
         });
+        // WD EDIT END
 
         // Change UI state to in-game.
         var state = Client.ResolveDependency<IStateManager>();
@@ -250,19 +251,20 @@ public abstract partial class InteractionTest
 
         // Final player asserts/checks.
         await Pair.ReallyBeIdle(5);
-        Assert.Multiple(() =>
+        using (Assert.EnterMultipleScope())
         {
             Assert.That(CEntMan.GetNetEntity(cPlayerMan.LocalEntity), Is.EqualTo(Player));
             Assert.That(sPlayerMan.GetSessionById(ClientSession.UserId).AttachedEntity, Is.EqualTo(SEntMan.GetEntity(Player)));
-        });
+        }
     }
 
-    [TearDown]
-    public async Task TearDownInternal()
+    public override async Task DoTeardown()
     {
-        await Server.WaitPost(() => MapMan.DeleteMap(MapId));
-        await Pair.CleanReturnAsync();
+        await Server.WaitPost(() => MapSystem.DeleteMap(MapId));
+
         await TearDown();
+
+        await base.DoTeardown();
     }
 
     protected virtual Task TearDown()

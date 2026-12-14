@@ -89,7 +89,6 @@
     - JobsEngineeringAAUncategorized
     - JobsEngineeringAtmosphericTechnician
     - JobsEngineeringChiefEngineer
-    - JobsEngineeringSeniorEngineer
     - JobsEngineeringStationEngineer
     - JobsEngineeringTechnicalAssistant
 
@@ -101,9 +100,6 @@
 
 - type: loadoutCategory
   id: JobsEngineeringChiefEngineer
-
-- type: loadoutCategory
-  id: JobsEngineeringSeniorEngineer
 
 - type: loadoutCategory
   id: JobsEngineeringStationEngineer
@@ -188,7 +184,6 @@
     - JobsMedicalMedicalIntern
     - JobsMedicalParamedic
     - JobsMedicalPsychologist
-    - JobsMedicalSeniorPhysician
 
 - type: loadoutCategory
   id: JobsMedicalAUncategorized
@@ -212,10 +207,6 @@
   id: JobsMedicalPsychologist
 
 - type: loadoutCategory
-  id: JobsMedicalSeniorPhysician
-
-# Security
-- type: loadoutCategory
   id: JobsSecurity
   subCategories:
     - JobsSecurityAUncategorized
@@ -225,7 +216,6 @@
     - JobsSecurityDetective
     - JobsSecurityHeadOfSecurity
     - JobsSecuritySecurityOfficer
-    - JobsSecuritySeniorOfficer
     - JobsSecurityWarden
 
 - type: loadoutCategory
@@ -248,9 +238,6 @@
 
 - type: loadoutCategory
   id: JobsSecuritySecurityOfficer
-
-- type: loadoutCategory
-  id: JobsSecuritySeniorOfficer
 
 - type: loadoutCategory
   id: JobsSecurityWarden

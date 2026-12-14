@@ -1,5 +1,3 @@
-loadout-description-LoadoutSecurityUniformJumpskirtSenior = Юбка, подходящая для лучших из лучших.
-loadout-description-LoadoutSecurityUniformJumpsuitSenior = Костюм, подходящий для лучших из лучших.
 loadout-description-LoadoutSecurityShoesJackboots = Действительно хорошая, тяжелая пара черных ботинок.
 # Equipment
 # Equipment

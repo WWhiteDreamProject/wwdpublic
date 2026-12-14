@@ -43,7 +43,6 @@
     shoes: ClothingShoesColorBlack
     id: ChefPDA
     ears: ClothingHeadsetService
-    outerClothing: ClothingOuterApronChef
     belt: ClothingBeltChefFilled
 
 - type: startingGear
