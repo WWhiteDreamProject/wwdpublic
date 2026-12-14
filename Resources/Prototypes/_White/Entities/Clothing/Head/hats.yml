@@ -99,13 +99,13 @@
   description: Looks darky good
   components:
   - type: Sprite
-    sprite: _TG/Clothing/Head/Hats/sombrero.rsi
+    sprite: _White/Clothing/Head/Hats/sombrero.rsi
   - type: Clothing
     clothingVisuals:
       head:
       - state: equipped-HELMET
         offset: "0, 0.15"
-    sprite: _TG/Clothing/Head/Hats/sombrero.rsi
+    sprite: _White/Clothing/Head/Hats/sombrero.rsi
   - type: Tag
     tags:
     - ClothMade
