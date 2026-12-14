@@ -108,4 +108,5 @@
     sprite: _TG/Clothing/Head/Hats/sombrero.rsi
   - type: Tag
     tags:
+    - ClothMade
     - WhitelistChameleon
