@@ -41,7 +41,7 @@ public sealed class FrenchAccentSystem : EntitySystem
         msg = RegexSpacePunctuation.Replace(msg, " $&");
 
         // WWDP EDIT START
-        // replaces «р» with «гх».
+        // replaces "р" with "гх".
         msg = RegexLowerR_Ru.Replace(msg, "гх");
         msg = RegexUpperR_Ru.Replace(msg, "Гх");
         // WWDP EDIT END

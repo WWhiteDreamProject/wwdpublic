@@ -51,4 +51,4 @@ spellbook-event-summon-magic-description = Кладёт перед всеми с
 spellbook-upgrade-fireball-name = Прокачка Огненного Шара
 spellbook-upgrade-fireball-description = Разбуди настоящую стихию — пусть твой Шар достигнет третьего, финального уровня разрушения!
 spellbook-upgrade-jaunt-name = Улучшенная Эфирная Прогулка
-spellbook-upgrade-jaunt-description = Улучшите «Прогулку» максимум до 3-го уровня!
+spellbook-upgrade-jaunt-description = Улучшите "Прогулку" максимум до 3-го уровня!

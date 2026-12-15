@@ -1,4 +1,4 @@
-ent-BaseWeaponBattery = Лазерный Пистолет
+ent-BaseWeaponBattery = лазерный пистолет
     .desc = { ent-BaseItem.desc }
     .suffix = debug
 
