@@ -1,7 +1,7 @@
+using Content.Shared._White.Storages.Systems;
 using Content.Shared.Body.Components;
 using Content.Shared.Morgue.Components;
 using Content.Shared.Standing;
-using Content.Shared.Storage.Components;
 
 namespace Content.Shared.Morgue;
 
@@ -13,10 +13,10 @@ public sealed class EntityStorageLayingDownOverrideSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<EntityStorageLayingDownOverrideComponent, StorageBeforeCloseEvent>(OnBeforeClose);
+        SubscribeLocalEvent<EntityStorageLayingDownOverrideComponent, BeforeStorageClosedEvent>(OnBeforeClose);
     }
 
-    private void OnBeforeClose(EntityUid uid, EntityStorageLayingDownOverrideComponent component, ref StorageBeforeCloseEvent args)
+    private void OnBeforeClose(EntityUid uid, EntityStorageLayingDownOverrideComponent component, ref BeforeStorageClosedEvent args)
     {
         foreach (var ent in args.Contents)
         {

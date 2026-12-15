@@ -1,7 +1,7 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._White.Storages.Systems;
 using Content.Server.NPC.Components;
-using Content.Server.Storage.EntitySystems;
 using Content.Shared.CombatMode;
 using Robust.Server.Containers;
 
@@ -32,7 +32,7 @@ public sealed partial class EscapeOperator : HTNOperator, IHtnConditionalShutdow
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
         var target = blackboard.GetValue<EntityUid>(TargetKey);
 
-        if (_entityStorage.TryOpenStorage(owner, target))
+        if (_entityStorage.TryOpen(target, owner))
         {
             TaskShutdown(blackboard, HTNOperatorStatus.Finished);
             return;
@@ -57,7 +57,7 @@ public sealed partial class EscapeOperator : HTNOperator, IHtnConditionalShutdow
             return (false, null);
         }
 
-        if (_entityStorage.TryOpenStorage(owner, target))
+        if (_entityStorage.TryOpen(target, owner))
         {
             return (false, null);
         }
@@ -105,7 +105,7 @@ public sealed partial class EscapeOperator : HTNOperator, IHtnConditionalShutdow
             }
             else
             {
-                if (_entityStorage.TryOpenStorage(owner, target))
+                if (_entityStorage.TryOpen(target, owner))
                 {
                     status = HTNOperatorStatus.Finished;
                 }

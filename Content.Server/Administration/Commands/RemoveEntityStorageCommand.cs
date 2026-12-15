@@ -1,5 +1,5 @@
-using Content.Server.Storage.Components;
-using Content.Server.Storage.EntitySystems;
+using Content.Server._White.Storages.Systems;
+using Content.Shared._White.Storages.Components;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
 
@@ -38,7 +38,7 @@ namespace Content.Server.Administration.Commands
 
             if (_entManager.TryGetComponent<EntityStorageComponent>(parent, out var storage))
             {
-                entstorage.Remove(entityUid.Value, parent, storage);
+                entstorage.Remove((parent, storage, null), entityUid.Value);
             }
             else
             {
