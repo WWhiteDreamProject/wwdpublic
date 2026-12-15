@@ -5509,3 +5509,10 @@ Entries:
   id: 577
   time: '2026-12-02T12:57:53.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1210
+- author: Lachklen
+  changes:
+    - type: Add
+      message: Добавлен тёмный сомбреро
+  id: 578
+  time: '2026-12-15T08:20:49.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1217
