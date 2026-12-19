@@ -1,4 +1,4 @@
-ent-BaseWeaponHeavyMachineGun = Тяжёлый Пулемёт
+ent-BaseWeaponHeavyMachineGun = тяжёлый пулемёт
     .desc = Пали и моли
     .suffix = debug
 

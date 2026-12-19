@@ -63,7 +63,7 @@ ent-VendingMachineRestockRobustSoftdrinks = набор пополнения Пр
     .suffix = { "" }
 
 ent-VendingMachineRestockSecTech = набор пополнения СБТех
-    .desc = Коммунисты берегитесь: подкрепление прибыло! На этикетке написано «ТОЛЬКО ДЛЯ СОТРУДНИКОВ СЛУЖБЫ БЕЗОПАСНОСТИ».
+    .desc = Коммунисты берегитесь: подкрепление прибыло! На этикетке написано "ТОЛЬКО ДЛЯ СОТРУДНИКОВ СЛУЖБЫ БЕЗОПАСНОСТИ".
     .suffix = { "" }
 
 ent-VendingMachineRestockSalvageEquipment = набор пополнения Утильмаг
@@ -82,11 +82,11 @@ ent-VendingMachineRestockTankDispenser = набор пополнения газ�
     .desc = Способен пополнить баллоны в раздатчике газовых баллонов. Не кантовать.
     .suffix = { "" }
 
-ent-VendingMachineRestockVendomat = набор пополнения ВендоМат
-    .desc = Коробка, полная деталей для различных машин. Для начала загрузите его в ВендоМат.
+ent-VendingMachineRestockVendomat = набор пополнения ТоргоМат
+    .desc = Коробка, полная деталей для различных машин. Для начала загрузите его в ТоргоМат.
     .suffix = { "" }
 
-ent-VendingMachineRestockRobotics = набор пополнения Роботех Делюкса
+ent-VendingMachineRestockRobotics = набор пополнения Роботех Делюкс
     .desc = Коробка, полная инструментов для создания боргов. Загрузите его в Роботех Делюкс, чтобы начать.
     .suffix = { "" }
 
