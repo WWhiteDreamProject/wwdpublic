@@ -3986,9 +3986,7 @@ Entries:
 - author: Kutos
   changes:
     - type: Fix
-      message: >-
-        Пофикшена невозможность собрать машину  + корректно получает
-        локализацию
+      message: Пофикшена невозможность собрать машину  + корректно получает локализацию
   id: 425
   time: '2025-08-02T06:36:31.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/733
@@ -5518,3 +5516,14 @@ Entries:
   id: 578
   time: '2026-12-15T08:20:49.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1217
+- author: Myaflic
+  changes:
+    - type: Tweak
+      message: >-
+        Литературные кавычки в интерфейсах заменены на обычные, длинные тире
+        заменены на минусы.
+    - type: Fix
+      message: Исправлены переводы.
+  id: 579
+  time: '2026-12-19T16:39:50.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1175
