@@ -1,6 +1,6 @@
-color-hue-chroma-lightness = {$lightness} {$chroma} {$hue}
-color-hue-chroma = {$chroma} {$hue}
-color-hue-lightness = {$lightness} {$hue}
+color-hue-chroma-lightness = {$lightness}-{$chroma}-{$hue}
+color-hue-chroma = {$chroma}-{$hue}
+color-hue-lightness = {$lightness}-{$hue}
 color-very-dark = очень тёмно
 color-dark = тёмно
 color-light = светло
