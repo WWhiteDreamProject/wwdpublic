@@ -27,6 +27,7 @@ public sealed class FootstepSoundSurfaceSystem : EntitySystem
 
         SubscribeLocalEvent<FootstepSoundSurfaceComponent, EndCollideEvent>(OnEndCollide);
         SubscribeLocalEvent<FootstepSoundSurfaceComponent, StartCollideEvent>(OnStartCollide);
+        SubscribeLocalEvent<FootstepSoundSurfaceComponent, ComponentShutdown>(OnShutdown);
 
         SubscribeLocalEvent<FootstepSoundBySurfaceComponent, UpdateFootstepSoundEvent>(OnUpdateFootstepSound);
     }
@@ -43,6 +44,25 @@ public sealed class FootstepSoundSurfaceSystem : EntitySystem
         }
 
         _update.Clear();
+    }
+
+    private void OnEndCollide(Entity<FootstepSoundSurfaceComponent> ent, ref EndCollideEvent args)
+    {
+        _update.Add(args.OtherEntity);
+    }
+
+    private void OnStartCollide(Entity<FootstepSoundSurfaceComponent> ent, ref StartCollideEvent args)
+    {
+        EnsureComp<FootstepSoundBySurfaceComponent>(args.OtherEntity);
+        _update.Add(args.OtherEntity);
+    }
+
+    private void OnShutdown(Entity<FootstepSoundSurfaceComponent> ent, ref ComponentShutdown args)
+    {
+        if (!_physicsQuery.TryComp(ent, out var physics))
+            return;
+
+        _update.UnionWith(_physics.GetContactingEntities(ent, physics));
     }
 
     private void OnUpdateFootstepSound(Entity<FootstepSoundBySurfaceComponent> ent, ref UpdateFootstepSoundEvent args)
@@ -67,17 +87,6 @@ public sealed class FootstepSoundSurfaceSystem : EntitySystem
             return;
 
         RemComp<FootstepSoundBySurfaceComponent>(ent);
-    }
-
-    private void OnEndCollide(Entity<FootstepSoundSurfaceComponent> ent, ref EndCollideEvent args)
-    {
-        _update.Add(args.OtherEntity);
-    }
-
-    private void OnStartCollide(Entity<FootstepSoundSurfaceComponent> ent, ref StartCollideEvent args)
-    {
-        EnsureComp<FootstepSoundBySurfaceComponent>(args.OtherEntity);
-        _update.Add(args.OtherEntity);
     }
 
     #endregion

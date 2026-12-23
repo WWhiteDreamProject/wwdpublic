@@ -154,10 +154,10 @@ public abstract partial class SharedMoverController
             return;
         }
 
-        if (!MoverQuery.Resolve(ent, ref ent.Comp))
+        if (!MoverQuery.Resolve(ent, ref ent.Comp, false))
             return;
 
-        if (!MoverQuery.Resolve(target, ref target.Comp))
+        if (!MoverQuery.Resolve(target, ref target.Comp, false))
             return;
 
         EndRelay(ent.Owner);
