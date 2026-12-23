@@ -116,9 +116,10 @@ fence-rattle-success = *грохот*
 # Hugging players
 ## Hugging players
 
-hugging-success-generic = Вы обнимаете { $target }.
-hugging-success-generic-others = { CAPITALIZE($user) } обнимает { $target }.
-hugging-success-generic-target = { CAPITALIZE($user) } обнимает вас.
+# WWDP EDIT - changed to touch-success-generic
+# hugging-success-generic = Вы обнимаете { $target }.
+# hugging-success-generic-others = { CAPITALIZE($user) } обнимает { $target }.
+# hugging-success-generic-target = { CAPITALIZE($user) } обнимает вас.
 
 ## Other
 ## Other
