@@ -154,7 +154,7 @@ public sealed class InteractionPopupSystem : EntitySystem
             return;
         }
 
-        _popupSystem.PopupPredicted(msg, uid, user);
+        _popupSystem.PopupClient(msg, uid, user); // WWDP EDTI - fix
 
         if (sfx == null)
             return;
