@@ -9,7 +9,7 @@ namespace Content.Shared._White.Footsteps.Components;
 /// Allows entities to produce footstep sounds.
 /// </summary>
 [Access(typeof(FootstepSoundSystem))]
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true)]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class FootstepSoundComponent : Component
 {
     /// <summary>

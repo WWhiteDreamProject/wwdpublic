@@ -81,7 +81,7 @@ public sealed class FootstepSoundSystem : EntitySystem
             return;
 
         ent.Comp.Sound = ev.Sound;
-        DirtyField(ent, ent.Comp, nameof(FootstepSoundComponent.Sound));
+        Dirty(ent, ent.Comp);
     }
 
     #endregion

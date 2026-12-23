@@ -40,7 +40,7 @@ public sealed class MovementModifierSystem : EntitySystem
         ent.Comp2.BaseAcceleration = acceleration;
         ent.Comp2.BaseSprintSpeed = sprint;
         ent.Comp2.BaseWalkSpeed = walk;
-        DirtyFields(ent, ent.Comp2, null, nameof(MovementModifierComponent.BaseAcceleration), nameof(MovementModifierComponent.BaseSprintSpeed), nameof(MovementModifierComponent.BaseWalkSpeed));
+        Dirty(ent, ent.Comp2);
 
         RefreshMovementSpeedModifiers(ent);
         RefreshFrictionModifiers(ent);
@@ -61,7 +61,7 @@ public sealed class MovementModifierSystem : EntitySystem
         ent.Comp2.BaseAcceleration = acceleration;
         ent.Comp2.BaseFriction = friction;
         ent.Comp2.BaseFrictionNoInput = frictionNoInput;
-        DirtyFields(ent, ent.Comp2, null, nameof(MovementModifierComponent.BaseAcceleration), nameof(MovementModifierComponent.BaseFriction), nameof(MovementModifierComponent.BaseFrictionNoInput));
+        Dirty(ent, ent.Comp2);
 
         RefreshFrictionModifiers(ent);
     }

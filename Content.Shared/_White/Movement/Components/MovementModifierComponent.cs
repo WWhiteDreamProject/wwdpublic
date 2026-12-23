@@ -14,7 +14,7 @@ namespace Content.Shared._White.Movement.Components;
 /// While this component exists, change them through <see cref="MovementModifierSystem"/>,
 /// otherwise the next refresh reverts the change.
 /// </remarks>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true)]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, UnsavedComponent]
 [Access(typeof(MovementModifierSystem))]
 public sealed partial class MovementModifierComponent : Component
 {
