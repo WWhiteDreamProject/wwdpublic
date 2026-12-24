@@ -5527,3 +5527,12 @@ Entries:
   id: 579
   time: '2026-12-19T16:39:50.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1175
+- author: Myaflic
+  changes:
+    - type: Add
+      message: Перевод цветов.
+    - type: Remove
+      message: Текст цвета там, где он только мешает.
+  id: 580
+  time: '2026-12-24T13:51:00.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1218
