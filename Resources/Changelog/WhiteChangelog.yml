@@ -5547,3 +5547,14 @@ Entries:
   id: 581
   time: '2026-12-24T14:38:54.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1220
+- author: Spatison
+  changes:
+    - type: Tweak
+      message: Звук открытия и закрытия шкафов и ящиков теперь слышат все рядом.
+    - type: Fix
+      message: >-
+        Кнопка открытия запертого или заваренного хранилища больше не
+        показывается в меню действий.
+  id: 582
+  time: '2026-12-24T15:04:44.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1211
