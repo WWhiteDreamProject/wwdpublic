@@ -189,9 +189,9 @@
   - type: CanEnterCryostorage
   - type: InteractionPopup
     successChance: 1
-    interactSuccessString: hugging-success-generic
+    interactSuccessString: touch-success-generic # WWDP EDIT
     interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
+    messagePerceivedByOthers: touch-success-generic-others # WWDP EDIT
   - type: CanHostGuardian
   - type: NpcFactionMember
     factions:

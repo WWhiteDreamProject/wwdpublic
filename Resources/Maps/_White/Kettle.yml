@@ -69708,7 +69708,6 @@ entities:
       parent: 82
     - type: EntityStorage
       open: True
-      removedMasks: 28
 - proto: CrateNPCCow
   entities:
   - uid: 9089
