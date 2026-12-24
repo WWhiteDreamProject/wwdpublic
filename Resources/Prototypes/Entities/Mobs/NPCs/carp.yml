@@ -6,7 +6,8 @@
   abstract: true
   components:
     - type: InputMover
-    - type: MobMover
+      walkSpeed: 2.5
+      sprintSpeed: 3.5
     - type: HTN
       rootTask:
         task: SimpleHostileCompound
@@ -41,9 +42,6 @@
       thresholds:
         0: Alive
         40: Dead
-    - type: MovementSpeedModifier
-      baseWalkSpeed: 2.5
-      baseSprintSpeed: 3.5
     - type: Stamina
       critThreshold: 100
     - type: DamageStateVisuals

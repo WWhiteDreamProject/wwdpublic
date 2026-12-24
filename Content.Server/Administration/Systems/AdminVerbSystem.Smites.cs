@@ -1,6 +1,9 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Systems;
 using System.Threading;
 using Content.Server._White.Bloodstream.Systems;
 using Content.Server._White.Body.Systems;
+using Content.Server._White.Storages.Systems;
 using Content.Server.Administration.Commands;
 using Content.Server.Administration.Components;
 using Content.Server.Atmos.Components;
@@ -15,8 +18,6 @@ using Content.Server.Pointing.Components;
 using Content.Server.Polymorph.Systems;
 using Content.Server.Popups;
 using Content.Server.Speech.Components;
-using Content.Server.Storage.Components;
-using Content.Server.Storage.EntitySystems;
 using Content.Server.Tabletop;
 using Content.Server.Tabletop.Components;
 using Content.Shared._White.Bloodstream.Components;
@@ -24,6 +25,7 @@ using Content.Shared._White.Body;
 using Content.Shared._White.Body.Components;
 using Content.Shared._White.Damage.Components;
 using Content.Shared._White.Gibbable.Systems;
+using Content.Shared._White.Storages.Components;
 using Content.Shared.Administration;
 using Content.Shared.Administration.Components;
 using Content.Shared.Clumsy;
@@ -70,7 +72,7 @@ public sealed partial class AdminVerbSystem
     [Dependency] private readonly GhostKickManager _ghostKickManager = default!;
     [Dependency] private readonly SharedGodmodeSystem _sharedGodmodeSystem = default!;
     [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifierSystem = default!;
     [Dependency] private readonly PolymorphSystem _polymorphSystem = default!;
     [Dependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
     [Dependency] private readonly PopupSystem _popupSystem = default!;
@@ -710,9 +712,11 @@ public sealed partial class AdminVerbSystem
                 var locker = Spawn("ClosetMaintenance", xform.Coordinates);
                 if (TryComp<EntityStorageComponent>(locker, out var storage))
                 {
-                    _entityStorageSystem.ToggleOpen(args.Target, locker, storage);
-                    _entityStorageSystem.Insert(args.Target, locker, storage);
-                    _entityStorageSystem.ToggleOpen(args.Target, locker, storage);
+                    // WD EDIT START
+                    _entityStorageSystem.TryOpen((locker, storage), args.Target, true);
+                    _entityStorageSystem.TryClose((locker, storage), args.Target, true);
+                    _entityStorageSystem.Insert((locker, storage), args.Target);
+                    // WD EDIT END
                 }
                 _weldableSystem.SetWeldedState(locker, true);
             },
@@ -776,10 +780,17 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Texture(new ("/Textures/Interface/AdminActions/run-walk-swap.png")),
             Act = () =>
             {
-                var movementSpeed = EnsureComp<MovementSpeedModifierComponent>(args.Target);
-                (movementSpeed.BaseSprintSpeed, movementSpeed.BaseWalkSpeed) = (movementSpeed.BaseWalkSpeed, movementSpeed.BaseSprintSpeed);
+                // WD EDIT START
+                if (!TryComp<InputMoverComponent>(args.Target, out var mover))
+                    return;
 
-                Dirty(args.Target, movementSpeed);
+                var modifier = CompOrNull<MovementModifierComponent>(args.Target);
+                _movementSpeedModifierSystem.ChangeBaseSpeed(
+                    args.Target,
+                    modifier?.BaseAcceleration ?? mover.Acceleration,
+                    modifier?.BaseWalkSpeed ?? mover.WalkSpeed,
+                    modifier?.BaseSprintSpeed ?? mover.SprintSpeed);
+                // WD EDIT END
 
                 _popupSystem.PopupEntity(Loc.GetString("admin-smite-run-walk-swap-prompt"), args.Target,
                     args.Target, PopupType.LargeCaution);
@@ -827,8 +838,7 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Texture(new ("/Textures/Interface/AdminActions/super_speed.png")),
             Act = () =>
             {
-                var movementSpeed = EnsureComp<MovementSpeedModifierComponent>(args.Target);
-                _movementSpeedModifierSystem?.ChangeBaseSpeed(args.Target, 400, 8000, 40, movementSpeed);
+                _movementSpeedModifierSystem?.ChangeBaseSpeed(args.Target, 40, 8000, 400); // WD EDIT
 
                 _popupSystem.PopupEntity(Loc.GetString("admin-smite-super-speed-prompt"), args.Target,
                     args.Target, PopupType.LargeCaution);

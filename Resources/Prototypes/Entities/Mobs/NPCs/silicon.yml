@@ -27,9 +27,9 @@
         - MobMask
         layer:
         - MobLayer
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3
-    baseSprintSpeed : 4
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 4
   - type: Sprite
     noRot: true
     drawdepth: Mobs
@@ -100,8 +100,6 @@
         acts: [ "Destruction" ]
   - type: Input
     context: "human"
-  - type: InputMover
-  - type: MobMover
   - type: GuideHelp
     guides:
     - Robotics
@@ -316,9 +314,9 @@
     solutions:
       absorbed:
         maxVol: 50
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 3
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 3
   - type: HTN
     rootTask:
       task: CleanbotCompound
@@ -472,15 +470,18 @@
     softness: 2
     mask: /Textures/Effects/LightMasks/cone.png
     autoRot: true
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       collection: FootstepBorg
+  # WD EDIT END
   - type: Tag
     tags:
     - DoorBumpOpener
-    - FootstepSound
     - Bot
   - type: ActiveRadio
     channels:
     - Common
     - Supply
+  - type: FootstepSound # WD EDIT

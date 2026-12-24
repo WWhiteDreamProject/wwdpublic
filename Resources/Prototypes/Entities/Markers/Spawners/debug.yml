@@ -11,4 +11,4 @@
       state: full
   - type: ConditionalSpawner
     prototypes:
-    - MobHuman
+    - MobHumanoidHuman # WD EDIT: MobHuman -> MobHumanoidHuman

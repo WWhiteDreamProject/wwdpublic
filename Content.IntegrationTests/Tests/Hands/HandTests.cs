@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Server.Storage.EntitySystems;
+using Content.Server._White.Storages.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Robust.Server.GameObjects;
@@ -54,7 +54,7 @@ public sealed class HandTests
             var xform = entMan.GetComponent<TransformComponent>(player);
             item = entMan.SpawnEntity("Crowbar", tSys.GetMapCoordinates(player, xform: xform));
             hands = entMan.GetComponent<HandsComponent>(player);
-            sys.TryPickup(player, item, hands.ActiveHand!);
+            sys.TryPickup(player, item, hands.ActiveHand!.Value);
         });
 
         // run ticks here is important, as errors may happen within the container system's frame update methods.
@@ -106,7 +106,7 @@ public sealed class HandTests
             player = playerMan.Sessions.First().AttachedEntity!.Value;
             tSys.PlaceNextTo(player, item);
             hands = entMan.GetComponent<HandsComponent>(player);
-            sys.TryPickup(player, item, hands.ActiveHand!);
+            sys.TryPickup(player, item, hands.ActiveHand!.Value);
         });
         await pair.RunTicksSync(5);
         Assert.That(hands.ActiveHandEntity, Is.EqualTo(item));
@@ -115,8 +115,8 @@ public sealed class HandTests
         var storage = server.System<EntityStorageSystem>();
         await server.WaitPost(() =>
         {
-            storage.OpenStorage(box);
-            storage.CloseStorage(box);
+            storage.TryOpen(box, force: true);
+            storage.TryClose(box, force: true);
         });
         await pair.RunTicksSync(5);
         Assert.That(containerSystem.IsEntityInContainer(player), Is.True);

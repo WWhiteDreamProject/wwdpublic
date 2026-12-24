@@ -1,3 +1,4 @@
+using Content.Server._White.Storages.Systems;
 using Content.Server.Actions;
 using Content.Server.AlertLevel;
 using Content.Server.Announcements.Systems;
@@ -7,7 +8,6 @@ using Content.Server.Pinpointer;
 using Content.Server.Polymorph.Systems;
 using Content.Server.Popups;
 using Content.Server.Station.Systems;
-using Content.Server.Storage.EntitySystems;
 using Content.Shared._EE.Nightmare.Components;
 using Content.Shared._EE.Shadowling;
 using Content.Shared._EE.Shadowling.Components;
@@ -19,7 +19,6 @@ using Content.Shared.Verbs;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
-using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
@@ -213,8 +212,8 @@ public sealed class ShadowlingAscensionEggSystem : EntitySystem
 
         DestroyLights();
 
-        _entityStorage.OpenStorage(uid);
-        _entityStorage.Remove(component.Creator.Value, uid);
+        _entityStorage.TryOpen(uid, force: true);
+        _entityStorage.Remove(uid, component.Creator.Value);
 
         var shadowlings = new List<EntityUid>();
         var thralls = new List<EntityUid>();

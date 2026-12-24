@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._White.Hands.Components;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Hands.Components;
@@ -29,6 +31,8 @@ public abstract partial class SharedHandsSystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<HandsComponent, GetGrabRangeEvent>(OnGetGrabRange); // WD EDIT
+
         InitializeInteractions();
         InitializeDrop();
         InitializePickup();
@@ -48,6 +52,14 @@ public abstract partial class SharedHandsSystem
     {
         foreach (var hand in component.Hands.Values)
             SetupHand((uid, component), hand);
+    }
+
+    private void OnGetGrabRange(Entity<HandsComponent> ent, ref GetGrabRangeEvent args)
+    {
+        if (!ent.Comp.IsAnyHandFree())
+            return;
+
+        args.Range = MathF.Max(args.Range, ent.Comp.GrabRange);
     }
     // WD EDIT END
 
@@ -331,11 +343,19 @@ public abstract partial class SharedHandsSystem
         return false;
     }
 
-    public int CountFreeableHands(Entity<HandsComponent> hands)
+    /// <summary>
+    /// Counts the number of hands that are empty or can be emptied by dropping an item.
+    /// Unremoveable items will cause a hand to not be freeable.
+    /// </summary>
+    /// <param name="except">The hand this entity is in will be ignored when counting.</param>
+    public int CountFreeableHands(Entity<HandsComponent> hands, EntityUid? except = null)
     {
         var freeable = 0;
         foreach (var hand in hands.Comp.Hands.Values)
         {
+            if (except != null && hand.HeldEntity == except)
+                continue;
+
             if (hand.IsEmpty || CanDropHeld(hands, hand))
                 freeable++;
         }

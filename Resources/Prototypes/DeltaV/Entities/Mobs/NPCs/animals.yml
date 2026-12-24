@@ -82,9 +82,9 @@
   - type: GhostTakeoverAvailable
   - type: CombatMode
   - type: ScentTracker
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3.5
-    baseSprintSpeed : 5.0
+  - type: InputMover # WD EDIT
+    walkSpeed: 3.5
+    sprintSpeed: 5.0
   - type: NpcFactionMember
     factions:
       - PetsNT

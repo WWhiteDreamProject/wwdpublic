@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Systems;
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared._White.Damage.Systems;
 using Content.Shared.Alert;
@@ -27,7 +28,7 @@ public sealed class HungerSystem : EntitySystem
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifier = default!;
     [Dependency] private readonly SharedJetpackSystem _jetpack = default!;
 
     [ValidatePrototypeId<SatiationIconPrototype>]
@@ -62,7 +63,7 @@ public sealed class HungerSystem : EntitySystem
         _alerts.ClearAlertCategory(uid, component.HungerAlertCategory);
     }
 
-    private void OnRefreshMovespeed(EntityUid uid, HungerComponent component, RefreshMovementSpeedModifiersEvent args)
+    private void OnRefreshMovespeed(EntityUid uid, HungerComponent component, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (_config.GetCVar(CCVars.MoodEnabled)
             || component.CurrentThreshold > HungerThreshold.Starving
@@ -126,7 +127,7 @@ public sealed class HungerSystem : EntitySystem
     {
         entity.Comp.LastAuthoritativeHungerChangeTime = _timing.CurTime;
         entity.Comp.LastAuthoritativeHungerValue = ClampHungerWithinThresholds(entity.Comp, value);
-        Dirty(entity);
+        DirtyField(entity.Owner, entity.Comp, nameof(HungerComponent.LastAuthoritativeHungerChangeTime));
     }
 
     private void UpdateCurrentThreshold(EntityUid uid, HungerComponent? component = null)
@@ -137,6 +138,7 @@ public sealed class HungerSystem : EntitySystem
         var calculatedHungerThreshold = GetHungerThreshold(component);
         if (calculatedHungerThreshold == component.CurrentThreshold)
             return;
+
         component.CurrentThreshold = calculatedHungerThreshold;
         DoHungerThresholdEffects(uid, component);
         DirtyField(uid, component, nameof(HungerComponent.CurrentThreshold));

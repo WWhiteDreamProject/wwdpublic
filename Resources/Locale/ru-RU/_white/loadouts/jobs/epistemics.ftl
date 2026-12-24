@@ -3,7 +3,6 @@ loadout-name-LoadoutCatalogerPillCanisterSpaceDrugs = баночка для та
 loadout-name-LoadoutChaplainPillCanisterSpaceDrugs = баночка для таблеток
 loadout-name-LoadoutGolemancerPillCanisterSpaceDrugs = баночка для таблеток
 loadout-name-LoadoutMystagoguePillCanisterSpaceDrugs = баночка для таблеток
-loadout-name-LoadoutMysticPillCanisterSpaceDrugs = баночка для таблеток
 loadout-name-LoadoutNoviciatePillCanisterSpaceDrugs = баночка для таблеток
 loadout-name-LoadoutPsionicMantisPillCanisterSpaceDrugs = баночка для таблеток
 loadout-name-LoadoutPsionicMantisPillCanisterCryptobiolin = баночка для таблеток

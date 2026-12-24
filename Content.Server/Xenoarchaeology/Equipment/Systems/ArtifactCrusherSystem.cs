@@ -1,10 +1,10 @@
 using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Stack;
-using Content.Server.Storage.Components;
 using Content.Server.Xenoarchaeology.XenoArtifacts;
 using Content.Shared._White.Damage.Systems;
 using Content.Shared._White.Gibbable.Systems;
+using Content.Shared._White.Storages.Components;
 using Content.Shared.Power;
 using Content.Shared.Verbs;
 using Content.Shared.Whitelist;

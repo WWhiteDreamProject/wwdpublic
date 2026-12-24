@@ -7,11 +7,12 @@ namespace Content.Server.Speech.EntitySystems;
 public sealed partial class SkeletonAccentSystem : EntitySystem
 {
     [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly ReplacementAccentSystem _replacement = default!;
 
     [GeneratedRegex(@"(?<!\w)[^aeiou]one", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex BoneRegex();
     // WWDP EDIT START
-    // Replace «-ость» with «-КОСТЬ» (радость → радКОСТЬ, крутость → крутКОСТЬ)
+    // Replace "-ость" with "-КОСТЬ" (радость → радКОСТЬ, крутость → крутКОСТЬ)
     [GeneratedRegex(@"ость\b", RegexOptions.IgnoreCase)]
     private static partial Regex RuBoneRegex();
     // WWDP EDIT END

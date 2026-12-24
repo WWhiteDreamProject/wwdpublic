@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared._White.Body.Components;
+using Content.Shared._White.Movement.Components;
 using Content.Shared.CardboardBox;
 using Content.Shared.CardboardBox.Components;
 using Content.Shared.Examine;
@@ -46,7 +47,7 @@ public sealed class CardboardBoxSystem : SharedCardboardBoxSystem
         var mover = GetEntity(msg.Mover);
 
         //Filter out entities in range to see that they're a mob and add them to the mobMoverEntities hash for faster lookup
-        var movers = new HashSet<Entity<MobMoverComponent>>();
+        var movers = new HashSet<Entity<InputMoverComponent>>(); // WD EDIT: MobMoverComponent -> InputMoverComponent
         _entityLookup.GetEntitiesInRange(xform.Coordinates, box.Distance, movers);
 
         foreach (var moverComp in movers)

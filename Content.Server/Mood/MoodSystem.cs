@@ -1,4 +1,5 @@
 ﻿using Content.Server.Chat.Managers;
+using Content.Shared._White.Movement.Systems;
 using Content.Server.Popups;
 using Content.Shared._White.Damage.Components;
 using Content.Shared._White.Damage.Systems;
@@ -29,7 +30,7 @@ public sealed class MoodSystem : EntitySystem
 
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifier = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly SharedJetpackSystem _jetpack = default!;
 
@@ -107,7 +108,7 @@ public sealed class MoodSystem : EntitySystem
         }
     }
 
-    private void OnRefreshMoveSpeed(EntityUid uid, MoodComponent component, RefreshMovementSpeedModifiersEvent args)
+    private void OnRefreshMoveSpeed(EntityUid uid, MoodComponent component, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (!_config.GetCVar(CCVars.MoodEnabled)
             || component.CurrentMoodThreshold is > MoodThreshold.Meh and < MoodThreshold.Good or MoodThreshold.Dead

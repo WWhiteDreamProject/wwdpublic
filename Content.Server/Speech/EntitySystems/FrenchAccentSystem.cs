@@ -31,17 +31,17 @@ public sealed class FrenchAccentSystem : EntitySystem
 
         msg = _replacement.ApplyReplacements(msg, "french");
 
-        // replaces th with dz
+        // replaces th with z
         msg = RegexTh.Replace(msg, "'z");
 
-        // removes the letter h from the start of words.
+        // replaces h with ' at the start of words.
         msg = RegexStartH.Replace(msg, "'");
 
         // spaces out ! ? : and ;.
         msg = RegexSpacePunctuation.Replace(msg, " $&");
 
         // WWDP EDIT START
-        // replaces «р» with «гх».
+        // replaces "р" with "гх".
         msg = RegexLowerR_Ru.Replace(msg, "гх");
         msg = RegexUpperR_Ru.Replace(msg, "Гх");
         // WWDP EDIT END

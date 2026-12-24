@@ -10,14 +10,14 @@
     drawdepth: Ghosts
   - type: FTLSmashImmune
   - type: CargoSellBlacklist
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 12
-    baseWalkSpeed: 8
+  - type: InputMover # WD EDIT
+    sprintSpeed: 12
+    walkSpeed: 8
+    canMoveInAir: true
   - type: MovementIgnoreGravity
   - type: Physics
     bodyType: KinematicController
     bodyStatus: InAir
-  - type: CanMoveInAir
   - type: Fixtures
     fixtures:
       fix1:
@@ -80,6 +80,16 @@
       enum.RevivalContractUiKey.Key: # Goobstation - Devil
         type: RevivalContractBoundUserInterface
         requireInputValidation: false
+      enum.RadarConsoleUiKey.Key: # WWDP edit start
+        type: RadarConsoleBoundUserInterface
+  - type: IntrinsicUI
+    uis:
+      enum.RadarConsoleUiKey.Key:
+        toggleAction: ActionGhostShowRadar
+  - type: RadarConsole
+    maxRange: 2048
+    followEntity: true
+    rotateWithEntity: false # WWDP edit end
 
 
 # proto for player ghosts specifically
@@ -150,6 +160,16 @@
     iconOn: Interface/Actions/ghostHearingToggled.png
     event: !type:ToggleGhostHearingActionEvent
 
+- type: entity # WWDP add start
+  id: ActionGhostShowRadar
+  name: Mass Scanner Interface
+  description: View a Mass Scanner Interface.
+  components:
+  - type: InstantAction
+    icon: { sprite: _White/Interface/Actions/consoles.rsi, state: radar }
+    checkCanInteract: false
+    event: !type:ToggleIntrinsicUIEvent { key: enum.RadarConsoleUiKey.Key } # WWDP add end
+
 - type: entity
   parent:
   - Incorporeal
@@ -171,9 +191,9 @@
     - PsionicInvisibility
     - Normal
   - type: Examiner
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 8
-    baseWalkSpeed: 5
+  - type: InputMover # WD EDIT
+    sprintSpeed: 8
+    walkSpeed: 5
   - type: Psionic
     removable: false
     roller: false

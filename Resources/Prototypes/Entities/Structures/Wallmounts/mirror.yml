@@ -19,6 +19,7 @@
     time: 0
   - type: ActivatableUI
     key: enum.MarkingModifierKey.Key
+    singleUser: true
   - type: UserInterface
     interfaces:
       enum.MarkingModifierKey.Key:

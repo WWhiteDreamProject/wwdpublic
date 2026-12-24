@@ -3,6 +3,8 @@
   items:
     - type: loadout #WWDP edit
       id: LoadoutHeadHatUshanka
+    - type: loadout # WWDP EDIT
+      id: LoadoutHeadHatDarkSombrero
     - type: loadout
       id: LoadoutHeadBeaverHat
     - type: loadout

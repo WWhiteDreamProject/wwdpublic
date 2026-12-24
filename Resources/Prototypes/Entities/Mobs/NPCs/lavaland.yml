@@ -25,17 +25,19 @@
     thresholds:
       0: Alive
       120: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 4
-  - type: FootstepModifier
-    footstepSoundCollection:
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 4
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Effects/Footsteps/slime1.ogg
       params:
         volume: 3
+  # WD EDIT END
   - type: Tag
     tags:
-    - FootstepSound
     - DoorBumpOpener
   - type: Respirator
     damage:
@@ -109,6 +111,7 @@
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   name: watcher
@@ -155,9 +158,9 @@
     thresholds:
       0: Alive
       50: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 4 # Lavaland change
-    baseSprintSpeed: 5 # Lavaland change
+  - type: InputMover # WD EDIT
+    walkSpeed: 4 # Lavaland change
+    sprintSpeed: 5 # Lavaland change
   - type: ProjectileBatteryAmmoProvider
     proto: WatcherBolt
     fireCost: 50

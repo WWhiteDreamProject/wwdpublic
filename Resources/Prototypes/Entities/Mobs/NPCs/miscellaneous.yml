@@ -41,12 +41,9 @@
     thresholds:
       0: Alive
       100: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 5
-  - type: Tag
-    tags:
-    - FootstepSound
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 5
   - type: CombatMode
   - type: InteractionPopup
     successChance: 0.3
@@ -55,6 +52,7 @@
     interactSuccessSound:
       path: /Audio/Animals/lizard_happy.ogg
   - type: Fauna # Lavaland Change
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   id: MobTomatoKiller
@@ -198,14 +196,16 @@
   - type: Climbing
   - type: NameIdentifier
     group: GenericNumber
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Effects/Footsteps/slime1.ogg
       params:
         volume: 3
+  # WD EDIT END
   - type: Tag
     tags:
-    - FootstepSound
     - Fruit
   - type: Extractable
     grindableSolutionName: bloodstream
@@ -223,3 +223,4 @@
       Blunt: 0.1
   - type: StaticPrice
     price: 400
+  - type: FootstepSound # WD EDIT

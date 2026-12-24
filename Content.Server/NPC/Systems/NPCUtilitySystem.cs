@@ -5,7 +5,6 @@ using Content.Server.NPC.Queries.Considerations;
 using Content.Server.NPC.Queries.Curves;
 using Content.Server.NPC.Queries.Queries;
 using Content.Server.Nutrition.Components;
-using Content.Server.Storage.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Examine;
 using Content.Shared.Fluids.Components;
@@ -29,6 +28,8 @@ using Robust.Shared.Utility;
 using System.Linq;
 using Content.Server._White.Nutrition.Systems;
 using Content.Shared._White.Damage.Components;
+using Content.Shared._White.Storages.Components;
+
 
 namespace Content.Server.NPC.Systems;
 

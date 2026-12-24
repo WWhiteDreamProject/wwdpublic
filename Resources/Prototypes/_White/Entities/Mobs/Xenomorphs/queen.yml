@@ -54,9 +54,9 @@
       600: 0.9
       645: 0.7
       690: 0.6
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 2.5
+  - type: InputMover
+    walkSpeed: 2
+    sprintSpeed: 2.5
   - type: MeleeWeapon
     damage:
       # WD EDIT: Migrated damage format
@@ -104,8 +104,8 @@
   parent: [BaseMobXenomorphDungeon, BaseMobXenomorphQueen]
   id: MobXenomorphQueenDungeon
   components:
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 3.8
+  - type: InputMover
+    sprintSpeed: 3.8
   - type: SlowOnDamage
     speedModifierThresholds:
       600: 0.7

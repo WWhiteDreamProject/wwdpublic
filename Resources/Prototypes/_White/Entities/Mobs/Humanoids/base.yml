@@ -27,6 +27,7 @@
   - type: Dna
   - type: Emoting
   - type: Ensnareable
+  - type: FootstepSound
     sprite: Objects/Misc/ensnare.rsi
   - type: ExaminableCharacter
   - type: Fingerprint

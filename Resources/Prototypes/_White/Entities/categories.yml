@@ -11,4 +11,8 @@
 - type: entityCategory
   id: Wounds
   name: entity-category-name-wounds
+
+- type: entityCategory
+  id: StatusEffects
+  name: entity-category-name-status-effects
   hideSpawnMenu: true

@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
+using Content.Server._White.Shuttles.Controllers;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Station.Events;
@@ -81,6 +82,7 @@ public sealed partial class ShuttleSystem
     {
         SubscribeLocalEvent<StationPostInitEvent>(OnStationPostInit);
         SubscribeLocalEvent<FTLComponent, ComponentShutdown>(OnFtlShutdown);
+        SubscribeLocalEvent<FTLComponent, UpdateCanPilotingEvent>(OnUpdateCanPiloting); // WD EDIT
 
         _bodyQuery = GetEntityQuery<BodyComponent>();
         _immuneQuery = GetEntityQuery<FTLSmashImmuneComponent>();
@@ -99,6 +101,13 @@ public sealed partial class ShuttleSystem
         QueueDel(ent.Comp.VisualizerEntity);
         ent.Comp.VisualizerEntity = null;
     }
+
+    // WD EDIT START
+    private void OnUpdateCanPiloting(Entity<FTLComponent> ent, ref UpdateCanPilotingEvent args)
+    {
+        args.CanPiloting |= (ent.Comp.State & (FTLState.Starting | FTLState.Travelling | FTLState.Arriving)) == 0x0;
+    }
+    // WD EDIT END
 
     private void OnStationPostInit(ref StationPostInitEvent ev)
     {
@@ -423,6 +432,7 @@ public sealed partial class ShuttleSystem
 
         _dockSystem.SetDockBolts(uid, true);
         _console.RefreshShuttleConsoles(uid);
+        _shuttlePilot.RefreshCanPiloting((entity, entity.Comp2)); // WD EDIT
 
         var ev = new FTLStartedEvent(uid, comp.TargetCoordinates, fromMapUid, fromMatrix, fromRotation);
         RaiseLocalEvent(uid, ref ev, true);
@@ -457,6 +467,7 @@ public sealed partial class ShuttleSystem
         _thruster.EnableLinearThrustDirection(shuttle, DirectionFlag.South);
 
         _console.RefreshShuttleConsoles(entity.Owner);
+        _shuttlePilot.RefreshCanPiloting((entity, entity.Comp2)); // WD EDIT
     }
 
     /// <summary>
@@ -551,6 +562,7 @@ public sealed partial class ShuttleSystem
         comp.State = FTLState.Cooldown;
         comp.StateTime = StartEndTime.FromCurTime(_gameTiming, FTLCooldown);
         _console.RefreshShuttleConsoles(uid);
+        _shuttlePilot.RefreshCanPiloting((entity, entity.Comp2)); // WD EDIT
         _mapManager.SetMapPaused(mapId, false);
         Smimsh(uid, xform: xform);
 

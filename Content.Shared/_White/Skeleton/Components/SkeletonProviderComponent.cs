@@ -15,7 +15,7 @@ public sealed partial class SkeletonProviderComponent : Component
     /// <summary>
     /// Strength of an intact bone: the flat amount of mechanical damage it absorbs per hit.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public FixedPoint2 Strength;
 
     /// <summary>

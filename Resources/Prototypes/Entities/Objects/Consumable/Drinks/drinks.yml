@@ -1156,7 +1156,7 @@
 
 - type: entity
   parent: DrinkGlass
-  id: DrinkIrishCarBomb
+  id: DrinkIrishSlammer
   suffix: irish car bomb
   components:
   - type: SolutionContainerManager
@@ -1164,10 +1164,10 @@
       ingestible: # WD Ingestible
         maxVol: 30
         reagents:
-        - ReagentId: IrishCarBomb
+        - ReagentId: IrishSlammer
           Quantity: 30
   - type: Icon
-    sprite: Objects/Consumable/Drinks/irishcarbomb.rsi
+    sprite: Objects/Consumable/Drinks/irishslammer.rsi
     state: icon
 
 - type: entity
@@ -2044,7 +2044,7 @@
 - type: entity
   parent: DrinkGlass
   id: DrinkTheMartinez
-  suffix: The Martinez
+  suffix: the martinez
   components:
     - type: SolutionContainerManager
       solutions:

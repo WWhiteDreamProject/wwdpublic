@@ -26,11 +26,11 @@ reagent-effect-condition-guidebook-reagent-threshold =
                *[other] оно имеет между [color=#80C8C8]{ NATURALFIXED($min, 2) }ед.[/color] и [color=#80C8C8]{ NATURALFIXED($max, 2) }ед.[/color]
             }
     } реагента { $isThisReagent ->
-        [true] [color=#80C8C8]«{ $reagent }» (текущий реагент)[/color]
-       *[false] [color=#80C8C8]«{ $reagent }»[/color]
+        [true] [color=#80C8C8]"{ $reagent }" (текущий реагент)[/color]
+       *[false] [color=#80C8C8]"{ $reagent }"[/color]
     }
-reagent-effect-condition-guidebook-mob-state-condition = пациент в состоянии [color=#CCA0CC]«{ $state }»[/color]
-reagent-effect-condition-guidebook-job-condition = должность пациента — [color=#D0B890]{ $job }[/color]
+reagent-effect-condition-guidebook-mob-state-condition = пациент в состоянии [color=#CCA0CC]"{ $state }"[/color]
+reagent-effect-condition-guidebook-job-condition = должность пациента - [color=#D0B890]{ $job }[/color]
 reagent-effect-condition-guidebook-solution-temperature =
     {"[color=#E8C080]температура раствора[/color]"} { $max ->
         [2147483648] по меньшей мере [color=#E8C080]{ NATURALFIXED($min, 2) }К[/color]
@@ -58,7 +58,7 @@ reagent-effect-condition-guidebook-has-tag =
     цель { $invert ->
         [true] не имеет
        *[false] имеет
-    } тэг [color=#A0B8D0]«{ $tag }»[/color]
+    } тэг [color=#A0B8D0]"{ $tag }"[/color]
 reagent-effect-condition-guidebook-blood-reagent-threshold =
     { $max ->
         [2147483648] в [color=#D0A0A0]крови[/color] как минимум [color=#80C8C8]{ NATURALFIXED($min, 2) }ед.[/color]
@@ -68,8 +68,8 @@ reagent-effect-condition-guidebook-blood-reagent-threshold =
                *[other] в [color=#D0A0A0]крови[/color] от [color=#80C8C8]{ NATURALFIXED($min, 2) }ед.[/color] до [color=#80C8C8]{ NATURALFIXED($max, 2) }ед.[/color]
             }
     } реагента { $isThisReagent ->
-        [true] [color=#80C8C8]«{ $reagent }» (текущий реагент)[/color]
-       *[false] [color=#80C8C8]«{ $reagent }»[/color]
+        [true] [color=#80C8C8]"{ $reagent }" (текущий реагент)[/color]
+       *[false] [color=#80C8C8]"{ $reagent }"[/color]
     }
 
 reagent-effect-condition-guidebook-this-reagent = текущий реагент

@@ -83,10 +83,10 @@
   - type: Tag
     tags:
     - CanPilot
-    - FootstepSound
     - DoorBumpOpener
     - SiliconEmotes
     - SiliconMob
+  - type: FootstepSound
   - type: TypingIndicator
     proto: robot
   - type: WeldingHealable

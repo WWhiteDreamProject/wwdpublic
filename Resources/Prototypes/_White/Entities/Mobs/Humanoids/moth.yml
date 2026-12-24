@@ -7,7 +7,6 @@
   components:
   - type: Bloodstream
     reagent: InsectBlood # TODO: InsectBlood -> BloodInsect
-  - type: CanMoveInAir
   - type: Flammable
     damage:
       Heat: 2
@@ -32,7 +31,8 @@
     - TauCetiBasic
     - Moffic
   - type: MothAccent
-  - type: MovementSpeedModifier
+  - type: InputMover
+    canMoveInAir: true
     weightlessAcceleration: 2.5
     weightlessModifier: 1.1
     weightlessFriction: 2

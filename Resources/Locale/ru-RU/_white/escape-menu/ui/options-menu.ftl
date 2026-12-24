@@ -2,6 +2,8 @@
 
 ui-options-header-target-doll = Кукла нацеливания
 
+
+ui-options-function-default-sprint = Бегать по умолчанию
 ui-options-function-look-up = Присмотреться/Прицелиться
 ui-options-function-toggle-look-up = Удерживать клавишу для прицеливания
 ui-options-function-smart-equip-suit-storage = Умная экипировка в хранилище скафандра

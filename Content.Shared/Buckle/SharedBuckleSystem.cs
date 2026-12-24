@@ -1,4 +1,4 @@
-using Content.Shared.ActionBlocker;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
 using Content.Shared.DoAfter;
@@ -21,7 +21,6 @@ public abstract partial class SharedBuckleSystem : EntitySystem
     [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private readonly ISharedPlayerManager _playerManager = default!;
 
-    [Dependency] protected readonly ActionBlockerSystem ActionBlocker = default!;
     [Dependency] protected readonly SharedAppearanceSystem Appearance = default!;
 
     [Dependency] private readonly AlertsSystem _alerts = default!;
@@ -36,6 +35,7 @@ public abstract partial class SharedBuckleSystem : EntitySystem
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedRotationVisualsSystem _rotationVisuals = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private readonly SharedMoverController _mover = default!; // WD EDIT
 
     /// <inheritdoc/>
     public override void Initialize()

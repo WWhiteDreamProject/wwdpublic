@@ -76,9 +76,9 @@
     thresholds:
       0: Alive
       30: Dead
-  - type: MovementSpeedModifier
-    baseSprintSpeed : 3.5
-    baseWalkSpeed : 3
+  - type: InputMover # WD EDIT
+    sprintSpeed: 3.5
+    walkSpeed: 3
   - type: MeleeWeapon
     damage:
       # WD EDIT: Migrated damage format
@@ -175,8 +175,8 @@
     thresholds:
       0: Alive
       60: Dead
-  - type: MovementSpeedModifier
-    baseSprintSpeed : 5
+  - type: InputMover # WD EDIT
+    sprintSpeed: 5
 
 - type: entity
   parent: BaseMobArgocyte
@@ -197,9 +197,9 @@
     thresholds:
       0: Alive
       100: Dead
-  - type: MovementSpeedModifier
-    baseSprintSpeed : 4
-    baseWalkSpeed : 3.5
+  - type: InputMover # WD EDIT
+    sprintSpeed: 4
+    walkSpeed: 3.5
 
 - type: entity
   parent: BaseMobArgocyte
@@ -249,9 +249,9 @@
       # WD EDIT: Migrated damage format
       Blunt: 3.5
       Slash: 3.5
-  - type: MovementSpeedModifier
-    baseSprintSpeed : 5
-    baseWalkSpeed: 4.5
+  - type: InputMover # WD EDIT
+    sprintSpeed: 5
+    walkSpeed: 4.5
 
 - type: entity
   parent: BaseMobArgocyte
@@ -304,9 +304,9 @@
       Blunt: 15
       Slash: 5
       Structural: 5
-  - type: MovementSpeedModifier
-    baseSprintSpeed : 6.5
-    baseWalkSpeed: 5
+  - type: InputMover # WD EDIT
+    sprintSpeed: 6.5
+    walkSpeed: 5
 
 - type: entity
   parent: BaseMobArgocyte
@@ -333,9 +333,9 @@
       Blunt: 10
       Slash: 15
       Structural: 10
-  - type: MovementSpeedModifier
-    baseSprintSpeed : 3.5
-    baseWalkSpeed: 3
+  - type: InputMover # WD EDIT
+    sprintSpeed: 3.5
+    walkSpeed: 3
 
 - type: entity
   parent: BaseMobArgocyte
@@ -374,9 +374,9 @@
       # WD EDIT: Migrated damage format
       Blunt: 25
       Structural: 25
-  - type: MovementSpeedModifier
-    baseSprintSpeed : 3
-    baseWalkSpeed: 3
+  - type: InputMover # WD EDIT
+    sprintSpeed: 3
+    walkSpeed: 3
 
 - type: entity
   parent: BaseMobArgocyte

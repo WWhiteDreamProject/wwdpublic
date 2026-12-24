@@ -22,9 +22,9 @@
       components:
       - Anomaly # Friendly to inner anomaly host
   - type: MovementIgnoreGravity
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3.5
-    baseSprintSpeed: 3.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 3.5
+    sprintSpeed: 3.5
   - type: Sprite
     drawdepth: Mobs
     sprite: Mobs/Elemental/living_light/luminous_person.rsi
@@ -83,14 +83,14 @@
     radius: 3.0
     energy: 4.5
     color: "#6270bb"
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       collection: FootstepBells
+  # WD EDIT END
   - type: Speech
     speechVerb: Ghost
-  - type: Tag
-    tags:
-      - FootstepSound
   - type: Destructible
     thresholds:
       - trigger:
@@ -102,6 +102,7 @@
           - !type:PlaySoundBehavior
             sound:
               collection: GlassBreak
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   id: MobLuminousPerson

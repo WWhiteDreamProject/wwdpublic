@@ -111,11 +111,14 @@
     sprite: Clothing/Shoes/Boots/highheelboots.rsi
   - type: Clothing
     sprite: Clothing/Shoes/Boots/highheelboots.rsi
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 2
+    sound:
       collection: FootstepHighHeels
       params:
         variation: 0.09
+  # WD EDIT END
   - type: HideLayerClothing
     force: true
     slots:
@@ -261,11 +264,14 @@
     sprite: Clothing/Shoes/Boots/cowboybootsbrown.rsi
   - type: Clothing
     sprite: Clothing/Shoes/Boots/cowboybootsbrown.rsi
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 2
+    sound:
       collection: FootstepSpurs
       params:
         variation: 0.09
+  # WD EDIT END
 
 - type: entity
   parent: ClothingShoesBootsCowboyBrown

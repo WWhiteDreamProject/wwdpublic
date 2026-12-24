@@ -1,3 +1,4 @@
+using Content.Server._White.Shuttles.Controllers;
 using Content.Server.Administration.Logs;
 using Content.Server.Buckle.Systems;
 using Content.Server.Parallax;
@@ -63,6 +64,7 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
     [Dependency] private readonly ThrusterSystem _thruster = default!;
     [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
     [Dependency] private readonly GibbableSystem _gibbable = default!; // WD EDIT
+    [Dependency] private readonly ShuttlePilotController _shuttlePilot = default!; // WD EDIT
 
     private EntityQuery<BuckleComponent> _buckleQuery;
     private EntityQuery<MapGridComponent> _gridQuery;

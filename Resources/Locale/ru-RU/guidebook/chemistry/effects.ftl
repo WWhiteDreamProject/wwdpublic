@@ -17,7 +17,7 @@ reagent-effect-guidebook-create-entity-reaction-effect =
     { -create-3rd-person(chance: $chance) } { $amount ->
         [1] {""}
        *[other] { $amount }
-    } энтити «{ INDEFINITE($entname) }»
+    } энтити "{ INDEFINITE($entname) }"
 reagent-effect-guidebook-explosion-reaction-effect = { -cause-3rd-person(chance: $chance) } [color=#E8A0A0]взрыв[/color]
 reagent-effect-guidebook-emp-reaction-effect = { -cause-3rd-person(chance: $chance) } [color=#F0E070]электромагнитный импульс[/color]
 reagent-effect-guidebook-foam-area-reaction-effect = { -create-3rd-person(chance: $chance) } большое количество [color=#A8C0D8]пены[/color]
@@ -72,7 +72,7 @@ reagent-effect-guidebook-status-effect =
                        *[other] секунд
                     }
                *[other]
-                    сокращение эффекта [color=#CCA0CC]«{ LOC($key) }»[/color] на { NATURALFIXED($time, 3) } { $time ->
+                    сокращение эффекта [color=#CCA0CC]"{ LOC($key) }"[/color] на { NATURALFIXED($time, 3) } { $time ->
                     [one] секунды
                    *[other] секунд
                     }
@@ -118,7 +118,7 @@ reagent-effect-guidebook-adjust-reagent-reagent =
                 [1] добавление
                *[-1] удаление
             }
-    } { NATURALFIXED($amount, 2) }ед. реагента [color=#80C8C8]«{ $reagent }»[/color] { $deltasign ->
+    } { NATURALFIXED($amount, 2) }ед. реагента [color=#80C8C8]"{ $reagent }"[/color] { $deltasign ->
         [1] в раствор
        *[-1] из раствора
     }
@@ -210,7 +210,7 @@ reagent-effect-guidebook-create-gas =
             [one] моли
            *[other] молей
         }
-    } газа [color=#B0C8A0]«{ $gas }»[/color]
+    } газа [color=#B0C8A0]"{ $gas }"[/color]
 reagent-effect-guidebook-drunk =
     { -cause-3rd-person(chance: $chance) } { $chance ->
         [1] [color=#D0C0A0]опьянение[/color]
@@ -248,7 +248,7 @@ reagent-effect-guidebook-make-polymorph =
     { $chance ->
         [1] Превращает
        *[other] превращение
-    } употребившего в [color=#B8A8D0]«{ $entityname }»[/color]
+    } употребившего в [color=#B8A8D0]"{ $entityname }"[/color]
 reagent-effect-guidebook-modify-bleed-amount =
     { $chance ->
         [1]
@@ -335,7 +335,7 @@ reagent-effect-guidebook-reduce-rotting =
 reagent-effect-guidebook-plant-attribute =
     { $chance ->
         [1] Изменяет [color=#A0D0A0]{$attribute}[/color]
-       *[other] изменение аттрибута [color=#A0D0A0]«{$attribute}»[/color]
+       *[other] изменение аттрибута [color=#A0D0A0]"{$attribute}"[/color]
     } на [color={$colorName}]{$amount}[/color]
 
 reagent-effect-guidebook-plant-cryoxadone =
@@ -414,7 +414,7 @@ reagent-effect-guidebook-add-moodlet =
     }
 
 reagent-effect-guidebook-remove-moodlet =
-    Убирает модификатор [color=#D0A8C0]настроения[/color] «{$name}».
+    Убирает модификатор [color=#D0A8C0]настроения[/color] "{$name}".
 
 reagent-effect-guidebook-purge-moodlets = Убирает все активные непостоянные модификаторы [color=#D0A8C0]настроения[/color].
 
@@ -457,7 +457,7 @@ reagent-effect-guidebook-add-to-chemicals =
                 [1] добавление
                *[-1] удаление
             }
-    } {NATURALFIXED($amount, 2)}ед. реагента [color=#80C8C8]«{ $reagent }»[/color] { $deltasign ->
+    } {NATURALFIXED($amount, 2)}ед. реагента [color=#80C8C8]"{ $reagent }"[/color] { $deltasign ->
         [1] в раствор
        *[-1] из раствора
     }

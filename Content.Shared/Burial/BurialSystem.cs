@@ -1,13 +1,13 @@
+using Content.Shared._White.Containers;
+using Content.Shared._White.Movement.Controllers;
+using Content.Shared._White.Storages.Systems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Burial;
 using Content.Shared.Burial.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
-using Content.Shared.Movement.Events;
 using Content.Shared.Placeable;
 using Content.Shared.Popups;
-using Content.Shared.Storage.Components;
-using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.Audio.Systems;
 
 namespace Content.Server.Burial.Systems;
@@ -29,12 +29,12 @@ public sealed class BurialSystem : EntitySystem
         SubscribeLocalEvent<GraveComponent, AfterInteractUsingEvent>(OnAfterInteractUsing, before: new[] { typeof(PlaceableSurfaceSystem) });
         SubscribeLocalEvent<GraveComponent, GraveDiggingDoAfterEvent>(OnGraveDigging);
 
-        SubscribeLocalEvent<GraveComponent, StorageOpenAttemptEvent>(OnOpenAttempt);
-        SubscribeLocalEvent<GraveComponent, StorageCloseAttemptEvent>(OnCloseAttempt);
-        SubscribeLocalEvent<GraveComponent, StorageAfterOpenEvent>(OnAfterOpen);
-        SubscribeLocalEvent<GraveComponent, StorageAfterCloseEvent>(OnAfterClose);
+        SubscribeLocalEvent<GraveComponent, AttemptOpenStorageEvent>(OnOpenAttempt);
+        SubscribeLocalEvent<GraveComponent, AttemptCloseStorageEvent>(OnCloseAttempt);
+        SubscribeLocalEvent<GraveComponent, StorageOpenedEvent>(OnAfterOpen);
+        SubscribeLocalEvent<GraveComponent, StorageClosedEvent>(OnAfterClose);
 
-        SubscribeLocalEvent<GraveComponent, ContainerRelayMovementEntityEvent>(OnRelayMovement);
+        SubscribeLocalEvent<GraveComponent, ContainerRelayedEvent<MoveInputEvent>>(OnRelayMovement); // WD EDIT
     }
 
     private void OnInteractUsing(EntityUid uid, GraveComponent component, InteractUsingEvent args)
@@ -108,9 +108,9 @@ public sealed class BurialSystem : EntitySystem
         component.DiggingComplete = true;
 
         if (args.Used != null)
-            _storageSystem.ToggleOpen(args.User, uid);
+            _storageSystem.ToggleOpen(uid, args.User);
         else
-            _storageSystem.TryOpenStorage(args.User, uid); //can only claw out
+            _storageSystem.TryOpen(uid, args.User); //can only claw out
     }
 
     private void StartDigging(EntityUid uid, EntityUid user, EntityUid? used, GraveComponent component)
@@ -129,7 +129,7 @@ public sealed class BurialSystem : EntitySystem
         }
     }
 
-    private void OnOpenAttempt(EntityUid uid, GraveComponent component, ref StorageOpenAttemptEvent args)
+    private void OnOpenAttempt(EntityUid uid, GraveComponent component, ref AttemptOpenStorageEvent args)
     {
         if (component.DiggingComplete)
             return;
@@ -137,7 +137,7 @@ public sealed class BurialSystem : EntitySystem
         args.Cancelled = true;
     }
 
-    private void OnCloseAttempt(EntityUid uid, GraveComponent component, ref StorageCloseAttemptEvent args)
+    private void OnCloseAttempt(EntityUid uid, GraveComponent component, ref AttemptCloseStorageEvent args)
     {
         if (component.DiggingComplete)
             return;
@@ -145,21 +145,26 @@ public sealed class BurialSystem : EntitySystem
         args.Cancelled = true;
     }
 
-    private void OnAfterOpen(EntityUid uid, GraveComponent component, ref StorageAfterOpenEvent args)
+    private void OnAfterOpen(EntityUid uid, GraveComponent component, ref StorageOpenedEvent args)
     {
         component.DiggingComplete = false;
     }
 
-    private void OnAfterClose(EntityUid uid, GraveComponent component, ref StorageAfterCloseEvent args)
+    private void OnAfterClose(EntityUid uid, GraveComponent component, ref StorageClosedEvent args)
     {
         component.DiggingComplete = false;
     }
 
-    private void OnRelayMovement(EntityUid uid, GraveComponent component, ref ContainerRelayMovementEntityEvent args)
+    private void OnRelayMovement(EntityUid uid, GraveComponent component, ref ContainerRelayedEvent<MoveInputEvent> args) // WD EDIT
     {
+        // WD EDIT START
+        if (!args.Args.HasDirectionalMovement)
+            return;
+        // WD EDIT END
+
         // We track a separate doAfter here, as we want someone with a shovel to
         // be able to come along and help someone trying to claw their way out
-        if (component.HandDiggingDoAfter != null)
+        if (_doAfterSystem.IsRunning(component.HandDiggingDoAfter))
             return;
 
         if (!_actionBlocker.CanMove(args.Entity))
@@ -177,7 +182,7 @@ public sealed class BurialSystem : EntitySystem
         if (component.Stream == null)
             component.Stream = _audioSystem.PlayPredicted(component.DigSound, uid, args.Entity)?.Entity;
 
-        if (!_doAfterSystem.TryStartDoAfter(doAfterEventArgs))
+        if (!_doAfterSystem.TryStartDoAfter(doAfterEventArgs, out component.HandDiggingDoAfter))
         {
             _audioSystem.Stop(component.Stream);
             return;

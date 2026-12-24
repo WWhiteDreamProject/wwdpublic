@@ -50150,28 +50150,8 @@ entities:
     - type: Transform
       pos: -16.5,-20.5
       parent: 2
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.4,-0.4
-            - 0.4,-0.4
-            - 0.4,0.29
-            - -0.4,0.29
-          mask:
-          - Impassable
-          - HighImpassable
-          - LowImpassable
-          layer: []
-          density: 50
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
 - proto: N14DecorFloorSkeleton

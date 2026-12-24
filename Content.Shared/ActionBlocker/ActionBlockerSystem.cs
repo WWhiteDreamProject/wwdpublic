@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Body.Events;
 using Content.Shared.Emoting;
 using Content.Shared.Hands;
@@ -5,8 +7,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
-using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Events;
+using Content.Shared.Silicons.StationAi;
 using Content.Shared.Speech;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee;
@@ -22,6 +23,7 @@ namespace Content.Shared.ActionBlocker
     public sealed class ActionBlockerSystem : EntitySystem
     {
         [Dependency] private readonly SharedContainerSystem _container = default!;
+        [Dependency] private readonly SharedMoverController _mover = default!; // WD EDIT
 
         private EntityQuery<ComplexInteractionComponent> _complexInteractionQuery;
 
@@ -30,35 +32,11 @@ namespace Content.Shared.ActionBlocker
             base.Initialize();
 
             _complexInteractionQuery = GetEntityQuery<ComplexInteractionComponent>();
-
-            // SubscribeLocalEvent<InputMoverComponent, ComponentStartup>(OnMoverStartup); WD EDIT
         }
-
-        // WD EDIT START
-        /*private void OnMoverStartup(EntityUid uid, InputMoverComponent component, ComponentStartup args)
-        {
-            UpdateCanMove(uid, component);
-        }*/
-        // WD EDIT END
 
         public bool CanMove(EntityUid uid, InputMoverComponent? component = null)
         {
             return Resolve(uid, ref component, false) && component.CanMove;
-        }
-
-        public bool UpdateCanMove(EntityUid uid, InputMoverComponent? component = null)
-        {
-            if (!Resolve(uid, ref component, false))
-                return false;
-
-            var ev = new UpdateCanMoveEvent(uid);
-            RaiseLocalEvent(uid, ev);
-
-            if (component.CanMove == ev.Cancelled)
-                Dirty(uid, component);
-
-            component.CanMove = !ev.Cancelled;
-            return !ev.Cancelled;
         }
 
         /// <summary>

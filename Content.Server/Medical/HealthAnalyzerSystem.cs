@@ -4,6 +4,8 @@ using Content.Server.Temperature.Components;
 using Content.Shared._White.Bloodstream.Components;
 using Content.Shared._White.Bloodstream.Systems;
 using Content.Shared._White.Damage.Components;
+using Content.Shared.Traits.Assorted;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;

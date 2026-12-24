@@ -149,13 +149,13 @@ namespace Content.Client.Options.UI.Tabs
 
             _deferCommands.Add(_inputManager.SaveToUserData);
         }
-        // WD EDIT END
 
-        private void HandleDefaultWalk(BaseButton.ButtonToggledEventArgs args)
+        private void HandleDefaultSprint(BaseButton.ButtonToggledEventArgs args)
         {
-            _cfg.SetCVar(CCVars.DefaultWalk, args.Pressed);
+            _cfg.SetCVar(WhiteCVars.DefaultSprinting, args.Pressed);
             _cfg.SaveToFile();
         }
+        // WD EDIT END
 
         private void HandleStaticStorageUI(BaseButton.ButtonToggledEventArgs args)
         {
@@ -266,7 +266,7 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(EngineKeyFunctions.MoveRight);
             AddButton(EngineKeyFunctions.Walk);
             AddCheckBox("ui-options-hotkey-toggle-walk", _cfg.GetCVar(CCVars.ToggleWalk), HandleToggleWalk);
-            AddCheckBox("ui-options-hotkey-default-walk", _cfg.GetCVar(CCVars.DefaultWalk), HandleDefaultWalk);
+            AddCheckBox("ui-options-function-default-sprint", _cfg.GetCVar(WhiteCVars.DefaultSprinting), HandleDefaultSprint);
             InitToggleWalk();
 
             AddHeader("ui-options-header-camera");

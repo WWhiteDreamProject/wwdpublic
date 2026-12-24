@@ -31,9 +31,9 @@
         - MobMask
         layer:
         - MobLayer
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 4
-    baseSprintSpeed : 3
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 4
   - type: Destructible
     thresholds:
     - trigger:
@@ -135,9 +135,9 @@
   - type: SiliconLawBound
   - type: SiliconLawProvider
     laws: Drone
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 6
-    baseSprintSpeed : 6
+  - type: InputMover # WD EDIT
+    walkSpeed: 6
+    sprintSpeed: 6
   - type: MobState
     allowedStates:
     - Alive
@@ -204,8 +204,6 @@
     mask: /Textures/Effects/LightMasks/cone.png
     autoRot: true
   - type: ProtectedFromStepTriggers
-  - type: InputMover
-  - type: MobMover
   - type: ContentEye
     maxZoom: 1.2, 1.2
   - type: Tag

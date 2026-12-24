@@ -30,7 +30,6 @@ loadout-category-JobsEngineering = Инженерный Отдел
 loadout-category-JobsEngineeringAAUncategorized = Для всего Инженерного Отдела
 loadout-category-JobsEngineeringAtmosphericTechnician = Для Атмосфероного Техника
 loadout-category-JobsEngineeringChiefEngineer = Для Старшего Инженера
-loadout-category-JobsEngineeringSeniorEngineer = Для Бригадира
 loadout-category-JobsEngineeringStationEngineer = Для Инженера
 loadout-category-JobsEngineeringTechnicalAssistant = Для Технического Ассистента
 
@@ -43,7 +42,6 @@ loadout-category-JobsEpistemicsCataloger = Для Библиотекаря
 loadout-category-JobsEpistemicsChaplain = Для Священника
 loadout-category-JobsEpistemicsGolemancer = Для Робототехника
 loadout-category-JobsEpistemicsMystagogue = Для Мистагога
-loadout-category-JobsEpistemicsMystic = Для Ведущего Исследователя
 loadout-category-JobsEpistemicsNoviciate = Для Научного Ассистента
 loadout-category-JobsEpistemicsPsionicMantis = Для Мантиса
 
@@ -66,7 +64,6 @@ loadout-category-JobsMedicalMedicalDoctor = Для Врача
 loadout-category-JobsMedicalMedicalIntern = Для Интерна
 loadout-category-JobsMedicalParamedic = Для Парамедика
 loadout-category-JobsMedicalPsychologist = Для Психолога
-loadout-category-JobsMedicalSeniorPhysician = Для Медицинского Офицера
 
 # Служба Безопасности
 # Security
@@ -78,7 +75,6 @@ loadout-category-JobsSecurityCorpsman = Для Бригмедика
 loadout-category-JobsSecurityDetective = Для Детектива
 loadout-category-JobsSecurityHeadOfSecurity = Для Главы Службы Безопасности
 loadout-category-JobsSecuritySecurityOfficer = Для Офицера СБ
-loadout-category-JobsSecuritySeniorOfficer = Для Ветерана СБ
 loadout-category-JobsSecurityWarden = Для Смотрителя
 
 # Сервисный Отдел

@@ -86,7 +86,8 @@
   - type: Physics
     bodyType: Dynamic
     bodyStatus: InAir
-  - type: CanMoveInAir
+  - type: InputMover # WD EDIT
+    canMoveInAir: true
   - type: Tag
     tags:
     - GhostOnlyWarp

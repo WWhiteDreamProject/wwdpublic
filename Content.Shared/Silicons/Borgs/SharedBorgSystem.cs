@@ -1,8 +1,8 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Item.ItemToggle;
-using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Silicons.Borgs.Components;
@@ -113,12 +113,12 @@ public abstract partial class SharedBorgSystem : EntitySystem
 
     }
 
-    private void OnRefreshMovementSpeedModifiers(EntityUid uid, BorgChassisComponent component, RefreshMovementSpeedModifiersEvent args)
+    private void OnRefreshMovementSpeedModifiers(EntityUid uid, BorgChassisComponent component, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (Toggle.IsActivated(uid))
             return;
 
-        if (!TryComp<MovementSpeedModifierComponent>(uid, out var movement))
+        if (!TryComp<MovementModifierComponent>(uid, out var movement))
             return;
 
         var sprintDif = movement.BaseWalkSpeed / movement.BaseSprintSpeed;

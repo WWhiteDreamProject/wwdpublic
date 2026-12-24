@@ -1,13 +1,12 @@
+using Content.Server._White.Storages.Systems;
 using Content.Server.Polymorph.Systems;
 using Content.Server.Popups;
-using Content.Server.Storage.Components;
-using Content.Server.Storage.EntitySystems;
 using Content.Shared._EE.Shadowling;
+using Content.Shared._White.Storages.Components;
 using Content.Shared.Popups;
 using Robust.Server.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Timing;
-
 
 namespace Content.Server._EE.Shadowling;
 
@@ -81,8 +80,8 @@ public sealed class ShadowlingEggHatchSystem : EntitySystem
         // Remove sling from egg
         if (TryComp<EntityStorageComponent>(egg, out var storage))
         {
-            _entityStorage.Remove(sling, egg, storage);
-            _entityStorage.OpenStorage(egg, storage);
+            _entityStorage.Remove((egg, storage, null), sling);
+            _entityStorage.TryOpen((egg, storage), force: true);
         }
 
         var newUid = _polymorph.PolymorphEntity(sling, shadowling.ShadowlingPolymorphId);

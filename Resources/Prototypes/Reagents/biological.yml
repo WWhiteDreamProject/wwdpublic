@@ -252,6 +252,9 @@
           Radiation: -1
           Shock: -1.2
           Slash: -1.7
+      - !type:ModifyBleedAmount
+        amount: -1.5
+  # Just in case you REALLY want to water your plants
   plantMetabolism:
   - !type:PlantAdjustWater
     amount: 0.5

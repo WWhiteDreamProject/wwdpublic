@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: ImmovableRod
   name: immovable rod
   description: You can sense that it's hungry. That's usually a bad sign.
@@ -82,13 +82,13 @@
       Blunt: 70
   - type: MovementIgnoreGravity
     gravityState: true
-  - type: MovementSpeedModifier
+  - type: InputMover # WD EDIT
     weightlessAcceleration: 5
     weightlessModifier: 2
     weightlessFriction: 0
     friction: 0
-    offGridFriction: 0 # WD EDIT
-  - type: CanMoveInAir
+    frictionOffGrid: 0 # WD EDIT
+    canMoveInAir: true
   - type: MovementAlwaysTouching
   - type: NoSlip
   # WD EDIT START
@@ -187,4 +187,15 @@
     sprite: Objects/Weapons/Melee/debug.rsi
     state: icon
     rotation: 225
+    noRot: false
+
+- type: entity
+  parent: ImmovableRodKeepTilesStill
+  id: ImmovableRodWeh
+  name: immovable weh
+  description: WEH!
+  components:
+  - type: Sprite
+    sprite: Objects/Fun/toys.rsi
+    state: plushie_lizard
     noRot: false

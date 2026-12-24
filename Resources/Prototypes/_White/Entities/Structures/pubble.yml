@@ -46,8 +46,9 @@
     solutionName: particle
     examinable: false
   - type: IgnoresFingerprints
-  - type: FootstepModifier
-    footstepSoundCollection:
+  - type: FootstepSoundSurface
+    priority: 3
+    sound:
       collection: FootstepWater
       params:
         volume: 3

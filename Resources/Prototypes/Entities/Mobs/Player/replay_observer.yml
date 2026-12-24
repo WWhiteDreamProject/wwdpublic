@@ -4,7 +4,7 @@
   categories: [ HideSpawnMenu ]
   save: false
   components:
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 24
-    baseWalkSpeed: 16
+  - type: InputMover
+    sprintSpeed: 24
+    walkSpeed: 16
   - type: UniversalLanguageSpeaker

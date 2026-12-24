@@ -87,6 +87,14 @@ public sealed partial class HandsComponent : Component
     /// </summary>
     [DataField]
     public bool CanBeStripped = true;
+
+    // WD EDIT START
+    /// <summary>
+    /// How far the entity can reach to grab something and push off of it while weightless, in tiles.
+    /// </summary>
+    [DataField]
+    public float GrabRange = 1f;
+    // WD EDIT END
 }
 
 [DataDefinition, Serializable, NetSerializable] // WD EDIT

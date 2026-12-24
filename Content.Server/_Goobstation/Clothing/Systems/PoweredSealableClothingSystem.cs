@@ -1,10 +1,10 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Server.Power.EntitySystems;
 using Content.Server.PowerCell;
 using Content.Shared._Goobstation.Clothing.Components;
 using Content.Shared._Goobstation.Clothing.Systems;
 using Content.Shared.Alert;
 using Content.Shared.Inventory;
-using Content.Shared.Movement.Systems;
 using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Rounding;
@@ -15,7 +15,7 @@ public sealed partial class PoweredSealableClothingSystem : SharedPoweredSealabl
 {
     [Dependency] private readonly AlertsSystem _alertsSystem = default!;
     [Dependency] private readonly PowerCellSystem _powerCellSystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeed = default!;
 
     public override void Initialize()
     {

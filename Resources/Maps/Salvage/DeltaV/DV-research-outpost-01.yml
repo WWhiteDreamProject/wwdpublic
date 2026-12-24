@@ -1883,7 +1883,6 @@ entities:
       parent: 1
     - type: EntityStorage
       open: True
-      removedMasks: 20
 - proto: ClothingOuterCoatLab
   entities:
   - uid: 595

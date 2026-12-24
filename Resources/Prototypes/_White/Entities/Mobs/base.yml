@@ -33,11 +33,9 @@
     priority: 2
     lightningExplode: false
   - type: MindContainer
-  - type: MobMover
   - type: MobState
   - type: MobStateOverlay
   - type: MobThresholdSounds
-  - type: MovementSpeedModifier
   - type: OwnInteractionVerbs
   - type: Penetrated
   - type: Physics
@@ -53,6 +51,7 @@
     noRot: true
     drawdepth: Mobs
   - type: StatusIcon
+  - type: TileAffected
 
 - type: entity
   id: BaseMobAtmos

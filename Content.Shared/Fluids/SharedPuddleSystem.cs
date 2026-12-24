@@ -1,3 +1,4 @@
+using Content.Shared._White.Footsteps.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
@@ -6,7 +7,6 @@ using Content.Shared.DragDrop;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
-using Content.Shared.Movement.Events;
 using Content.Shared.StepTrigger.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -33,7 +33,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
         SubscribeLocalEvent<DumpableSolutionComponent, CanDropTargetEvent>(OnDumpCanDropTarget);
         SubscribeLocalEvent<DrainableSolutionComponent, CanDropTargetEvent>(OnDrainCanDropTarget);
         SubscribeLocalEvent<RefillableSolutionComponent, CanDropDraggedEvent>(OnRefillableCanDropDragged);
-        SubscribeLocalEvent<PuddleComponent, GetFootstepSoundEvent>(OnGetFootstepSound);
+        SubscribeLocalEvent<PuddleComponent, UpdateFootstepSoundSurfaceEvent>(OnUpdateFootstepSoundSurface); // WD EDIT
         SubscribeLocalEvent<PuddleComponent, ExaminedEvent>(HandlePuddleExamined);
 
         InitializeSpillable();
@@ -71,19 +71,22 @@ public abstract partial class SharedPuddleSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnGetFootstepSound(Entity<PuddleComponent> entity, ref GetFootstepSoundEvent args)
+    // WD EDIT START
+    private void OnUpdateFootstepSoundSurface(Entity<PuddleComponent> entity, ref UpdateFootstepSoundSurfaceEvent args)
     {
-        if (!_solutionContainerSystem.ResolveSolution(entity.Owner, entity.Comp.SolutionName, ref entity.Comp.Solution,
-                out var solution))
+        if (!_solutionContainerSystem.ResolveSolution(entity.Owner, entity.Comp.SolutionName, ref entity.Comp.Solution, out var solution))
             return;
 
         var reagentId = solution.GetPrimaryReagentId();
-        if (!string.IsNullOrWhiteSpace(reagentId?.Prototype)
-            && _prototypeManager.TryIndex(reagentId.Value.Prototype, out ReagentPrototype? proto))
-        {
-            args.Sound = proto.FootstepSound;
-        }
+        if (string.IsNullOrWhiteSpace(reagentId?.Prototype))
+            return;
+
+        if (!_prototypeManager.TryIndex(reagentId.Value.Prototype, out ReagentPrototype? reagent))
+            return;
+
+        args.SetSound(reagent.FootstepSound, reagent.FootstepPriority);
     }
+    // WD EDIT END
 
     private void HandlePuddleExamined(Entity<PuddleComponent> entity, ref ExaminedEvent args)
     {

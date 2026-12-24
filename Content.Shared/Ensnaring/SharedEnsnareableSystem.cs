@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared._White.Body.Systems;
 using Content.Shared.Alert;
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -8,7 +9,6 @@ using Content.Shared.DoAfter;
 using Content.Shared.Ensnaring.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.StepTrigger.Systems;
 using Content.Shared.Strip.Components;
@@ -28,7 +28,7 @@ public sealed partial class EnsnareableDoAfterEvent : SimpleDoAfterEvent
 public abstract class SharedEnsnareableSystem : EntitySystem
 {
     [Dependency] private   readonly AlertsSystem _alerts = default!;
-    [Dependency] private   readonly MovementSpeedModifierSystem _speedModifier = default!;
+    [Dependency] private   readonly MovementModifierSystem _speedModifier = default!;
     [Dependency] protected readonly SharedAppearanceSystem Appearance = default!;
     [Dependency] private   readonly SharedAudioSystem _audio = default!;
     [Dependency] private   readonly SharedBodySystem _body = default!;
@@ -139,7 +139,7 @@ public abstract class SharedEnsnareableSystem : EntitySystem
     }
 
     private void MovementSpeedModify(EntityUid uid, EnsnareableComponent component,
-        RefreshMovementSpeedModifiersEvent args)
+        ref RefreshMovementSpeedModifiersEvent args)
     {
         if (!component.IsEnsnared)
             return;

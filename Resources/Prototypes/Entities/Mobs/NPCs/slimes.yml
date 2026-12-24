@@ -27,17 +27,19 @@
     thresholds:
       0: Alive
       120: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 4
-  - type: FootstepModifier
-    footstepSoundCollection:
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 4
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Effects/Footsteps/slime1.ogg
       params:
         volume: 3
+  # WD EDIT END
   - type: Tag
     tags:
-    - FootstepSound
     - DoorBumpOpener
   - type: Butcherable
     butcheringType: Knife
@@ -110,6 +112,7 @@
   - type: TypingIndicator
     proto: slime
   - type: Fauna # Lavaland Change
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   name: basic slime

@@ -68,11 +68,10 @@ public sealed class ProjectileSystem : SharedProjectileSystem
             damageRequired = FixedPoint2.Max(damageRequired, FixedPoint2.Zero);
         }
         var modifiedDamage = _damageableSystem.ChangeDamage((target, damageableComponent), ev.Damage, component.IgnoreResistances, origin: component.Shooter, providerType: component.BodyProviderType); // WD EDIT
-        var deleted = Deleted(target);
 
         if (EntityManager.EntityExists(component.Shooter))
         {
-            if (modifiedDamage.AnyPositive() && !deleted)
+            if (modifiedDamage.AnyPositive() && !Deleted(target))
                 _color.RaiseEffect(Color.Red, [ target, ], Filter.Pvs(target, entityManager: EntityManager));
 
             _adminLogger.Add(
@@ -118,18 +117,18 @@ public sealed class ProjectileSystem : SharedProjectileSystem
         }
         else
         {
-            // Goobstation start - Enhanced penetration with limits
+            // WD EDIT START
             if (component.Penetrate
-                && component.IgnoredEntities.Count < component.MaxPenetrations
+                && (component.MaxPenetrations == -1 || component.IgnoredEntities.Count < component.MaxPenetrations)
                 && (component.PenetrationChance >= 1.0f
                     || _random.Prob(component.PenetrationChance)))
                 component.IgnoredEntities.Add(target);
-else
+            else
                 component.ProjectileSpent = true;
-            // Goobstation end
+            // WD EDIT END
         }
 
-        if (!deleted)
+        if (!Deleted(target))
         {
             _guns.PlayImpactSound(target, modifiedDamage, component.SoundHit, component.ForceSound);
 

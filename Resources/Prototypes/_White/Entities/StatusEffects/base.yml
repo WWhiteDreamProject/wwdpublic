@@ -1,0 +1,10 @@
+﻿- type: entity
+  id: StatusEffectBase
+  abstract: true
+  components:
+  - type: Sprite
+    drawdepth: Effects
+  - type: StatusEffect
+  - type: Tag
+    tags:
+    - HideContextMenu

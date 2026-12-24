@@ -1,61 +1,57 @@
-ent-BaseWeaponRevolver = Револьвер
+ent-BaseWeaponRevolver = BaseWeaponRevolver
     .desc = Дерзай — налетай, целься и стреляй.
-    .suffix = debug
+    .suffix = Револьвер
 
 
-ent-WeaponRevolverDeckard = «Декард»
+ent-WeaponRevolverDeckard = Декард
     .desc = Редкий, изготавливаемый на заказ револьвер. Используйте, когда нет времени на тест Войта-Кампфа. Использует патроны калибра .45 магнум.
     .suffix = Револьвер
 
-ent-WeaponRevolverInspector = «Инспектор»
+ent-WeaponRevolverDeckardSecurity = { ent-WeaponRevolverDeckard }
+    .desc = { ent-WeaponRevolverDeckard.desc } Серийный номер указывает на его принадлежность офицеру СБ NanoTrasen.
+    .suffix = { ent-WeaponRevolverDeckard.suffix }, СБ
+
+
+ent-WeaponRevolverInspector = Инспектор
     .desc = Лучший друг детектива. Использует патроны калибра .45 магнум.
     .suffix = Револьвер
 
-ent-WeaponRevolverMateba = «Матеба»
-    .desc = Знаковое оружие ужасающих эскадронов смерти. Оригинальный револьвер древней конструкции Сола, когда-то считавшийся редким предметом коллекционирования. Его обычно производят многие компании в Бизельской республике. Использует патроны .45 Магнум. Использует патроны калибра .45 магнум.
+ent-WeaponRevolverInspectorSecurity = { ent-WeaponRevolverInspector }
+    .desc = { ent-WeaponRevolverInspector.desc } Серийный номер указывает на его принадлежность офицеру СБ NanoTrasen.
+    .suffix = { ent-WeaponRevolverInspector.suffix }, СБ
+
+
+ent-WeaponRevolverMateba = Матеба
+    .desc = Знаковое оружие ужасающих эскадронов смерти. Использует патроны калибра .45 магнум.
     .suffix = Револьвер
 
 
-ent-WeaponRevolverPython = «Питон»
+ent-WeaponRevolverPython = Питон
     .desc = Надёжный револьвер, предпочитаемый агентами Синдиката. Использует патроны калибра .45 магнум.
     .suffix = Револьвер
 
-ent-WeaponRevolverPythonAP = «Питон»
-    .desc = Надёжный револьвер, предпочитаемый агентами Синдиката. Использует патроны калибра .45 магнум.
-    .suffix = Револьвер, Бронебойный
+ent-WeaponRevolverPythonAP = { ent-WeaponRevolverPython }
+    .desc = { ent-WeaponRevolverPython.desc }
+    .suffix = { ent-WeaponRevolverPython.suffix }, Бронебойный
+
+ent-WeaponRevolverPythonSecurity = { ent-WeaponRevolverPython }
+    .desc = { ent-WeaponRevolverPython.desc } Серийный номер указывает на его принадлежность офицеру СБ NanoTrasen.
+    .suffix = { ent-WeaponRevolverPython.suffix }, СБ
+
 
 ent-WeaponRevolverPirate = пиратский револьвер
     .desc = Странный дульнозарядный револьвер, который использовали пираты. Использует патроны калибра .45 магнум.
     .suffix = Револьвер
 
 
-ent-WeaponRevolverArgenti = «Аргенти»
-    .desc = Гражданский револьвер производства Сильвер Индастриз. Несмотря на устаревший дизайн, всё ещё эффективен в руках опытного стрелка. Использует патроны калибра .20 винтовочный.
+ent-WeaponRevolverArgenti = Аргенти
+    .desc = Гражданский револьвер производства Silver Industries. Несмотря на устаревший дизайн, всё ещё эффективен в руках опытного стрелка. Использует патроны калибра .20 винтовочный.
     .suffix = Револьвер
 
-ent-WeaponRevolverArgentiEmpty = «Аргенти»
-    .desc = Гражданский револьвер производства Сильвер Индастриз. Несмотря на устаревший дизайн, всё ещё эффективен в руках опытного стрелка. Использует патроны калибра .20 винтовочный.
-    .suffix = Револьвер, Пустой
+ent-WeaponRevolverArgentiEmpty = { ent-WeaponRevolverArgenti }
+    .desc = { ent-WeaponRevolverArgenti.desc }
+    .suffix = { ent-WeaponRevolverArgenti.suffix }, Пустой
 
-ent-WeaponRevolverArgentiSecurity = «Аргенти»
-    .desc = Гражданский револьвер производства Сильвер Индастриз. Несмотря на устаревший дизайн, всё ещё эффективен в руках опытного стрелка. Использует патроны калибра .20 винтовочный. Серийный номер указывает на его принадлежность офицеру СБ NanoTrasen.
-    .suffix = Револьвер, СБ
-
-
-ent-WeaponRevolverDeckardSecurity = «Декард»
-    .desc = Редкий, изготавливаемый на заказ револьвер. Используйте, когда нет времени на тест Войта-Кампфа. Использует патроны калибра .45 магнум. Серийный номер указывает на его принадлежность офицеру СБ NanoTrasen.
-    .suffix = Револьвер, СБ
-
-
-ent-WeaponRevolverInspectorSecurity = «Инспектор»
-    .desc = Лучший друг детектива. Использует патроны калибра .45 магнум. Серийный номер указывает на его принадлежность офицеру СБ NanoTrasen.
-    .suffix = Револьвер, СБ
-
-
-ent-WeaponRevolverPythonSecurity = «Питон»
-    .desc = Надёжный револьвер, предпочитаемый агентами Синдиката. Использует патроны калибра .45 магнум. Серийный номер указывает на его принадлежность офицеру СБ NanoTrasen.
-    .suffix = Револьвер, СБ
-
-ent-WeaponRevolverMatebaAP = «Матеба»
-    .desc = { ent-WeaponRevolverMateba.desc }
-    .suffix = Револьвер, Бронебойный
+ent-WeaponRevolverArgentiSecurity = { ent-WeaponRevolverArgenti }
+    .desc = { ent-WeaponRevolverArgenti.desc } Серийный номер указывает на его принадлежность офицеру СБ NanoTrasen.
+    .suffix = { ent-WeaponRevolverArgenti.suffix }, СБ

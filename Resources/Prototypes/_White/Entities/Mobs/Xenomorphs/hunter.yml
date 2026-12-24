@@ -44,9 +44,9 @@
     - ActionTransferPlasma
     - ActionSpawnResinWeedNode
   - type: Cuffable
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3
-    baseSprintSpeed: 5.8
+  - type: InputMover
+    walkSpeed: 3
+    sprintSpeed: 5.8
   # - type: GuideHelp
   #   guides:
   #   - XenomorphHunter
@@ -72,8 +72,8 @@
   parent: [BaseMobXenomorphDungeon, BaseMobXenomorphHunter]
   id: MobXenomorphHunterDungeon
   components:
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 4.8
+  - type: InputMover
+    sprintSpeed: 4.8
   - type: SlowOnDamage
     speedModifierThresholds:
       105: 0.7

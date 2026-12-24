@@ -2,6 +2,7 @@ using Content.Shared._Goobstation.MartialArts.Components;
 using Content.Shared._White.Damage;
 using Content.Shared._White.Damage.Systems;
 using Content.Shared._White.Grab;
+using Content.Shared._White.StatusEffects.Systems; // WD EDIT
 using Content.Shared.Actions;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -50,6 +51,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly INetManager _netManager = default!;
     [Dependency] private readonly StandingStateSystem _standingState = default!;
+    [Dependency] private readonly WhiteStatusEffectsSystem _whiteStatus = default!; // WD EDIT
 
     public override void Initialize()
     {

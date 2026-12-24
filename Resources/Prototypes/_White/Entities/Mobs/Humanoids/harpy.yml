@@ -5,7 +5,6 @@
   - BaseMobHumanoidOrganic
   name: Urist McHarpy
   components:
-  - type: CanMoveInAir
   - type: Fixtures
     fixtures:
       fix1:
@@ -62,9 +61,10 @@
       collection: AlienClaw
     damage:
       Piercing: 5
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3
-    baseSprintSpeed: 5.5
+  - type: InputMover
+    canMoveInAir: true
+    walkSpeed: 3
+    sprintSpeed: 5.5
     weightlessAcceleration: 2.5
     weightlessModifier: 1.12
   - type: ProtectedFromStepTriggers

@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Controllers;
 using Content.Server.DoAfter;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.NPC.HTN;
@@ -116,7 +117,7 @@ public sealed class BlobPodSystem : SharedBlobPodSystem
         if (HasComp<ActorComponent>(ent))
         {
             _npc.SleepNPC(target);
-            _mover.SetRelay(ent, target);
+            _mover.SetRelay(ent.Owner, target); // WD EDIT
         }
 
         return true;

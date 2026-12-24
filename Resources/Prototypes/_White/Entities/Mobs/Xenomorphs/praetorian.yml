@@ -83,8 +83,8 @@
   parent: [BaseMobXenomorphDungeon, BaseMobXenomorphPraetorian]
   id: MobXenomorphPraetorianDungeon
   components:
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 3.8
+  - type: InputMover
+    sprintSpeed: 3.8
   - type: SlowOnDamage
     speedModifierThresholds:
       225: 0.7

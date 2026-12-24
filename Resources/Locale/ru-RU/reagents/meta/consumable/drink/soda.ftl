@@ -28,7 +28,7 @@ reagent-name-sol-dry = сол драй
 reagent-desc-sol-dry = Сладкая имбирная газировка из открытого космоса!
 
 reagent-name-roy-rogers = рой роджерс
-reagent-desc-roy-rogers = Неоспоримое доказательство того, что существует такое понятие, как «слишком сладко».
+reagent-desc-roy-rogers = Неоспоримое доказательство того, что существует такое понятие, как "слишком сладко".
 
 reagent-name-space-mountain-wind = космический маунтин винд
 reagent-desc-space-mountain-wind = Проходит сквозь, словно космический ветер.

@@ -61906,7 +61906,6 @@ entities:
       parent: 2
     - type: EntityStorage
       open: True
-      removedMasks: 20
     - type: PlaceableSurface
       isPlaceable: True
 - proto: CrateMaterialPlastic
@@ -61953,7 +61952,6 @@ entities:
       parent: 2
     - type: EntityStorage
       open: True
-      removedMasks: 28
     - type: PlaceableSurface
       isPlaceable: True
 - proto: CrateNPCDuck
@@ -61964,25 +61962,7 @@ entities:
       pos: -17.5,47.5
       parent: 2
     - type: EntityStorage
-      air:
-        volume: 800
-        immutable: False
-        temperature: 75.31249
-        moles:
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
       open: True
-      removedMasks: 28
     - type: PlaceableSurface
       isPlaceable: True
 - proto: CrateNPCGoat
@@ -150770,54 +150750,6 @@ entities:
     components:
     - type: Transform
       pos: 17.5,-46.5
-      parent: 2
-- proto: SpawnPointSeniorEngineer
-  entities:
-  - uid: 22289
-    components:
-    - type: Transform
-      pos: -40.5,10.5
-      parent: 2
-  - uid: 22290
-    components:
-    - type: Transform
-      pos: -48.5,13.5
-      parent: 2
-  - uid: 22291
-    components:
-    - type: Transform
-      pos: -45.5,13.5
-      parent: 2
-- proto: SpawnPointSeniorOfficer
-  entities:
-  - uid: 22292
-    components:
-    - type: Transform
-      pos: 67.5,11.5
-      parent: 2
-- proto: SpawnPointSeniorPhysician
-  entities:
-  - uid: 22293
-    components:
-    - type: Transform
-      pos: 86.5,-6.5
-      parent: 2
-  - uid: 22294
-    components:
-    - type: Transform
-      pos: 84.5,-15.5
-      parent: 2
-- proto: SpawnPointSeniorResearcher
-  entities:
-  - uid: 22295
-    components:
-    - type: Transform
-      pos: 25.5,45.5
-      parent: 2
-  - uid: 22296
-    components:
-    - type: Transform
-      pos: -8.5,47.5
       parent: 2
 - proto: SpawnPointServiceWorker
   entities:

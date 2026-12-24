@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Server.Administration.Systems;
 using Content.Server.DoAfter;
 using Content.Server.Polymorph.Systems;
@@ -31,7 +32,6 @@ using Content.Server.Emp;
 using Robust.Server.GameObjects;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mind;
 using Content.Server.Objectives.Components;
@@ -100,7 +100,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
     [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
+    [Dependency] private readonly MovementModifierSystem _speed = default!;
     [Dependency] private readonly StaminaSystem _stamina = default!;
     [Dependency] private readonly GravitySystem _gravity = default!;
     [Dependency] private readonly PullingSystem _pull = default!;

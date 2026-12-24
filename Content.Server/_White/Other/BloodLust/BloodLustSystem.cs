@@ -32,7 +32,7 @@ public sealed class BloodLustSystem : EntitySystem
         args.Multipliers *= GetBloodLustMultiplier(bloodLust.AttackRateModifier, GetBloodLustModifier(args.User));
     }
 
-    private void OnRefreshMovementSpeedModifiers(EntityUid uid, BloodLustComponent component, RefreshMovementSpeedModifiersEvent args)
+    private void OnRefreshMovementSpeedModifiers(EntityUid uid, BloodLustComponent component, ref RefreshMovementSpeedModifiersEvent args)
     {
         var modifier = GetBloodLustModifier(uid);
         args.ModifySpeed(GetBloodLustMultiplier(component.WalkModifier, modifier),

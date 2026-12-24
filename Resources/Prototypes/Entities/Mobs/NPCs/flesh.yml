@@ -29,9 +29,9 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/flesh.rsi
   - type: MovementAlwaysTouching
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 1
-    baseSprintSpeed: 1.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 1
+    sprintSpeed: 1.5
   - type: MobState
     allowedStates:
     - Alive
@@ -138,9 +138,9 @@
     thresholds:
       0: Alive
       30: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 2.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 2.5
 
 - type: entity
   parent: BaseMobFlesh
@@ -162,9 +162,9 @@
     thresholds:
       0: Alive
       30: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 2.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 2.5
 
 - type: entity
   parent: BaseMobFlesh
@@ -192,9 +192,9 @@
     thresholds:
       0: Alive
       100: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 1.5
-    baseSprintSpeed: 2.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 1.5
+    sprintSpeed: 2.5
   - type: MeleeWeapon
     soundHit:
         path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
@@ -230,9 +230,9 @@
     drawdepth: Mobs
     sprite: Mobs/Aliens/flesh.rsi
   - type: MovementAlwaysTouching
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 1
-    baseSprintSpeed: 1.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 1
+    sprintSpeed: 1.5
   - type: MobState
     allowedStates:
     - Alive
@@ -334,9 +334,9 @@
     thresholds:
       0: Alive
       30: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 2.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 2.5
 
 - type: entity
   parent: BaseMobFleshSalvage
@@ -358,6 +358,6 @@
     thresholds:
       0: Alive
       30: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 2.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 2.5

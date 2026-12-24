@@ -8,7 +8,6 @@
     bodyType: KinematicController
     bodyStatus: InAir
     sleepingAllowed: false
-  - type: CanMoveInAir
   - type: ChasingWalk
     minSpeed: 1
     maxSpeed: 3

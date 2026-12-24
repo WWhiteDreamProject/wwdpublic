@@ -1,17 +1,17 @@
 using Robust.Shared.Physics;
+using System.Numerics;
+using Content.Shared._White.Storages.Systems;
+using Content.Shared.Clothing.Components;
 using Content.Shared.Explosion;
 using Content.Shared.Humanoid;
-using Content.Shared.Clothing.Components;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Tag;
-using Content.Shared.Storage.Components;
-using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Teleportation.Components;
+using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
-using System.Numerics;
 using Content.Shared._White.Damage.Systems;
 using Content.Shared._White.Humanoid.Components;
 using Robust.Shared.Network;
@@ -35,17 +35,16 @@ public sealed partial class LamiaSystem : EntitySystem
         base.Initialize();
         //Parent subscriptions
         SubscribeLocalEvent<SegmentedEntityComponent, HitScanAfterRayCastEvent>(OnShootHitscan);
-        SubscribeLocalEvent<SegmentedEntityComponent, InsertIntoEntityStorageAttemptEvent>(OnLamiaStorageInsertAttempt);
+        SubscribeLocalEvent<SegmentedEntityComponent, AttemptGotInsertedIntoStorageEvent>(OnLamiaStorageInsertAttempt);
         SubscribeLocalEvent<SegmentedEntityComponent, DidEquipEvent>(OnDidEquipEvent);
         SubscribeLocalEvent<SegmentedEntityComponent, DidUnequipEvent>(OnDidUnequipEvent);
         SubscribeLocalEvent<SegmentedEntityComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<SegmentedEntityComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<SegmentedEntityComponent, JointRemovedEvent>(OnJointRemoved);
         SubscribeLocalEvent<SegmentedEntityComponent, EntParentChangedMessage>(OnParentChanged);
-        SubscribeLocalEvent<SegmentedEntityComponent, StoreMobInItemContainerAttemptEvent>(OnStoreSnekAttempt);
 
         //Child subscriptions
-        SubscribeLocalEvent<SegmentedEntitySegmentComponent, InsertIntoEntityStorageAttemptEvent>(OnSegmentStorageInsertAttempt);
+        SubscribeLocalEvent<SegmentedEntitySegmentComponent, AttemptGotInsertedIntoStorageEvent>(OnSegmentStorageInsertAttempt);
         SubscribeLocalEvent<SegmentedEntitySegmentComponent, GetExplosionResistanceEvent>(OnSnekBoom);
         SubscribeLocalEvent<SegmentedEntitySegmentComponent, DamageChangedEvent>(HandleDamageTransfer);
         SubscribeLocalEvent<SegmentedEntitySegmentComponent, GetModifiedDamageEvent>(HandleSegmentDamage);
@@ -123,11 +122,6 @@ public sealed partial class LamiaSystem : EntitySystem
     private void EnsureSnekSock(EntityUid uid, SegmentedEntityComponent segment)
     {
 
-    }
-
-    public void OnStoreSnekAttempt(EntityUid uid, SegmentedEntityComponent comp, ref StoreMobInItemContainerAttemptEvent args)
-    {
-        args.Cancelled = true;
     }
 
     private void OnJointRemoved(EntityUid uid, SegmentedEntityComponent component, JointRemovedEvent args)
@@ -239,12 +233,12 @@ public sealed partial class LamiaSystem : EntitySystem
         _damageableSystem.ChangeDamage(component.Lamia, args.Damage); // WD EDIT
     }
 
-    private void OnLamiaStorageInsertAttempt(EntityUid uid, SegmentedEntityComponent comp, ref InsertIntoEntityStorageAttemptEvent args)
+    private void OnLamiaStorageInsertAttempt(EntityUid uid, SegmentedEntityComponent comp, ref AttemptGotInsertedIntoStorageEvent args)
     {
         args.Cancelled = true;
     }
 
-    private void OnSegmentStorageInsertAttempt(EntityUid uid, SegmentedEntitySegmentComponent comp, ref InsertIntoEntityStorageAttemptEvent args)
+    private void OnSegmentStorageInsertAttempt(EntityUid uid, SegmentedEntitySegmentComponent comp, ref AttemptGotInsertedIntoStorageEvent args)
     {
         args.Cancelled = true;
     }

@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 
@@ -10,7 +12,16 @@ public abstract class SharedSpriteMovementSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<SpriteMovementComponent, SpriteMoveEvent>(OnSpriteMoveInput);
+        SubscribeLocalEvent<SpriteMovementComponent, MoveInputEvent>(OnMoveInput); // WD EDIT
     }
+
+    // WD EDIT START
+    private void OnMoveInput(Entity<SpriteMovementComponent> ent, ref MoveInputEvent args)
+    {
+        var ev = new SpriteMoveEvent(args.Entity.Comp.HeldMoveButtons != MoveButtons.None);
+        OnSpriteMoveInput(ent, ref ev);
+    }
+    // WD EDIT END
 
     private void OnSpriteMoveInput(Entity<SpriteMovementComponent> ent, ref SpriteMoveEvent args)
     {

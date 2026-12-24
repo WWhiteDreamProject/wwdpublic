@@ -12,9 +12,9 @@
     - map: ["enum.ConstructLayer.Unshaded"]
       state: glow_cult
       shader: unshaded
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3
-    baseSprintSpeed: 3
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 3
   - type: DamageOnHighSpeedImpact
     damage:
       # WD EDIT: Migrated damage format
