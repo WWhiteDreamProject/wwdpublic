@@ -48,10 +48,20 @@ jobs:
       run: dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj -- NUnit.ConsoleOut=0
 
     - name: Run Content.IntegrationTests
-      shell: pwsh
+      shell: bash
+      env:
+        DOTNET_gcServer: '0'
       run: |
-        $env:DOTNET_gcServer=1
-        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj -- NUnit.ConsoleOut=0
+        dotnet build-server shutdown
+        while true; do
+          free -m
+          ps -eo comm,rss,pcpu --sort=-rss | sed -n '1,6p'
+          sleep 60
+        done &
+        monitor=$!
+        trap 'kill "$monitor" 2>/dev/null || true' EXIT
+        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj \
+          --logger "console;verbosity=normal" -- NUnit.ConsoleOut=0
   ci-success:
     name: Build & Test Debug
     needs:
