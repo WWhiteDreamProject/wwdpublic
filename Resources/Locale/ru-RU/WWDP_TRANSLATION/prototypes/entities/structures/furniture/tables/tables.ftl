@@ -42,7 +42,7 @@ ent-TableStone = каменный стол
     .desc = Буквально самая прочная вещь, которую вы когда-либо видели.
     .suffix = { "" }
 
-ent-TableDebug = table
+ent-TableDebug = стол
     .desc = РУКИ НА СТОЛ!!
     .suffix = DEBUG
 

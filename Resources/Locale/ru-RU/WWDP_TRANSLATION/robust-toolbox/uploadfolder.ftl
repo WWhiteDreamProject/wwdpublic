@@ -1,4 +1,4 @@
-uploadfolder-command-description = Рекурсивно загружает папку из вашей папки юзер даты (по умолчанию: «%AppData%/Space Station 14/data/UploadFolder») на сервер в папку «/Uploads/».
+uploadfolder-command-description = Рекурсивно загружает папку из вашей папки юзер даты (по умолчанию: "%AppData%/Space Station 14/data/UploadFolder") на сервер в папку "/Uploads/".
 uploadfolder-command-help = uploadfolder [папка, которую вы хотите загрузить из userdata/UploadFolder]
 uploadfolder-command-wrong-args = Неправильное количество аргументов!
 uploadfolder-command-folder-not-found = Папка {$folder} не найдена!
