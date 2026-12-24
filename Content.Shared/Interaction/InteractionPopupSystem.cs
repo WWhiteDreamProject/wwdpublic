@@ -97,12 +97,15 @@ public sealed class InteractionPopupSystem : EntitySystem
             if (component.InteractSuccessString != null)
             {
                 msg = Loc.GetString(component.InteractSuccessString, ("target", Identity.Entity(uid, EntityManager))); // Success message (localized).
-                if (component.InteractSuccessString == "hugging-success-generic")
-                {
-                    var ev = new MoodEffectEvent("BeingHugged");
-                    RaiseLocalEvent(target, ev);
-                }
-                else if (component.InteractSuccessString.Contains("petting-success-"))
+                // WWDP EDIT START
+                // if (component.InteractSuccessString == "hugging-success-generic")
+                // {
+                //     var ev = new MoodEffectEvent("BeingHugged");
+                //     RaiseLocalEvent(target, ev);
+                // }
+                // else
+                // WWDP EDIT END
+                if (component.InteractSuccessString.Contains("petting-success-"))
                 {
                     var ev = new MoodEffectEvent("PetAnimal");
                     RaiseLocalEvent(user, ev);
@@ -151,7 +154,7 @@ public sealed class InteractionPopupSystem : EntitySystem
             return;
         }
 
-        _popupSystem.PopupPredicted(msg, uid, user);
+        _popupSystem.PopupClient(msg, uid, user); // WWDP EDTI - fix
 
         if (sfx == null)
             return;
