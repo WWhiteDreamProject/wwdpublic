@@ -81,7 +81,7 @@ ent-OrganArachnidEyes = глаза
 
 
 ent-OrganArachnidTongue = язык
-    .desc = Мясистый орган, главная функция — врать без зазрения совести.
+    .desc = Мясистый орган, главная функция - врать без зазрения совести.
 
 
 ent-OrganDionaLungs = лёгкие
@@ -93,7 +93,7 @@ ent-OrganDionaBrainNymph = мозг
 
 
 ent-OrganDionaStomachNymph = желудок
-    .desc = Фу. Это трудно переварить — буквально.
+    .desc = Фу. Это трудно переварить - буквально.
 
 
 ent-OrganDionaLungsNymph = лёгкие
@@ -101,7 +101,7 @@ ent-OrganDionaLungsNymph = лёгкие
 
 
 ent-OrganDionaNymphBrain = диона-нимфа
-    .desc = Хранит мозг ранее полноценной дионы. Убьёшь — убьёшь навсегда. Монстр.
+    .desc = Хранит мозг ранее полноценной дионы. Убьёшь - убьёшь навсегда. Монстр.
 
 
 ent-OrganDionaNymphStomach = диона-нимфа
@@ -109,7 +109,7 @@ ent-OrganDionaNymphStomach = диона-нимфа
 
 
 ent-OrganDionaNymphLungs = диона-нимфа
-    .desc = Хранит лёгкие ранее полноценной дионы. Захватывает дух — буквально.
+    .desc = Хранит лёгкие ранее полноценной дионы. Захватывает дух - буквально.
 
 
 ent-OrganDwarfHeart = сердце гнома
@@ -131,7 +131,7 @@ ent-OrganIPCEars = звуковые датчики
 
 
 ent-OrganIPCPump = микропомпа
-    .desc = Микропомпа, циркулирующая охлаждающую жидкость. Без неё — перегрев.
+    .desc = Микропомпа, циркулирующая охлаждающую жидкость. Без неё - перегрев.
 
 
 ent-OrganMothStomach = желудок моли
@@ -174,7 +174,7 @@ ent-OrganPlasmamanBrain = мозг плазмамена
 
     .desc = Ой, похоже, это не моё...
 
-    .desc = «Вкусняшка!» — говорит желудок. Ты не слышишь, но он уверен в себе.
+    .desc = «Вкусняшка!» - говорит желудок. Ты не слышишь, но он уверен в себе.
 
     .desc = «Ливер»? Я едва знаком с ней!
 
@@ -379,7 +379,7 @@ ent-BaseBorgTorso = торс киборга
 
 
 ent-ClothingBackpackDuffelSyndicateEliteHardsuitBundle = комплект элитного хардсьюта
-    .desc = Элитный костюм Синдиката. Внутри — больше интересностей.
+    .desc = Элитный костюм Синдиката. Внутри - больше интересностей.
 
 
 ent-ClothingBackpackDuffelSyndicateHardsuitExtrasBundle = доп. комплект для хардсьюта
@@ -387,11 +387,11 @@ ent-ClothingBackpackDuffelSyndicateHardsuitExtrasBundle = доп. комплек
 
 
 ent-ClothingBackpackDuffelSyndicateDecoyKitFilled = комплект приманок
-    .desc = Для отвлечения глаз, ушей... а в будущем — и носа.
+    .desc = Для отвлечения глаз, ушей... а в будущем - и носа.
 
 
-ent-ClothingBackpackDuffelSyndicateFilledFPA90 = комплект «FPA-90»
-    .desc = Дешёвый интегрально заглушённый ПП. Магазины — отдельно.
+ent-ClothingBackpackDuffelSyndicateFilledFPA90 = комплект FPA-90
+    .desc = Дешёвый интегрально заглушённый ПП. Магазины - отдельно.
 
 
 ent-ClothingBackpackDeathSquadFilled = рюкзак эскадрона смерти
@@ -415,7 +415,7 @@ ent-BoxEncryptionKeySyndie = коробка шифрования Синдика�
     .desc = Два ключа по цене одного. Миниатюрные и смертоносные.
 
 
-ent-BoxDeathRattleImplants = коробка имплантов «предсмертный хрип»
+ent-BoxDeathRattleImplants = коробка имплантов "предсмертный хрип"
     .desc = Шесть имплантов с GPS-маячками для всей ударной группы. Хрипи с комфортом.
 
 
@@ -457,7 +457,7 @@ ent-CrateArmoryPistols = ящик пистолетов
     .desc = Два пистолета NT и четыре магазина. Необходим доступ в Оружейную чтобы открыть.
 
 
-ent-CrateArmoryBRDIR25 = ящик БРДИ-Р25
+ent-CrateArmoryBRDIR25 = ящик BRDI-R25
     .desc = Два бесшумных буллпапа. Прямиком из Республики Бисель. Необходим доступ в Оружейную чтобы открыть.
 
 
@@ -514,7 +514,7 @@ ent-CrateRCD = ящик RCD
 
 
 ent-CrateParticleDecelerators = ящик замедлителей частиц
-    .desc = Три штуки. Осторожно — частицы могут быть злыми.
+    .desc = Три штуки. Осторожно - частицы могут быть злыми.
 
 
 ent-CrateEngineeringTeslaGenerator = ящик с генератором Теслы
@@ -530,11 +530,11 @@ ent-CrateEngineeringTeslaGroundingRod = ящик с заземляющим ст�
 
 
 ent-CrateEngineeringTEGKit = ящик с комплектом ТЭГ
-    .desc = Набор «Собери свой ТЭГ сам». Некоторая сборка требуется.
+    .desc = Набор "Собери свой ТЭГ сам". Некоторая сборка требуется.
 
 
 ent-CrateFoodPizzaLarge = пицца при катастрофе
-    .desc = Когда всё пошло наперекосяк — доверься пицце. Внутри 16 пицц. Тебе пригодится каждая.
+    .desc = Когда всё пошло наперекосяк - доверься пицце. Внутри 16 пицц. Тебе пригодится каждая.
 
 
 ent-CrateFoodDinnerware = ящик с кухонной посудой
@@ -577,12 +577,12 @@ ent-CrateFunInstrumentsKeyedPercussion = ящик с ударно-клавишн
     .desc = Стучи, бей, играй! Всё, что нужно для шумного настроения.
 
 
-ent-CrateFunInstrumentsSpecial = ящик с «особыми» инструментами
+ent-CrateFunInstrumentsSpecial = ящик с "особыми" инструментами
     .desc = Что-то между инструментами и пытками. Центком не несёт ответственности за нанесённую психотравму.
 
 
 ent-CrateFunWaterGuns = ящик с водяными пистолетами
-    .desc = Летний набор: яркие водяные пушки. Вода не входит в комплект. Слезы врагов — подойдут.
+    .desc = Летний набор: яркие водяные пушки. Вода не входит в комплект. Слезы врагов - подойдут.
 
 
 ent-CrateFunBoxing = ящик с боксом
@@ -590,11 +590,11 @@ ent-CrateFunBoxing = ящик с боксом
 
 
 ent-CrateFunBikeHornImplants = импланты велосипедного гудка
-    .desc = Тысяча пип-пипов в день — и охрана держится подальше.
+    .desc = Тысяча хонков в день - и служба безопасности держится подальше.
 
 
 ent-CrateFunMysteryFigurines = ящик с фигурками-сюрпризами
-    .desc = 10 коробочек с тайными фигурками. Повторы — твои проблемы.
+    .desc = 10 коробочек с тайными фигурками. Повторы - твои проблемы.
 
 
 ent-CrateFunSprayPaints = ящик с баллончиками краски
@@ -605,32 +605,32 @@ ent-CrateFunDartsSet = набор для дартса
     .desc = Всё, что нужно для игры в дартс, не выходя из станции.
 
 
-ent-CrateEngineeringFotiaHardsuit = ящик с скафандром «Фотия»
-    .desc = Содержит скафандр HpI-19t «Фотия». Требуется доступ инженера.
+ent-CrateEngineeringFotiaHardsuit = ящик с скафандром "Фотия"
+    .desc = Содержит скафандр HpI-19t "Фотия". Требуется доступ инженера.
 
 
-ent-CrateEngineeringLampsiHardsuit = ящик с скафандром «Лампси»
-    .desc = Содержит скафандр HpI-19r «Лампси». Без покраски. Требуется доступ инженера.
+ent-CrateEngineeringLampsiHardsuit = ящик с скафандром "Лампси"
+    .desc = Содержит скафандр HpI-19r "Лампси". Без покраски. Требуется доступ инженера.
 
 
-ent-CrateLogisticsKritiHardsuit = ящик с скафандром «Крити»
-    .desc = Содержит скафандр HpI-20s «Крити». Для самых стильных логистов.
+ent-CrateLogisticsKritiHardsuit = ящик с скафандром "Крити"
+    .desc = Содержит скафандр HpI-20s "Крити". Для самых стильных логистов.
 
 
-ent-CrateLogisticsLavrionHardsuit = ящик с скафандром «Лаврион»
-    .desc = Содержит скафандр HpI-20a «Лаврион». Элегантность в вакууме.
+ent-CrateLogisticsLavrionHardsuit = ящик с скафандром "Лаврион"
+    .desc = Содержит скафандр HpI-20a "Лаврион". Элегантность в вакууме.
 
 
 ent-CrateSecurityShanlinTacsuit = ящик с бронекостюмом «Шанлин»
-    .desc = Содержит один тактический костюм КСА-51a «Шанлин». Требуется доступ службы безопасности.
+    .desc = Содержит один тактический костюм CSA-51a «Шанлин». Требуется доступ службы безопасности.
 
 
 ent-CrateSecurityShiweiTacsuit = ящик с бронекостюмом «Шивэй»
-    .desc = Содержит один тактический костюм КСА-54UA «Шивэй». Требуется доступ службы безопасности.
+    .desc = Содержит один тактический костюм CSA-54UA «Шивэй». Требуется доступ службы безопасности.
 
 
 ent-CrateSecurityGuanYuTacsuit = ящик с бронекостюмом «Гуань Юй»
-    .desc = Содержит один тактический костюм КСА-80UA «Гуань Юй». Требуется доступ службы безопасности.
+    .desc = Содержит один тактический костюм CSA-80UA «Гуань Юй». Требуется доступ службы безопасности.
 
 
 ent-CrateSecurityBaghaturTacsuit = ящик с бронекостюмом «Багатур»
@@ -715,11 +715,11 @@ ent-CrateNPCMothroach = ящик с мольтараканами
 ent-CratePermaEscapeSpawner = спавнер побега из пермы
 
 ent-CratePartsT3 = ящик с деталями 3 уровня
-    .desc = Пять случайных деталей третьего уровня — обнови свои машины до новых высот.
+    .desc = Пять случайных деталей третьего уровня - обнови свои машины до новых высот.
 
 
 ent-CratePartsT3T4 = ящик с деталями 3/4 уровня
-    .desc = Пять случайных деталей третьего или четвёртого уровня. Может повезти, может — не очень.
+    .desc = Пять случайных деталей третьего или четвёртого уровня. Может повезти, может - не очень.
 
 
 ent-CratePartsT4 = ящик с деталями 4 уровня
@@ -758,8 +758,8 @@ ent-CrateServiceSodaDispenser = ящик пополнения автомата �
     .desc = Запасные картриджи для автомата с газировкой.
 
 
-ent-CrateServiceBoozeDispenser = ящик пополнения АлкоМата
-    .desc = Запас алкоголя для Booze-O-Mat. Наслаждайтесь.
+ent-CrateServiceBoozeDispenser = ящик пополнения АлкоМат
+    .desc = Запас алкоголя для АлкоМат. Наслаждайтесь.
 
 
 ent-CrateServiceBox = ящик с коробками
@@ -767,7 +767,7 @@ ent-CrateServiceBox = ящик с коробками
 
 
 ent-CrateJanitorBiosuit = ящик с био-костюмами уборщика
-    .desc = Два защитных костюма. Грязь — не зараза, но мало ли.
+    .desc = Два защитных костюма. Грязь - не зараза, но мало ли.
 
 
 ent-CrateJanitorExplosive = ящик с противовзрывным костюмом уборщика
@@ -782,7 +782,7 @@ ent-CrateEngineeringGyroscope = ящик с гироскопом
     .desc = Содержит упакованный гироскоп. Без него ваша конструкция не полетит.
 
 
-ent-CrateCybersunJuggernautBundle = комплект «кибер-берсерка»
+ent-CrateCybersunJuggernautBundle = комплект Джаггернаута Cybersun
     .desc = Всё, кроме большого ствола, чтобы устроить весёлый день.
 
 
@@ -790,12 +790,12 @@ ent-CrateVendingMachineRestockCondimentStationFilled = пополнение ст
     .desc = Всё, чтобы снова было остро.
 
 
-ent-CrateVendingMachineRestockVendomatFilled = ящик пополнения Vendomat
-    .desc = Содержит кассету пополнения для автомата Vendomat.
+ent-CrateVendingMachineRestockVendomatFilled = ящик пополнения ТоргоМат
+    .desc = Содержит кассету пополнения для ТоргоМат.
 
 
-ent-CrateVendingMachineRestockRoboticsFilled = ящик пополнения Robotech Deluxe
-    .desc = Содержит кассету пополнения для автомата Robotech Deluxe.
+ent-CrateVendingMachineRestockRoboticsFilled = ящик пополнения Роботех Делюкс
+    .desc = Содержит кассету пополнения для автомата Роботех Делюкс.
 
 
 ent-ClothingBeltMilitaryWebbingGrenadeFilled = разгрузка под гранаты
@@ -812,7 +812,7 @@ ent-GunSafeDisabler = сейф дизейблеров
 
 ent-GunSafePistolMk58 = сейф пистолетов Mk58
 
-ent-GunSafeRifleLecter = сейф винтовок Lecter
+ent-GunSafeRifleLecter = сейф винтовок Лектер
 
 ent-GunSafeSubMachineGunDrozd = сейф ПП Дрозд
 
@@ -820,7 +820,7 @@ ent-GunSafeShotgunEnforcer = сейф дробовиков Силовик
 
 ent-GunSafeShotgunKammerer = сейф дробовиков Каммерер
 
-ent-GunSafeSubMachineGunWt550 = сейф «WT550»
+ent-GunSafeSubMachineGunWt550 = сейф ПП WT550
 
 ent-GunSafeLaserCarbine = сейф лазерных винтовок
 
@@ -841,7 +841,7 @@ ent-ActionChitzite = Изрыгнуть хицит
 
 
 ent-OrganChitinidStomach = желудок
-    .desc = Ужас. С трудом переваривается — в том числе морально.
+    .desc = Ужас. С трудом переваривается - в том числе морально.
 
 
 ent-OrganChitinidLiver = печень
@@ -905,7 +905,7 @@ ent-BoxEncryptionKeyJustice = коробка шифровальных ключе
 
 
 ent-CrateFoodEmergencyPie = аварийная доставка пирогов
-    .desc = «Тогда пусть едят пироги».
+    .desc = "Тогда пусть едят пироги".
 
 
 ent-CrateHydroCoDairy = ящик молочных продуктов HydroCo
@@ -917,7 +917,7 @@ ent-CrateHydroCoJuice = ящик соков HydroCo
 
 
 ent-CrateCapGunSet = набор игрушечных пистолетов
-    .desc = Коробка, полная весёлых и безопасных игрушечных пистолетов. Поднимут настроение охране и наполнят воздух запахом серы.
+    .desc = Коробка, полная весёлых и безопасных игрушечных пистолетов. Поднимут настроение офицерам и наполнят воздух запахом серы.
 
 
 ent-ClothingBackpackDuffelSalvageConscription = комплект рекрута шахтёров
@@ -930,11 +930,11 @@ ent-ClothingBeltKatanaSheathFilledHoS = ножны антикварной кат
 
 ent-GunSafePistolUniversal = сейф пистолетов Mk32
 
-ent-GunSafeSniperGrand = сейф винтовок Mark I
+ent-GunSafeSniperGrand = сейф винтовок Марк 1
 
-ent-GunSafeVulcanRifle = сейф винтовок «Вулкан»
+ent-GunSafeVulcanRifle = сейф винтовок Вулкан
 
-ent-GunSafeAdjutantShotgun = сейф дробовиков «Адъютант»
+ent-GunSafeAdjutantShotgun = сейф дробовиков Адъютант
 
 ent-GunSafeEnergyGun = сейф энергетических винтовок
 
@@ -943,20 +943,19 @@ ent-GunSafeEnergyGunMini = сейф компактных энергописто�
 
 ent-PaperWrittenNoteFromMumGeneric = записка от мамы
 
-ent-PaperWrittenNoteFromMumHealthy = записка от мамы
+ent-PaperWrittenNoteFromMumHealthy = { ent-PaperWrittenNoteFromMumGeneric }
 
-ent-PaperWrittenNoteFromMumUnhealthy = записка от мамы
-
+ent-PaperWrittenNoteFromMumUnhealthy = { ent-PaperWrittenNoteFromMumGeneric }
 
 ent-ClothingBeltCeremonial = церемониальный пояс
     .desc = Бело-синий пояс с множеством кармашков и отделений.
 
 
-ent-ClothingBeltSuspendersBlack = подтяжки
+ent-ClothingBeltSuspendersBlack = ремень
     .desc = Чтобы штаны не падали.
 
 
-ent-ClothingBeltCorpsmanWebbing = страховка бригмедика
+ent-ClothingBeltCorpsmanWebbing = пояс бригмедика
     .desc = Комплект разгрузки для службы безопасности с синими элементами корпуса бригмедика.
 
 
@@ -964,16 +963,16 @@ ent-ClothingEyesGlassesGarMeson = гар-мезоны
     .desc = Делай невозможное, видь невидимое!
 
 
-ent-ClothingEyesGlassesCorpsman = очки бригмедика
+ent-ClothingEyesGlassesCorpsman = солнцезащитные очки бригмедика
     .desc = Защитные очки для санитаров, подходящие для медицинских и служебных задач. Теперь с крутым синим оттенком!
 
 
-ent-ClothingEyesPrescriptionMedHud = очки-медХУД с диоптриями
-    .desc = Поспешная и неудачная попытка совместить половинку очков с медицинским ХУДом. Видно одним глазом — и ясно, и тревожно.
+ent-ClothingEyesPrescriptionMedHud = очки с медицинским визором
+    .desc = Поспешная и неудачная попытка совместить половинку очков с медицинским визором. Одним глазом видно ясно, вторым - тревожно.
 
 
-ent-ClothingEyesPrescriptionHudSecurity = очки-секХУД с диоптриями
-    .desc = Поспешная и неудачная попытка объединить половинку очков с охранным ХУДом. Один глаз — видит мир, второй — табельный номер и предупреждение.
+ent-ClothingEyesPrescriptionHudSecurity = очки с визором СБ
+    .desc = Поспешная и неудачная попытка объединить половинку очков с визором службы безопасности. Один глаз видит мир, второй - иконку работы и статус розыска.
 
 
 ent-ClothingEyesHudSyndicateMed = медицинский визор Синдиката
@@ -997,10 +996,10 @@ ent-ClothingNeckCloakCJ = судейский плащ
 
 
 ent-ClothingNeckMantleRyuzo = роскошная мантия
-    .desc = В древности жертвовали жизнью один раз. Этот носитель — дважды.
+    .desc = В древности жертвовали жизнью один раз. Этот носитель - дважды.
 
 
-ent-ClothingNeckBlackStar = медаль «Чёрная звезда»
+ent-ClothingNeckBlackStar = медаль "Чёрная звезда"
     .desc = Вручается тем, кто пошёл на наивысшую жертву во имя станции.
 
 
@@ -1025,11 +1024,11 @@ ent-ClothingNeckTieBlue = синий галстук
 
 
 ent-ClothingNeckTieGreen = зелёный галстук
-    .desc = Цвет свежескошенной травы. Теперь — на вашей шее.
+    .desc = Цвет свежескошенной травы. Теперь - на вашей шее.
 
 
 ent-ClothingNeckTieChem = химический галстук
-    .desc = Галстук ядовито-оранжевого цвета. Безопасность — это тоже мода.
+    .desc = Галстук ядовито-оранжевого цвета. Безопасность - это тоже мода.
 
 
 ent-ClothingOuterArmorPlateCarrier = разгрузка с пластинами
@@ -1037,15 +1036,15 @@ ent-ClothingOuterArmorPlateCarrier = разгрузка с пластинами
 
 
 ent-ClothingOuterArmorDuraVest = жилет из дюранити
-    .desc = Прочный жилет, усиленный тканью из дюранити. Не оставит вас без защиты — ни от удара, ни от ножа.
+    .desc = Прочный жилет, усиленный тканью из дюранити. Не оставит вас без защиты - ни от удара, ни от ножа.
 
 
 ent-ClothingOuterArmorARC = броня ARCS
-    .desc = Бронекостюм расширенного контроля бунтов. Слишком жаркий и неудобный, чтобы быть практичным — но в огне погромов он становится уютным, как одеяло.
+    .desc = Бронекостюм расширенного контроля бунтов. Слишком жаркий и неудобный, чтобы быть практичным - но в огне погромов он становится уютным, как одеяло.
 
 
 ent-ClothingOuterCoatRyuzo = дельфийский плащ
-    .desc = В параллельной вселенной Синдикат — герои. А вы — один из них.
+    .desc = В параллельной вселенной Синдикат - герои. А вы - один из них.
 
 
 ent-ClothingOuterCoatHoPArmored = бронированное пальто главы персонала
@@ -1056,7 +1055,7 @@ ent-ClothingOuterCoatOvercoat = парадное пальто
     .desc = Тёмное, тёплое и строгое. Идеально для формального выхода.
 
 
-ent-ClothingOuterCoatGreatcoat = грейткот
+ent-ClothingOuterCoatGreatcoat = хорошее пальто
     .desc = Грубое, но надёжное пальто для выживания в любой погоде.
 
 
@@ -1069,7 +1068,7 @@ ent-ClothingOuterCoatCybersunWindbreaker = ветровка Cybersun
 
 
 ent-ClothingOuterCoatIdrisIncorporatedWindbreaker = ветровка Idris Inc.
-    .desc = Ветровка финансового отдела корпорации Idris. Стиль будущего — сегодня.
+    .desc = Ветровка финансового отдела корпорации Idris. Стиль будущего - сегодня.
 
 
 ent-ClothingOuterCoatHoPFormal = парадный мундир главы персонала
@@ -1084,7 +1083,7 @@ ent-ClothingOuterVestFlak = бронежилет
     .desc = Запылённый и потёртый бронежилет, который, похоже, уже прошёл свою войну.
 
 
-ent-ClothingOuterVestFlakPress = бронежилет (пресса)
+ent-ClothingOuterVestFlakPress = бронежилет "пресса"
     .desc = Бронежилет, предназначенный для репортёров в горячих точках.
 
 
@@ -1175,7 +1174,7 @@ ent-ClothingUniformSkirtCourier = юбка курьера
 
 
 ent-ClothingUniformJumpskirtSecBlue = синяя юбка службы безопасности
-    .desc = Холодный синий верх, угольно-чёрная юбка — для сдержанных и уверенных в себе офицеров.
+    .desc = Холодный синий верх, угольно-чёрная юбка - для сдержанных и уверенных в себе офицеров.
 
 
 ent-ClothingUniformJumpskirtWardenBlue = синяя юбка Надзирателя
@@ -1405,41 +1404,41 @@ ent-MobNukieMouse = мышь-ядерщик
 
 
 ent-MobArcticFoxSiobhan = Шивон
-    .desc = Имя произносится как «Шивон», но друзья зовут её Шивс. Пушистая и очаровательная арктическая лисичка.
+    .desc = Имя произносится как "Шивон", но друзья зовут её Шивс. Пушистая и очаровательная арктическая лисичка.
 
 
 ent-MobRadioGuard = охранник Синдиката
     .desc = Стерильно промыты и гипнотически перепрограммированы для абсолютной лояльности. Умрут ради задачи.
 
 
-ent-MobChitinid = Юрист МакМуравей
+ent-MobChitinid = Урист МакХитинид
 
 
-ent-MobHumanSyndicateListener = слушатель Синдиката
+ent-MobHumanSyndicateListener = прослушка Синдиката
 
-ent-MobLamia = Юрист МакЛамия
+ent-MobLamia = Урист МакЛамия
     .desc = Жалкое месиво из чешуи.
 
 
-ent-MobVulpkanin = Юрист МакВулп
+ent-MobVulpkanin = Урист МакВулп
 
-ent-BaseMobChitinid = Юрист МакМуравей
+ent-BaseMobChitinid = Урист МакХитинид
 
-ent-MobLamiaBase = ламия
+ent-MobLamiaBase = Урист МакЛамия
     .desc = Жалкое месиво из чешуи.
 
 
-ent-MobLamiaDummy = ламия (болванка)
-    .desc = Болванка ламии для настройки персонажа.
+ent-MobLamiaDummy = Ламия (манекен)
+    .desc = Статичная версия ламии для настройки персонажа.
 
 
-ent-BaseMobVulpkanin = Юрист МакВулп
+ent-BaseMobVulpkanin = Урист МакВулп
 
-ent-MobVulpkaninDummy = Вулпканин (болванка)
-    .desc = Болванка вулпканина для настройки персонажа.
+ent-MobVulpkaninDummy = Вулпканин (манекен)
+    .desc = Статичная версия вулпканина для настройки персонажа.
 
 
-ent-DrinkDrGibbBloodRedCan = банка «Доктор Глибб Красная Кровь»
+ent-DrinkDrGibbBloodRedCan = банка Доктор Глибб "Алая кровь"
     .desc = Напиток для утоления вашей жажды... крови.
 
 
@@ -1452,7 +1451,7 @@ ent-ReagentTinPowderedMilk = банка сухого молока
 
 
 ent-ReagentTinPowderedMilkSoy = банка сухого соевого молока
-    .desc = Соевый порошок от HydroCo. Инструкция та же — 1:1 с водой.
+    .desc = Соевый порошок от HydroCo. Инструкция та же - 1:1 с водой.
 
 
 ent-ReagentTinPowderedJuiceLime = банка порошкового лаймового сока
@@ -1476,7 +1475,7 @@ ent-ReagentTinPowderedJuiceBerry = банка с порошковым ягодн
 
 
 ent-ReagentTinPowderedJuiceWatermelon = банка с порошковым арбузным соком
-    .desc = Банка порошкового арбузного сока, произведённого компанией HydroCo. ВНИМАНИЕ — только арбуз, вода продаётся отдельно. Согласно инструкции, для восстановления сока достаточно размешать с водой в пропорции 1:1.
+    .desc = Банка порошкового арбузного сока, произведённого компанией HydroCo. ВНИМАНИЕ - только арбуз, вода продаётся отдельно. Согласно инструкции, для восстановления сока достаточно размешать с водой в пропорции 1:1.
 
 
 ent-ReagentTinPowderedJuiceGrape = банка с порошковым виноградным соком
@@ -1566,6 +1565,10 @@ ent-NanoChatCartridge = картридж NanoChat
     .desc = Позволяет отправлять сообщения другим!
 
 
+ent-WantedListCartridge = картридж списка розыскиваемых
+    .desc = Позволяет отправлять сообщения другим!
+
+
 ent-DoorRemoteJustice = пульт правосудия
 
 
@@ -1630,21 +1633,24 @@ ent-PaperCrateHydroCoConsumption = уведомление от HydroCo
 ent-PaperMailHydroCoTrial = сообщение HydroCo о суде
 
 
-ent-PaperBiscuit = печенье-карта
-    .desc = Печенье-карта. На обороте большими буквами написано «НЕ ЕСТЬ».
-ent-PaperBiscuitFilled = печенье-карта
-    .desc = Печенье-карта. На обороте большими буквами написано «НЕ ЕСТЬ».
+ent-PaperBiscuit = печенье-картхолдер
+    .desc = Держатель карточки, сделанный из выпечки. На обороте большими буквами написано "НЕ ЕСТЬ".
+ent-PaperBiscuitFilled = { ent-PaperBiscuit }
+    .desc = { ent-PaperBiscuit.desc }
+    .suffix = Заполненный
 
-ent-PaperBiscuitCorporate = конфиденциальное печенье-карта
-    .desc = Конфиденциальная карта в форме печенья. Её элегантный синий цвет и логотип NT делают её похожей на шоколадку.
-ent-PaperBiscuitCorporateFilled = конфиденциальное печенье-карта
-    .desc = Конфиденциальная карта в форме печенья. Её элегантный синий цвет и логотип NT делают её похожей на шоколадку.
+ent-PaperBiscuitCorporate = конфиденциальное { ent-PaperBiscuit }
+    .desc = Конфиденциальный держатель карточки, сделанный из выпечки. Её элегантный синий цвет и логотип NT делают её похожей на шоколадку.
+ent-PaperBiscuitCorporateFilled = { ent-PaperBiscuitCorporate }
+    .desc = { ent-PaperBiscuitCorporate.desc }
+    .suffix = Заполненный
 
-ent-PaperBiscuitCorporateSpareID = печенье с аварийным доступом
+ent-PaperBiscuitCorporateSpareID = { ent-PaperBiscuitCorporate } с аварийным доступом
+    .desc = { ent-PaperBiscuitCorporate.desc } Внутри должна находится карточка с доступом от запасной айди капитана... вот это подарок.
 
 
 ent-PaperSlip = бумажная записка
-    .desc = Маленький клочок бумаги, оставшийся после отрезания большего. Ого.
+    .desc = Маленький клочок бумаги, оставшийся после отрезания от большего. Ого.
 
 
 ent-PaperSlipCorporate = корпоративная пластиковая карта
@@ -1652,7 +1658,7 @@ ent-PaperSlipCorporate = корпоративная пластиковая ка�
 
 
 ent-PaperSlipSpareID = карта аварийного доступа
-    .desc = Пластиковая карта для конфиденциальных корпоративных дел. На обороте — магнитная полоса.
+    .desc = Пластиковая карта для конфиденциальных корпоративных дел. На обороте - магнитная полоса, предназначенная для шкафчика с аварийным капитанским доступом.
 
 
 ent-RubberStampPsychologist = штамп психолога
@@ -1680,7 +1686,7 @@ ent-UltravasculineChemistryBottle = бутылка с ультрасосудос
 
 
 ent-SpareIdCabinet = шкафчик с аварийным доступом
-    .desc = Небольшая табличка гласит: «Только для экстренного использования».
+    .desc = Небольшая табличка гласит: "Только для экстренного использования".
 
 
 ent-CrystalThistleSeeds = пакет семян кристального чертополоха
@@ -1712,7 +1718,7 @@ ent-BaseVendingMachineRestockDeltaV = коробка пополнения авт
     .desc = Коробка для пополнения торговых автоматов корпоративными вкусностями.
 
 
-ent-VendingMachineRestockPride = коробка пополнения Pride-O-Mat
+ent-VendingMachineRestockPride = коробка пополнения Прайд-О-Мат
     .desc = Станции срочно нужно больше плюшевых акул, и ты это знаешь.
 
 
@@ -1728,121 +1734,121 @@ ent-LamiaSegment = сегмент ламии
     .desc = Сегмент хвоста. Надеемся, он ещё при ламии.
 
 
-ent-MagazineBoxSpecial = коробка патронов (.38 особые)
+ent-MagazineBoxSpecial = коробка патронов (.38 специальный)
 
-ent-MagazineBoxSpecialPractice = коробка учебных патронов (.38)
+ent-MagazineBoxSpecialPractice = коробка учебных патронов (.38 специальный)
 
-ent-MagazineBoxSpecialIncendiary = коробка зажигательных патронов (.38)
+ent-MagazineBoxSpecialIncendiary = коробка зажигательных патронов (.38 специальный)
 
-ent-MagazineBoxSpecialUranium = коробка урановых патронов (.38)
+ent-MagazineBoxSpecialUranium = коробка урановых патронов (.38 специальный)
 
-ent-MagazineBoxSpecialMindbreaker = коробка патронов «Майндбрейкер» (.38)
+ent-MagazineBoxSpecialMindbreaker = коробка патронов "майндбрейкер" (.38 специальный)
 
 ent-BoxCartridgeBB = коробка с BB-шарами
 
 ent-CartridgeLightRifleReplicated = синтетический патрон (.30 винтовка)
 
-ent-BaseCartridgeSpecial = патрон (.38 особый)
+ent-BaseCartridgeSpecial = патрон (.38 специальный)
 
-ent-CartridgeSpecial = патрон (.38 особый)
+ent-CartridgeSpecial = патрон (.38 специальный)
 
-ent-CartridgeSpecialPractice = учебный патрон (.38)
+ent-CartridgeSpecialPractice = учебный патрон (.38 специальный)
 
-ent-CartridgeSpecialIncendiary = зажигательный патрон (.38)
+ent-CartridgeSpecialIncendiary = зажигательный патрон (.38 специальный)
 
-ent-CartridgeSpecialUranium = урановый патрон (.38)
+ent-CartridgeSpecialUranium = урановый патрон (.38 специальный)
 
-ent-CartridgeSpecialHoly = освящённый патрон (.38)
+ent-CartridgeSpecialHoly = освящённый патрон (.38 специальный)
 
-ent-CartridgeSpecialMindbreaker = патрон «Майндбрейкер» (.38)
+ent-CartridgeSpecialMindbreaker = патрон "майндбрейкер" (.38 специальный)
 
 
-ent-BaseMagazinePistolSpecial = магазин пистолета (.38 особый)
+ent-BaseMagazinePistolSpecial = магазин пистолета (.38 специальный)
 
-ent-MagazinePistolSpecial = магазин пистолета (.38 особый)
+ent-MagazinePistolSpecial = магазин пистолета (.38 специальный)
 
-ent-MagazinePistolSpecialPractice = магазин учебных патронов (.38)
+ent-MagazinePistolSpecialPractice = магазин учебных патронов (.38 специальный)
 
-ent-MagazinePistolSpecialMindbreaker = магазин патронов «Майндбрейкер» (.38)
+ent-MagazinePistolSpecialMindbreaker = магазин патронов "майндбрейкер" (.38 специальный)
 
 
 ent-BulletMusket = пуля (мушкет)
 
 ent-BulletLightRifleReplicated = синтетическая пуля (.20 винтовка)
 
-ent-BulletSpecial = пуля (.38 особая)
+ent-BulletSpecial = пуля (.38 специальный)
 
-ent-BulletSpecialPractice = учебная пуля (.38)
+ent-BulletSpecialPractice = учебная пуля (.38 специальный)
 
-ent-BulletSpecialIncendiary = зажигательная пуля (.38)
+ent-BulletSpecialIncendiary = зажигательная пуля (.38 специальный)
 
-ent-BulletSpecialUranium = урановая пуля (.38)
+ent-BulletSpecialUranium = урановая пуля (.38 специальный)
 
-ent-BulletSpecialHoly = освящённая пуля (.38)
+ent-BulletSpecialHoly = освящённая пуля (.38 специальный)
 
-ent-BulletSpecialMindbreaker = пуля «Майндбрейкер» (.38)
+ent-BulletSpecialMindbreaker = пуля "майндбрейкер" (.38 специальный)
 
 
-ent-BaseSpeedLoaderSpecial = ускоренный спидлоадер (.38 особый)
+ent-BaseSpeedLoaderSpecial = ускоренный спидлоадер (.38 специальный)
 
-ent-SpeedLoaderSpecial = ускоренный спидлоадер (.38 особый)
+ent-SpeedLoaderSpecial = ускоренный спидлоадер (.38 специальный)
 
-ent-SpeedLoaderSpecialPractice = учебный ускоренный спидлоадер (.38)
+ent-SpeedLoaderSpecialPractice = учебный ускоренный спидлоадер (.38 специальный)
 
-ent-SpeedLoaderSpecialUranium = урановый ускоренный спидлоадер (.38)
+ent-SpeedLoaderSpecialUranium = урановый ускоренный спидлоадер (.38 специальный)
 
-ent-SpeedLoaderSpecialMindbreaker = спидлоадер «Майндбрейкер» (.38)
+ent-SpeedLoaderSpecialMindbreaker = спидлоадер "майндбрейкер" (.38 специальный)
 
-ent-SpeedLoaderSpecialHoly = освящённый ускоренный спидлоадер (.38)
+ent-SpeedLoaderSpecialHoly = освящённый ускоренный спидлоадер (.38 специальный)
 
-ent-WeaponLauncherChinaLakeBorg = «Чайна Лейк»
+ent-WeaponLauncherChinaLakeBorg = Чайна Лейк
     .desc = ПЛУП! Имеет встроенный репликатор, который медленно создаёт боеприпасы.
 
-ent-WeaponLightMachineGunL6Borg = экспериментальный «L6 SAW»
+ent-WeaponLightMachineGunL6Borg = экспериментальный L6 SAW
     .desc = Довольно традиционно собранный пулемёт с лакированной деревянной рукоятью. Использует внутренне генерируемые патроны .30 калибра.
 
 
-ent-WeaponRevolverSnub = «Укороченный .45»
+ent-WeaponRevolverSnub = укороченный .45
     .desc = Старый надёжный револьвер, модифицированный для скрытого ношения. Использует патроны .45 магнум.
     .suffix = Револьвер
 
 
-ent-WeaponRevolverSnubSecurity = «Укороченный .45»
+ent-WeaponRevolverSnubSecurity = укороченный .45
     .desc = Старый надёжный револьвер, модифицированный для скрытого ношения. Использует патроны .45 магнум. Серийный номер на рукояти указывает на принадлежность Офицеру СБ НТ.
     .suffix = Револьвер, Офицера
 
 
-ent-WeaponRevolverK38Master = «K-38 „Шедевр“»
-    .desc = Классическое, хоть и устаревшее оружие правоохранительных органов. Использует специальные патроны .38.
+ent-WeaponRevolverK38Master = K-38 "Шедевр"
+    .desc = Классическое, хоть и устаревшее оружие отдела службы безопасности. Использует специальные патроны .38.
     .suffix = Револьвер
 
 
-ent-WeaponRevolverK38MasterSecurity = «K-38 „Шедевр“»
-    .desc = Классическое, хоть и устаревшее оружие правоохранительных органов. Использует специальные патроны .38. Серийный номер на рукояти указывает на принадлежность Офицеру СБ НТ.
+ent-WeaponRevolverK38MasterSecurity = K-38 "Шедевр"
+    .desc = Классическое, хоть и устаревшее оружие отдела службы безопасности. Использует специальные патроны .38. Серийный номер на рукояти указывает на принадлежность Офицеру СБ НТ.
     .suffix = Револьвер, Офицера
 
 
-ent-WeaponRevolverFitz = «Фитц Специальный»
+ent-WeaponRevolverFitz = Фитц Специальный
     .desc = Компактный и легко скрываемый револьвер для самозащиты. Использует специальные патроны .38.
     .suffix = Револьвер
 
 
-ent-WeaponRevolverFitzSecurity = «Фитц Специальный»
+ent-WeaponRevolverFitzSecurity = Фитц Специальный
     .desc = Компактный и легко скрываемый револьвер для самозащиты. Использует специальные патроны .38. Серийный номер на рукояти указывает на принадлежность Офицеру СБ НТ.
     .suffix = Револьвер, Офицера
 
 
-ent-WeaponRevolverLucky = «Счастливчик 37»
-    .desc = Удача всегда важнее мастерства, сопляк. Использует патроны .38 специальный.
+ent-WeaponRevolverLucky = Счастливчик 37
+    .desc = Удача всегда важнее мастерства, сопляк. Использует патроны калибра ".38 специальный".
     .suffix = Револьвер
 
 
-ent-WeaponRevolverFaith = «Вера»
-    .desc = Несёт благословения в форме пуль. Использует патроны .38 специальный.
+ent-WeaponRevolverFaith = Вера
+    .desc = Несёт благословения в форме пуль. Использует патроны калибра ".38 специальный".
     .suffix = Револьвер
 
 
-ent-WeaponRifleJackdaw = «CAWS-25 „Галка“»
+ent-WeaponRifleJackdaw = CAWS-25 Галка
     .desc = Начало конца возвещает песнь Галки. Использует патроны .25 безгильзовые.
     .suffix = Автомат
 
@@ -1862,7 +1868,7 @@ ent-SyndicateMonitoringServer = подозрительный сервер мон
     .desc = Получает и передаёт данные с сенсоров скафандров.
 
 
-ent-VendingMachinePride = Pride-O-Mat
+ent-VendingMachinePride = Прайд-О-Мат
     .desc = Торговый автомат, полный преступлений.
 
 
@@ -1933,11 +1939,11 @@ ent-ClothingOuterArmorPlateCarrierUnremoveable = вживлённый броне
 
 
 ent-ClothingClothWrap = тканевые обмотки
-    .desc = Рулон прочной пропитанной ткани — оборачивать когти, лапы или тайные мотивы.
+    .desc = Рулон прочной пропитанной ткани - оборачивать когти, лапы или тайные мотивы.
 
 
 ent-ClothingBackpackIanFilled = рюкзак Иана
-    .desc = Иногда он сам его носит. Иногда — это ты.
+    .desc = Иногда он сам его носит. Иногда - это ты.
 
 
 ent-ClothingBackpackRobotics = рюкзак робототехника
@@ -1975,11 +1981,11 @@ ent-ClothingBackpackDuffelVirology = вещмешок вирусолога
 
 
 ent-ClothingBackpackDuffelRobotics = вещмешок робототехника
-    .desc = Внутри — всё, что нужно, чтобы собрать киборга. Или взорвать одного.
+    .desc = Внутри - всё, что нужно, чтобы собрать киборга. Или взорвать одного.
 
 
 ent-ClothingBackpackSatchelRobotics = планшет робототехника
-    .desc = Прочный, вместительный. Влезает всё — от микросхем до изоленты.
+    .desc = Прочный, вместительный. Влезает всё - от микросхем до изоленты.
 
 
 ent-ClothingBackpackSatchelPurse = сумочка
@@ -2017,7 +2023,7 @@ ent-ClothingBeltGeneric = пояс
 
 
 ent-ClothingBeltGenericThin = тонкий ремень
-    .desc = Тоньше обычного — для тех, кто ценит детали.
+    .desc = Тоньше обычного - для тех, кто ценит детали.
 
 
 ent-ClothingBeltGenericThick = толстый ремень
@@ -2036,7 +2042,8 @@ ent-ClothingBeltStorageWaistbagColor = поясная сумка
     .desc = Миниатюрная сумочка, которую удобно крепить на поясе.
 
 
-ent-ClothingHeadsetAltSecurityRegular = накладная гарнитура охраны
+ent-ClothingHeadsetAltSecurityRegular = полноразмерная гарнитура СБ
+    .desc = { ent-ClothingHeadsetAlt.desc }
 
 
 ent-ClothingEyesGlasses3D = 3D очки
@@ -2060,7 +2067,7 @@ ent-ClothingEyesGlassesJensen = очки Дженсена
 
 
 ent-ClothingEyesGlassesJamjar = очки с толстыми линзами
-    .desc = Также известны как «защитники девственности».
+    .desc = Также известны как "защитники девственности".
 
 
 ent-ClothingEyesGlassesCheapSunglasses = тёмные очки
@@ -2068,19 +2075,19 @@ ent-ClothingEyesGlassesCheapSunglasses = тёмные очки
 
 
 ent-ClothingEyesGlassesEpistemics = очки псионика
-    .desc = Блокируют вспышки и отображают псионическую информацию. Секретные знания прямо перед глазами.
+    .desc = Блокируют вспышки и отображают информацию о статусе псиоников. Секретные знания прямо перед глазами.
 
 
 ent-ClothingEyesGlassesCheapSunglassesAviator = авиаторы
     .desc = Дорогие, стильные и бесполезные в темноте.
 
 
-ent-ClothingEyesGlassesSunglassesAviator = защищённые авиаторы
+ent-ClothingEyesGlassesSunglassesAviator = солнцезащитные авиаторы
     .desc = Дорогие, стильные и теперь с защитой от вспышек. Мечта офицера.
 
 
-ent-ClothingEyesGlassesSecurityAviator = охранные авиаторы
-    .desc = Обновлённые авиаторы с защитой от вспышек и встроенным HUD охраны.
+ent-ClothingEyesGlassesSecurityAviator = авиаторы СБ
+    .desc = Обновлённые авиаторы с защитой от вспышек и встроенным интерфейсом от визора службы безопасности.
 
 
 ent-ClothingEyesGlassesCheapSunglassesBig = большие тёмные очки
@@ -2091,7 +2098,7 @@ ent-ClothingEyesGlassesSunglassesBig = защищённые большие тё�
     .desc = Те же большие линзы, но теперь они защищают от вспышек.
 
 
-ent-ClothingEyesGlassesSecurityBig = охранные большие очки
+ent-ClothingEyesGlassesSecurityBig = большие очки СБ
     .desc = Громоздкие, но эффективные. Видно всё. И вспышек не боятся.
 
 
@@ -2104,7 +2111,7 @@ ent-ClothingEyesGlassesSunglassesVisor = защищённый визор
     .desc = Эти визорные очки специально созданы, чтобы защищать от ослепляющих вспышек света.
 
 
-ent-ClothingEyesGlassesSecurityVisor = визор службы безопасности
+ent-ClothingEyesGlassesSecurityVisor = визор СБ
     .desc = Продвинутый визор, обеспечивающий защиту от вспышек и доступ к интерфейсу службы безопасности.
 
 
@@ -2162,7 +2169,7 @@ ent-ClothingEyesEyepatchColor = повязка на глаз
 
 
 ent-ClothingEyesBlindfoldFake = повязка на глаза
-    .desc = На вид — как настоящая. По сути — обман зрения.
+    .desc = На вид - как настоящая. По сути - обман зрения.
 
 
 ent-ClothingHandsGlovesEnvirogloves = плазменные защитные перчатки
@@ -2170,7 +2177,7 @@ ent-ClothingHandsGlovesEnvirogloves = плазменные защитные пе
 
 
 ent-ClothingHandsGlovesEnviroglovesBlack = чёрные защитные перчатки
-    .desc = Идеальны для строго дресс-кода — “всё, кроме кожи”.
+    .desc = Идеальны для строго дресс-кода - “всё, кроме кожи”.
 
 
 ent-ClothingHandsGlovesEnviroglovesNitrile = нитриловые защитные перчатки
@@ -2182,7 +2189,7 @@ ent-ClothingHandsGlovesEnviroglovesWhite = белые защитные перч�
 
 
 ent-ClothingHandsGlovesEnviroglovesColor = защитные перчатки
-    .desc = Универсальная модель для всех и вся. Особенно если “вся” — это кости.
+    .desc = Универсальная модель для всех и вся. Особенно если “вся” - это кости.
 
 
 ent-ClothingHandsGlovesEnviroglovesEvening = вечерние защитные перчатки
@@ -2202,7 +2209,7 @@ ent-ClothingHandsGlovesEnviroglovesCargo = логистические защит
 
 
 ent-ClothingHandsGlovesEnviroglovesEngineering = инженерные защитные перчатки
-    .desc = Плотно сидят, не мешают — можно и СМЕС подлатать, и руки спрятать.
+    .desc = Плотно сидят, не мешают - можно и СМЕС подлатать, и руки спрятать.
 
 
 ent-ClothingHandsGlovesEnviroglovesAtmos = атмосные защитные перчатки
@@ -2210,7 +2217,7 @@ ent-ClothingHandsGlovesEnviroglovesAtmos = атмосные защитные п�
 
 
 ent-ClothingHandsGlovesEnviroglovesSalvage = перчатки утилизатора
-    .desc = Главное — не видно, откуда эта грязь. Или чья.
+    .desc = Главное - не видно, откуда эта грязь. Или чья.
 
 
 ent-ClothingHandsGlovesEnviroglovesLeather = агрономные кожаные перчатки
@@ -2278,15 +2285,15 @@ ent-ClothingHandsGlovesJanitor = резиновые перчатки
 
 
 ent-ClothingHandsGlovesEvening = вечерние перчатки
-    .desc = До самых локтей — воплощение утончённости. Красота и дерзость в одном аксессуаре.
+    .desc = До самых локтей - воплощение утончённости. Красота и дерзость в одном аксессуаре.
 
 
 ent-ClothingHandsTacticalMaidGlovesLoadout = боевые перчатки горничной
-    .desc = Каждая уважающая себя горничная обязана устранять пятна — и не только — без лишнего шума.
+    .desc = Каждая уважающая себя горничная обязана устранять пятна - и не только - без лишнего шума.
 
 
 ent-GoldRing = золотое кольцо
-    .desc = Дорогой символ. Может быть любви. Может — власти.
+    .desc = Дорогой символ. Может быть любви. Может - власти.
 
 
 ent-SilverRing = серебряное кольцо
@@ -2298,11 +2305,11 @@ ent-GoldRingDiamond = золотое кольцо с бриллиантом
 
 
 ent-SilverRingDiamond = серебряное кольцо с бриллиантом
-    .desc = Эти алмазы тоже якобы добыты «этично». А вы верите?
+    .desc = Эти алмазы тоже якобы добыты "этично". А вы верите?
 
 
 ent-GoldRingGem = золотое кольцо с самоцветом
-    .desc = Блестит, переливается, кричит: «я дороже тебя!»
+    .desc = Блестит, переливается, кричит: "я дороже тебя!"
 
 
 ent-SilverRingGem = серебряное кольцо с самоцветом
@@ -2374,11 +2381,11 @@ ent-ClothingHeadEnvirohelmChaplain = шлем капеллана
 
 
 ent-ClothingHeadEnvirohelmDetective = шлем детектива
-    .desc = Защитит от огня, криков и вопросов «где улики?»
+    .desc = Защитит от огня, криков и вопросов "где улики?"
 
 
 ent-ClothingHeadEnvirohelmChemist = шлем химика
-    .desc = Оранжевые полосы означают: «Не трогай меня, я работаю с кислотой».
+    .desc = Оранжевые полосы означают: "Не трогай меня, я работаю с кислотой".
 
 
 ent-ClothingHeadEnvirohelmClown = шлем клоуна
@@ -2398,7 +2405,7 @@ ent-ClothingHeadEnvirohelmHoP = шлем главы персонала
 
 
 ent-ClothingHeadEnvirohelmHoS = шлем главы службы безопасности
-    .desc = Золотые полосы, суровый вид и шлёпанцы — атрибуты власти.
+    .desc = Золотые полосы, суровый вид и шлёпанцы - атрибуты власти.
 
 
 ent-ClothingHeadEnvirohelmHydroponics = шлем ботаника
@@ -2406,7 +2413,7 @@ ent-ClothingHeadEnvirohelmHydroponics = шлем ботаника
 
 
 ent-ClothingHeadEnvirohelmJanitor = шлем уборщика
-    .desc = Серый с фиолетовыми полосами. Видно сразу — этот человек уберёт и труп, и лужу.
+    .desc = Серый с фиолетовыми полосами. Видно сразу - этот человек уберёт и труп, и лужу.
 
 
 ent-ClothingHeadEnvirohelmAncientVoid = старый шлем NTSRA
@@ -2414,7 +2421,7 @@ ent-ClothingHeadEnvirohelmAncientVoid = старый шлем NTSRA
 
 
 ent-ClothingHeadEnvirohelmMedicalDoctor = шлем медика
-    .desc = Для плазмаменов в белых халатах. Два аккуратных белых штриха — знак заботы.
+    .desc = Для плазмаменов в белых халатах. Два аккуратных белых штриха - знак заботы.
 
 
 ent-ClothingHeadEnvirohelmGenitcs = шлем генетика
@@ -2426,7 +2433,7 @@ ent-ClothingHeadEnvirohelmMime = шлем мима
 
 
 ent-ClothingHeadEnvirohelmParamedic = шлем парамедика
-    .desc = Темно-синие полосы говорят: «Я спасаю жизни быстро и стильно».
+    .desc = Темно-синие полосы говорят: "Я спасаю жизни быстро и стильно".
 
 
 ent-ClothingHeadEnvirohelmPrisoner = шлем заключённого
@@ -2534,12 +2541,12 @@ ent-ClothingHeadEnvirohelmAdminAssistant = шлем административн
     .desc = Белый шлем с тёмно-синими акцентами. Выглядит важно.
 
 
-ent-ClothingHeadEnvirohelmBlackPink = шлем «БлэкПинк» (плазмамен)
+ent-ClothingHeadEnvirohelmBlackPink = шлем "BlackPink" (плазмамен)
     .desc = How you like that?
 
 
-ent-ClothingHeadEnvirohelmBlackPinkAlt = шлем «БлэкПинк» (альт) (плазмамен)
-    .desc = Этот шлем пробуждает в тебе желание «убить эту любовь».
+ent-ClothingHeadEnvirohelmBlackPinkAlt = шлем "BlackPink" (альт) (плазмамен)
+    .desc = Этот шлем пробуждает в тебе желание "убить эту любовь".
 
 
 ent-ClothingHeadEnvirohelmBlueshield = шлем блюшилда (плазмамен)
@@ -2559,7 +2566,7 @@ ent-ClothingHeadEnvirohelmBrigmedic = шлем бригмедика (плазм�
 
 
 ent-ClothingHeadEnvirohelmNanotrasenRepresentative = шлем корпоративного представителя (плазмамен)
-    .desc = Чёрный шлем с золотыми акцентами — классика стиля корпораций.
+    .desc = Чёрный шлем с золотыми акцентами - классика стиля корпораций.
 
 
 ent-ClothingHeadEnvirohelmMagistrate = шлем магистрата (плазмамен)
@@ -2583,7 +2590,7 @@ ent-ClothingHeadEnvirohelmColorRed = красный шлем (плазмамен
 
 
 ent-ClothingHeadEnvirohelmColorGreen = зелёный шлем (плазмамен)
-    .desc = Зелёный шлем — свежий, как растущий кактус.
+    .desc = Зелёный шлем - свежий, как растущий кактус.
 
 
 ent-ClothingHeadEnvirohelmColorDarkGreen = тёмно-зелёный шлем (плазмамен)
@@ -2615,7 +2622,7 @@ ent-ClothingHeadEnvirohelmColorYellow = жёлтый шлем (плазмаме�
 
 
 ent-ClothingHeadEnvirohelmColorPurple = фиолетовый шлем (плазмамен)
-    .desc = Королевский фиолетовый — потому что ты достоин.
+    .desc = Королевский фиолетовый - потому что ты достоин.
 
 
 ent-ClothingHeadEnvirohelmColorOrange = оранжевый шлем (плазмамен)
@@ -2631,19 +2638,19 @@ ent-ClothingHeadEnvirohelmColorBrown = коричневый шлем (плазм
 
 
 ent-ClothingHeadEnvirohelmEnviroslacksColorRed = шлем с красными акцентами (плазмамен)
-    .desc = Проект изысканного плазмамена. Акценты — красные. Роскошно!
+    .desc = Проект изысканного плазмамена. Акценты - красные. Роскошно!
 
 
 ent-ClothingHeadEnvirohelmEnviroslacksColorOrange = шлем с оранжевыми акцентами (плазмамен)
-    .desc = Проект изысканного плазмамена. Акценты — оранжевые. Сочно!
+    .desc = Проект изысканного плазмамена. Акценты - оранжевые. Сочно!
 
 
 ent-ClothingHeadEnvirohelmEnviroslacksColorGreen = шлем с зелёными акцентами (плазмамен)
-    .desc = Проект изысканного плазмамена. Акценты — зелёные. Листово!
+    .desc = Проект изысканного плазмамена. Акценты - зелёные. Листово!
 
 
 ent-ClothingHeadEnvirohelmEnviroslacksColorBlue = шлем с синими акцентами (плазмамен)
-    .desc = Проект изысканного плазмамена. Акценты — синие. Прохладно!
+    .desc = Проект изысканного плазмамена. Акценты - синие. Прохладно!
 
 
 ent-ClothingHeadEnvirohelmEnviroslacksMNK = шлем MNK (плазмамен)
@@ -2659,7 +2666,7 @@ ent-ClothingHeadHelmetEVA = шлем EVA
 
 
 ent-ClothingHeadHelmetSyndicate = шлем EVA синдиката
-    .desc = Стильный, минималистичный. Без излишеств — только пространство и злодейство.
+    .desc = Стильный, минималистичный. Без излишеств - только пространство и злодейство.
 
 
 ent-ClothingHeadHelmetCosmonaut = шлем космонавта
@@ -2671,14 +2678,14 @@ ent-ClothingHeadHelmetHardsuitERTChaplain = шлем капеллана ОБР
 
 
 ent-ClothingHeadHatBeretWhite = белый берет
-    .desc = Белоснежный берет — изысканный и артистичный.
+    .desc = Белоснежный берет - изысканный и артистичный.
 
 
 ent-ClothingHeadHatBeretFrench = французский берет
     .desc = Французский берет. Vive la France!
 
 
-ent-ClothingHeadHatBeretSecurity = берет охраны
+ent-ClothingHeadHatBeretSecurity = берет СБ
     .desc = Стильный аксессуар для тех, кто охраняет порядок и стиль.
 
 
@@ -2695,7 +2702,7 @@ ent-ClothingHeadHatBeretQM = берет логиста
 
 
 ent-ClothingHeadHatBeretSeniorPhysician = берет врача
-    .desc = В цветах медицины и химии. Врачи — гордость этого отдела!
+    .desc = В цветах медицины и химии. Врачи - гордость этого отдела!
 
 
 ent-ClothingHeadHatChefNt = поварской колпак НаноТрейзен
@@ -2724,7 +2731,7 @@ ent-ClothingHeadHatSyndie = шапка Синдиката
 
 
 ent-ClothingHeadHatSyndieMAA = шапка оружейного мастера
-    .desc = Мрачная, властная. Сразу видно — лучше не связываться.
+    .desc = Мрачная, властная. Сразу видно - лучше не связываться.
 
 
 ent-ClothingHeadHatTacticalMaidHeadband = тактический ободок горничной
@@ -2732,7 +2739,7 @@ ent-ClothingHeadHatTacticalMaidHeadband = тактический ободок г
 
 
 ent-ClothingHeadHatHetmanHat = шапка гетмана
-    .desc = С любовью с Запорожской Сечи. Бей ляхов, сало — наше!
+    .desc = С любовью с Запорожской Сечи. Бей ляхов, сало - наше!
 
 
 ent-ClothingHeadHatMagician = цилиндр фокусника
@@ -2744,7 +2751,7 @@ ent-ClothingHeadHatCapcap = капитанская фуражка
 
 
 ent-ClothingHeadHatCentcomcap = фуражка ЦентКома
-    .desc = Экстравагантная фуражка верховного командования. В комплекте — осознание власти.
+    .desc = Экстравагантная фуражка верховного командования. В комплекте - осознание власти.
 
 
 ent-ClothingHeadHatGladiator = шлем гладиатора
@@ -2794,7 +2801,7 @@ ent-ClothingHeadHatStrawHat = соломенная шляпа
 
 
 ent-ClothingHeadHatBeretMedic = медицинский берет
-    .desc = Белый берет, напоминающий: чистота — залог здоровья.
+    .desc = Белый берет, напоминающий: чистота - залог здоровья.
 
 
 ent-ClothingHeadHatFlatcapBartenderNanotrasen = кепка бармена НаноТрейзен
@@ -2850,7 +2857,7 @@ ent-ClothingHeadHatHoodCarp = капюшон карпа
 
 
 ent-ClothingHeadHatHoodMoth = маска моли
-    .desc = Лёгкая маска в форме головы моли с крупными глазами и длинными усиками. Используется в косплее, кино — или если ты сам моль.
+    .desc = Лёгкая маска в форме головы моли с крупными глазами и длинными усиками. Используется в косплее, кино - или если ты сам моль.
 
 
 
@@ -2886,7 +2893,7 @@ ent-ClothingHeadHatHoodWinterEngineer = зимний капюшон инжене
 ent-ClothingHeadHatHoodWinterHOP = зимний капюшон главы персонала
 
 
-ent-ClothingHeadHatHoodWinterHOS = зимний капюшон главы охраны
+ent-ClothingHeadHatHoodWinterHOS = зимний капюшон главы службы безопасности
 
 
 ent-ClothingHeadHatHoodWinterHydro = зимний капюшон ботаника
@@ -2919,7 +2926,7 @@ ent-ClothingHeadHatHoodWinterRobo = зимний капюшон робототе
 ent-ClothingHeadHatHoodWinterSci = зимний капюшон учёного
 
 
-ent-ClothingHeadHatHoodWinterSec = зимний капюшон охраны
+ent-ClothingHeadHatHoodWinterSec = зимний капюшон СБ
 
 
 ent-ClothingHeadHatHoodWinterSyndie = зимний капюшон Синдиката
@@ -2936,7 +2943,7 @@ ent-ClothingHeadHatHoodRedHood = красный капюшон
 
 
 ent-ClothingHeadHatFlowerWreath = венок из цветов
-    .desc = Венок из ярких цветов. Можно носить как на голове, так и на шее — в зависимости от настроения.
+    .desc = Венок из ярких цветов. Можно носить как на голове, так и на шее - в зависимости от настроения.
 
 
 ent-ClothingHeadMirror = зеркальце на голову
@@ -2991,7 +2998,7 @@ ent-ClothingMaskBandBlack = чёрная бандана
 
 
 ent-ClothingMaskBandBlue = синяя бандана
-    .desc = Синяя бандана — классика среди бунтарей.
+    .desc = Синяя бандана - классика среди бунтарей.
 
 
 ent-ClothingMaskBandBotany = бандана ботаника
@@ -3123,7 +3130,7 @@ ent-ClothingNeckCloakAce = плащ пилота-аса
 
 
 ent-ClothingNeckCloakAro = плащ оборотня
-    .desc = Эта накидка сообщает всем: «Я — волк-одиночка. И мне норм.»
+    .desc = Эта накидка сообщает всем: "Я - волк-одиночка. И мне норм."
 
 
 ent-ClothingNeckCloakBi = ядовитый плащ
@@ -3171,11 +3178,11 @@ ent-ClothingNeckCargomedal = медаль снабжения
 
 
 ent-ClothingNeckEngineermedal = медаль инженера
-    .desc = За кислород, провода и запасы материалов — награда настоящему мастеру инженерии.
+    .desc = За кислород, провода и запасы материалов - награда настоящему мастеру инженерии.
 
 
 ent-ClothingNeckMedicalmedal = медицинская медаль
-    .desc = За скорую помощь, чуткость и заботу — тем, кто не даёт пациентам сойти с ума и спасти смену.
+    .desc = За скорую помощь, чуткость и заботу - тем, кто не даёт пациентам сойти с ума и спасти смену.
 
 
 ent-ClothingNeckSciencemedal = медаль эпистемики
@@ -3183,7 +3190,7 @@ ent-ClothingNeckSciencemedal = медаль эпистемики
 
 
 ent-ClothingNeckSecuritymedal = медаль безопасности
-    .desc = За ловлю террористов, защиту от чужих и даже за милую беседу в коридоре. Только для героев отдела охраны.
+    .desc = За ловлю террористов, защиту от чужих и даже за милую беседу в коридоре. Только для героев отдела службы безопасности.
 
 
 ent-ClothingNeckClownmedal = медаль отваги
@@ -3198,7 +3205,7 @@ ent-ClothingNeckBellCollar = ошейник с бубенчиком
 
 
 ent-ClothingNeckDogtags = жетоны
-    .desc = Пара выгравированных жетонов с идентификацией. Если найдут тело — узнают, кто был героем.
+    .desc = Пара выгравированных жетонов с идентификацией. Если найдут тело - узнают, кто был героем.
 
 
 ent-ClothingNeckNecklaceStandard = ожерелье
@@ -3250,19 +3257,19 @@ ent-ClothingNeckNecklacePendantSilverLarge = большое серебряное
 
 
 ent-ClothingNeckPinBase = значок
-    .desc = будь ничем — творя преступления
+    .desc = будь ничем - творя преступления
 
 
 ent-ClothingNeckGayPin = гей значок
-    .desc = будь гей — и пусть весь мир подождёт
+    .desc = будь гей - и пусть весь мир подождёт
 
 
 ent-ClothingNeckAutismPin = аутичный значок
-    .desc = будь аутистом — игнорируй правила
+    .desc = будь аутистом - игнорируй правила
 
 
 ent-ClothingNeckGoldAutismPin = золотой аутичный значок
-    .desc = будь аутистом — нарушай законы войны
+    .desc = будь аутистом - нарушай законы войны
 
 
 ent-ClothingNeckCrucifixColor = крестик
@@ -3318,14 +3325,14 @@ ent-ClothingNeckTieBowTie = бабочка
 
 
 ent-ClothingNeckTieRibbon = шейная лента
-    .desc = Украшение для шеи — элегантное и загадочное.
+    .desc = Украшение для шеи - элегантное и загадочное.
 
 
 ent-ClothingOuterArmorRaid = рейдовый костюм синдиката
     .desc = Гибкий, прочный и страшный. Плечо светится, броня красная, космоса боится.
 
 
-ent-ClothingOuterArmorHosSamurai = самурайские доспехи главы охраны
+ent-ClothingOuterArmorHosSamurai = самурайские доспехи главы службы безопасности
     .desc = Церемониальные доспехи для ХоСа. Неудобны, но стильные. Идеально дополняются катаной.
 
 
@@ -3353,7 +3360,7 @@ ent-ClothingOuterCoatLabOpened = лабораторный халат
 ent-ClothingOuterCoatLabViroOpened = халат вирусолога
 
 ent-ClothingOuterCoatLabGene = халат генетика
-    .desc = Химия? Легкотня. Главное — не превращайся случайно в гориллу. С синей полоской на плече.
+    .desc = Химия? Легкотня. Главное - не превращайся случайно в гориллу. С синей полоской на плече.
 
 
 ent-ClothingOuterCoatLabGeneOpened = халат генетика
@@ -3556,7 +3563,7 @@ ent-ClothingOuterVestOrion = жилет Orion Express
 
 
 ent-ClothingOuterVestColorable = жилет
-    .desc = Ты явно неравнодушен к моде, и этот жилет — лучший выбор, чтобы это доказать!
+    .desc = Ты явно неравнодушен к моде, и этот жилет - лучший выбор, чтобы это доказать!
 
 
 ent-ClothingOuterVestThick = толстый жилет
@@ -3574,11 +3581,11 @@ ent-ClothingOuterWinterWardenUnarmored = зимнее пальто смотри�
 
 
 ent-ClothingOuterWinterWeb = коконное зимнее пальто
-    .desc = Ощущение — будто завернулся в кокон. Не то чтобы это избавляет от ужаса быть в коконе.
+    .desc = Ощущение - будто завернулся в кокон. Не то чтобы это избавляет от ужаса быть в коконе.
 
 
 ent-ClothingOuterZiCorporateJacket = корпоративная куртка Заводского
-    .desc = Уютная куртка с логотипом Zavodskoi Interstellar на спине. Приз — за показатели безопасности… ну, где-то на «семёрочку».
+    .desc = Уютная куртка с логотипом Zavodskoi Interstellar на спине. Приз - за показатели безопасности… ну, где-то на «семёрочку».
 
 
 ent-ClothingOuterCsCorporateJacket = корпоративная куртка Cybersun
@@ -3586,7 +3593,7 @@ ent-ClothingOuterCsCorporateJacket = корпоративная куртка Cyb
 
 
 ent-ClothingOuterEeCorporateJacket = корпоративная куртка Einstein Engines
-    .desc = Уютная куртка с логотипом Einstein Engines. Один шаг от куртки — и ты уже почти в рекламе.
+    .desc = Уютная куртка с логотипом Einstein Engines. Один шаг от куртки - и ты уже почти в рекламе.
 
 
 ent-ClothingOuterHiCorporateJacket = корпоративная куртка Hephaestus Industries
@@ -3594,7 +3601,7 @@ ent-ClothingOuterHiCorporateJacket = корпоративная куртка Hep
 
 
 ent-ClothingOuterHmCorporateJacket = корпоративная куртка Hawkmoon Acquisitions
-    .desc = Уютная куртка с символикой Hawkmoon. Бонусом к ней идёт ощущение, что ты — часть корпорации, что может купить всё.
+    .desc = Уютная куртка с символикой Hawkmoon. Бонусом к ней идёт ощущение, что ты - часть корпорации, что может купить всё.
 
 
 ent-ClothingOuterIdCorporateJacket = корпоративная куртка Interdyne
@@ -3602,7 +3609,7 @@ ent-ClothingOuterIdCorporateJacket = корпоративная куртка Int
 
 
 ent-ClothingOuterBcCorporateJacket = корпоративная куртка Bishop Cybernetics
-    .desc = Стильная куртка от Bishop Cybernetics. Лучше только если ты сам — киборг.
+    .desc = Стильная куртка от Bishop Cybernetics. Лучше только если ты сам - киборг.
 
 
 ent-ClothingOuterDdCorporateJacket = корпоративная куртка Discount Dan's
@@ -3632,11 +3639,11 @@ ent-ClothingOuterOeCorporateJacket = корпоративная куртка Ori
 
 
 ent-ClothingShoesBootsWorkColor = рабочие ботинки
-    .desc = Рабочие ботинки в разных цветах — от тюремного оранжевого до «я-не-инженер» зелёного.
+    .desc = Рабочие ботинки в разных цветах - от тюремного оранжевого до «я-не-инженер» зелёного.
 
 
 ent-ClothingShoesBootsJackColor = модные армейские ботинки
-    .desc = Реплика армейской обуви, но с уклоном в подиум. Практичность нулевая, стиль — на максимум.
+    .desc = Реплика армейской обуви, но с уклоном в подиум. Практичность нулевая, стиль - на максимум.
 
 
 ent-ClothingShoesHighheelBoots = сапоги на каблуках
@@ -3657,7 +3664,7 @@ ent-ClothingShoesBootsWinterSci = зимние ботинки учёного
 ent-ClothingShoesBootsWinterSec = зимние ботинки службы безопасности
 
 ent-ClothingShoesBootsWinterSyndicate = зимние ботинки Синдиката
-    .desc = Тяжёлые и прочные сапоги. Выглядят как сувенир из «Синди-ленда».
+    .desc = Тяжёлые и прочные сапоги. Выглядят как сувенир из "Синди-ленда".
 
 
 ent-ClothingShoesBootsWinterWeb = коконные зимние ботинки
@@ -3692,15 +3699,15 @@ ent-ClothingShoesBootsMudThigh = болотные сапоги до бёдер
 
 
 ent-ClothingShoesBootsThigh = повседневные сапоги до бёдер
-    .desc = Удобные, длинные сапоги — и никакого замёрзшего бедра!
+    .desc = Удобные, длинные сапоги - и никакого замёрзшего бедра!
 
 
 ent-ClothingShoesBootsMagBase = магнитные ботинки
-    .desc = Магнитные ботинки, часто используемые при выходах в открытый космос — чтобы не улететь навсегда.
+    .desc = Магнитные ботинки, часто используемые при выходах в открытый космос - чтобы не улететь навсегда.
 
 
 ent-ClothingShoesBootsMagEng = инженерные магботы
-    .desc = Дорогие, лёгкие и быстрые — как сам инженер, когда всё горит.
+    .desc = Дорогие, лёгкие и быстрые - как сам инженер, когда всё горит.
 
 
 ent-ClothingShoesBootsMagSec = боевые магботы
@@ -3742,31 +3749,31 @@ ent-ClothingShoesSandals = сандалии
 ent-ClothingShoesSandalsFlipFlops = шлёпанцы
     .desc = Когда не боишься показать щиколотку. А может, и душу.
 
-    .desc = Шлёпанцы со светлыми ремешками. На случай, если обычные — слишком скучные.
+    .desc = Шлёпанцы со светлыми ремешками. На случай, если обычные - слишком скучные.
 
 
 ent-ClothingShoesClownBanana = банановые клоунские туфли
-    .desc = Когда юмор встречает обувь — рождается абсурд.
+    .desc = Когда юмор встречает обувь - рождается абсурд.
 
 
 ent-ClothingShoesSkates = ролики
-    .desc = Надень и катись! Неважно куда. Главное — эффектно.
+    .desc = Надень и катись! Неважно куда. Главное - эффектно.
 
 
 ent-ClothingUniformEnvirosuit = плазмокостюм
     .desc = Особый скафандр, позволяющий плазменным существам безопасно дышать в кислородной среде.
 
 
-ent-ClothingUniformEnvirosuitAtmos = атмосферный плазмокостюм
+ent-ClothingUniformEnvirosuitAtmos = плазмокостюм атмосферного техника
     .desc = Герметичный костюм для плазмочелов, работающих в атмосе.
 
 
-ent-ClothingUniformEnvirosuitCargo = грузовой плазмокостюм
+ent-ClothingUniformEnvirosuitCargo = плазмокостюм грузчика
     .desc = Рабочий скафандр для плазмочелов из логистики.
 
 
-ent-ClothingUniformEnvirosuitCaptain = капитанский плазмокостюм
-    .desc = Синий скафандр с золотыми нашивками, указывающими на звание «Капитан».
+ent-ClothingUniformEnvirosuitCaptain = плазмокостюм капитана
+    .desc = Синий скафандр с золотыми нашивками, указывающими на звание "Капитан".
 
 
 ent-ClothingUniformEnvirosuitChiefEngineer = плазмокостюм старшего инженера
@@ -3777,11 +3784,11 @@ ent-ClothingUniformEnvirosuitChaplain = плазмокостюм священн�
     .desc = Особый костюм только для самых благочестивых плазмочелов.
 
 
-ent-ClothingUniformEnvirosuitChef = поварской плазмокостюм
-    .desc = Белый кулинарный скафандр. Неясно, зачем плазменному существу, не нуждающемуся в пище, готовить еду — но костюм есть.
+ent-ClothingUniformEnvirosuitChef = плазмокостюм повара
+    .desc = Белый кулинарный скафандр. Неясно, зачем плазменному существу, не нуждающемуся в пище, готовить еду - но костюм есть.
 
 
-ent-ClothingUniformEnvirosuitChemist = химический плазмокостюм
+ent-ClothingUniformEnvirosuitChemist = плазмокостюм химика
     .desc = Рабочий скафандр плазмочелов-химиков.
 
 
@@ -3793,7 +3800,7 @@ ent-ClothingUniformEnvirosuitCMO = плазмокостюм главного в�
     .desc = Скафандр для тех, кто осмелился стать главным медиком станции.
 
 
-ent-ClothingUniformEnvirosuitEngineering = инженерный плазмокостюм
+ent-ClothingUniformEnvirosuitEngineering = плазмокостюм инженера
     .desc = Герметичный инженерный костюм с оранжевыми полосками вместо фиолетовых.
 
 
@@ -3817,8 +3824,8 @@ ent-ClothingUniformEnvirosuitJanitor = плазмокостюм уборщика
     .desc = Серо-фиолетовый костюм для тех, кто стирает чужие ошибки с пола.
 
 
-ent-ClothingUniformEnvirosuitAncientVoid = скафандр НТСРА
-    .desc = Первый в истории плазмокостюм НаноТрейзен. Неспособен к выходу в открытый космос, зато пропитан историей.
+ent-ClothingUniformEnvirosuitAncientVoid = плазмокостюм NTSRA
+    .desc = Сделанный из модифицированного скафандра NTSRA. Первый в истории плазмокостюм NanoTrasen. Неспособен к выходу в открытый космос, зато пропитан историей.
 
 
 ent-ClothingUniformEnvirosuitMedicalDoctor = плазмокостюм врача
@@ -3853,19 +3860,19 @@ ent-ClothingUniformEnvirosuitSalvage = плазмокостюм утилизат
     .desc = Плотный хаки-скафандр для тех, кто роется в космическом мусоре.
 
 
-ent-ClothingUniformEnvirosuitScientist = научный плазмокостюм
+ent-ClothingUniformEnvirosuitScientist = плазмокостюм учёного
     .desc = Рабочий костюм для плазмочелов-учёных. Защиты от взрывов не гарантируем.
 
 
-ent-ClothingUniformEnvirosuitSec = охранный плазмокостюм
+ent-ClothingUniformEnvirosuitSec = плазмокостюм СБ
     .desc = Надевается плазмочелами, которым поручено ломать лица.
 
 
-ent-ClothingUniformEnvirosuitSecBlue = синий охранный плазмокостюм
-    .desc = Синий верх, тёмный низ. Для спокойных, но смертоносных охранников.
+ent-ClothingUniformEnvirosuitSecBlue = синий плазмокостюм СБ
+    .desc = Синий верх, тёмный низ. Для спокойных, но смертоносных сотрудников отдела службы безопасности.
 
 
-ent-ClothingUniformEnvirosuitSecGrey = серый охранный плазмокостюм
+ent-ClothingUniformEnvirosuitSecGrey = серый плазмокостюм СБ
     .desc = Светло-серый костюм с алыми вставками. Чтобы враг запомнил, кто его связал.
 
 
@@ -3874,14 +3881,14 @@ ent-ClothingUniformEnvirosuitVirology = плазмокостюм вирусол�
 
 
 ent-ClothingUniformEnvirosuitWarden = плазмокостюм смотрителя
-    .desc = Отличается от остальных белыми полосками. Потому что смотритель — главный среди молчаливых мясников.
+    .desc = Отличается от остальных белыми полосками. Потому что смотритель - главный среди молчаливых мясников.
 
 
 ent-ClothingUniformEnvirosuitOperative = плазмокостюм оперативника
     .desc = Зловещий костюм для элитных костлявых убийц.
 
 
-ent-ClothingUniformEnvirosuitTacticool = тактикульный плазмокостюм
+ent-ClothingUniformEnvirosuitTacticool = тактический плазмокостюм
     .desc = Зловещий скафандр для самых модных костлявых оперативников.
 
 
@@ -3897,8 +3904,8 @@ ent-ClothingUniformEnvirosuitCentcomOfficer = плазмокостюм офиц�
     .desc = Для офицеров, которые следят, чтобы станция не слишком веселилась.
 
 
-ent-ClothingUniformEnvirosuitBlueshield = плазмокостюм блюшилда
-    .desc = Костюм для плазмочелов, отвечающих за жизнь важных персон. И свою.
+ent-ClothingUniformEnvirosuitBlueshield = плазмокостюм синего щита
+    .desc = Костюм для плазмачеловека, отвечающего за жизнь важных персон. И свою.
 
 
 ent-ClothingUniformEnvirosuitCourier = плазмокостюм курьера
@@ -3917,7 +3924,7 @@ ent-ClothingUniformEnvirosuitReporter = плазмокостюм репортё�
     .desc = Для тех, кто даже в вакууме не прекращает строчить сенсации.
 
 
-ent-ClothingUniformEnvirosuitGladiator = гладиаторский плазмокостюм
+ent-ClothingUniformEnvirosuitGladiator = плазмокостюм гладиатора
     .desc = Сделан для тех, кто проливает кровь... и только потом задаёт вопросы.
 
 
@@ -3933,7 +3940,7 @@ ent-ClothingUniformEnvirosuitMartialGi = плазмокостюм для еди�
     .desc = Лёгкий и гибкий костюм для мастеров рукопашного боя.
 
 
-ent-ClothingUniformEnvirosuitQM = плазмокостюм заведующего хоз.частью
+ent-ClothingUniformEnvirosuitQM = плазмокостюм квартирмейстера
     .desc = Костюм для тех, кто сходит с ума не в инженерке, а в поставках.
 
 
@@ -3950,131 +3957,131 @@ ent-ClothingUniformEnvirosuitBlackPink = blackpink-плазмокостюм
 
 
 
-ent-ClothingUniformEnvirosuitBlackPinkAlt = энвиро-костюм Black Pink
+ent-ClothingUniformEnvirosuitBlackPinkAlt = плазмокостюм Black Pink
     .desc = Black Pink снова в эфире... и теперь в огнеупорной броне!
 
 
-ent-ClothingUniformEnvirosuitTrans = транс-энвиро-костюм
-    .desc = Фирменный энвиро-костюм трансильванских плазмаменов. Мистично и слегка пугающе.
+ent-ClothingUniformEnvirosuitTrans = транс-плазмокостюм
+    .desc = Фирменный плазмокостюм трансильванских плазмаменов. Мистично и слегка пугающе.
 
 
-ent-ClothingUniformEnvirosuitPrisonGuard = энвиро-костюм тюремщика
-    .desc = Прочный и удобный костюм, созданный для безопасности и комфорта плазмаменов-охранников.
+ent-ClothingUniformEnvirosuitPrisonGuard = плазмокостюм тюремщика
+    .desc = Прочный и удобный костюм, созданный для безопасности и комфорта плазмаменов-офицеров.
 
 
-ent-ClothingUniformEnvirosuitBrigmedic = энвиро-костюм бригмедика
+ent-ClothingUniformEnvirosuitBrigmedic = плазмокостюм бригмедика
     .desc = Защитный костюм, выдаваемый бригмедикам среди плазмаменов.
 
 
-ent-ClothingUniformEnvirosuitNanotrasenRepresentative = корпоративный энвиро-костюм
+ent-ClothingUniformEnvirosuitNanotrasenRepresentative = корпоративный плазмокостюм
     .desc = Чёрный официальный костюм для представителей NanoTrasen. Строго, просто, дорого.
 
 
-ent-ClothingUniformEnvirosuitMagistrate = энвиро-костюм магистрата
+ent-ClothingUniformEnvirosuitMagistrate = плазмокостюм магистрата
     .desc = В этом костюме вершится правосудие. Или хотя бы выглядит так.
 
 
-ent-ClothingUniformEnvirosuitEnviroslacks = энвиробрюки
+ent-ClothingUniformEnvirosuitEnviroslacks = плазмобрюки
     .desc = Авторский проект особенно стильного плазмамена. Безупречный выбор.
 
 
-ent-ClothingUniformEnvirosuitEnviroslacksNegative = инвертированные энвиробрюки
+ent-ClothingUniformEnvirosuitEnviroslacksNegative = инвертированные плазмобрюки
     .desc = Те же шикарные брюки, но цвета вывернуты наизнанку. Стильно и немного вызывающе.
 
 
-ent-ClothingUniformEnvirosuitEnviroslacksColorRed = красные энвиробрюки
+ent-ClothingUniformEnvirosuitEnviroslacksColorRed = красные плазмобрюки
     .desc = Изящная вариация с красной отделкой. Чистая роскошь.
 
 
-ent-ClothingUniformEnvirosuitEnviroslacksColorOrange = оранжевые энвиробрюки
+ent-ClothingUniformEnvirosuitEnviroslacksColorOrange = оранжевые плазмобрюки
     .desc = Та же модель, но с пикантной оранжевой ноткой. Аппетитно!
 
 
-ent-ClothingUniformEnvirosuitEnviroslacksColorGreen = зелёные энвиробрюки
+ent-ClothingUniformEnvirosuitEnviroslacksColorGreen = зелёные плазмобрюки
     .desc = Этот вариант украшен зелёными акцентами. Свежо, как весна.
 
 
-ent-ClothingUniformEnvirosuitEnviroslacksColorBlue = синие энвиробрюки
+ent-ClothingUniformEnvirosuitEnviroslacksColorBlue = синие плазмобрюки
     .desc = Классика в холодных оттенках. Стильно и сдержанно.
 
 
-ent-ClothingUniformEnvirosuitEnviroslacksColorBrown = коричневые энвиробрюки
+ent-ClothingUniformEnvirosuitEnviroslacksColorBrown = коричневые плазмобрюки
     .desc = Коричневый вариант вызывает лёгкую ностальгию по пыльным кабинетам и тихим офисам.
 
 
-ent-ClothingUniformEnvirosuitEnviroslacksMNK = энвиробрюки MNK
+ent-ClothingUniformEnvirosuitEnviroslacksMNK = плазмобрюки MNK
     .desc = Легендарный монохромный стиль от MNK. Классика вне времени.
 
 
-ent-ClothingUniformEnvirosuitEnviroslacksMNKAlt = энвиробрюки MNK (нуар)
+ent-ClothingUniformEnvirosuitEnviroslacksMNKAlt = плазмобрюки MNK (нуар)
     .desc = Та же монохромность, но с нуарной атмосферой. Чёрно-белая элегантность.
 
 
-ent-ClothingUniformEnvirosuitEnviroslacksPsychologist = энвиробрюки психолога
-    .desc = Версия для специалистов по чужим тараканам. Выглядит — умопомрачительно.
+ent-ClothingUniformEnvirosuitEnviroslacksPsychologist = плазмобрюки психолога
+    .desc = Версия для специалистов по чужим тараканам. Выглядит - умопомрачительно.
 
 
-ent-ClothingUniformEnvirosuitColorWhite = белый энвиро-костюм
+ent-ClothingUniformEnvirosuitColorWhite = белый плазмокостюм
     .desc = Универсальный белый костюм без признаков ранга. Чистый лист.
 
 
-ent-ClothingUniformEnvirosuitColorGrey = серый энвиро-костюм
-    .desc = Элегантный серый цвет — навевает воспоминания о старых добрых днях.
+ent-ClothingUniformEnvirosuitColorGrey = серый плазмокостюм
+    .desc = Элегантный серый цвет - навевает воспоминания о старых добрых днях.
 
 
-ent-ClothingUniformEnvirosuitColorBlack = чёрный энвиро-костюм
+ent-ClothingUniformEnvirosuitColorBlack = чёрный плазмокостюм
     .desc = Универсальный чёрный костюм. Всё просто и строго.
 
 
-ent-ClothingUniformEnvirosuitColorRed = красный энвиро-костюм
+ent-ClothingUniformEnvirosuitColorRed = красный плазмокостюм
     .desc = Тёмно-зелёный костюм. Название обманчиво, как жизнь.
 
 
-ent-ClothingUniformEnvirosuitColorGreen = зелёный энвиро-костюм
+ent-ClothingUniformEnvirosuitColorGreen = зелёный плазмокостюм
     .desc = Универсальный зелёный костюм без знаков различия. Зелень ради зелени.
 
 
-ent-ClothingUniformEnvirosuitColorDarkGreen = тёмно-зелёный энвиро-костюм
+ent-ClothingUniformEnvirosuitColorDarkGreen = тёмно-зелёный плазмокостюм
     .desc = Практичный тёмно-зелёный костюм без звёзд и чинов.
 
 
-ent-ClothingUniformEnvirosuitColorBlue = синий энвиро-костюм
+ent-ClothingUniformEnvirosuitColorBlue = синий плазмокостюм
     .desc = Обычный синий костюм для любых нужд.
 
 
-ent-ClothingUniformEnvirosuitColorDarkBlue = тёмно-синий энвиро-костюм
+ent-ClothingUniformEnvirosuitColorDarkBlue = тёмно-синий плазмокостюм
     .desc = Универсальный костюм глубокого синего оттенка.
 
 
-ent-ClothingUniformEnvirosuitColorTeal = бирюзовый энвиро-костюм
-    .desc = Яркий и спокойный — бирюзовый костюм без рангов.
+ent-ClothingUniformEnvirosuitColorTeal = бирюзовый плазмокостюм
+    .desc = Яркий и спокойный - бирюзовый костюм без рангов.
 
 
-ent-ClothingUniformEnvirosuitColorMaroon = бордовый энвиро-костюм
+ent-ClothingUniformEnvirosuitColorMaroon = бордовый плазмокостюм
     .desc = Стильный бордовый оттенок. Не кричит, но внушает.
 
 
-ent-ClothingUniformEnvirosuitColorPink = розовый энвиро-костюм
-    .desc = «Плазмамены не умеют блистать», — скажи себе это ещё раз.
+ent-ClothingUniformEnvirosuitColorPink = розовый плазмокостюм
+    .desc = "Плазмамены не умеют блистать", - скажи себе это ещё раз.
 
 
-ent-ClothingUniformEnvirosuitColorYellow = жёлтый энвиро-костюм
+ent-ClothingUniformEnvirosuitColorYellow = жёлтый плазмокостюм
     .desc = Универсальный жёлтый костюм без отличий. Светит ярко, как ваша неуверенность.
 
 
-ent-ClothingUniformEnvirosuitColorPurple = фиолетовый энвиро-костюм
+ent-ClothingUniformEnvirosuitColorPurple = фиолетовый плазмокостюм
     .desc = Универсальный фиолетовый костюм. Подходит для мистиков и романтиков.
 
 
-ent-ClothingUniformEnvirosuitColorOrange = оранжевый энвиро-костюм
-    .desc = Не надевай его рядом с параноидальными охранниками. Не шутка.
+ent-ClothingUniformEnvirosuitColorOrange = оранжевый плазмокостюм
+    .desc = Не надевай его рядом с параноидальными офицерами. Это не шутка.
 
 
-ent-ClothingUniformEnvirosuitColorLightBrown = светло-коричневый энвиро-костюм
+ent-ClothingUniformEnvirosuitColorLightBrown = светло-коричневый плазмокостюм
     .desc = Бледно-коричневый костюм без знаков различия. Идеален для серых будней.
 
 
-ent-ClothingUniformEnvirosuitColorBrown = коричневый энвиро-костюм
+ent-ClothingUniformEnvirosuitColorBrown = коричневый плазмокостюм
     .desc = Универсальный костюм цвета утреннего кофе. Без кофеина и отличий.
 
 
@@ -4083,7 +4090,7 @@ ent-ClothingUniformJumpskirtCMOTurtle = водолазка главврача
     .desc = Стильная водолазка с биозащитой, предназначенная для тех, кто взял на себя ответственность за весь медблок.
 
 
-ent-ClothingUniformJumpskirtQMTurtleneck = водолазка заведующего снабжением
+ent-ClothingUniformJumpskirtQMTurtleneck = водолазка квартирмейстера
     .desc = Стильная и практичная водолазка для суровых будней логиста.
 
 
@@ -4091,8 +4098,8 @@ ent-ClothingUniformJumpskirtCurator = сдержанная юбка
     .desc = Чересчур сдержанная. Подозрительно сдержанная.
 
 
-ent-ClothingUniformJumpskirtSecGrey = серая юбка службы безопасности
-    .desc = Светло-серый верх с красными вставками — для оперативных и дисциплинированных.
+ent-ClothingUniformJumpskirtSecGrey = серая юбка СБ
+    .desc = Светло-серый верх с красными вставками - для оперативных и дисциплинированных сотрудников службы безопасности.
 
 
 ent-ClothingUniformJumpskirtWeb = паутинная юбка
@@ -4104,15 +4111,15 @@ ent-ClothingUniformJumpsuitGladiator = форма гладиатора
 
 
 ent-ClothingUniformJumpskirtCasualBlue = повседневная синяя юбка
-    .desc = Свободная синяя рубашка и серая юбка — расслабься, заслужила.
+    .desc = Свободная синяя рубашка и серая юбка - расслабься, заслужила.
 
 
 ent-ClothingUniformJumpskirtCasualPurple = повседневная фиолетовая юбка
-    .desc = Фиолетовая рубашка и серая юбка — идеальны для отдыха от станции.
+    .desc = Фиолетовая рубашка и серая юбка - идеальны для отдыха от станции.
 
 
 ent-ClothingUniformJumpskirtCasualRed = повседневная красная юбка
-    .desc = Красная рубашка и серая юбка — ничего лишнего, только комфорт.
+    .desc = Красная рубашка и серая юбка - ничего лишнего, только комфорт.
 
 
 ent-ClothingUniformJumpskirtOldDress = старое платье
@@ -4124,7 +4131,7 @@ ent-ClothingUniformJumpskirtDressAsymmetric = асимметричное пла�
 
 
 ent-ClothingUniformJumpskirtDressEvening = вечернее платье
-    .desc = Элегантное до пола — впечатляй, не сдерживайся.
+    .desc = Элегантное до пола - впечатляй, не сдерживайся.
 
 
 ent-ClothingUniformJumpskirtDressMidi = платье миди
@@ -4132,7 +4139,7 @@ ent-ClothingUniformJumpskirtDressMidi = платье миди
 
 
 ent-ClothingUniformJumpskirtDressOpenShoulder = платье с открытыми плечами
-    .desc = Никаких рукавов — только стиль, срывающий парики.
+    .desc = Никаких рукавов - только стиль, срывающий парики.
 
 
 ent-ClothingUniformJumpskirtDressTea = платье для чаепития
@@ -4176,11 +4183,11 @@ ent-ClothingUniformJumpskirtDressCheongsamWhite = белый ципао
 
 
 ent-ClothingUniformJumpskirtSuitBlueBlazer = юбка с синим пиджаком
-    .desc = Сдержанный, но выразительный образ — красная юбка и тёмно-синий жакет.
+    .desc = Сдержанный, но выразительный образ - красная юбка и тёмно-синий жакет.
 
 
 ent-ClothingUniformJumpskirtDressBlueSundress = длинное синее платье
-    .desc = Голубое платье с белыми рюшами — для тех, кто хочет быть лёгкой.
+    .desc = Голубое платье с белыми рюшами - для тех, кто хочет быть лёгкой.
 
 
 ent-ClothingUniformJumpskirtDressClub = клубное платье
@@ -4204,7 +4211,7 @@ ent-ClothingUniformJumpskirtDressOrange = оранжевое платье
 
 
 ent-ClothingUniformJumpskirtDressYellow = жёлтое платье
-    .desc = Игривое и солнечное — как ты по пятницам.
+    .desc = Игривое и солнечное - как ты по пятницам.
 
 
 ent-ClothingUniformJumpskirtDressFlowergirl = цветочное платье
@@ -4220,7 +4227,7 @@ ent-ClothingUniformJumpskirtDressFormalRed = парадное красное п�
 
 
 ent-ClothingUniformJumpskirtDressGothic = готическое платье
-    .desc = Чёрное платье с сеткой — вкусно мрачно и модно.
+    .desc = Чёрное платье с сеткой - вкусно мрачно и модно.
 
 
 ent-ClothingUniformJumpskirtKimonoColor = кимоно
@@ -4269,7 +4276,7 @@ ent-ClothingUniformJumpskirtDressSariGreen = зелёное сари
 
 
 ent-ClothingUniformJumpskirtDressSariRed = красное сари
-    .desc = Яркое красное платье в индийском стиле — классика среди традиций.
+    .desc = Яркое красное платье в индийском стиле - классика среди традиций.
 
 
 ent-ClothingUniformJumpskirtDressShort = короткое платье
@@ -4277,7 +4284,7 @@ ent-ClothingUniformJumpskirtDressShort = короткое платье
 
 
 ent-ClothingUniformJumpskirtDressSpider = паучье платье
-    .desc = Чёрное платье с узорами паутины — кошмар для всех арахнофобов.
+    .desc = Чёрное платье с узорами паутины - кошмар для всех арахнофобов.
 
 
 ent-ClothingUniformJumpskirtDressStriped = полосатое платье
@@ -4297,11 +4304,11 @@ ent-ClothingUniformJumpskirtDressVictorianBlack = чёрное викториа�
 
 
 ent-ClothingUniformJumpskirtDressVictorianRed = красное викторианское платье
-    .desc = Роскошное викторианское платье алого цвета. В паре с пальто — шикарно.
+    .desc = Роскошное викторианское платье алого цвета. В паре с пальто - шикарно.
 
 
 ent-ClothingUniformJumpskirtWaitress = платье официантки
-    .desc = Официантка! Ещё один заказ — и пусть будет с этой формой!
+    .desc = Официантка! Ещё один заказ - и пусть будет с этой формой!
 
 
 ent-ClothingUniformJumpskirtDressYellowSwoop = жёлтое платье с разрезом
@@ -4338,7 +4345,7 @@ ent-ClothingUniformJumpsuitCentcomAgent = костюм агента ЦентКо
 
 
 ent-ClothingUniformJumpsuitChefNt = поварская форма NanoTrasen
-    .desc = Корпоративный шеф — корпоративный прикид. Готовь как бог.
+    .desc = Корпоративный шеф - корпоративный прикид. Готовь как бог.
 
 
 ent-ClothingUniformChefNtFlipped = поварская форма NanoTrasen
@@ -4365,11 +4372,11 @@ ent-ClothingUniformJumpsuitCMOTurtle = водолазка главного вр�
     .desc = Водолазка для тех, кто с головой в медицине. Даёт лёгкую защиту от инфекций.
 
 
-ent-ClothingUniformJumpsuitHydroponicsNt = комбинезон ботаника НаноТрейзен
+ent-ClothingUniformJumpsuitHydroponicsNt = комбинезон ботаника NanoTrasen
     .desc = Пахнет землёй. Надеемся, это просто грязь, а не что-то хуже.
 
 
-ent-ClothingUniformJumpsuitHydroponicsNtFlipped = комбинезон ботаника НаноТрейзен
+ent-ClothingUniformJumpsuitHydroponicsNtFlipped = комбинезон ботаника NanoTrasen
 
 
 ent-ClothingUniformJumpsuitHydroponicsIdris = комбинезон ботаника Idris Incorporated
@@ -4386,11 +4393,11 @@ ent-ClothingUniformJumpsuitHydroponicsOrion = комбинезон ботани�
 ent-ClothingUniformJumpsuitHydroponicsOrionFlipped = комбинезон ботаника Orion Express
 
 
-ent-ClothingUniformJumpsuitJanitorNt = комбинезон уборщика НаноТрейзен
+ent-ClothingUniformJumpsuitJanitorNt = комбинезон уборщика NanoTrasen
     .desc = Наряд для героя с шваброй. Не самый благодарный труд.
 
 
-ent-ClothingUniformJumpsuitJanitorNtFlipped = комбинезон уборщика НаноТрейзен
+ent-ClothingUniformJumpsuitJanitorNtFlipped = комбинезон уборщика NanoTrasen
 
 
 ent-ClothingUniformJumpsuitJanitorIdris = комбинезон уборщика Idris Incorporated
@@ -4415,15 +4422,15 @@ ent-ClothingUniformJumpsuitQMFormal = парадный костюм логист
     .desc = Вдохновлён армейскими интендантами прошлого. Идеален для торжественной поставки.
 
 
-ent-ClothingUniformJumpsuitLibrarianNt = комбинезон библиотекаря НаноТрейзен
+ent-ClothingUniformJumpsuitLibrarianNt = комбинезон библиотекаря NanoTrasen
     .desc = Уютный синий свитер для тех, кто сортирует тишину и бумагу.
 
 
-ent-ClothingUniformJumpsuitLibrarianFlipped = комбинезон библиотекаря НаноТрейзен
+ent-ClothingUniformJumpsuitLibrarianFlipped = комбинезон библиотекаря NanoTrasen
 
 
 ent-ClothingUniformJumpsuitLibrarianIdris = комбинезон библиотекаря Idris Incorporated
-    .desc = Бирюзовый уют и немного глянца — Idris заботится о стиле даже в пыли книжных полок.
+    .desc = Бирюзовый уют и немного глянца - Idris заботится о стиле даже в пыли книжных полок.
 
 
 ent-ClothingUniformJumpsuitLibrarianIdrisFlipped = комбинезон библиотекаря Idris Incorporated
@@ -4444,14 +4451,14 @@ ent-ClothingUniformJumpsuitLibrarianHephFlipped = комбинезон библ�
 
 
 ent-ClothingUniformJumpsuitLibrarianPMCG = комбинезон библиотекаря частной военной компании
-    .desc = Белый уютный наряд — потому что даже наёмникам иногда нужен томик стихов.
+    .desc = Белый уютный наряд - потому что даже наёмникам иногда нужен томик стихов.
 
 
 ent-ClothingUniformJumpsuitLibrarianPMCGFlipped = комбинезон библиотекаря частной военной компании
 
 
 ent-ClothingUniformJumpsuitLibrarianZav = комбинезон библиотекаря Zavodskoi Interstellar
-    .desc = Кроваво-коричневый уют — в духе старой школы и кожаных переплётов.
+    .desc = Кроваво-коричневый уют - в духе старой школы и кожаных переплётов.
 
 
 ent-ClothingUniformJumpsuitLibrarianZavFlipped = комбинезон библиотекаря Zavodskoi Interstellar
@@ -4482,19 +4489,19 @@ ent-ClothingUniformJumpsuitWeb = паутинный комбинезон
 
 
 ent-ClothingUniformJumpsuitLoungewear = домашняя одежда
-    .desc = Длинный кусок ткани, закутывающий тело — для тех, кто хочет комфорта и ноль ответственности.
+    .desc = Длинный кусок ткани, закутывающий тело - для тех, кто хочет комфорта и ноль ответственности.
 
 
 ent-ClothingUniformJumpsuitCasualBlue = повседневный синий костюм
-    .desc = Простая синяя рубашка и серые штаны — чтобы ничего не мешало отдыху.
+    .desc = Простая синяя рубашка и серые штаны - чтобы ничего не мешало отдыху.
 
 
 ent-ClothingUniformJumpsuitCasualPurple = повседневный фиолетовый костюм
-    .desc = Простая фиолетовая рубашка и серые штаны — для релакса и философии.
+    .desc = Простая фиолетовая рубашка и серые штаны - для релакса и философии.
 
 
 ent-ClothingUniformJumpsuitCasualRed = повседневный красный костюм
-    .desc = Простая красная рубашка и серые штаны — можно просто сидеть и дышать.
+    .desc = Простая красная рубашка и серые штаны - можно просто сидеть и дышать.
 
 
 ent-ClothingUniformJumpsuitFamilyGuy = знакомые тряпки
@@ -4514,12 +4521,12 @@ ent-ClothingUniformJumpsuitSuitAristocraticTuxedo = аристократичес
 
 
 ent-ClothingUniformJumpsuitAscetic = аскетичное одеяние
-    .desc = Скромный, почти незаметный наряд. Для тех, кто уже отказался от всего — кроме работы.
+    .desc = Скромный, почти незаметный наряд. Для тех, кто уже отказался от всего - кроме работы.
 
 
 
 ent-ClothingUniformJumpsuitBarber = комбинезон парикмахера
-    .desc = Надеваешь — и сразу хочется стричь всех подряд.
+    .desc = Надеваешь - и сразу хочется стричь всех подряд.
 
 
 ent-ClothingUniformJumpsuitSuitBlueBlazer = синий блейзер
@@ -4535,7 +4542,7 @@ ent-ClothingUniformJumpsuitSuitRegal = царственный костюм
 
 
 ent-ClothingUniformJumpsuitSuitRegalTuxedo = царственный смокинг
-    .desc = Щегольской костюм с красным пиджаком — для тех, кто любит быть в центре внимания.
+    .desc = Щегольской костюм с красным пиджаком - для тех, кто любит быть в центре внимания.
 
 
 ent-ClothingUniformJumpsuitRippedPunk = панковские рваные джинсы
@@ -4547,7 +4554,7 @@ ent-ClothingUniformJumpsuitSailor = морская форма
 
 
 ent-ClothingUniformJumpsuitSuitStriped = полосатый костюм
-    .desc = Красно-белые полоски и тёмные подтяжки. Ловко скроен — и словно бы мошенник внутри.
+    .desc = Красно-белые полоски и тёмные подтяжки. Ловко скроен - и словно бы мошенник внутри.
 
 
 ent-ClothingUniformJumpsuitTrackpants = спортивный костюм
@@ -4571,7 +4578,7 @@ ent-ClothingUniformJumpsuitSuitVictorianVest = викторианский кос
 
 
 ent-ClothingUniformJumpsuitWaiter = наряд официанта
-    .desc = Официант! Ещё обслуживания! С таким прикидом — только так.
+    .desc = Официант! Ещё обслуживания! С таким прикидом - только так.
 
 
 ent-ClothingUniformJumpsuitYogaGymBra = спортивный топ с йога-легинсами
@@ -4579,7 +4586,7 @@ ent-ClothingUniformJumpsuitYogaGymBra = спортивный топ с йога-
 
 
 ent-ClothingUniformJumpsuitSuitRolledSleeves = костюм с закатанными рукавами
-    .desc = Щегольской костюм с жилетом и красным галстуком, рукава закатаны — серьёзность в расслабленном виде.
+    .desc = Щегольской костюм с жилетом и красным галстуком, рукава закатаны - серьёзность в расслабленном виде.
 
 
 ent-ClothingUniformJumpsuitBartenderGrey = серая форма бармена
@@ -4615,7 +4622,7 @@ ent-ClothingUniformJumpsuitDesertUniform = пустынная форма
 
 
 ent-ClothingUniformJumpsuitLumberjack = комбинезон лесоруба
-    .desc = Надень это — и каждый подумает, что ты умеешь валить деревья. Даже если ты ботаник.
+    .desc = Надень это - и каждый подумает, что ты умеешь валить деревья. Даже если ты ботаник.
 
 
 ent-ClothingUniformJumpsuitLightBlueShirt = голубая рубашка
@@ -4905,11 +4912,11 @@ ent-MobDebugRandomLess = отладочный рандомный уменьша�
 
 
 ent-MobCockroach = таракан
-    .desc = Эта станция кишит багами — буквально.
+    .desc = Эта станция кишит багами - буквально.
 
 
 ent-MobGlockroach = таракн
-    .desc = Станция кишит багами — О ГОСПОДИ, У НЕГО ОРУЖИЕ!!!
+    .desc = Станция кишит багами - О ГОСПОДИ, У НЕГО ОРУЖИЕ!!!
 
 
 ent-MobMothroach = мольтаракан
@@ -4925,15 +4932,15 @@ ent-MobBaseAncestor = генетический предок
 
 
 ent-MobBaseSyndicateMonkey = обезьяна
-    .desc = Новая церковь неодарвинистов считает, что ВСЕ животные произошли от обезьян. На вкус — как свинина. А убивать их весело и успокаивает.
+    .desc = Новая церковь неодарвинистов считает, что ВСЕ животные произошли от обезьян. На вкус - как свинина. А убивать их весело и успокаивает.
 
 
 ent-MobBaseKobold = кобольд
-    .desc = Дальние родственники разумных ящеров. Прячутся в среде обитания, дерутся как обезьяны — выдирают волосы и колют в печень.
+    .desc = Дальние родственники разумных ящеров. Прячутся в среде обитания, дерутся как обезьяны - выдирают волосы и колют в печень.
 
 
 ent-MobKobold = кобольд
-    .desc = Дальние родственники разумных ящеров. Прячутся в среде обитания, дерутся как обезьяны — выдирают волосы и колют в печень.
+    .desc = Дальние родственники разумных ящеров. Прячутся в среде обитания, дерутся как обезьяны - выдирают волосы и колют в печень.
 
 
 ent-MobMouseDead = мышь
@@ -5090,7 +5097,7 @@ ent-MobGlimmerWisp = мерцающий огонёк
 
 
 ent-MobHellspawn = отродье ада
-    .desc = Остановить его невозможно. Мясо, кровь, разрушение — вот его язык.
+    .desc = Остановить его невозможно. Мясо, кровь, разрушение - вот его язык.
 
 
 ent-MobSalvager = утилизатор
@@ -5203,7 +5210,7 @@ ent-MobCobraSpace = космическая кобра
 
 
 ent-MobSnail = улитка
-    .desc = Отвратительно. Разве что вы — гурман из Франции.
+    .desc = Отвратительно. Разве что вы - гурман из Франции.
 
 
 ent-MobSnailMoth = мулитка
@@ -5248,7 +5255,7 @@ ent-MobXenoFriendShaped = дружелюбная форма
 
 
 ent-MobXenoPatriarch = патриарх
-    .desc = Уже не так явно дружелюбный. Но может — просто серьёзный.
+    .desc = Уже не так уж и дружелюбен, но может просто слишком серьёзный.
 
 
 ent-MobXenoFXES = дружелюбный ксено
@@ -5332,15 +5339,15 @@ ent-MobHarpy = Урист МакГарпия
 
 ent-MobHumanSyndicateAgentBase = агент Синдиката
 
-ent-MobIPC = Урист МакПозитроник
+ent-MobIPC = Урист МакПозитрон
     .desc = Позитронный мозг в стальном теле. И да, он думает быстрее тебя.
 
 
-ent-MobIPCDummy = Урист МакПозитроник
-    .desc = Учебная версия КПБ, используется при создании персонажа.
+ent-MobIPCDummy = Комплексный Позитронный Блок (манекен)
+    .desc = Статичная версия КПБ, используется при создании персонажа.
 
 
-ent-MobMoth = Урист МакПух
+ent-MobMoth = Урист МакМоль
 
 
 ent-MobNarsieBase = Нар'Си
@@ -5442,16 +5449,16 @@ ent-EngineerCircuitBoard = плата законов (Инженер)
     .desc = Электронная плата с законами Инженера.
 
 
-ent-ResearchCircuitBoard = плата законов (Наука)
+ent-ResearchCircuitBoard = плата законов (Учёный)
     .desc = Электронная плата с научными законами.
 
 
-ent-MedicalCircuitBoard = плата законов (Медицина)
+ent-MedicalCircuitBoard = плата законов (Медик)
     .desc = Электронная плата с медицинскими законами.
 
 
-ent-TyrantCircuitBoard = плата законов (T.Y.R.A.N.T)
-    .desc = Электронная плата с тираническими законами системы TYRANT.
+ent-TyrantCircuitBoard = плата законов (Т.И.Р.А.Н.)
+    .desc = Электронная плата с тираническими законами системы ТИРАН.
 
 
 ent-NTAgressiveCircuitBoard = плата законов (NT Агрессивный)
@@ -5475,7 +5482,7 @@ ent-PaladinCircuitBoard = плата законов (Паладин)
     .desc = Электронная плата с кодексом Паладина.
 
 
-ent-LiveLetLiveCircuitBoard = плата законов (Живи и давай жить другим)
+ent-LiveLetLiveCircuitBoard = плата законов (Живи и дай жить другим)
     .desc = Электронная плата с принципами мирного сосуществования.
 
 
@@ -5518,10 +5525,10 @@ ent-StationAiHoloLocal = голограмма ИИ
 ent-MobSkeletonCloset = скелет в шкафу
 
 
-ent-MobArachneBase = Урист МакАрахна
+ent-MobArachneBase = Урист МакАрахне
 
-ent-MobArachneDummy = Урист МакРуки
-    .desc = Учебный образец арахны для создания персонажа.
+ent-MobArachneDummy = Арахне (манекен)
+    .desc = Статичная версия арахне для создания персонажа.
 
 
 ent-BaseMobGingerbread = Урист МакПеченька
@@ -5529,8 +5536,8 @@ ent-BaseMobGingerbread = Урист МакПеченька
 
 ent-MobHarpyBase = Урист МакГарпия
 
-ent-MobHarpyDummy = Урист МакПтичка
-    .desc = Учебный образец гарпии для создания персонажа.
+ent-MobHarpyDummy = Гарпия (манекен)
+    .desc = Статичная версия гарпии для создания персонажа.
 
 
 ent-ActionHarpyPlayMidi = Играть MIDI
@@ -5545,7 +5552,7 @@ ent-ActionToggleFlight = Взлететь
     .desc = Воспользуйся своими крыльями. Докажи, что умеешь летать.
 
 
-ent-BaseMobMoth = Урист МакПух
+ent-BaseMobMoth = Урист МакМоль
 
 ent-BaseMobPlasmaman = Урист МакПлазма
 
@@ -5558,7 +5565,7 @@ ent-DrinkCoconutWaterCarton = кокосовая вода
 
 
 ent-DrinkOatMilkCarton = овсяное молоко
-    .desc = Овсяная сила — немного сена, много пользы.
+    .desc = Овсяная сила - немного сена, много пользы.
 
 
 ent-DrinkMilkCartonMini = мини-молоко
@@ -5566,14 +5573,14 @@ ent-DrinkMilkCartonMini = мини-молоко
 
 
 ent-DrinkMilkCartonMiniChocolate = мини-шоколадное молоко
-    .desc = Классика детства — молоко со вкусом шоколада.
+    .desc = Классика детства - молоко со вкусом шоколада.
 
 
 ent-DrinkFitnessShakerBlack = спортивный шейкер
-    .desc = Хватает на полдня тренировок. Не обращай внимания на комочки — это текстура силы.
+    .desc = Хватает на полдня тренировок. Не обращай внимания на комочки - это текстура силы.
 
 
-ent-DrinkGildlagerBottleFull = бутылка «Гильдлагер»
+ent-DrinkGildlagerBottleFull = бутылка "Гильдлагер"
     .desc = 100-градусный коричный шнапс. Идеален для весёлых, слегка неадекватных каникул.
 
 
@@ -5581,7 +5588,7 @@ ent-DrinkBeerGrowler = крупная пивная бутыль
     .desc = Всё то же пиво, но в формате XL для настоящих знатоков пенного.
 
 
-ent-DrinkAleBottleFullGrowler = бутыль эля «Магм-Аль»
+ent-DrinkAleBottleFullGrowler = бутыль эля "Магм-Аль"
     .desc = Всё как надо, только больше. И громче.
 
 
@@ -5610,7 +5617,7 @@ ent-DrinkLemonLimeJug = кувшин лимон-лайма
 
 
 ent-DrinkMeadJug = кувшин медовухи
-    .desc = Хранить медовуху в пластике — это преступление против истории.
+    .desc = Хранить медовуху в пластике - это преступление против истории.
 
 
 ent-DrinkIceJug = кувшин льда
@@ -5645,11 +5652,11 @@ ent-DrinkWaterMelonJuiceJug = кувшин арбузного сока
     .desc = Может содержать косточки. И летнее настроение.
 
 
-ent-DrinkEnergyDrinkJug = кувшин Ред Булеана
+ent-DrinkEnergyDrinkJug = кувшин "Ред Бул"
     .desc = Кувшин чистого кофеинового крика. Убьёт станцию, но даст тебе крылья.
 
 
-ent-DrinkSolDryCan = «Сол Драй»
+ent-DrinkSolDryCan = "Сол Драй"
     .desc = Имбирная газировка из глубин космоса! Сладко, бодро, звёздно.
 
 
@@ -5670,7 +5677,7 @@ ent-DrinkJigger = джиггер
 
 
 ent-DrinkIceBucket = ведро со льдом
-    .desc = Особое ведро, полное освежающего льда. Не используйте в челлендже с тем же названием — Центком запрещает!
+    .desc = Особое ведро, полное освежающего льда. Не используйте в челлендже с тем же названием - Центком запрещает!
 
 
 ent-DrinkBottleBaseSmallEmpty = пустая бутылка (малая)
@@ -5683,7 +5690,7 @@ ent-DrinkCartonBaseEmpty = пустая упаковка (база)
 ent-DrinkCartonBaseLargeEmpty = пустая большая упаковка (база)
 
 
-ent-DrinkBottleGildlager = бутылка ликёра «Гилдлагер»
+ent-DrinkBottleGildlager = бутылка ликёра "Гилдлагер"
 
 ent-DrinkCartonLime = упаковка лаймового сока
 
@@ -5709,7 +5716,7 @@ ent-FoodBreadBunTop = верхняя булочка
 
 
 ent-FoodBurgerMothRoach = мольтараканобургер
-    .desc = Последняя лампа, которую он видел — была в микроволновке.
+    .desc = Последняя лампа, которую он видел - была в микроволновке.
 
     .desc = Яйцо!
 
@@ -5727,7 +5734,7 @@ ent-FoodDoughTortillaSlice = ломтик теста для тортильи
 
 
 ent-FoodDoughTortillaFlat = раскатанное тесто для тортильи
-    .desc = Осталось только закинуть на сковородку — будет тако.
+    .desc = Осталось только закинуть на сковородку - будет тако.
 
 
 ent-FoodButterSlice = ломтик масла
@@ -5735,7 +5742,7 @@ ent-FoodButterSlice = ломтик масла
 
 
 ent-FoodCannabisButter = пачка конопляного масла
-    .desc = Добавь в выпечку — получишь «весёлый» пирог.
+    .desc = Добавь в выпечку - получишь «весёлый» пирог.
 
 
 ent-FoodCocoaBeans = какао-бобы
@@ -5743,7 +5750,7 @@ ent-FoodCocoaBeans = какао-бобы
 
 
 ent-FoodCondimentPacketProtein = пакетик с протеином
-    .desc = Содержит 10u порошка. Смешай с водой — и вперёд в зал.
+    .desc = Содержит 10u порошка. Смешай с водой - и вперёд в зал.
 
 
 ent-FoodCroissantRaw = сырой круассан
@@ -5773,7 +5780,7 @@ ent-FoodMeatSnail = мясо улитки
 
 
 ent-FoodMeatRounyCooked = стейк из роуни
-    .desc = Кто-то убивает, чтобы выжить. А ты — просто ради удовольствия.
+    .desc = Кто-то убивает, чтобы выжить. А ты - просто ради удовольствия.
 
 
 ent-FoodMeatSnailCooked = варёная улитка
@@ -5809,7 +5816,7 @@ ent-TrashBakedBananaPeel = запечённая банановая кожура
 ent-TrashMimanaPeel = кожура мимана
 
 ent-FoodLemoon = лемуна
-    .desc = Луна — не из сыра. Она из молока и лавра. Теперь ты знаешь.
+    .desc = Луна - не из сыра. Она из молока и лавра. Теперь ты знаешь.
 
 
 ent-FoodExtradimensionalOrange = трёхмерный апельсин
@@ -5863,7 +5870,7 @@ ent-FoodFakeCapfruit = капфрукт
 
 
 ent-FoodSpacemansTrumpet = космотруба
-    .desc = Яркий цветок с запахом свежескошенной травы. После прикосновения может оставить стойкий след на коже — загадочный эффект, который игнорирует другие поверхности.
+    .desc = Яркий цветок с запахом свежескошенной травы. После прикосновения может оставить стойкий след на коже - загадочный эффект, который игнорирует другие поверхности.
 
 
 ent-FoodKoibean = коибоб
@@ -5871,7 +5878,7 @@ ent-FoodKoibean = коибоб
 
 
 ent-FoodHolymelon = святой арбуз
-    .desc = Внутри этого арбуза — святая вода, благословлённая божеством, обожающим арбузы.
+    .desc = Внутри этого арбуза - святая вода, благословлённая божеством, обожающим арбузы.
 
 
 ent-FoodHolymelonSlice = ломтик святого арбуза
@@ -5894,7 +5901,7 @@ ent-FoodPeaPod = стручок гороха
 
 
 ent-FoodWorldPeas = пучок мирового гороха
-    .desc = Говорят, что он приносит мир тому, кто его съест. А потом — газы.
+    .desc = Говорят, что он приносит мир тому, кто его съест. А потом - газы.
 
 
 ent-FoodPumpkin = тыква
@@ -5937,7 +5944,7 @@ ent-FoodPacketCnDsTrash = обёртка от C&Ds
 ent-FoodPacketCupRamenTrash = пустой стаканчик от лапши
 
 ent-FoodSnackProteinbar = протеиновый батончик
-    .desc = Протеиновый батончик от SwoleMAX — будешь чувствовать себя непобедимым… или хотя бы громким.
+    .desc = Протеиновый батончик от SwoleMAX - будешь чувствовать себя непобедимым… или хотя бы громким.
 
 
 ent-FoodSnackLunacakeWrapped = лунный кекс (в упаковке)
@@ -5989,7 +5996,7 @@ ent-FoodSnackVenusianhotcakes = венерианские панкейки
 
 
 ent-FoodSnackOortrocks = камни с облака Оорта
-    .desc = Поп-роки, вдохновлённые главной индустрией Солнечной системы. Новая формула — меньше осколков во рту!
+    .desc = Поп-роки, вдохновлённые главной индустрией Солнечной системы. Новая формула - меньше осколков во рту!
 
 
 ent-FoodSnackRedalertnuts = орешки «Красная Тревога»
@@ -6001,11 +6008,11 @@ ent-FoodSnackRicecake = рисовый шарик
 
 
 ent-FoodSnackPokeysticks = шоколадные палочки
-    .desc = Тонкие бисквитные палочки, покрытые шоколадом. Кто съест последнюю — тот лох.
+    .desc = Тонкие бисквитные палочки, покрытые шоколадом. Кто съест последнюю - тот лох.
 
 
 ent-FoodSnackChocobanana = шоколадно-банановый леденец
-    .desc = Банан в шоколаде и посыпке. И всё это — на палке!
+    .desc = Банан в шоколаде и посыпке. И всё это - на палке!
 
 
 ent-FoodSnackDango = данго
@@ -6017,7 +6024,7 @@ ent-FoodSnackAncientBurger = космобургер
 
 
 ent-FoodSnackAncientPizza = космопицца
-    .desc = Была ли она вкусной? Кто знает. Сейчас — просто артефакт.
+    .desc = Была ли она вкусной? Кто знает. Сейчас - просто артефакт.
 
 
 ent-FoodSnackAncientFries = космофри
@@ -6063,7 +6070,7 @@ ent-FoodSoupEscargot = эскарго
     .desc = Нежный суп с улитками. Изысканно до мурашек.
 
 
-ent-FoodOusianaDustBowl = пыльная миска Оузианы
+ent-FoodOusianaDustBowl = миска пыли бытия
     .desc = Блюдо, где встречаются противоположности. И пыль. Много пыли.
 
 
@@ -6080,7 +6087,7 @@ ent-FoodTacoChicken = куриный тако
 
 
 ent-FoodTacoFish = рыбный тако
-    .desc = Звучит сомнительно. На вкус — удивительно норм.
+    .desc = Звучит сомнительно. На вкус - удивительно норм.
 
 
 ent-FoodTacoRat = крысотако
@@ -6096,11 +6103,11 @@ ent-FoodTacoChickenSupreme = тако «Курица Суприм»
 
 
 ent-FoodMealSoftTaco = мягкий тако
-    .desc = Мягкий, тёплый, обволакивающий. Укуси — и забудь боль.
+    .desc = Мягкий, тёплый, обволакивающий. Укуси - и забудь боль.
 
 
-ent-MobBreadDog = хлебобака
-    .desc = Он хлеб. Он пёс. Он… хлебопёс! Нет… хлебобака!
+ent-MobBreadDog = хлебопёс
+    .desc = Он хлеб. Он пёс. Он… хлебопёс!
 
     .desc = Просто кусочек торта. А ведь этого достаточно.
 
@@ -6114,8 +6121,8 @@ ent-FoodCakeLemoonSlice = кусочек лемунного торта
     .desc = Кусочек Луны, имеет запах молочка.
 
 
-ent-MobCatCake = кортик
-    .desc = Это торт. Это кот. Это… кортик. Мяу?
+ent-MobCatCake = котортик
+    .desc = Это тортик. Это котик. Это… котортик. Мяу?
 
 
 ent-FoodDonkpocketStonk = стонк-карман
@@ -6149,11 +6156,11 @@ ent-FoodBakedCannabisBrownie = особый брауни
 
 
 ent-FoodOnionRings = кольца лука
-    .desc = Можно съесть. А можно и сделать предложение. В любом случае — слёзы обеспечены.
+    .desc = Можно съесть. А можно и сделать предложение. В любом случае - слёзы обеспечены.
 
 
 ent-FoodBakedCroissant = круассан
-    .desc = Слоёное масляное совершенство. Хрустишь — и Франция.
+    .desc = Слоёное масляное совершенство. Хрустишь - и Франция.
 
     .desc = Кусочек пирога. Самое вкусное в жизни.
 
@@ -6251,7 +6258,7 @@ ent-CigarRobustCase = футляр сигар Cohiba Robusto
 
 
 ent-CigarRobust = сигара Cohiba Robusto
-    .desc = Всё, что ты хотел от сигары — в одной затяжке.
+    .desc = Всё, что ты хотел от сигары - в одной затяжке.
 
 
 ent-SmokingPipeFilledCannabisRainbow = трубка
@@ -6298,7 +6305,7 @@ ent-WoodenSupportWall = деревянная стена
 
 
 ent-NewsReaderCartridge = картридж новостей
-    .desc = Всё, что происходит на станции — в одном чипе.
+    .desc = Всё, что происходит на станции - в одном чипе.
 
 
 ent-CrewManifestCartridge = картридж списка экипажа
@@ -6329,11 +6336,11 @@ ent-ChameleonDisguise = Урист МакКляйнер
 
 
 ent-ActionDisguiseNoRot = Зафиксировать поворот
-    .desc = Блокирует вращение маскировки. Иногда неподвижность — лучшее укрытие.
+    .desc = Блокирует вращение маскировки. Иногда неподвижность - лучшее укрытие.
 
 
 ent-ActionDisguiseAnchor = Зафиксировать положение
-    .desc = Для большей части объектов фиксация полезна — иначе маскировка будет слишком подозрительной.
+    .desc = Для большей части объектов фиксация полезна - иначе маскировка будет слишком подозрительной.
 
 
 ent-DoorRemoteFirefight = пульт противопожарных дверей
@@ -6397,7 +6404,7 @@ ent-GyroscopeFlatpack = комплект гироскопа
 
 
 ent-ThrusterFlatpack = комплект двигателя
-    .desc = Толкает вперёд. Главное — не в стену.
+    .desc = Толкает вперёд. Главное - не в стену.
 
 
 ent-HandTeleporterAdmeme = межпространственный телепорт
@@ -6421,7 +6428,7 @@ ent-VibraphoneFlatpack = комплект вибрафона
 
 
 ent-MarimbaFlatpack = комплект маримбы
-    .desc = Прямо из джунглей — на сцену станции.
+    .desc = Прямо из джунглей - на сцену станции.
 
 
 ent-ChurchOrganFlatpack = комплект церковного органа
@@ -6445,7 +6452,7 @@ ent-TaikoFlatpack = комплект тайко
 
 
 ent-ContrabassFlatpack = комплект контрабаса
-    .desc = Глубокий бас — глубокие чувства.
+    .desc = Глубокий бас - глубокие чувства.
 
 
 ent-MinimoogFlatpack = комплект минимуга
@@ -6457,7 +6464,7 @@ ent-TomDrumsFlatpack = комплект томов
 
 
 ent-MousetrapArmed = мышеловка
-    .desc = Готова к действию. Твоя нога — тоже цель.
+    .desc = Готова к действию. Твоя нога - тоже цель.
 
 
 ent-PinpointerSyndicateNuclear = синдикатовский пеленгатор
@@ -6537,7 +6544,7 @@ ent-Wristwatch = наручные часы
 
 
 ent-WristwatchGold = золотые часы
-    .desc = Дорогие понтовые часы, дороже твоей почки. Принадлежали знаменитому мафиози Синдиката — Вунибальдо «200-фунтовая мясорубка» Фредиани.
+    .desc = Дорогие понтовые часы, дороже твоей почки. Принадлежали знаменитому мафиози Синдиката - Вунибальдо "200-фунтовая мясорубка" Фредиани.
 
 
 ent-AtmosMonitoringComputerCircuitboard = плата монитора атмосферы
@@ -6664,24 +6671,24 @@ ent-MiniGravityGeneratorCircuitboard = плата мини-гравигенер�
     .desc = Печатная плата для портативного генератора гравитации.
 
 
-ent-ShuttleGunSvalinnMachineGunCircuitboard = плата LSE-400c «Свалинн»
-    .desc = Печатная плата для штурмового орудия LSE-400c «Свалинн».
+ent-ShuttleGunSvalinnMachineGunCircuitboard = плата LSE-400c "Свалинн"
+    .desc = Печатная плата для штурмового орудия LSE-400c "Свалинн".
 
 
-ent-ShuttleGunPerforatorCircuitboard = плата LSE-1200c «Перфоратор»
-    .desc = Печатная плата для корабельной пушки LSE-1200c «Перфоратор».
+ent-ShuttleGunPerforatorCircuitboard = плата LSE-1200c "Перфоратор"
+    .desc = Печатная плата для корабельной пушки LSE-1200c "Перфоратор".
 
 
-ent-ShuttleGunFriendshipCircuitboard = плата EXP-320g «Дружба»
-    .desc = Печатная плата для пушечки EXP-320g «Дружба».
+ent-ShuttleGunFriendshipCircuitboard = плата EXP-320g "Дружба"
+    .desc = Печатная плата для пушечки EXP-320g "Дружба".
 
 
-ent-ShuttleGunDusterCircuitboard = плата EXP-2100g «Пылесос»
-    .desc = Печатная плата для корабельного оружия EXP-2100g «Пылесос».
+ent-ShuttleGunDusterCircuitboard = плата EXP-2100g "Пылесос"
+    .desc = Печатная плата для корабельного оружия EXP-2100g "Пылесос".
 
 
-ent-ShuttleGunKineticCircuitboard = плата PTK-800 «Расщепитель материи»
-    .desc = Печатная плата для оружия PTK-800 «Расщепитель материи».
+ent-ShuttleGunKineticCircuitboard = плата PTK-800 "Расщепитель материи"
+    .desc = Печатная плата для оружия PTK-800 "Расщепитель материи".
 
 
 ent-StationAnchorCircuitboard = плата якоря станции
@@ -6740,11 +6747,11 @@ ent-ReinforcementRadioSyndicateCyborgAssault = рация подкреплени
 
 
 ent-SingularityBeacon = маяк сингулярности
-    .desc = Устройство Синдиката, привлекающее сингулярность. Если ты видишь его — БЕГИ.
+    .desc = Устройство Синдиката, привлекающее сингулярность. Если ты видишь его - БЕГИ.
 
 
 ent-NukeOpsDeclarationOfWar = декларатор войны
-    .desc = Отправьте торжественное заявление о войне цели. Отложит отправку шаттла, дав им время приготовиться... но заодно привлечёт внимание могущественных покровителей Синдиката. Они завалят вас телекристаллами — при условии, что вы не тянете и используете его сразу в начале миссии.
+    .desc = Отправьте торжественное заявление о войне цели. Отложит отправку шаттла, дав им время приготовиться... но заодно привлечёт внимание могущественных покровителей Синдиката. Они завалят вас телекристаллами - при условии, что вы не тянете и используете его сразу в начале миссии.
 
 
 ent-CandyBucket = вёдрышко для сладостей
@@ -6756,7 +6763,7 @@ ent-Dart = дротик
 
 
 ent-TargetDarts = мишень для дротиков
-    .desc = Мишень. Дротики. Выплесни ярость — вонзи!
+    .desc = Мишень. Дротики. Выплесни ярость - вонзи!
 
 
 ent-HypoDartBox = коробка с гиподротиком
@@ -6772,11 +6779,11 @@ ent-ToyFigurineThief = фигурка вора
 
 
 ent-SyndicatePersonalAI = персональный ИИ Синдиката
-    .desc = Твой синдикатовский дружок — весёлый, взрывной, подозрительный.
+    .desc = Твой синдикатовский дружок - весёлый, взрывной, подозрительный.
 
 
 ent-PotatoAI = картофельный ИИ
-    .desc = Это... картошка. Ты сделал её разумной. Ты — чудовище.
+    .desc = Это... картошка. Ты сделал её разумной. Ты - чудовище.
 
 
 ent-ActionPAIPlayMidi = Воспроизвести MIDI
@@ -6830,11 +6837,11 @@ ent-PaintBase = баллончик краски
 
 
 ent-FunnyPaint = весёлая краска
-    .desc = Баллончик странной краски от Honk! Co. — у неё план!
+    .desc = Баллончик странной краски от Honk! Co. - у неё план!
 
 
 ent-FunnyPaintYellow = весёлая жёлтая краска
-    .desc = Баллончик странной краски от Honk! Co. — почему она шипит?
+    .desc = Баллончик странной краски от Honk! Co. - почему она шипит?
 
 
 ent-PlushieThrongler = плюшевая Душилка
@@ -6854,7 +6861,7 @@ ent-PlushieRainbowCarp = плюшевая радужная карпа
 
 
 ent-PlushieHolocarp = плюшевая голографкарпа
-    .desc = Голографическая плюшевая версия врага науки — холокарпы.
+    .desc = Голографическая плюшевая версия врага науки - холокарпы.
 
 
 ent-PlushiePenguin = плюшевый пингвин
@@ -6915,7 +6922,7 @@ ent-PlushieRedFox = плюшевая красная лиса
 
 
 ent-PlushiePurpleFox = плюшевая фиолетовая лиса
-    .desc = Очаровательный лисёнок с оттенками фиолетового — фыркает только по праздникам.
+    .desc = Очаровательный лисёнок с оттенками фиолетового - фыркает только по праздникам.
 
 
 ent-PlushiePinkFox = плюшевая розовая лиса
@@ -6947,11 +6954,11 @@ ent-PlushieBlackFox = плюшевая чёрная лиса
 
 
 ent-PlushieVulp = плюшевая вульпканин
-    .desc = Плюшевая версия вульпканина — её можно обнять без риска быть покусанным!
+    .desc = Плюшевая версия вульпканина - её можно обнять без риска быть покусанным!
 
 
 ent-PlushieTrystan = офисная плюшевая вульпка
-    .desc = Она издаёт «йип!» и требует премию.
+    .desc = Она издаёт "йип!" и требует премию.
 
 
 ent-PlushieCorgi = плюшевый корги
@@ -6988,12 +6995,12 @@ ent-TeslaToy = плюшевый Тесла
     .desc = Любимая игрушка великого инженера.
 
 
-ent-BwoinkHammer = молоток «бвоинк»
-    .desc = Молот, издающий ужасный звук. Лишён души старого «бэнгаммера», но по-прежнему зловещ.
+ent-BwoinkHammer = молоток "бвоинк"
+    .desc = Молот, издающий ужасный звук. Лишён души старого "бэнгаммера", но по-прежнему зловещ.
 
 
 ent-NewtonCradle = маятник Ньютона
-    .desc = Напоминание офисным работникам, что время всё ещё движется. Внутри — немного гравитации.
+    .desc = Напоминание офисным работникам, что время всё ещё движется. Внутри - немного гравитации.
 
 
 ent-ThronglerToy = игрушка Удавителя
@@ -7111,7 +7118,7 @@ ent-BaseScrapLarge = обломки
 
 
 ent-ScrapSteel = сплавлённая куча стали
-    .desc = Обломки стали, спаянные в экстремальном жаре. Неплохого размера — можно нарезать листов.
+    .desc = Обломки стали, спаянные в экстремальном жаре. Неплохого размера - можно нарезать листов.
 
 
 ent-ScrapGlass = обломки схем
@@ -7119,7 +7126,7 @@ ent-ScrapGlass = обломки схем
 
 
 ent-ScrapAirlock1 = дверь шлюза
-    .desc = Когда-то держала воздух. Теперь — просто мусор.
+    .desc = Когда-то держала воздух. Теперь - просто мусор.
 
 
 ent-ScrapAirlock2 = световая панель шлюза
@@ -7147,7 +7154,7 @@ ent-ScrapCloset = дверца шкафа
 
 
 ent-ScrapFaxMachine = факс-машина
-    .desc = Конец — от одного ASCII-арта слишком много.
+    .desc = Конец - от одного ASCII-арта слишком много.
 
 
 ent-ScrapFireExtinguisher = расколотый огнетушитель
@@ -7190,7 +7197,7 @@ ent-ScrapPAIGold = позолоченный ИИ
 
 
 ent-ScrapTube = разбитая пробирка
-    .desc = Раньше содержала ценный образец. Теперь в ней — только воспоминания.
+    .desc = Раньше содержала ценный образец. Теперь в ней - только воспоминания.
 
 
 ent-ScrapGeneratorPlasmaLeaking = протекающий генератор P.A.C.M.A.N.
@@ -7240,13 +7247,13 @@ ent-SheetRUGlass10 = бронированное урановое стекло
 
 ent-SheetClockworkGlass10 = часовое стекло
 
-    .desc = Лист металла — один из наиболее часто используемых материалов на станции.
+    .desc = Лист металла - один из наиболее часто используемых материалов на станции.
 
 
 ent-SheetSteel10 = сталь
 
 ent-SheetBrass = латунь
-    .desc = Лист латуни — излюбленный материал энтузиастов часов и последователей Ратвара.
+    .desc = Лист латуни - излюбленный материал энтузиастов часов и последователей Ратвара.
 
 
 ent-SheetBrass10 = латунь
@@ -7300,7 +7307,7 @@ ent-CandlePurpleSmall = маленькая фиолетовая свеча
 
 
 ent-CandleInfinite = волшебная свеча
-    .desc = Или магия, или технология — но пламя не гаснет. А ещё — почти не греет.
+    .desc = Или магия, или технология - но пламя не гаснет. А ещё - почти не греет.
 
 
 ent-CandleRedInfinite = волшебная красная свеча
@@ -7434,7 +7441,7 @@ ent-BoxMailCapsulePrimed = коробка почтовых капсул
 
 
 ent-KoboldCubeBox = коробка кобольдокубов
-    .desc = Концентрированные кобольды в кубике. Добавь воды — и начнётся веселье!
+    .desc = Концентрированные кобольды в кубике. Добавь воды - и начнётся веселье!
 
 
 ent-VariantCubeBox = коробка смешанных кубов
@@ -7450,11 +7457,11 @@ ent-PaperScrap = скомканная бумага
 
 
 ent-PaperArtifactAnalyzer = распечатка анализатора артефактов
-    .desc = Отчёт какого-то забытого прибора. Шрифт «дискета 97».
+    .desc = Отчёт какого-то забытого прибора. Шрифт "дискета 97".
 
 
 ent-PaperWrittenPunpunNote = записка
-    .desc = Листок бумаги, пропитанный ароматом бананов и рома — явно почерк Пун-Пуна.
+    .desc = Листок бумаги, пропитанный ароматом бананов и рома - явно почерк Пун-Пуна.
 
 
 ent-LuxuryPen = роскошная ручка
@@ -7498,7 +7505,7 @@ ent-FoodSpaceshroomCooked = приготовленный космогриб
 
 
 ent-ScramImplant = имплант разброса
-    .desc = Телепортирует носителя случайным образом в пределах большого радиуса. Везёт — живёшь.
+    .desc = Телепортирует носителя случайным образом в пределах большого радиуса. Везёт - живёшь.
 
 
 ent-DeathAcidifierImplant = имплант кислотного распада
@@ -7567,7 +7574,7 @@ ent-TreasureSampleTube = пробирка с образцом
 
 
 ent-TreasureCoinIron = монета
-    .desc = Плоский кусок металла. В обороте он бы ничего не стоил из-за инфляции. Но сейчас — это уже антиквариат.
+    .desc = Плоский кусок металла. В обороте он бы ничего не стоил из-за инфляции. Но сейчас - это уже антиквариат.
 
 
 ent-BarSpoon = барная ложка
@@ -7622,7 +7629,7 @@ ent-PowerCageMedium = энергетическая капсула средней
 
 
 ent-PowerCageHigh = энергетическая капсула высокой ёмкости
-    .desc = Перезаряжаемая капсула для крупных устройств. Увеличенная ёмкость — увеличенная мощность.
+    .desc = Перезаряжаемая капсула для крупных устройств. Увеличенная ёмкость - увеличенная мощность.
 
 
 ent-WebShield = паутинный щит
@@ -7748,7 +7755,7 @@ ent-GlasstleSeeds = пакет семян стеклочертополоха
     .desc = Как шрамы от мрачных снов.
 
 
-ent-SpacemansTrumpetSeeds = пакет семян «трубы астронавта»
+ent-SpacemansTrumpetSeeds = пакет семян "трубы астронавта"
 
 ent-KoibeanSeeds = пакет семян коибобов
 
@@ -7782,7 +7789,7 @@ ent-CherrySeeds = пакет вишнёвых семян
 
 
 ent-SoapletSyndie = мылок
-    .desc = Маленький кусочек синдикатовского мыла. Но проблем с ним — как с целым бруском.
+    .desc = Маленький кусочек синдикатовского мыла. Но проблем с ним - как с целым бруском.
 
 
 ent-FoodCartBase = тележка с едой
@@ -7805,20 +7812,20 @@ ent-BoxSoapsAssortedOmega = набор ароматного мыла
     .desc = Коробочка с мылом из блюспейса. Аромат за гранью.
 
 
-ent-BoxBuildABuddyHuman = набор «Собери-друга»
-    .desc = Набор для сборки «Генри — Человечек». Потребуется немного труда и много любви.
+ent-BoxBuildABuddyHuman = набор "Собери-друга"
+    .desc = Набор для сборки "Генри - Человечек". Потребуется немного труда и много любви.
 
 
-ent-BoxBuildABuddyReptilian = набор «Собери-друга»
-    .desc = Набор для сборки «Рэнди — Рептилоид». Инструкция внутри.
+ent-BoxBuildABuddyReptilian = набор "Собери-друга"
+    .desc = Набор для сборки "Рэнди - Рептилоид". Инструкция внутри.
 
 
-ent-BoxBuildABuddySlime = набор «Собери-друга»
-    .desc = Набор для сборки «Стивен — Слайм». Слизи хватит на всех.
+ent-BoxBuildABuddySlime = набор "Собери-друга"
+    .desc = Набор для сборки "Стивен - Слайм". Слизи хватит на всех.
 
 
-ent-BoxBuildABuddyVulpkanin = набор «Собери-друга»
-    .desc = Набор для сборки «Валери — Вулпканин». Немного пушистости не повредит.
+ent-BoxBuildABuddyVulpkanin = набор "Собери-друга"
+    .desc = Набор для сборки "Валери - Вулпканин". Немного пушистости не повредит.
 
 
 ent-DelayedSmoke = отложенный дым
@@ -7834,27 +7841,27 @@ ent-SyringeOpporozidone = шприц с оппорозидоном
 ent-NecrosolChemistryBottle = бутылка некрозола
 
 
-ent-DrinkPremiumVodkaBottleFull = бутылка водки «Момент Ясности»
-    .desc = Когда всё идёт к чёрту — просто глотни ясности.
+ent-DrinkPremiumVodkaBottleFull = бутылка водки "Момент Ясности"
+    .desc = Когда всё идёт к чёрту - просто глотни ясности.
 
 
-ent-DrinkPremiumGinBottleFull = бутылка джина «Гарри»
+ent-DrinkPremiumGinBottleFull = бутылка джина "Гарри"
     .desc = Очень необычный букет трав. Постой, это... тыква?
 
 
 ent-DrinkPremiumTequilaBottleFull = бутылка текилы Casa del Eorg
-    .desc = Лучшее — на потом. 100% агава, 100% финал.
+    .desc = Лучшее - на потом. 100% агава, 100% финал.
 
 
-ent-DrinkPremiumWhiskeyBottleFull = бутылка виски «Старый Хищник 18»
+ent-DrinkPremiumWhiskeyBottleFull = бутылка виски "Старый Хищник 18"
     .desc = Обманчиво мягкий вкус. Подкрадётся и сбросит тебя со стула.
 
 
-ent-DrinkPremiumRumBottleFull = бутылка рома «Доля Искупителя»
+ent-DrinkPremiumRumBottleFull = бутылка рома "Доля Искупителя"
     .desc = Ты сам это выбрал. Крепость морского флота.
 
 
-ent-DrinkPremiumAbsintheBottleFull = бутылка абсента «Поцелуй Бюрократии»
+ent-DrinkPremiumAbsintheBottleFull = бутылка абсента "Поцелуй Бюрократии"
     .desc = Изящный вкус, который не уходит. Как и бумажная работа.
 
 
@@ -7877,7 +7884,7 @@ ent-PaperMailNFAntivirus = счёт за антивирус Snortin
 
 ent-PaperMailNFEMPPreparedness = форма готовности к ЭМИ
 
-ent-PaperMailNFBuildABuddy = письмо об усыновлении «Собери-друга»
+ent-PaperMailNFBuildABuddy = письмо об усыновлении "Собери-друга"
 
 
 ent-MechVim = Вим
@@ -7952,7 +7959,7 @@ ent-BurnAutoInjector = автоинъектор от ожогов
 
 
 ent-RadAutoInjector = автоинъектор от радиации
-    .desc = Быстрая доза арифразина и бикаридина. Радиация — не проблема.
+    .desc = Быстрая доза арифразина и бикаридина. Радиация - не проблема.
 
 
 ent-PunctAutoInjector = автоинъектор от проколов
@@ -8171,7 +8178,7 @@ ent-VendingMachineRestockCondimentStation = коробка пополнения 
 
 
 ent-BalloonOperative = шарик оперативника
-    .desc = При ближайшем рассмотрении — это просто шарик, а не агент Синдиката.
+    .desc = При ближайшем рассмотрении - это просто шарик, а не агент Синдиката.
 
 
 ent-BalloonAgent = шарик агента
@@ -8183,7 +8190,7 @@ ent-BalloonElite = шарик элитного оперативника
 
 
 ent-BalloonJuggernaut = шарик джаггернаута
-    .desc = Не пугайтесь — это просто надутый Синдикат.
+    .desc = Не пугайтесь - это просто надутый Синдикат.
 
 
 ent-BalloonCommander = шарик командира
@@ -8231,8 +8238,8 @@ ent-Lantern = фонарь
     .desc = Святой свет осветит путь... если не сядет батарейка.
 
 
-ent-FlippoEngravedLighter = гравированная зажигалка «Флиппо»
-    .desc = Золотая зажигалка с гравировкой. Тактической пользы — ноль, понтов — максимум.
+ent-FlippoEngravedLighter = гравированная зажигалка "Флиппо"
+    .desc = Золотая зажигалка с гравировкой. Тактической пользы - ноль, понтов - максимум.
 
 
 ent-PenLightBase = фонарик-перо
@@ -8240,7 +8247,7 @@ ent-PenLightBase = фонарик-перо
 
 
 ent-CMOPenLight = фонарик главврача
-    .desc = Личный световой инструмент Главного Медицинского Офицера. Повышение = круче ручка.
+    .desc = Личный световой инструмент Главного Врача. Повышение = круче ручка.
 
 
 ent-ToolboxThief = ящик вора
@@ -8278,7 +8285,7 @@ ent-GrenadeSlug = патрон 40 мм (пуля)
 
 
 ent-Grenade00Buckshot = патрон 40 мм (00 картечь)
-    .desc = Если дичь размером с ваш дом — это то, что доктор прописал.
+    .desc = Если дичь размером с ваш дом - это то, что доктор прописал.
 
 
 ent-Grenade0000Buckshot = патрон 40 мм (0000 картечь)
@@ -8317,7 +8324,7 @@ ent-MagazineBoxRifleShrapnel = ящик с осколочными патрона
 
 
 ent-BoxShotgunLumen = коробка с патронами «Люмен»
-    .desc = Ящик с патронами, испускающими ослепляющий свет при выстреле. Противник не поймёт, что случилось — и не увидит.
+    .desc = Ящик с патронами, испускающими ослепляющий свет при выстреле. Противник не поймёт, что случилось - и не увидит.
 
 
 ent-BoxShotgunUranium = коробка с урановыми патронами
@@ -8329,7 +8336,7 @@ ent-BoxShotgunBirdshot = ящик с дробью .50 (птичья)
 
 
 ent-BoxShotgun00Buckshot = ящик с дробью .50 (00 картечь)
-    .desc = Коробка с патронами, содержащими картечь «двойной ноль». Служил верой и правдой колонистам при охоте на средних тварей. Что такое «бак» — уже никто не знает.
+    .desc = Коробка с патронами, содержащими картечь «двойной ноль». Служил верой и правдой колонистам при охоте на средних тварей. Что такое «бак» - уже никто не знает.
 
 
 ent-BoxShotgun0000Buckshot = ящик с дробью .50 (0000 картечь)
@@ -8390,24 +8397,24 @@ ent-MagazineLightRifleBoxUranium = коробчатый магазин (.30 ви
 
 ent-MagazineLightRifleBoxShrapnel = коробка патронов L6 SAW (.30 винтовочный, шрапнель)
 
-ent-MagazineLightRifleEmpty = магазин (.30 винтовочный, любой)
+ent-MagazineLightRifleEmpty = магазин (.30 винтовочный, пустой)
 
 ent-MagazineLightRifleIncendiary = магазин (.30 винтовочный, зажигательный)
 
 ent-MagazineLightRifleShrapnel = магазин (.30 винтовочный, шрапнель)
 
-ent-MagazineMagnumEmpty = пистолетный магазин (.45 магнум, любой)
+ent-MagazineMagnumEmpty = пистолетный магазин (.45 магнум, пустой)
 
 ent-MagazineMagnumIncendiary = пистолетный магазин (.45 магнум, зажигательный)
 
 ent-MagazineMagnumShrapnel = пистолетный магазин (.45 магнум, шрапнель)
 
-ent-MagazineMagnumSubMachineGunEmpty = магазин «Vector» (.45 магнум, любой)
+ent-MagazineMagnumSubMachineGunEmpty = магазин «Vector» (.45 магнум, пустой)
 
-ent-MagazinePistolSubMachineGunTopMountedEmpty = магазин «WT550» (.35 авто, любой)
+ent-MagazinePistolSubMachineGunTopMountedEmpty = магазин WT550 (.35 авто, пустой)
 
 
-ent-MagazinePistolEmpty = пистолетный магазин (.35 авто, любой)
+ent-MagazinePistolEmpty = пистолетный магазин (.35 авто, пустой)
 
 ent-MagazinePistolIncendiary = пистолетный магазин (.35 авто, зажигательный)
 
@@ -8416,26 +8423,26 @@ ent-MagazinePistolUranium = пистолетный магазин (.35 авто,
 ent-MagazinePistolShrapnel = пистолетный магазин (.35 авто, шрапнель)
 
 
-ent-MagazinePistolHighCapacityEmpty = магазин для автомата (.35 авто, любой)
+ent-MagazinePistolHighCapacityEmpty = магазин для автомата (.35 авто, пустой)
 
 ent-MagazinePistolHighCapacityShrapnel = магазин для автомата (.35 авто, шрапнель)
 
 
-ent-MagazinePistolSubMachineGunEmpty = магазин для ПП (.35 авто, любой)
+ent-MagazinePistolSubMachineGunEmpty = магазин для ПП (.35 авто, пустой)
 
 ent-MagazinePistolSubMachineGunIncendiary = магазин для ПП (.35 авто, зажигательный)
 
 ent-MagazinePistolSubMachineGunShrapnel = магазин для ПП (.35 авто, шрапнель)
 
 
-ent-MagazineRifleEmpty = магазин (.20 винтовочный, любой)
+ent-MagazineRifleEmpty = магазин (.20 винтовочный, пустой)
 
 ent-MagazineRifleIncendiary = магазин (.20 винтовочный, зажигательный)
 
 ent-MagazineRifleShrapnel = магазин (.20 винтовочный, шрапнель)
 
 
-ent-MagazineShotgunEmpty = барабан (.50 дробь, любой)
+ent-MagazineShotgunEmpty = барабан (.50 дробь, пустой)
 
 ent-MagazineShotgunUranium = барабан (.50 урановые)
 
@@ -8479,7 +8486,7 @@ ent-PelletShotgun00Buckshot = картечь (.50 калибр, двойной �
 
 ent-PelletShotgun0000Buckshot = картечь (.50 калибр, четырежды ноль)
 
-ent-SpeedLoaderMagnumEmpty = скорозарядник (.45 магнум, любой)
+ent-SpeedLoaderMagnumEmpty = скорозарядник (.45 магнум, пустой)
 
 ent-SpeedLoaderMagnumIncendiary = скорозарядник (.45 магнум, зажигательные)
 
@@ -8495,7 +8502,7 @@ ent-WeaponPulsePistolCaptain = капитанский импульсный пи�
 
 
 ent-WeaponCivilianDisabler = гражданский дезактиватор
-    .desc = Прототип дезактиватора, адаптированный для гражданской самообороны. Ослаблен до состояния «никто не пострадает», поэтому лицензия не требуется.
+    .desc = Прототип дезактиватора, адаптированный для гражданской самообороны. Ослаблен до состояния "никто не пострадает", поэтому лицензия не требуется.
 
 
 ent-WeaponCCDisabler = дезактиватор ЦентКома
@@ -8503,7 +8510,7 @@ ent-WeaponCCDisabler = дезактиватор ЦентКома
 
 
 ent-WeaponEnergyShotgun = энергетическое ружьё
-    .desc = Уникальный прототип ружья, стреляющий различными типами зарядов. Универсальное решение — и убить, и оглушить.
+    .desc = Уникальный прототип ружья, стреляющий различными типами зарядов. Универсальное решение - и убить, и оглушить.
 
 
 ent-ProjectileDragonsBreath = дыхание дракона
@@ -8543,7 +8550,7 @@ ent-BulletEnergyGunMagnum = магнум-заряд
 ent-BulletEnergyGunIon = ионный заряд
 
 
-ent-WeaponRifleFoam = «Пена-Форс Астро-Эйс»
+ent-WeaponRifleFoam = "Foam Force Astro Ace"
     .desc = Премиум-пеномёт высшего качества. Пластик прочен, механизм надёжен. Как игрушка, только убойная.
 
 
@@ -8551,7 +8558,7 @@ ent-BaseWeaponShotgunSmall = малый дробовик
     .desc = Пиу-пиу для маленьких, но злобных.
 
 
-ent-WeaponSubMachineGunWt550HoS = антикварный «WT550»
+ent-WeaponSubMachineGunWt550HoS = антикварный WT550
     .desc = Гордость главы СБ. На рукояти выгравированы 24 звезды вокруг пылающего факела, а на стволе засохла кровь...
 
 
@@ -8648,7 +8655,7 @@ ent-WeaponCroissant = круассан
 
 
 ent-SelfDestructSeq = Самоуничтожение
-    .desc = Уйти достойно — значит уйти с фейерверком.
+    .desc = Уйти достойно - значит уйти с фейерверком.
 
 
 ent-CleanerGrenadeNuke = чистейшее решение
@@ -8672,7 +8679,7 @@ ent-PowerSensor = датчик энергии
 
 
 ent-hydroponicsMakeshiftTray = самодельный гидропонный лоток
-    .desc = Дешёвый вариант лотка без наворотов. Следите за сорняками — тут даже лампочек-предупреждений нет!
+    .desc = Дешёвый вариант лотка без наворотов. Следите за сорняками - тут даже лампочек-предупреждений нет!
 
 
 ent-Stairs = лестница
@@ -8695,96 +8702,96 @@ ent-DecorFloorBoard1 = доска пола
     .desc = Чтобы грязь осталась за дверью.
 
 
-ent-DecorFloorBoard2 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard2 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard3 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard3 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard4 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard4 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard5 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard5 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard6 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard6 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard7 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard7 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard8 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard8 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard9 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard9 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard10 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard10 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard11 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard11 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard12 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard12 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard13 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard13 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard14 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard14 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard15 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard15 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard16 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard16 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard17 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard17 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard18 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard18 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard19 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard19 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard20 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard20 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard21 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard21 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard22 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard22 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard23 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard23 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
-ent-DecorFloorBoard24 = доска пола
-    .desc = Чтобы грязь осталась за дверью.
+ent-DecorFloorBoard24 = { ent-DecorFloorBoard1 }
+    .desc = { ent-DecorFloorBoard1.desc }
 
 
 ent-DecorStalagmite1 = сталагмит
@@ -8861,7 +8868,7 @@ ent-DecorSignMines = мины
 
 
 ent-DecorFloorSkeleton = скелет
-    .desc = Видел лучшие времена. Или худшие — смотря как посмотреть.
+    .desc = Видел лучшие времена. Или худшие - смотря как посмотреть.
 
 
 ent-DecorBarrels = бочки
@@ -8879,7 +8886,7 @@ ent-ChemDispenserEmpty = химический диспенсер
 
 
 ent-SodaDispenser = раздатчик безалкоголя
-    .desc = Газировка, сок и подозрительные жидкости — всё в одном автомате.
+    .desc = Газировка, сок и подозрительные жидкости - всё в одном автомате.
 
 
 ent-PinionAirlockAssembly = заготовка шлюза
@@ -8893,7 +8900,7 @@ ent-AirlockShuttleSyndicate = внешний шлюз
 
 
 ent-WebDoor = паучья дверь
-    .desc = Или к паукам, или в космос. В любом случае — не открывай.
+    .desc = Или к паукам, или в космос. В любом случае - не открывай.
 
 
 ent-BaseSecretDoor = обычная стена
@@ -8901,7 +8908,7 @@ ent-BaseSecretDoor = обычная стена
 
 
 ent-BlastDoorFrame = каркас бронированной двери
-    .desc = Также с надписью «BLAST DONGER». Кто это пишет?
+    .desc = Также с надписью "BLAST DONGER". Кто это пишет?
 
 
 ent-WindoorAssemblyClockwork = сборка часовой стеклодвери
@@ -9050,7 +9057,7 @@ ent-Holopad = голографическая панель
 
 
 ent-HolopadLongRange = голографическая панель дальнего действия
-    .desc = Передаёт голограммы другим панелям — даже если они на другом конце станции.
+    .desc = Передаёт голограммы другим панелям - даже если они на другом конце станции.
 
 
 ent-HolopadUnlimitedRange = квантово-связанная голографическая панель
@@ -9077,7 +9084,7 @@ ent-ProtolatheHyperConvection = гиперконвекционный прото�
 
 
 ent-CircuitImprinterHyperConvection = гиперконвекционный принтер плат
-    .desc = Даёт жару — и платы! Медленно, но дёшево.
+    .desc = Даёт жару - и платы! Медленно, но дёшево.
 
 
 ent-Biofabricator = биофабрикатор
@@ -9109,8 +9116,8 @@ ent-SmartFridge = умный холодильник
     .desc = Хранит вещи холодными и свежими. В отличие от вас после 12-часовой смены.
 
 
-ent-VendingMachineDrGibb = Доктор Глибб
-    .desc = Взрыв вкусов в каждой банке. Иногда — буквальный.
+ent-VendingMachineDrGibb = Доктор Гибб
+    .desc = Взрыв вкусов в каждой банке. Иногда - буквальный.
 
 
 ent-VendingMachineHotfood = горячая еда
@@ -9122,7 +9129,7 @@ ent-VendingMachineWeeb = Ниппон-тян
 
 
 ent-ComputerPsionicsRecords = компьютер реестра псиоников
-    .desc = Позволяет просматривать записи о псиониках. Редактировать может только отдел эпистемики — и это к лучшему.
+    .desc = Позволяет просматривать записи о псиониках. Редактировать может только отдел эпистемики - и это к лучшему.
 
 
 ent-ComputerSensorMonitoring = компьютер мониторинга сенсоров
@@ -9138,7 +9145,7 @@ ent-StationAiUploadComputer = консоль загрузки законов И�
 
 
 ent-MachineElectrolysisUnit = установка электролиза
-    .desc = Новейшая технология медицинского электрошока. Разряд бодрости — буквально.
+    .desc = Новейшая технология медицинского электрошока. Разряд бодрости - буквально.
 
 
 ent-MachineCentrifuge = лабораторная центрифуга
@@ -9146,7 +9153,7 @@ ent-MachineCentrifuge = лабораторная центрифуга
 
 
 ent-HeatExchanger = радиатор
-    .desc = Передаёт тепло между трубой и окружающей средой. Иногда греет, иногда охлаждает — как повезёт.
+    .desc = Передаёт тепло между трубой и окружающей средой. Иногда греет, иногда охлаждает - как повезёт.
 
 
 ent-GasPipeSensor = датчик газовой трубы
@@ -9160,7 +9167,7 @@ ent-GasPipeBroken = сломанная труба
 
 
 ent-SpaceHeater = космический обогреватель
-    .desc = Блюспейс-технология, меняющая температуру вокруг. Называют просто — «обогреватель».
+    .desc = Блюспейс-технология, меняющая температуру вокруг. Называют просто - «обогреватель».
 
 
 ent-AtmosDeviceFanDirectional = направленный вентилятор
@@ -9237,19 +9244,19 @@ ent-TeslaGenerator = генератор Теслы
 
 ent-ShuttleGunBase = орудие шаттла
 
-ent-ShuttleGunSvalinnMachineGun = ЛСЕ-400с «Свалинн»
+ent-ShuttleGunSvalinnMachineGun = LSE-400с "Свалинн"
     .desc = Базовый стационарный лазер. Эффективен против живых целей и электроники. Использует обычные батареи, стреляет с бешеной скоростью.
 
 
-ent-ShuttleGunPerforator = ЛСЕ-1200с «Перфоратор»
+ent-ShuttleGunPerforator = LSE-1200с "Перфоратор"
     .desc = Продвинутый стационарный лазер. Уничтожает электронику и крайне опасен для здоровья! Требует силовую батарею.
 
 
-ent-ShuttleGunFriendship = ЭКСП-320г «Дружба»
+ent-ShuttleGunFriendship = EXP-320г "Дружба"
     .desc = Маленький стационарный гранатомёт на 2 гранаты. Дружелюбен... по названию.
 
 
-ent-ShuttleGunDuster = ЭКСП-2100г «Дастер»
+ent-ShuttleGunDuster = EXP-2100г "Дастер"
     .desc = Мощный стационарный гранатомёт. Требует специальный боезапас.
 
 
@@ -9257,7 +9264,7 @@ ent-ShuttleGunPirateCannon = пиратская пушка
     .desc = Бум! А потом тишина и дым.
 
 
-ent-ShuttleGunKinetic = РТК-800 «Дематериализатор материи»
+ent-ShuttleGunKinetic = PTK-800 "Дематериализатор материи"
     .desc = Турель для горнодобычи. Копит заряд сама, отлично справляется с астероидами.
 
 
@@ -9272,10 +9279,10 @@ ent-StationAnchor = якорь станции
 ent-ChairBarber = кресло парикмахера
 
 ent-BarberSignPole = барбер-пол
-    .desc = Гипнотизирует. Крутится — и манит.
+    .desc = Гипнотизирует. Крутится - и манит.
 
 
-ent-BarberSignThesnip = «Щелк»
+ent-BarberSignThesnip = "Щелк"
     .desc = Надеемся, это не медицинская практика...
 
 
@@ -9294,7 +9301,7 @@ ent-FitnessPunchingBag = боксёрский мешок
 
     .desc = Мешок с агентом Синдиката. Мести кулаками во славу НаноТрейзен!
 
-    .desc = Волшебный мешок. Правда, бить волшебников — дурная примета.
+    .desc = Волшебный мешок. Правда, бить волшебников - дурная примета.
 
 
 ent-BinglePit = бинглпит
@@ -9306,7 +9313,7 @@ ent-ChurchBell = церковный колокол
 
 
 ent-Oracle = оракул
-    .desc = Просит вещи взамен на знания. Никто не знает, как она работает — но работает.
+    .desc = Просит вещи взамен на знания. Никто не знает, как она работает - но работает.
 
 
 ent-BaseAnomaly = аномалия
@@ -9342,11 +9349,11 @@ ent-YellowBarrel = жёлтая бочка
 
 
 ent-BlackBarrelOpen = чёрная бочка (открыта)
-    .desc = Потёртая, открытая, пугающая. Залезь — проверь.
+    .desc = Потёртая, открытая, пугающая. Залезь - проверь.
 
 
 ent-BlueBarrelOpen = синяя бочка (открыта)
-    .desc = Открыта. Внутри — синева, надежда и немного ржавчины.
+    .desc = Открыта. Внутри - синева, надежда и немного ржавчины.
 
 
 ent-RedBarrelOpen = красная бочка (открыта)
@@ -9356,9 +9363,9 @@ ent-RedBarrelOpen = красная бочка (открыта)
 ent-YellowBarrelOpen = жёлтая бочка (открыта)
     .desc = Светящееся желе внутри заставляет глаз дёргаться.
 
-    .desc = Полная чёрная бочка. Внутри — вязкая тьма.
+    .desc = Полная чёрная бочка. Внутри - вязкая тьма.
 
-    .desc = Полная красная бочка. Внутри — жидкое золото. На вкус лучше не пробовать.
+    .desc = Полная красная бочка. Внутри - жидкое золото. На вкус лучше не пробовать.
 
     .desc = Полная жёлтая бочка. Радиация весело пузырится внутри.
 
@@ -9457,7 +9464,7 @@ ent-GlassBox = стеклянная витрина
 
 
 ent-GlassBoxFrame = каркас стеклянной витрины
-    .desc = Остов витрины без стекла. Как будто кричит: «Укради меня!»
+    .desc = Остов витрины без стекла. Как будто кричит: "Укради меня!"
 
 
 ent-GlassBoxBroken = разбитая витрина
@@ -9469,7 +9476,7 @@ ent-OreBox = ящик для руды
 
 
 ent-StorageTankBase = резервуар
-    .desc = Большая бочка для жидкостей. Главное — не перепутать с выпивкой.
+    .desc = Большая бочка для жидкостей. Главное - не перепутать с выпивкой.
 
 
 ent-StorageTankWide = топливный бак
@@ -9481,7 +9488,7 @@ ent-LiquidOxygenCanister = баллон с жидким кислородом
 
 
 ent-LiquidNitrogenCanister = баллон с жидким азотом
-    .desc = Минусовая температура в каждой капле. Хрупкие пальцы — берегитесь.
+    .desc = Минусовая температура в каждой капле. Хрупкие пальцы - берегитесь.
 
 
 ent-LiquidCarbonDioxideCanister = баллон с жидким CO₂
@@ -9501,7 +9508,7 @@ ent-ClosetJanitorBomb = шкаф уборщика-сапёра
 
 
 ent-LockerSyndicate = шкаф с оружием
-    .desc = Если у тебя есть доступ — ты точно не просто так.
+    .desc = Если у тебя есть доступ - ты точно не просто так.
 
 
 ent-ClosetBluespace = подозрительный шкаф
@@ -9577,24 +9584,24 @@ ent-SignClinic = вывеска клиники
     .desc = Табличка клиники. Надеемся, у них есть лекарства.
 
 
-ent-SignOpen1 = вывеска «открыто»
+ent-SignOpen1 = вывеска "открыто"
     .desc = Может быть, действительно открыто.
 
 
-ent-SignForRent = вывеска «сдаётся»
+ent-SignForRent = вывеска "сдаётся"
     .desc = Объявление о сдаче в аренду.
 
 
-ent-SignNotice = табличка «внимание»
+ent-SignNotice = табличка "внимание"
     .desc = ВНИМАНИЕ!
 
 
-ent-SignDanger2 = табличка «опасность»
-    .desc = Опасно. Не заходи. Или заходи — на свой страх и риск.
+ent-SignDanger2 = табличка "опасность"
+    .desc = Опасно. Не заходи. Или заходи - на свой страх и риск.
 
 
-ent-WallDecorExitsign = вывеска «выход»
-    .desc = Надпись «ВЫХОД». Наверное, туда идти.
+ent-WallDecorExitsign = вывеска "выход"
+    .desc = Надпись "ВЫХОД". Наверное, туда идти.
 
 
 ent-SignBazaarOn = вывеска базара
@@ -9605,15 +9612,15 @@ ent-SignHotel = вывеска отеля
     .desc = Табличка отеля. Снимай комнату, не стесняйся.
 
 
-ent-SignPrivateProperty = табличка «частная собственность»
+ent-SignPrivateProperty = табличка "частная собственность"
     .desc = Территория частная. Проход воспрещён.
 
 
-ent-SignOpenBig = большая вывеска «открыто»
+ent-SignOpenBig = большая вывеска "открыто"
     .desc = Мы открыты! Наверное…
 
 
-ent-SignWorkersOnly = табличка «только для персонала»
+ent-SignWorkersOnly = табличка "только для персонала"
     .desc = Посторонним вход воспрещён!
 
 
@@ -9637,7 +9644,7 @@ ent-BaseIntercom = интерком
 ent-IntercomAssembly = корпус интеркома
     .desc = Интерком. Сейчас он выглядит бесполезным.
 
-    .desc = Интерком. Усилен металлом с шлемов СБ. Вскрыть — целая пытка.
+    .desc = Интерком. Усилен металлом с шлемов СБ. Вскрыть - целая пытка.
 
 
 ent-NoticeBoard = доска объявлений
@@ -9655,7 +9662,7 @@ ent-Screen = экран
 ent-ArrivalsShuttleTimer = экран прибытия
 
 ent-JanitorServiceLight = лампа уборщика
-    .desc = Настенная лампа уборки. Если мигает — уборщик требуется срочно.
+    .desc = Настенная лампа уборки. Если мигает - уборщик требуется срочно.
 
 
 ent-ShelfBase = полка
@@ -9703,7 +9710,7 @@ ent-ShelfChemistry = химическая полка
 
 
 ent-ShotGunCabinet = шкаф с дробовиком
-    .desc = Табличка гласит: «Только для экстренных случаев» с инструкцией безопасного использования. Ха-ха.
+    .desc = Табличка гласит: "Только для экстренных случаев" с инструкцией безопасного использования. Ха-ха.
 
 
 ent-StationMapBroken = карта станции
@@ -9728,7 +9735,7 @@ ent-ApcNetSwitchDirectional = направленный сетевой перек
     .desc = Это переключатель, работающий с сетевыми устройствами, до которого нельзя дотянуться с другой стороны стены.
 
 ent-LockableButton = блокируемая кнопка
-    .desc = Это кнопка, которая что-то активирует... но это „что-то“ требует доступа!
+    .desc = Это кнопка, которая что-то активирует... но это "что-то" требует доступа!
 
 ent-ButtonFrame = рамка для кнопки
     .desc = Помогает визуально отличать переключатели.
@@ -9757,7 +9764,7 @@ ent-CleanerDispenser = диспенсер чистящего средства
 ent-FuelDispenser = топливный диспенсер
 
 ent-BarSignSpacebucks = космобаксы
-    .desc = Даже в космосе от них не скрыться. Теперь мы зовём их «спессо».
+    .desc = Даже в космосе от них не скрыться. Теперь мы зовём их "кредиты".
 
 
 ent-BarSignMaltroach = Мальтроач
@@ -9777,13 +9784,18 @@ ent-SyndieFlag = флаг Синдиката
 
 
 ent-LGBTQFlag = флаг ЛГБТК+
-    .desc = Флаг «Будь геем — нарушай закон».
+    .desc = Флаг «Будь геем - нарушай закон».
 
 
 ent-PirateFlag = пиратский флаг
     .desc = Поднять весёлого Роджера, сорванцы!
 
-ent-PosterContrabandMoth = Моль Синдиката — Ядерная операция
+
+ent-PaintingSadClown = Грустный Клоун
+    .desc = Клоун плачет. А ты улыбаешься.
+
+
+ent-PosterContrabandMoth = Моль Синдиката - Ядерная операция
     .desc = Постер от Синдиката с милой молью, советующей не прятать ядерный диск. Не слушайте.
 
 
@@ -9799,20 +9811,25 @@ ent-PosterContrabandEnlistGorlex = Запишись!
     .desc = Вступай в Горлекс! Увидь галактику, убей корпоратов, получи оплату!
 
 
-ent-PosterContrabandInterdyne = Интердьюна: Здоровье Человечества
-    .desc = Реклама клиник ГенЧистот. «Стань хозяином собственного тела!»
+ent-PosterContrabandInterdyne = Interdyne: Здоровье Человечества
+    .desc = Реклама клиник GeneClean. "Стань хозяином собственного тела!"
 
 
-ent-PosterContrabandWaffleCorp = Моё — Вафельное: Хорошее оружие по честной цене
-    .desc = Реклама старого оружия ВаффлеКорп. «Лучшее вооружение, ниже цена!»
+ent-PosterContrabandWaffleCorp = Моё - Вафельное: Хорошее оружие по честной цене
+    .desc = Реклама старого оружия Waffle Corp. "Лучшее вооружение, ниже цена!"
 
 
 ent-PosterContrabandMissingSpacepen = Пропажа: Косморука
     .desc = Что-то, чего ты никогда не найдёшь.
 
 
-ent-PosterLegit40AnatomyPoster = Анатомия космонавта
+ent-PosterLegitAnatomyPoster = Анатомия космонавта
     .desc = Всё, из чего ты состоишь. Визуализировано.
+
+
+ent-PosterLegitMime = Постмодерн: Мим
+    .desc = Постмодернистское изображение мима. Непостижимо и чудесно.
+
 
 ent-PosterLegitCarpMount = карп на стене
     .desc = Carpe diem, товарищ.
@@ -9823,19 +9840,19 @@ ent-PosterLegitSafetyMothDelam = Моль Безопасности: Делами
 
 
 ent-PosterLegitSafetyMothEpi = Моль Безопасности: Эпинефрин
-    .desc = Помогай раненым! «Предотврати гниение органов одним простым уколом!»
+    .desc = Помогай раненым! "Предотврати гниение органов одним простым уколом!"
 
 
 ent-PosterLegitSafetyMothHardhat = Моль Безопасности: Каски
-    .desc = «Каска — как лампа на голове!» Носи её в опасных зонах.
+    .desc = "Каска - как лампа на голове!" Носи её в опасных зонах.
 
 
 ent-PosterLegitSafetyMothMeth = Моль Безопасности: Метамфетамин
-    .desc = Перед варкой мета — спроси разрешения у главврача. Лучше вообще не варить.
+    .desc = Перед варкой мета - спроси разрешения у главврача. Лучше вообще не варить.
 
 
 ent-PosterLegitSafetyMothPiping = Моль Безопасности: Трубопроводы
-    .desc = «Трубы, не насосы! Правильная прокладка — залог успеха!»
+    .desc = "Трубы, не насосы! Правильная прокладка - залог успеха!"
 
 
 ent-PosterLegitVacation = Корпоративные бонусы: Отпуск
@@ -9854,11 +9871,11 @@ ent-PosterLegitNTTGC = Карточки Nanotrasen TCG
 
 
 ent-PosterLegitSafetyMothSSD = Моль Безопасности: Синдром Космического Сна
-    .desc = Моль предупреждает: SSD — это не смерть. Относись к спящим бережно!
+    .desc = Моль предупреждает: SSD - это не смерть. Относись к спящим бережно!
 
 
 ent-PosterLegitOppenhopper = Оппенхоппер
-    .desc = Плакат старого фильма о новобранцах секторов Кузнечиков, борющихся с ядерными оперативниками. Лозунг: «Ядерные набеги будут продолжаться, пока не станет лучше!»
+    .desc = Плакат старого фильма о новобранцах секторов Кузнечиков, борющихся с ядерными оперативниками. Лозунг: "Ядерные набеги будут продолжаться, пока не станет лучше!"
 
 
 ent-SignTheater = табличка: театр
@@ -9892,40 +9909,58 @@ ent-WallRockSand = песчаник
 ent-WallRockChromite = хромит
 
 ent-WallRockAndesite = андезит
+    .desc = Обычный камень, ничего интересного.
+ent-WallRockAndesiteCoal = { ent-WallRockAndesite }
     .desc = Жила, богатая углём.
-
+    .suffix = Уголь
+ent-ent-WallRockAndesiteGold = { ent-WallRockAndesite }
     .desc = Жила, богатая золотом.
-
+    .suffix = Золото
+ent-ent-WallRockAndesiteDiamond = { ent-WallRockAndesite }
     .desc = Жила, полная алмазов.
-
+    .suffix = Алмазы
+ent-ent-WallRockAndesitePlasma = { ent-WallRockAndesite }
     .desc = Жила с залежами плазмы.
-
+    .suffix = Плазма
+ent-ent-WallRockAndesiteQuartz = { ent-WallRockAndesite }
     .desc = Жила с вкраплениями кварца.
-
+    .suffix = Кварц
+ent-ent-WallRockAndesiteSilver = { ent-WallRockAndesite }
     .desc = Жила, богатая серебром.
-
+    .suffix = Серебро
+ent-ent-WallRockAndesiteIron = { ent-WallRockAndesite }
     .desc = Жила, богатая железом.
-
+    .suffix = Железо
+ent-ent-WallRockAndesiteUranium = { ent-WallRockAndesite }
     .desc = Жила с ураном.
-
+    .suffix = Уран
+ent-ent-WallRockAndesiteBanana = { ent-WallRockAndesite }
     .desc = Жила с бананиумом.
-
+    .suffix = Бананиум
+ent-ent-WallRockAndesiteArtifactFragment = { ent-WallRockAndesite }
     .desc = Каменная стена... Что это там торчит?
-
+    .suffix = Фрагменты артефактов
+ent-ent-WallRockAndesiteSalt = { ent-WallRockAndesite }
     .desc = Жила, богатая солью.
-
+    .suffix = Соль
+ent-ent-WallRockAndesiteBluespace = { ent-WallRockAndesite }
     .desc = Каменная стена... Что это там торчит?
-
+    .suffix = Блюспейс
+ent-ent-WallRockAndesiteNormality = { ent-WallRockAndesite }
     .desc = Каменная стена... Что это там торчит?
-
+    .suffix = Нормальность
+ent-ent-WallRockAndesiteAluminium = { ent-WallRockAndesite }
     .desc = Жила с залежами боксита.
-
+    .suffix = Алюминий
+ent-ent-WallRockAndesiteLead = { ent-WallRockAndesite }
     .desc = Жила с касситеритом.
-
+    .suffix = Свинец
+ent-ent-WallRockAndesiteCopper = { ent-WallRockAndesite }
     .desc = Жила с самородной медью.
-
+    .suffix = Медь
+ent-ent-WallRockAndesiteTungsten = { ent-WallRockAndesite }
     .desc = Жила с вольфрамитом.
-
+    .suffix = Вольфрам
 
 ent-BaseFenceMetal = металлический забор
     .desc = Металлическая секция ограды, явно что-то важное огораживает.
@@ -9963,7 +9998,7 @@ ent-RailingRound = перила
 
 
 ent-WallPlastitaniumDiagonalIndestructible = неразрушимая пластитановая стена
-    .desc = Держит воздух внутри, а серожопых — снаружи.
+    .desc = Держит воздух внутри, а серожопых - снаружи.
 
 
 ent-WallReinforcedRust = проржавевшая укреплённая стена
@@ -9971,7 +10006,7 @@ ent-WallReinforcedRust = проржавевшая укреплённая сте�
 ent-WallReinforcedDiagonal = укреплённая стена
 
 ent-WallWeb = паутина
-    .desc = Держит пауков внутри, а серожопых — снаружи.
+    .desc = Держит пауков внутри, а серожопых - снаружи.
 
 
 ent-WallNecropolis = каменная стена
@@ -9981,7 +10016,7 @@ ent-WallMining = шахтная стена
 ent-WallMiningDiagonal = шахтная стена
 
 ent-WallCobblebrick = булыжная кирпичная стена
-    .desc = Камни, идеально подогнанные друг к другу — настоящая стена.
+    .desc = Камни, идеально подогнанные друг к другу - настоящая стена.
 
 
 ent-WallBasaltCobblebrick = базальтовая кирпичная стена
@@ -10018,7 +10053,7 @@ ent-ShadowBasaltOne = тенекамень
 
 
 ent-floorwaterent = вода
-    .desc = Утоляет жажду. Если не умеешь плавать — не лезь.
+    .desc = Утоляет жажду. Если не умеешь плавать - не лезь.
 
 
 ent-VirtualItem = ВИРТУАЛЬНЫЙ ПРЕДМЕТ (ВЫ НЕ ДОЛЖНЫ ЭТО ВИДЕТЬ)
@@ -10164,11 +10199,11 @@ ent-BedsheetInvisibilityCloak = оборванная простыня
 
 
 ent-ClothingHandsDispelGloves = перешитые перчатки
-    .desc = Старые кожаные перчатки, залатанные в самых неожиданных местах. У каждой дырки — история.
+    .desc = Старые кожаные перчатки, залатанные в самых неожиданных местах. У каждой дырки - история.
 
 
 ent-ClothingHandsGlovesColorYellowUnsulated = незаизолированные жёлтые перчатки
-    .desc = Тонкие рабочие перчатки из синтрезины. Желтые. Бесполезные. Шок получишь — не обижайся.
+    .desc = Тонкие рабочие перчатки из синтрезины. Желтые. Бесполезные. Шок получишь - не обижайся.
 
 
 ent-ClothingHeadMailCarrier = фуражка почтальона
@@ -10176,7 +10211,7 @@ ent-ClothingHeadMailCarrier = фуражка почтальона
 
 
 ent-ClothingHeadHoodMysta = колпак мистагога
-    .desc = Несмотря на дурацкое название — символ учёной мудрости. Или хотя бы упрямства.
+    .desc = Несмотря на дурацкое название - символ учёной мудрости. Или хотя бы упрямства.
 
 
 ent-ClothingHeadHoodBrown = коричневый капюшон
@@ -10200,7 +10235,7 @@ ent-ClothingHeadHatBellhop = феска коридорного
 
 
 ent-ClothingHeadCage = изолирующая решётка на голову
-    .desc = Полностью блокирует псионическое влияние. Но надеть и снять — не так-то просто.
+    .desc = Полностью блокирует псионическое влияние. Но надеть и снять - не так-то просто.
 
 
 
@@ -10221,7 +10256,7 @@ ent-ClothingHeadHelmetKendoMen = мен
 
 
 ent-ClothingHeadHatBeretCap = берет капитана
-    .desc = Синий берет с эмблемой звания капитана. Для тех, кто предпочитает стиль — броне.
+    .desc = Синий берет с эмблемой звания капитана. Для тех, кто предпочитает стиль - броне.
 
 
 ent-ClothingHeadHatBeretCentcomm = берет ЦентКома
@@ -10267,7 +10302,7 @@ ent-ClothingOuterCoatMantis = куртка Мантиса
 
 
 ent-ClothingOuterCoatRndMysta = лабораторный халат мистагога
-    .desc = Почти как обычный, но больше фиолетового и золота. А значит — важнее.
+    .desc = Почти как обычный, но больше фиолетового и золота. А значит - важнее.
 
 
 ent-ClothingOuterCoatLettermanBlue = синий школьный бомбер
@@ -10299,7 +10334,7 @@ ent-ClothingOuterRobeBrown = коричневый плащ
 
 
 ent-ClothingOuterRobeTechPriest = роба автоматурга
-    .desc = Роботы — те же быки. Лучше носить красное.
+    .desc = Роботы - те же быки. Лучше носить красное.
 
 
 ent-ClothingOuterSuitAreopagite = костюм ареопагита
@@ -10315,7 +10350,7 @@ ent-ClothingOuterCoatHyenhSweater = уютный свитер
 
 
 ent-ClothingOuterWinterCoatLong = длинное зимнее пальто
-    .desc = Даже ноги не замёрзнут. В плюс — стиль.
+    .desc = Даже ноги не замёрзнут. В плюс - стиль.
 
 
 ent-ClothingOuterWinterCoatPlaid = клетчатое зимнее пальто
@@ -10327,7 +10362,7 @@ ent-ClothingOuterWinterCoatMail = зимнее пальто почтальона
 
 
 ent-ClothingOuterWinterCoatMantis = зимнее пальто Мантиса
-    .desc = Расследуй «холодные» дела — и не мёрзни.
+    .desc = Расследуй «холодные» дела - и не мёрзни.
 
 
 ent-ClothingOuterWinterMystagogue = зимнее пальто мистагога
@@ -10355,7 +10390,7 @@ ent-ClothingCostumeArcDress = белая рубашка и фиолетовая 
 
 
 ent-UniformGeisha = платье гейши
-    .desc = Для настоящей хозяйки — внимательной, вежливой и грациозной.
+    .desc = Для настоящей хозяйки - внимательной, вежливой и грациозной.
 
 
 ent-ClothingUniformJumpskirtNurse = юбка медсестры
@@ -10367,7 +10402,7 @@ ent-UniformMaid = форма горничной
 
 
 ent-ClothingCostumeBunnySuit = костюм зайки
-    .desc = В комплекте — чулки и бабочка. Готов к выходу.
+    .desc = В комплекте - чулки и бабочка. Готов к выходу.
 
 
 ent-ClothingCostumeMioSkirt = жёлтая юбка и розовая худи
@@ -10379,7 +10414,7 @@ ent-ClothingCostumeNaota = бирюзовая худи и шорты
 
 
 ent-ClothingUniformRat = форма фаната крысиных королей
-    .desc = Покажи преданность крысиному монарху и желание поджечь станцию — одновременно!
+    .desc = Покажи преданность крысиному монарху и желание поджечь станцию - одновременно!
 
 
 ent-ClothingUniformDressRed = красное платье
@@ -10387,7 +10422,7 @@ ent-ClothingUniformDressRed = красное платье
 
 
 ent-ClothingUniformSwimsuitBlue = синий купальник
-    .desc = Обтягивающий и обтекаемый — идеально для заплывов в баке с плазмой.
+    .desc = Обтягивающий и обтекаемый - идеально для заплывов в баке с плазмой.
 
     .desc = Готова к учёбе!
 
@@ -10437,7 +10472,7 @@ ent-ClothingKimonoGreen = морской зелёный кимоно
     .desc = Цвета и текстуры, как у водорослей. Ммм...
 
 
-ent-UniformSchoolgirlDusk = школьная форма «сумерки»
+ent-UniformSchoolgirlDusk = школьная форма "сумерки"
     .desc = Современная мода для уставших учениц.
 
 
@@ -10462,7 +10497,7 @@ ent-ClothingUniformMNKGymBra = спортивный топ MNK
 
 
 ent-ClothingUniformMNKDressBlack = чёрное платье MNK
-    .desc = Элегантное чёрное платье с фирменным «окном» MNK.
+    .desc = Элегантное чёрное платье с фирменным "окном" MNK.
 
 
 ent-ClothingUniformMNKBlackOveralls = чёрный комбинезон MNK
@@ -10494,7 +10529,7 @@ ent-ClothingUniformJumpskirtMystagogue = водолазка мистагога
 
 
 ent-ClothingUniformJumpsuitTshirtJeans = белая футболка и джинсы
-    .desc = Даже в космосе это сочетание — вечно модное.
+    .desc = Даже в космосе это сочетание - вечно модное.
 
 
 ent-ClothingUniformJumpsuitTshirtJeansGray = серая футболка и джинсы
@@ -10510,7 +10545,7 @@ ent-ClothingUniformJumpsuitMantis = форма Мантиса
 
 
 ent-ClothingUniformSkirtMantis = юбка Мантиса
-    .desc = Боевой стиль — в женской вариации. Всё ещё подвижно.
+    .desc = Боевой стиль - в женской вариации. Всё ещё подвижно.
 
 
 ent-ClothingUniformJumpsuitPrisonGuard = форма тюремщика
@@ -10647,7 +10682,7 @@ ent-MobTomatoKiller = помидор убийца
 
 
 ent-MobGiantSpiderVampire = онирофаг
-    .desc = Паук-«пожиратель снов», по слухам, один из возможных генетических прародителей арахн.
+    .desc = Паук-"пожиратель снов", по слухам, один из возможных генетических прародителей арахн.
 
 
 ent-MobGiantSpiderVampireAngry = онирофаг
@@ -10665,14 +10700,14 @@ ent-MobObserverTelegnostic = теле-агностическая проекци�
 
 ent-MobFelinidBase = Урист МакФелинид
 
-ent-MobFelinidDummy = Урист МакРуки
-    .desc = Манекен-фелинид для настройки персонажа.
+ent-MobFelinidDummy = Фелинид (манекен)
+    .desc = Статичная версия фелинида для настройки персонажа.
 
 
 ent-MobOniBase = Урист МакОни
 
-ent-MobOniDummy = Урист МакОни
-    .desc = Манекен-они для настройки персонажа.
+ent-MobOniDummy = Они (манекен)
+    .desc = Статичная версия они для настройки персонажа.
 
 
 ent-DrinkSakeBottleFull = бутылка сакэ
@@ -10724,7 +10759,7 @@ ent-FoodCheeseCurds = сырные шарики
 
 
 ent-FoodMozzarella = моцарелла
-    .desc = Сливочный, тянущийся, идеальный — всё, что ты хочешь от сыра.
+    .desc = Сливочный, тянущийся, идеальный - всё, что ты хочешь от сыра.
 
 
 ent-FoodMothHerbyCheese = пряный мотыльковый сыр
@@ -10748,7 +10783,7 @@ ent-FoodMothGreenLasagne = зелёная лазанья
 
 
 ent-FoodMothGreenLasagneSlice = кусочек зелёной лазаньи
-    .desc = Ароматный, насыщенный травами и песто. Один кусочек — и ты на седьмом небе.
+    .desc = Ароматный, насыщенный травами и песто. Один кусочек - и ты на седьмом небе.
 
 
 ent-FoodMothBakedCorn = запечённая кукуруза
@@ -10768,7 +10803,7 @@ ent-FoodMothMacBalls = макшарики
 
 
 ent-FoodMealFishChips = фиш-н-чипс
-    .desc = Классика из жареной рыбы и картошки — горячо, жирно, вкусно.
+    .desc = Классика из жареной рыбы и картошки - горячо, жирно, вкусно.
 
 
 ent-FoodPSBTrash = обёртка от ПСБ
@@ -10790,11 +10825,11 @@ ent-FoodPSBBarBrownie = шоколадный рацион
 
 
 ent-FoodPSBBarCheese = сырный рацион
-    .desc = Три сыра в одном батончике — пармезан, моцарелла и чеддер. Сырный экстаз.
+    .desc = Три сыра в одном батончике - пармезан, моцарелла и чеддер. Сырный экстаз.
 
 
 ent-FoodPSBBarMeat = мясной рацион
-    .desc = Для настоящих хищников. Мясо и перец — просто и сочно.
+    .desc = Для настоящих хищников. Мясо и перец - просто и сочно.
 
 
 ent-FoodPSBBarVegetable = овощной рацион
@@ -10806,7 +10841,7 @@ ent-FoodPSBBarMint = мятный рацион
 
 
 ent-FoodPSBBarBanana = банановый рацион
-    .desc = Вкус бананового молочного коктейля в каждой крошке. Немного детства — даже в космосе.
+    .desc = Вкус бананового молочного коктейля в каждой крошке. Немного детства - даже в космосе.
 
 
 ent-FoodPSBBarWonka = рацион Вонки
@@ -10814,7 +10849,7 @@ ent-FoodPSBBarWonka = рацион Вонки
 
 
 ent-FoodMothCapreseSalad = салат капрезе
-    .desc = Просто, изысканно, вкусно. Никакой магии — только помидоры, сыр и базилик.
+    .desc = Просто, изысканно, вкусно. Никакой магии - только помидоры, сыр и базилик.
 
 
 ent-FoodMothFleetSalad = салат флотилии
@@ -10836,7 +10871,7 @@ ent-FoodMothCheeseSoup = сырный суп
 
 
 ent-FoodMothSeedSoup = суп из семян
-    .desc = Семена проращиваются, затем варятся — получается на удивление питательно.
+    .desc = Семена проращиваются, затем варятся - получается на удивление питательно.
 
 
 ent-FoodMothEyeballSoup = суп из глаз мотылька
@@ -10851,7 +10886,7 @@ ent-FoodMothOatStew = овсяное рагу
     .desc = Сытное блюдо из овсянки, сладкого картофеля и зимних овощей. Обнимет изнутри.
 
 
-ent-FoodMothHeartburnSoup = «изжоговый» суп
+ent-FoodMothHeartburnSoup = "изжоговый" суп
     .desc = Назван в честь розового цвета и остроты, которую ты точно не забудешь.
 
 
@@ -10868,7 +10903,7 @@ ent-FoodMothCheesyPorridge = сырная каша
 
 
 ent-FoodMothEggplantPolenta = жареный баклажан с полентой
-    .desc = Полента с сыром, кружочки баклажана и томатный соус — душевное угощение.
+    .desc = Полента с сыром, кружочки баклажана и томатный соус - душевное угощение.
 
 
 ent-FoodMothVegetarianChili = вегетарианское чили
@@ -10880,7 +10915,7 @@ ent-FoodMothCheesecakeBalls = шарики чизкейка
 
 
 ent-FoodMothMothmallow = лоток мотыльковых маршмеллоу
-    .desc = Лёгкие и пушистые веганские зефирки с ванилью и ромом. У мотыльков зовутся «облачными квадратиками».
+    .desc = Лёгкие и пушистые веганские зефирки с ванилью и ромом. У мотыльков зовутся "облачными квадратиками".
 
 
 ent-FoodMothMothmallowSlice = кусочек мотылькового маршмеллоу
@@ -10888,7 +10923,7 @@ ent-FoodMothMothmallowSlice = кусочек мотылькового маршм
 
 
 ent-FoodMothMoffin = мОффин
-    .desc = Пушистый, воздушный, чуть пыльный кекс — любимец всех мотыльков.
+    .desc = Пушистый, воздушный, чуть пыльный кекс - любимец всех мотыльков.
 
 
 ent-FoodPizzaCorncob = пицца с кукурузной коркой
@@ -10900,23 +10935,23 @@ ent-FoodPizzaCorncobSlice = кусок пиццы с кукурузной кор
 
 
 ent-FoodMothPizzaFirecracker = пицца-фейерверк
-    .desc = Предупреждение: действительно острая. Ваш рот — аренда на боль.
+    .desc = Предупреждение: действительно острая. Ваш рот - аренда на боль.
 
 
 ent-FoodMothPizzaFirecrackerSlice = кусок пиццы-фейерверка
     .desc = Жгучая, но неожиданно приятная. Осторожно, прилипает к сердцу.
 
 
-ent-FoodMothPizzaFiveCheese = пицца «пять сыров»
-    .desc = Вечный вопрос: сколько сыра — это слишком много сыра?
+ent-FoodMothPizzaFiveCheese = пицца "пять сыров"
+    .desc = Вечный вопрос: сколько сыра - это слишком много сыра?
 
 
-ent-FoodMothPizzaFiveCheeseSlice = кусок пиццы «пять сыров»
+ent-FoodMothPizzaFiveCheeseSlice = кусок пиццы "пять сыров"
     .desc = Самый сырный кусок во всей галактике!
 
 
 ent-FoodMothPizzaPesto = пицца с песто
-    .desc = Песто, сыр и травы — вот почему мотыльки её обожают.
+    .desc = Песто, сыр и травы - вот почему мотыльки её обожают.
 
 
 ent-FoodMothPizzaPestoSlice = кусок пиццы с песто
@@ -10924,7 +10959,7 @@ ent-FoodMothPizzaPestoSlice = кусок пиццы с песто
 
 
 ent-FoodMothPizzaCotton = хлопковая пицца
-    .desc = Кто-то назовёт это преступлением. Другие — кулинарным шедевром. Встречайте: сыр и хлопок!
+    .desc = Кто-то назовёт это преступлением. Другие - кулинарным шедевром. Встречайте: сыр и хлопок!
 
 
 ent-FoodMothPizzaCottonSlice = кусок хлопковой пиццы
@@ -11020,7 +11055,7 @@ ent-ColoredLightTubeFrostyBlue = морозно-синяя люминесцен�
 
 
 ent-ColoredLightTubeBlackLight = ультрафиолетовая люминесцентная трубка
-    .desc = Светит... ну как сказать... «чёрным». Лучше не смотреть, что она высветит.
+    .desc = Светит... ну как сказать... "чёрным". Лучше не смотреть, что она высветит.
 
 
 ent-LightBulbMaintenanceRed = красная лампа накаливания
@@ -11031,7 +11066,7 @@ ent-MercuryChemistryBottle = бутылочка с ртутью
 
 
 ent-BaseAmphora = амфора
-    .desc = Глиняный сосуд для жидкостей. Древние технологии — всё ещё надёжны.
+    .desc = Глиняный сосуд для жидкостей. Древние технологии - всё ещё надёжны.
 
 
 ent-BibleMystagogue = книга тайн
@@ -11058,7 +11093,7 @@ ent-PillChloralHydrate = таблетка хлоралгидрата
 
 
 ent-Hairball = комок шерсти
-    .desc = Кошачий привет. Заглушка для канализации. Спрайт временный, запах — навсегда.
+    .desc = Кошачий привет. Заглушка для канализации. Спрайт временный, запах - навсегда.
 
 
 ent-FishLabeler = метка для рыб
@@ -11068,34 +11103,34 @@ ent-FishLabeler = метка для рыб
 ent-ShellSoulbreaker = патрон (.50 душелом)
 
 
-ent-BaseMagazineUniversalMagnum = магазин «Универсал» Mk32 (.45 магнум)
+ent-BaseMagazineUniversalMagnum = магазин Юнивёрсал Mk32 (.45 магнум)
 
-ent-MagazineUniversalMagnumEmpty = магазин «Универсал» Mk32 (.45 магнум, пустой)
+ent-MagazineUniversalMagnumEmpty = магазин Юнивёрсал Mk32 (.45 магнум, пустой)
 
-ent-MagazineUniversalMagnum = магазин «Универсал» Mk32 (.45 магнум, боевой)
+ent-MagazineUniversalMagnum = магазин Юнивёрсал Mk32 (.45 магнум, боевой)
 
-ent-MagazineUniversalMagnumPractice = магазин «Универсал» Mk32 (.45 магнум, учебный)
+ent-MagazineUniversalMagnumPractice = магазин Юнивёрсал Mk32 (.45 магнум, учебный)
 
-ent-MagazineUniversalMagnumIncendiary = магазин «Универсал» Mk32 (.45 магнум, зажигательный)
+ent-MagazineUniversalMagnumIncendiary = магазин Юнивёрсал Mk32 (.45 магнум, зажигательный)
 
-ent-MagazineUniversalMagnumUranium = магазин «Универсал» Mk32 (.45 магнум, урановый)
+ent-MagazineUniversalMagnumUranium = магазин Юнивёрсал Mk32 (.45 магнум, урановый)
 
-ent-MagazineUniversalMagnumShrapnel = магазин «Универсал» Mk32 (.45 магнум, шрапнель)
-
-
-ent-MagazineLightRifleMarkOneEmpty = обойма винтовки Mark I (.30, пустая)
-
-ent-MagazineLightRifleMarkOne = обойма винтовки Mark I (.30, заряженная)
+ent-MagazineUniversalMagnumShrapnel = магазин Юнивёрсал Mk32 (.45 магнум, шрапнель)
 
 
-ent-PelletShotgunSoulbreaker = дробь (.50 «Раздушитель»)
+ent-MagazineLightRifleMarkOneEmpty = обойма винтовки Марк 1 (.30, пустая)
+
+ent-MagazineLightRifleMarkOne = обойма винтовки Марк 1 (.30, заряженная)
 
 
-ent-WeaponSniperGrand = винтовка «Марк 1»
+ent-PelletShotgunSoulbreaker = дробь (.50 "Раздушитель")
+
+
+ent-WeaponSniperGrand = винтовка Марк 1
     .desc = Тяжёлая, надёжная полуавтоматическая винтовка, построенная по мотивам векового оружия. Использует патроны калибра .30.
 
 
-ent-WeaponSniperCeremonial = церемониальная винтовка «Марк 1»
+ent-WeaponSniperCeremonial = церемониальная винтовка "Марк 1"
     .desc = Церемониальный вариант винтовки Mark 1, окрашенный в изящные сине-белые тона. Использует патроны калибра .30.
 
 
@@ -11112,7 +11147,7 @@ ent-SecBreachingHammer = штурмовой молот
 
 
 ent-KatanaDulled = катана
-    .desc = Древнее искусство, воссозданное из современного пластали. Это лезвие притуплено — к счастью или к несчастью.
+    .desc = Древнее искусство, воссозданное из современного пластали. Это лезвие притуплено - к счастью или к несчастью.
 
 
 ent-ClaymoreDulled = клеймор
@@ -11146,7 +11181,7 @@ ent-HolosignEng = голографический знак: инженерный 
 
     .desc = Постоянно работающий светильник с холодным голубым свечением. Не забудьте лампу.
 
-    .desc = Осветительный прибор с чёрным светом — если такое вообще возможно. Требует лампы.
+    .desc = Осветительный прибор с чёрным светом - если такое вообще возможно. Требует лампы.
 
     .desc = Постоянно работающий чёрный светильник. Магия? Технологии? Кто знает.
 
@@ -11192,7 +11227,7 @@ ent-VendingMachineBoxingDrobe = боксомат
 
 
 ent-VendingMachineRepDrobe = репомат
-    .desc = Автомат для всех нужд репортёра. Если ваш дресс-код — это всё, что вам нужно.
+    .desc = Автомат для всех нужд репортёра. Если ваш дресс-код - это всё, что вам нужно.
 
 
 ent-VendingMachineMNKDrobe = MoNoKrome
@@ -11224,7 +11259,7 @@ ent-LockerForensicMantis = шкаф Мантиса
 
 
 ent-BarSignWhiskeyEcho = виски-Эхо
-    .desc = Ну что, парень, садись и выпей! Здесь девиз один: «Трезвости — смерть!»
+    .desc = Ну что, парень, садись и выпей! Здесь девиз один: «Трезвости - смерть!»
 
 
 ent-BarSignKlubSkub = Клуб Скуб
@@ -11236,11 +11271,11 @@ ent-PaintingMothBigCatch = Большой улов
 
 
 ent-PosterContrabandSaucerNumberOne = Летающая тарелка №1!
-    .desc = Из всех станций в юрисдикции NyanoTrasen, «Тарелка» заняла почётное первое место из пяти! Поздравляем!
+    .desc = Из всех станций в юрисдикции NyanoTrasen, "Тарелка" заняла почётное первое место из пяти! Поздравляем!
 
 
 ent-PosterContrabandBreadLies = Ложь о хлебе
-    .desc = Вас обманули. «Большого Хлеба» не существует. Он не реален. Перестаньте его искать.
+    .desc = Вас обманули. "Большого Хлеба" не существует. Он не реален. Перестаньте его искать.
 
 
 ent-PosterContrabandAyaya = Айяйяяя!
@@ -11248,11 +11283,11 @@ ent-PosterContrabandAyaya = Айяйяяя!
 
 
 ent-PosterLegitDejaVu = Зона Дежавю
-    .desc = Вы здесь впервые. Если станция кажется вам знакомой — немедленно сообщите сотруднику NanoTrasen.
+    .desc = Вы здесь впервые. Если станция кажется вам знакомой - немедленно сообщите сотруднику NanoTrasen.
 
 
 ent-PosterLegitDontPanic = Не паникуй
-    .desc = Единственное, что может меня успокоить — это зелёный комок в космосе с руками, красным языком и огромной пастью.
+    .desc = Единственное, что может меня успокоить - это зелёный комок в космосе с руками, красным языком и огромной пастью.
 
 
 ent-PosterLegitBarDrinks = Постер бара
@@ -11279,12 +11314,12 @@ ent-PosterLegitPieSlice = Пироговый плакат
     .desc = Пироги полезны и вкусны! Попроси повара начать их готовить.
 
 
-ent-PosterLegitPizzaHope = Пицца — это надежда
+ent-PosterLegitPizzaHope = Пицца - это надежда
     .desc = В самые тёмные времена остаётся только одно: ПИЦЦА. Требуй у логиста экстренную поставку!
 
 
 ent-PosterLegitMedicate = Прими таблеточки
-    .desc = Возможные побочки — практически всё, что умеет человеческий организм: от лёгкой зевоты и слезящихся глаз до внезапного телепорта и неудержимого йодля. При появлении чего-то из списка звоните доктору — или бармену.
+    .desc = Возможные побочки - практически всё, что умеет человеческий организм: от лёгкой зевоты и слезящихся глаз до внезапного телепорта и неудержимого йодля. При появлении чего-то из списка звоните доктору - или бармену.
 
 
 ent-PosterLegitNoTouching = Руками не трогать
@@ -11292,11 +11327,11 @@ ent-PosterLegitNoTouching = Руками не трогать
 
 
 ent-PosterLegitChknDnnr = «Курочка-бестрочка»
-    .desc = Хрустящие крылышки, кряк — и ты в раю (и, возможно, в реанимации от холестерина).
+    .desc = Хрустящие крылышки, кряк - и ты в раю (и, возможно, в реанимации от холестерина).
 
 
 ent-PosterLegitShoukou = плакат «Сёко»
-    .desc = Забавные значки: кто-то видит «Сёко», а кто-то — «Сяоган». Спорьте, сколько влезет.
+    .desc = Забавные значки: кто-то видит «Сёко», а кто-то - «Сяоган». Спорьте, сколько влезет.
 
 
 ent-PosterLegitCornzza = кукурузза!
@@ -11319,7 +11354,7 @@ ent-PosterMapNorthway = карта «Нортвей»
     .desc = Схема звездолёта «Нортвей». Не заблудитесь в коридорах… хотя заблудитесь.
 
 
-ent-PosterContrabandSafetyMothSyndie = Синдимот — Ядерная операция
+ent-PosterContrabandSafetyMothSyndie = Синдимот - Ядерная операция
     .desc = Синдимот™ советует: «Оставь ядерный диск без присмотра, будет весело!»
 
 
@@ -11328,19 +11363,19 @@ ent-PosterLegitSafetyMothPoisoning = Моль Безопасности: Отра
 
 
 ent-PosterLegitSafetyMothBoH = Моль Безопасности: Сумки сингулярности
-    .desc = Моль Безопасности предупреждает: «Никогда не вкладывай сумку ХоСа в сумку ХоСа! Взрыв — это не стиль, это боль».
+    .desc = Моль Безопасности предупреждает: «Никогда не вкладывай сумку ХоСа в сумку ХоСа! Взрыв - это не стиль, это боль».
 
 
 ent-PosterLegitSafetyMothFires = Моль Безопасности: Пожары
-    .desc = Держи огнетушитель под рукой и плазму — в баллоне, а не в коридоре.
+    .desc = Держи огнетушитель под рукой и плазму - в баллоне, а не в коридоре.
 
 
 ent-PosterLegitSafetyMothPills = Моль Безопасности: Таблетки
-    .desc = Брошенные пилюли съедают крысы, ассистенты и ГСБ. Храни лекарства в бутылках, а нервы — в порядке.
+    .desc = Брошенные пилюли съедают крысы, ассистенты и ГСБ. Храни лекарства в бутылках, а нервы - в порядке.
 
 
 ent-PosterLegitSafetyMothGlimmer = Моль Безопасности: Блеск-бабах
-    .desc = Когда уровень глиммера красный, залезай в шкаф и молись. Или просто эвакуируйся — тоже вариант.
+    .desc = Когда уровень глиммера красный, залезай в шкаф и молись. Или просто эвакуируйся - тоже вариант.
 
 
 ent-SignSec = табличка «Служба безопасности»
@@ -11377,26 +11412,26 @@ ent-CocoonedHumanoid = кокон с гуманоидом
 
 
 ent-RaiseGlimmerObjective = Подними Глиммер
-    .desc = Разгони чародейский блеск до нужного уровня. Чем ярче — тем веселее (и опаснее).
+    .desc = Разгони чародейский блеск до нужного уровня. Чем ярче - тем веселее (и опаснее).
 
 
 ent-DragonSurviveObjective = Выжить
-    .desc = Ты — дракон. Живи, иначе корона упадёт.
+    .desc = Ты - дракон. Живи, иначе корона упадёт.
 
-    .desc = Взломай научный сервер своими перчатками-хакерами и скачай все мозги учёных. Если учёные лентяи — придётся поработать за них.
+    .desc = Взломай научный сервер своими перчатками-хакерами и скачай все мозги учёных. Если учёные лентяи - придётся поработать за них.
 
     .desc = Заложи бомбу строго в указанном месте. В другом месте она лишь поскулит и не взорвётся.
 
 
 ent-NinjaSurviveObjective = Выжить
-    .desc = Мёртвый ниндзя — плохой ниндзя. Будь хорошим.
+    .desc = Мёртвый ниндзя - плохой ниндзя. Будь хорошим.
 
 
 ent-TerrorObjective = Наведи ужас
     .desc = Взломай комм-консоль перчатками и вызови ещё одну головную боль для станции.
 
 
-ent-MassArrestObjective = Всех — в розыск!
+ent-MassArrestObjective = Всех - в розыск!
     .desc = Хакни базу данных и сделай так, чтобы каждый стал «особо опасным». Работа СБ мечты.
 
 
@@ -11413,15 +11448,15 @@ ent-DieObjective = Принять славную смерть
 
 
 ent-HijackShuttleObjective = Захватить аварийный шаттл
-    .desc = Покиньте станцию на шаттле, не оставив на борту ни одного верного корпорации НаноТрейзен. В ход идут любые средства. Агенты Синдиката, враги корпорации и даже пленники в наручниках — допустимы. Помощь извне? Только от союзного агента.
+    .desc = Покиньте станцию на шаттле, не оставив на борту ни одного верного корпорации НаноТрейзен. В ход идут любые средства. Агенты Синдиката, враги корпорации и даже пленники в наручниках - допустимы. Помощь извне? Только от союзного агента.
 
-    .desc = Как хотите — главное, чтобы он не добрался до ЦентКома.
+    .desc = Как хотите - главное, чтобы он не добрался до ЦентКома.
 
     .desc = Этого начальника нужно убрать. Вы и сами понимаете, почему. Удачи, агент.
 
-    .desc = Хотите — раскрывайтесь, хотите — нет. Главное, чтобы он выжил.
+    .desc = Хотите - раскрывайтесь, хотите - нет. Главное, чтобы он выжил.
 
-    .desc = Хотите — раскройтесь, хотите — молчите. Главное — чтобы он выполнил задачу.
+    .desc = Хотите - раскройтесь, хотите - молчите. Главное - чтобы он выполнил задачу.
 
 
 ent-SalvageShuttleMarker = маяк утилизаторского шаттла
@@ -11432,11 +11467,11 @@ ent-ActionMantisSummonBlackBlade = Призвать Чёрный Клинок
 
 
 ent-MantisBlackBlade = чёрный меч
-    .desc = Огромный клинок, исписанный странными рунами. Шепчет своему владельцу — без умолку.
+    .desc = Огромный клинок, исписанный странными рунами. Шепчет своему владельцу - без умолку.
 
 
 ent-ActionMimeInvisibleWall = Создать невидимую стену
-    .desc = Создаёт перед вами невидимую преграду — если место позволяет.
+    .desc = Создаёт перед вами невидимую преграду - если место позволяет.
 
 
 ent-BaseMindRole = Роль разума
@@ -11449,11 +11484,11 @@ ent-MindRoleGhostRoleNeutral = Роль призрака (нейтральная
 
 ent-MindRoleGhostRoleFamiliar = Роль призрака (фамильяр)
 
-ent-MindRoleGhostRoleFreeAgent = Роль призрака (свободный агент)
+ent-MindRoleGhostRoleFreeAgent = Роль призрака (вольный антагонист)
 
 ent-MindRoleGhostRoleSilicon = Роль призрака (силикон)
 
-ent-MindRoleGhostRoleSiliconAntagonist = Роль призрака (антагонист-силикон)
+ent-MindRoleGhostRoleSiliconAntagonist = Роль призрака (взломанный ИИ)
 
 ent-MindRoleGhostRoleSoloAntagonist = Роль призрака (одиночный антагонист)
 
@@ -11521,9 +11556,9 @@ ent-BaseComputerModularCircuitBoard = плата модульного компь
 
 ent-UnburnedDiskPrototype = прототип незаписанного диска
 
-ent-CrewMonitorDiskPrototype = диск «Мониторинг экипажа»
+ent-CrewMonitorDiskPrototype = диск "Мониторинг экипажа"
 
-ent-CommunicationsConsoleDiskPrototype = диск «Консоль связи»
+ent-CommunicationsConsoleDiskPrototype = диск "Консоль связи"
 
 ent-DiskBurner = дисковый прожигатель
     .desc = Устройство, записывающее программу с компьютерной платы на диск.
@@ -11549,7 +11584,7 @@ ent-ClothingUniformJumpsuitSeniorTrooper = форма старшего бойц�
     .desc = Официальная форма бойцов NanoTrasen. Обычно выдают с машиной.
 
 
-ent-WeaponSubMachineGunBRDIR25BSO = «BRDI R-25»
+ent-WeaponSubMachineGunBRDIR25BSO = BRDI R-25
     .desc = Знаменитое оружие Иностранного Легиона Республики Бисель. Перекрашено для офицеров Синего Щита.
     .suffix = Автомат
 
@@ -11564,23 +11599,23 @@ ent-SpaceWindVisual = вихри космического ветра
 ent-OrganXelthiaStomach = желудок кселтии
 
 
-ent-HeadDummy = манекен — голова
+ent-HeadDummy = манекен - голова
 
-ent-LeftArmDummy = манекен — левая рука
+ent-LeftArmDummy = манекен - левая рука
 
-ent-RightArmDummy = манекен — правая рука
+ent-RightArmDummy = манекен - правая рука
 
-ent-LeftHandDummy = манекен — левая кисть
+ent-LeftHandDummy = манекен - левая кисть
 
-ent-RightHandDummy = манекен — правая кисть
+ent-RightHandDummy = манекен - правая кисть
 
-ent-LeftLegDummy = манекен — левая нога
+ent-LeftLegDummy = манекен - левая нога
 
-ent-RightLegDummy = манекен — правая нога
+ent-RightLegDummy = манекен - правая нога
 
-ent-LeftFootDummy = манекен — левая ступня
+ent-LeftFootDummy = манекен - левая ступня
 
-ent-RightFootDummy = манекен — правая ступня
+ent-RightFootDummy = манекен - правая ступня
 
 
 ent-PartTajaran = часть тела таяры
@@ -11640,6 +11675,7 @@ ent-FieldSurgeryKit = полевой хирургический набор
 ent-BasePassport = паспорт
     .desc = Удостоверяет личность и гражданство владельца.
 
+
 ent-BieselPassport = паспорт Республики Бисель
     .desc = { ent-BasePassport.desc }
 
@@ -11675,129 +11711,130 @@ ent-ClothingBeltMilitaryWebbingCMOFilled = подсумок главврача
     .desc = Медицинский разгрузочный жилет с глубокими карманами. Для профессионалов и полевых медиков.
 
 
-ent-ClothingBeltTCAFWebbing = подсумок ВС ТЦ
-    .desc = Подходит для боекомплекта, снаряжения и всего, что пригодится в бою.
+ent-ClothingBeltTCAFWebbing = подсумок ВСТЦ
+    .desc = Подходит для боекомплекта, снаряжения и всего, что пригодится в бою. Разработка Вооружённых Сил Тау-Цети.
 
 
-ent-ClothingHandsGlovesCombatTCAF = боевые перчатки ВС ТЦ
-    .desc = Тактические перчатки древнего соларианского образца, по-прежнему в ходу у армии Биселя.
+ent-ClothingHandsGlovesCombatTCAF = боевые перчатки ВСТЦ
+    .desc = Тактические перчатки древнего образца Солнечного Альянса, по-прежнему в ходу у армии Биселя. Разработка Вооружённых Сил Тау-Цети.
 
 
-ent-ClothingHeadHelmetHardsuitTCFLTacsuit = шлем тактикостюма ИЛ ТЦ
-    .desc = Современный шлем, используемый в комплекте с тактикостюмом ИЛ ТЦ.
+ent-ClothingHeadHelmetHardsuitTCFLTacsuit = шлем тактикостюма ИЛТЦ
+    .desc = Современный шлем, используемый в комплекте с тактикостюмом Иностранного Легиона Тау-Цети.
 
 
-ent-ClothingHeadHelmetTCFLHeavy = тяжёлый тактический шлем ИЛ ТЦ
-    .desc = Оснащён лицевым щитком из баллистического полимера. Оборудование ИЛ ТЦ часто представляет собой переработку соларианского вооружения.
+ent-ClothingHeadHelmetTCFLHeavy = тяжёлый тактический шлем ИЛТЦ
+    .desc = Оснащён лицевым щитком из баллистического полимера. Оборудование Иностранного Легиона Тау-Цети часто представляет собой переработку вооружения Солнечного Альянса.
 
 
-ent-ClothingHeadHelmetTCFLNoVisor = лёгкий шлем ВС ТЦ
-    .desc = Базовый шлем, выдаваемый солдатам Армии Тау Кита.
+ent-ClothingHeadHelmetTCFLNoVisor = лёгкий шлем ВСТЦ
+    .desc = Базовый шлем, выдаваемый солдатам Вооружённых Сил Тау-Цети.
 
 
-ent-ClothingHeadHelmetTCFLVisor = лёгкий шлем ВС ТЦ с визором
-    .desc = Базовый шлем, выдаваемый солдатам Армии Тау Кита.
+ent-ClothingHeadHelmetTCFLVisor = лёгкий шлем ВСТЦ с визором
+    .desc = Базовый шлем, выдаваемый солдатам Вооружённых Сил Тау-Цети.
 
 
-ent-ClothingHeadHatTCAFBeretDress = парадный берет ВС ТЦ
-    .desc = Парадный берет действующих и бывших военных Тау Кита.
+ent-ClothingHeadHatTCAFBeretDress = парадный берет ВСТЦ
+    .desc = Парадный берет действующих и бывших Вооружённых Сил Тау-Цети.
 
 
-ent-ClothingHeadHatTCAFBeretField = полевой берет ВС ТЦ
-    .desc = Полевой берет для военнослужащих Армии Тау Кита.
+ent-ClothingHeadHatTCAFBeretField = полевой берет ВСТЦ
+    .desc = Полевой берет для Вооружённых Сил Тау-Цети.
 
 
-ent-ClothingHeadHatTCFLBeretDress = парадный берет ИЛ ТЦ
-    .desc = Парадный берет Иностранного Легиона Тау Кита. Часто встречается в барах по всему Орионскому Клинку.
+ent-ClothingHeadHatTCFLBeretDress = парадный берет ИЛТЦ
+    .desc = Парадный берет Иностранного Легиона Тау-Цети. Часто встречается у военнослужащих по всему Орионскому Выступу.
+# The translation of "Orion Spur" is taken from "nationality_description_izweski"
 
 
-ent-ClothingHeadHatTCFLBeretField = полевой берет ИЛ ТЦ
-    .desc = Полевой берет для легионеров ИЛ ТЦ. Часто встречается в барах по всему Орионскому Клинку.
+ent-ClothingHeadHatTCFLBeretField = полевой берет ИЛТЦ
+    .desc = Полевой берет Иностранного Легиона Тау-Цети. Часто встречается у военнослужащих по всему Орионскому Выступу.
 
 
-ent-ClothingHeadHatTCFLBeretSentinel = берет стража ИЛ ТЦ
-    .desc = Парадный берет элитных легионеров Иностранного Легиона Тау Кита.
+ent-ClothingHeadHatTCFLBeretSentinel = берет стража ИЛТЦ
+    .desc = Парадный берет элитного бойца Иностранного Легиона Тау-Цети.
 
 
-ent-ClothingHeadHatTCFLSoftCap = мягкая фуражка ИЛ ТЦ
-    .desc = Тёплая шерстяная шапка легионера ИЛ ТЦ.
+ent-ClothingHeadHatTCFLSoftCap = мягкая фуражка ИЛТЦ
+    .desc = Тёплая шерстяная шапка легионера Иностранного Легиона Тау-Цети.
 
 
-ent-ClothingOuterHardsuitTCFL = тактикостюм ИЛ ТЦ
-    .desc = Стандартная броня для флота Солнечного альянса. Снаружи — полимерный костюм с пластитановой плитой, внутри — бирка: «Производитель: „Вооружение Киберсан“. Только для Соларианцев».
+ent-ClothingOuterHardsuitTCFL = тактикостюм ИЛТЦ
+    .desc = Стандартная броня для флота Солнечного Альянса. Снаружи - полимерный костюм с пластитановой плитой, внутри — бирка: "Произведено CyberSun Armaments. Только для Солнечноно Альянса".
 
 
-ent-ClothingOuterArmorTCFLHeavy = тяжёлая броня ВС ТЦ
-    .desc = Массивная броня, используемая Армией Тау Кита. Раньше принадлежала Соларианскому Альянсу, теперь производится локальными компаниями.
+ent-ClothingOuterArmorTCFLHeavy = тяжёлая броня ВСТЦ
+    .desc = Массивная броня, используемая Вооружёнными Силами Тау-Цети. Раньше принадлежала Солнечному Альянсу, теперь же производится локальными компаниями.
 
 
-ent-ClothingOuterArmorTCFLLight = бронежилет ВС ТЦ
-    .desc = Стандартный бронежилет пехоты Армии Тау Кита.
+ent-ClothingOuterArmorTCFLLight = бронежилет ВСТЦ
+    .desc = Стандартный бронежилет пехоты Вооружённых Сил Тау-Цети.
 
 
-ent-ClothingOuterJacketTCAF = куртка ВС ТЦ
-    .desc = Качественная куртка из прочной и огнестойкой ткани. Носится действующими и бывшими военными.
+ent-ClothingOuterJacketTCAF = куртка ВСТЦ
+    .desc = Качественная куртка из прочной и огнестойкой ткани. Носится действующими и бывшими военными Вооружённых Сил Тау-Цети.
 
 
-ent-ClothingUniformJumpsuitTCAFArmsman = форма армейца ВС ТЦ
-    .desc = Униформа для солдат и ветеранов Тау Кита.
+ent-ClothingUniformJumpsuitTCAFArmsman = форма армейца ВСТЦ
+    .desc = Униформа для солдат и ветеранов Вооружённых Сил Тау-Цети.
 
 
-ent-ClothingUniformJumpsuitTCFLLegate = форма легата ИЛ ТЦ
-    .desc = Официальная форма для офицеров Иностранного Легиона.
+ent-ClothingUniformJumpsuitTCFLLegate = форма легата ИЛТЦ
+    .desc = Официальная форма для офицеров Иностранного Легиона Тау-Цети.
 
 
-ent-ClothingUniformJumpsuitTCFLPilot = форма пилота ИЛ ТЦ
-    .desc = Униформа лётного состава Легиона.
+ent-ClothingUniformJumpsuitTCFLPilot = форма пилота ИЛТЦ
+    .desc = Униформа лётного состава Иностранного Легиона Тау-Цети.
 
 
-ent-ClothingUniformJumpsuitTCFLSentinel = форма стража ИЛ ТЦ
-    .desc = Униформа унтер-офицеров Легиона.
+ent-ClothingUniformJumpsuitTCFLSentinel = форма стража ИЛТЦ
+    .desc = Униформа унтер-офицеров Иностранного Легиона Тау-Цети.
 
 
-ent-ClothingUniformJumpsuitTCFLVolunteer = форма добровольца ИЛ ТЦ
-    .desc = Униформа для рядового состава ИЛ ТЦ. Этот добровольческий корпус принимает всех — вне зависимости от расы и убеждений.
+ent-ClothingUniformJumpsuitTCFLVolunteer = форма добровольца ИЛТЦ
+    .desc = Униформа для рядового состава Иностранного Легиона Тау-Цети. Этот добровольческий корпус принимает всех - вне зависимости от расы и убеждений.
 
 
-ent-ClothingModsuitTCFLLegionnaire = контроллер модсьюта «Легионер» ИЛ ТЦ
-    .desc = Основной модуль управления модсьютом ИЛ ТЦ. Обычно надевается офицерами Легиона.
+ent-ClothingModsuitTCFLLegionnaire = контроллер модсьюта "Легионер" ИЛТЦ
+    .desc = Основной модуль управления модсьютом Иностранного Легиона Тау-Цети. Обычно надевается офицерами Легиона.
 
 
-ent-ClothingModsuitGauntletsTCFLLegionnaire = перчатки модсьюта «Легионер» ИЛ ТЦ
-    .desc = Перчатки, специально созданные для боевого модсьюта.
+ent-ClothingModsuitGauntletsTCFLLegionnaire = перчатки модсьюта "Легионер" ИЛТЦ
+    .desc = Перчатки, специально созданные для боевого модсьюта Иностранного Легиона Тау-Цети.
 
 
-ent-ClothingModsuitHelmetTCFLLegionnaire = шлем модсьюта «Легионер» ИЛ ТЦ
-    .desc = Шлем последнего поколения от NanoTrasen, с встроенным HUD.
+ent-ClothingModsuitHelmetTCFLLegionnaire = шлем модсьюта "Легионер" ИЛТЦ
+    .desc = Шлем последнего поколения от NanoTrasen, с встроенным интерфейсом. Это часть модсьюта Иностранного Легиона Тау-Цети.
 
 
-ent-ClothingModsuitChestplateTCFLLegionnaire = кираса модсьюта «Легионер» ИЛ ТЦ
-    .desc = Нагрудник со встроенными сервоприводами, уменьшающими нагрузку.
+ent-ClothingModsuitChestplateTCFLLegionnaire = кираса модсьюта "Легионер" ИЛТЦ
+    .desc = Нагрудник со встроенными сервоприводами, уменьшающими нагрузку. Это часть модсьюта Иностранного Легиона Тау-Цети.
 
 
-ent-ClothingModsuitBootsTCFLLegionnaire = магобувь модсьюта «Легионер» ИЛ ТЦ
-    .desc = Модульные магоботы, не замедляют носителя, пока костюм активен.
+ent-ClothingModsuitBootsTCFLLegionnaire = магобувь модсьюта "Легионер" ИЛТЦ
+    .desc = Модульные магоботы, не замедляют носителя, пока костюм активен. Это часть модсьюта Иностранного Легиона Тау-Цети.
 
 
-ent-ClothingUniformJumpskirtHydroponicsEOC = комбинезон Восточно-Орионской Компании
-    .desc = Юбка-комбинезон, используемая сельхозработниками EOC.
+ent-ClothingUniformJumpskirtHydroponicsEOC = комбинезон EOC
+    .desc = Юбка-комбинезон, используемая работниками East-Orion Company.
 
 
 ent-ClothingUniformJumpskirtSecurityEOC = юбка охраны FCU
     .desc = Униформа охранников Гражданского Союза Фермеров (FCU), защищающих интересы EOC.
 
 
-ent-ClothingUniformJumpsuitHydroponicsEOC = ново-Нидерландский костюм
-    .desc = Рабочий комбинезон сельхозсектора Восточно-Орионской Компании.
+ent-ClothingUniformJumpsuitHydroponicsEOC = костюм EOC
+    .desc = Рабочий комбинезон сельхозсектора East-Orion Company.
 
 
 
 ent-ClothingUniformJumpsuitSecurityEOC = комбинезон СФК
-    .desc = Стандартная униформа Союза Фермерских Кооперативов, выдаётся сотрудникам Восточно-Орионской Компании, охраняющим сельскохозяйственные активы и интересы.
+    .desc = Стандартная униформа Союза Фермерских Кооперативов, выдаётся сотрудникам East-Orion Company, охраняющим сельскохозяйственные активы и интересы.
 
 
 ent-ClothingHeadHelmetHeavyAblative = тяжёлый лазеростойкий шлем
-    .desc = Бронированный шлем от Zavodskoi Interstellar, защищающий от лазеров лучше всего на рынке. Минус — в нём сложно двигаться.
+    .desc = Бронированный шлем от Zavodskoi Interstellar, защищающий от лазеров лучше всего на рынке. Минус - в нём сложно двигаться.
 
 
 ent-ClothingHeadHelmetHeavyBallistic = тяжёлый баллистический шлем
@@ -11841,7 +11878,7 @@ ent-ClothingOuterArmorStandardHeavy = тяжёлая броня охраны
 
 
 ent-ClothingOuterArmorHoSHeavy = тяжёлая тактическая броня
-    .desc = Прочная броня для командного состава NT. Защищает и говорит всем: «я тут главный».
+    .desc = Прочная броня для командного состава NT. Защищает и говорит всем: "я тут главный".
 
 
 ent-ClothingUniformJumpsuitHephAtmos = комбинезон атмосферника «Гефеста»
@@ -11881,7 +11918,7 @@ ent-ClothingUniformJumpsuitNTCargoTech = комбинезон грузового
 
 
 ent-ClothingUniformJumpsuitNTEngineer = комбинезон инженера NT
-    .desc = Униформа инженеров, создающих станции и иногда — чудеса.
+    .desc = Униформа инженеров, создающих станции и иногда - чудеса.
 
 
 ent-ClothingUniformJumpsuitNTEngineeringApprentice = комбинезон ученика-инженера NT
@@ -11905,7 +11942,7 @@ ent-ClothingHeadHatSANArmyCap = соларианская армейская фу
 
 
 ent-ClothingHeadHatSANArmyCapOfficer = фуражка соларианского офицера
-    .desc = Фуражка с офицерскими знаками отличия. Свет Солнца — в глаза, но честь — превыше.
+    .desc = Фуражка с офицерскими знаками отличия. Свет Солнца - в глаза, но честь - превыше.
 
 
 ent-ClothingHeadHatSANArmyCapSenior = фуражка старшего офицера Соларианской армии
@@ -11913,11 +11950,11 @@ ent-ClothingHeadHatSANArmyCapSenior = фуражка старшего офице
 
 
 ent-ClothingHeadHatSANArmyField = соларианская полевая шляпа
-    .desc = Простая армейская шляпа для пехоты. Цвет — оливковый.
+    .desc = Простая армейская шляпа для пехоты. Цвет - оливковый.
 
 
 ent-ClothingHeadHatSANArmyFieldGrey = соларианская полевая шляпа
-    .desc = Простая армейская шляпа для пехоты. Цвет — серый, как моральный кодекс.
+    .desc = Простая армейская шляпа для пехоты. Цвет - серый, как моральный кодекс.
 
 
 ent-ClothingHeadHatSANArmyGarrison = шапка гарнизонника Соларианской армии
@@ -11945,7 +11982,7 @@ ent-ClothingHeadHatSANNavyCap = фуражка Соларианского фло
 
 
 ent-ClothingHeadHatSANNavyCapAdmiral = кепка адмирала Солнечного флота
-    .desc = Для тех случаев, когда приказываешь стеклянную бомбардировку ксено-городов — только эта кепка достойна венчать твой череп.
+    .desc = Для тех случаев, когда приказываешь стеклянную бомбардировку ксено-городов - только эта кепка достойна венчать твой череп.
 
 
 ent-ClothingHeadHatSANNavyCapOfficer = кепка офицера Солнечного флота
@@ -11953,129 +11990,114 @@ ent-ClothingHeadHatSANNavyCapOfficer = кепка офицера Солнечн�
 
 
 ent-ClothingHeadHatSANNavyCapOfficerSenior = кепка старшего офицера Солнечного флота
-    .desc = Шапка тех, кто не просто приказывает — их слова вписывают в устав.
+    .desc = Шапка тех, кто не просто приказывает - их слова вписывают в устав.
 
 
 ent-ClothingHeadHelmetSAN = тактический шлем ФСА
-    .desc = Почти неотличим от древнего шлема-салета. Теперь — сплав, из которого делают обшивку звёздных кораблей.
+    .desc = Почти неотличим от древнего шлема-салета. Теперь - сплав, из которого делают обшивку звёздных кораблей Флота Солнечного Альянса.
 
 
-ent-ClothingHeadHatSANWheelCap = инженерная кепка Солнечного флота
-    .desc = Её также называют «шапка механика». Обычно носится техниками в вооружённых силах ФСА.
+ent-ClothingHeadHatSANWheelCap = инженерная кепка ФСА
+    .desc = Её также называют "шапка механика". Обычно носится техниками в вооружённых силах Флота Солнечного Альянса.
 
 
 ent-ClothingOuterVestWebSAN = разгрузочный жилет ФСА
-    .desc = Стандартная броня флота Солнечного альянса. Дешёв всё, кроме брони — на ней не сэкономили. Внутри на бирке: «Производитель: „Вооружение Киберсан“. Только для Соларианцев».
+    .desc = Стандартная броня Флота Солнечного Альянса. Дёшево всё, кроме брони - на ней не сэкономили. Внутри, на бирке, написано: "Произведено CyberSun Armaments. Эксклюзив для Флота Солнечного Альянса."
 
 
-ent-ClothingUniformJumpsuitSolArmyService = униформа солдата армии Сол
-    .desc = Стандартная форма службы для рядового состава. Почти не используется, уступая место полевому обмундированию.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolArmyService = униформа солдата ВССА
+    .desc = Стандартная форма службы для рядового состава Вооружённых Сил Солнечного Альянса. Почти не используется, уступая место полевому обмундированию.
 
 
-ent-ClothingUniformJumpsuitSolArmyServiceGeneral = униформа генерала армии Сол
-    .desc = Форма службы генералов армии. В бою и на параде — одна и та же.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolArmyServiceGeneral = униформа генерала ВССА
+    .desc = Форма службы генералов Вооружённых Сил Солнечного Альянса. В бою и на параде - одна и та же.
 
 
-ent-ClothingUniformJumpsuitSolArmyServiceOfficer = униформа офицера армии Сол
-    .desc = Униформа для офицеров сухопутных войск Сол.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolArmyServiceOfficer = униформа офицера ВССА
+    .desc = Униформа для офицеров Вооружённых Сил Солнечного Альянса.
 
 
-ent-ClothingUniformJumpsuitSolFatigueGreen = зелёная униформа Сол
-    .desc = Униформа для «пушечного мяса» Сол. Земли-матери больше нет, но олива всё ещё помнится в броне.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolFatigueGreen = зелёный камуфляж ВССА
+    .desc = Униформа для "пушечного мяса" Вооружённых Сил Солнечного Альянса. Хоть Земля больше и не является зелёным раем прежних времён, оливковые BDU остаются символом военных сил старой Земли.
 
 
-ent-ClothingUniformJumpsuitSolFatigueGrey = серая униформа Сол
-    .desc = Серый камуфляж для тех, кто хочет быть менее заметным даже в пустоте.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolFatigueGrey = серый камуфляж ВССА
+    .desc = Серый камуфляж Вооружённых Сил Солнечного Альянса. Для тех, кто хочет быть менее заметным даже в пустоте.
 
 
-ent-ClothingUniformJumpsuitSolFatigueIPC = полевая форма КПБ Сол
-    .desc = Исключение из ксенофобного правила: только синтетики допущены в армию ФСА. Заменят людей там, где мясорубка.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolFatigueIPC = полевая форма для КПБ ВССА
+    .desc = Исключение из ксенофобного правила: только синтетики допущены в армию Вооружённых Сил Солнечного Альянса. Заменят людей там, где творится настоящая мясорубка.
 
 
-ent-ClothingUniformJumpsuitSolFatigueTan = песочная униформа Сол
-    .desc = Униформа для засушливых планет. Надёжен как пустыня — и столь же безжалостен.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolFatigueTan = песочный камуфляж ВССА
+    .desc = Униформа для засушливых планет. Надёжен как пустыня - и столь же безжалостен.
 
 
-ent-ClothingUniformJumpsuitSolMarineDress = парадная форма морпеха Сол
-    .desc = Те самые «Синие мундиры». Надеваются только на церемонии… и похороны.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolMarineDress = парадная форма морпеха ВССА
+    .desc = Те самые "Синие мундиры". Надеваются только на церемонии... ну и похороны.
 
 
-ent-ClothingUniformJumpsuitSolNavyCoveralls = технический комбинезон Солнечного флота
-    .desc = Рабочая форма для экипажа. Мазут, пот и долг — три кита флотской службы.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolNavyCoveralls = технический комбинезон ФСА
+    .desc = Рабочая форма для экипажа Флота Солнечного Альянса. Мазут, пот и долг - три кита флотской службы.
 
 
-ent-ClothingUniformJumpsuitSolNavyDress = парадная форма Солнечного флота
-    .desc = Одевается по особым случаям. Некоторые офицеры носят её даже в туалет — из принципа.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolNavyDress = парадная форма ФСА
+    .desc = Одевается по особым случаям. Некоторые офицеры Флота Солнечного Альянса носят её даже в туалет - из принципа.
 
 
-ent-ClothingUniformJumpsuitSolNavyDressAdmiral = парадная форма адмирала флота Сол
-    .desc = Адмиралы носят это всегда. Они и есть парад.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolNavyDressAdmiral = парадная форма адмирала ФСА
+    .desc = Адмиралы Флота Солнечного Альянса носят это всегда. Они и есть парад.
 
 
-ent-ClothingUniformJumpsuitSolNavyDressOfficer = парадная форма офицера флота Сол
-    .desc = Может быть и парадной, и служебной. Всё зависит от звездочек на плечах.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolNavyDressOfficer = парадная форма офицера ФСА
+    .desc = Может быть и парадной, и служебной. Всё зависит от звездочек на плечах. Предназначена для офицеров Флота Солнечного Альянса.
 
 
-ent-ClothingUniformJumpsuitSolNavyDressSeniorOfficer = парадная форма старшего офицера флота Сол
-    .desc = И для парадов, и для совещаний, и для грозных криков «выполняйте!»
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolNavyDressSeniorOfficer = парадная форма старшего офицера ФСА
+    .desc = Как ни странно, предназначена для старших офицеров Флота Солнечного Альянса. И для парадов, и для совещаний, и для грозных криков "ВЫПОЛНЯЙТЕ!"
 
 
-ent-ClothingUniformJumpsuitSolNavySailor = униформа матроса флота Сол
-    .desc = Форма службы для рядового состава. Простая, как присяга.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolNavySailor = униформа рядового ФСА
+    .desc = Форма службы для рядового состава Флота Солнечного Альянса. Простая, как присяга.
 
 
-ent-ClothingUniformJumpsuitSolServiceWhite = белая парадная форма армии Сол
-    .desc = Белая, парадная, для времён мира. Настолько редкая, что стала легендой.
-    .suffix = ФСА
+ent-ClothingUniformJumpsuitSolServiceWhite = белая парадная форма армии ФСА
+    .desc = Белая, парадная, для времён мира. Настолько редкая, что стала легендой Флота Солнечного Альянса.
 
 
-ent-ClothingModsuitSANMarine = модсьют оперативника Солнечного альянса «CSA-85x „Мазу“»
-    .desc = Основной интерфейс костюма «Мазу». Военная реликвия, которую берегут даже лучше, чем генералов.
+ent-ClothingModsuitSANMarine = модсьют морпеха ФСА "CSA-85x Мазу"
+    .desc = Основной интерфейс костюма "Мазу". Военная реликвия Флота Солнечного Альянса, которую берегут даже лучше, чем генералов.
 
 
-ent-ClothingModsuitGauntletsSANMarine = перчатки модсьюта «CSA-85x „Мазу“»
+ent-ClothingModsuitGauntletsSANMarine = перчатки модсьюта "CSA-85x Мазу"
     .desc = Для размозжения чужих черепов. Чисто и технологично.
 
 
-ent-ClothingModsuitHelmetSANMarine = шлем модсьюта «CSA-85x „Мазу“»
-    .desc = Передовая разработка от Киберсан. Встроенный HUD входит в комплект.
+ent-ClothingModsuitHelmetSANMarine = шлем модсьюта "CSA-85x Мазу"
+    .desc = Передовая разработка от Cybersun. Встроенный визор входит в комплект.
 
 
-ent-ClothingModsuitChestplateSANMarine = бронепластина модсьюта «CSA-85x „Мазу“»
-    .desc = Использует ту же броню, что и «Шанлин», но с сервоприводами. Прямо как грудная клетка меха.
+ent-ClothingModsuitChestplateSANMarine = бронепластина модсьюта "CSA-85x Мазу"
+    .desc = Использует ту же броню, что и "Шанлин", но с сервоприводами. Прямо как грудная клетка меха.
 
 
-ent-ClothingModsuitBootsSANMarine = магноботы модсьюта «CSA-85x „Мазу“»
-    .desc = Пока есть питание — не тормозят. Даже в невесомости.
+ent-ClothingModsuitBootsSANMarine = магноботы модсьюта "CSA-85x Мазу"
+    .desc = Пока есть питание - не тормозят. Даже в невесомости.
 
 
-ent-ClothingModsuitSANMarineFilledMarine = модсьют оперативника Солнечного альянса «CSA-85x „Мазу“»
-    .desc = Основной интерфейс костюма «Мазу». Военная реликвия, которую берегут даже лучше, чем генералов.
+ent-ClothingModsuitSANMarineFilledMarine = модсьют морпеха ФСА "CSA-85x Мазу"
+    .desc = Основной интерфейс костюма "Мазу". Военная реликвия Флота Солнечного Альянса, которую берегут даже лучше, чем генералов.
 
-ent-ClothingModsuitSANMarineFilledOfficer = модсьют оперативника Солнечного альянса «CSA-85x „Мазу“»
-    .desc = Основной интерфейс костюма «Мазу». Военная реликвия, которую берегут даже лучше, чем генералов.
-
-
-ent-CrateSANModsuit = комплект модсьюта морпеха Сол
-    .desc = Полный комплект формы и модсьюта для одного элитного вояки.
+ent-ClothingModsuitSANMarineFilledOfficer = модсьют офицера ФСА "CSA-85x Мазу"
+    .desc = Основной интерфейс костюма "Мазу". Военная реликвия Флота Солнечного Альянса, которую берегут даже лучше, чем генералов.
 
 
-ent-CrateSANModsuitGroup = групповой комплект модсьютов оперативников Солнечного альянса
-    .desc = Пять комплектов. Пять солдат. Много трупов.
+ent-CrateSANModsuit = комплект модсьюта морпеха ФСА
+    .desc = Полный комплект формы и модсьюта для одного элитного вояки Флота Солнечного Альянса.
+
+
+ent-CrateSANModsuitGroup = групповой комплект модсьютов морпехов ФСА
+    .desc = Пять комплектов. Пять солдат. Много трупов. Слава Солнечному Альянсу!
 
 
 ent-ClothingOuterJacketZavDetective = плащ детектива
@@ -12143,22 +12165,22 @@ ent-MobCarpGoldfish = космическая золотая рыбка
 
 ent-MobTajaran = Урист МакТаяран
 
-ent-MobXelthia = Урист МакЩупальца
+ent-MobXelthia = Урист МакКселтия
 
 ent-MobSynthHuman = био-синтетический торс
-    .desc = Настраиваемое синтетическое тело — собери себя заново от пяток до макушки.
+    .desc = Настраиваемое синтетическое тело - собери себя заново от пяток до макушки.
 
 
 ent-MobTajaranBase = Урист МакТаяран
 
-ent-MobTajaranDummy = Урист МакРуки
+ent-MobTajaranDummy = Таяран (манекен)
     .desc = Манекен-таяран для тонкой настройки персонажа.
 
 
-ent-BaseMobXelthia = Урист МакЩупальца
+ent-BaseMobXelthia = Урист МакКселтия
 
-ent-MobXelthiaDummy = Урист МакРуки
-    .desc = Манекен-кселтия для создания твоего щупальценосного альтер эго.
+ent-MobXelthiaDummy = Кселтия (манекен)
+    .desc = Статичная версия кселтии для создания твоего щупальценосного альтер эго.
 
 
 ent-ClothingModsuitApocryphal = модсьют «Апокриф»: блок управления
@@ -12346,11 +12368,11 @@ ent-DrinkSportsYellowBottleFull = жёлтая бутылка «Супернэй
 
 
 ent-DrinkSportsBlueBottleFull = синяя бутылка «Супернэйд»
-    .desc = Ядрёно-синий спортивный напиток, запрещён к продаже за лёгкую канцерогенность. Вкус — «холодный фрезон».
+    .desc = Ядрёно-синий спортивный напиток, запрещён к продаже за лёгкую канцерогенность. Вкус - «холодный фрезон».
 
 
 ent-DrinkSportsRedBottleFull = красная бутылка «Супернэйд»
-    .desc = Тягучий алая изотоник, тоже в бане за канцерогены. Говорят, на вкус — «нитро-панч».
+    .desc = Тягучий алая изотоник, тоже в бане за канцерогены. Говорят, на вкус - «нитро-панч».
 
 
 ent-FoodMeatXelthiaTentacle = щупальце кселтия
@@ -12381,7 +12403,7 @@ ent-HydroponicsToolClippersEOC = секаторы Нео-Недерии
 
 
 ent-PainMedipen = обезболивающий медипен
-    .desc = Быстрый укол морфина и адреналина — на случай, если операционная — это коридор. Держит 75 секунд, потом держитесь вы.
+    .desc = Быстрый укол морфина и адреналина - на случай, если операционная - это коридор. Держит 75 секунд, потом держитесь вы.
 
 
 ent-AiAdapter = адаптер ИИ-помощника
@@ -12396,23 +12418,23 @@ ent-EmergencyNitrousOxideTank = аварийный баллон с закись�
     .desc = Уменьшенная версия баллона с веселящим газом. Подойдёт даже как запас кислорода, если дышать некогда.
 
 
-ent-WeaponCaptainRevolverShotgun = «BRDI-P33 „Присяжный“»
+ent-WeaponCaptainRevolverShotgun = BRDI-P33 "Присяжный"
     .desc = Элегантный и редкий как здравомыслие на шаттле. Вмещает всего три 12-калиберных патрона — ровно столько, чтобы прекратить любой спор.
     .suffix = Револьвер-Дробовик
 
 
-ent-WeaponSubMachineGunBRDIR25 = «BRDI R-25»
+ent-WeaponSubMachineGunBRDIR25 = BRDI R-25
     .desc = Знаменитое оружие Легиона Республики Бисель. Символ свободы и лёгкой ностальгии по антисоларианским агиткам.
     .suffix = Автомат
 
 
-ent-WeaponSubMachineGunBRDIR25HoS = антикварный «BRDI R-25»
+ent-WeaponSubMachineGunBRDIR25HoS = антикварный BRDI R-25
     .desc = Эта винтовка побывала на всех фронтах колоний, и выжила. В отличие от её владельца.
     .suffix = Автомат
 
 
-ent-Terminus = «DT-8 „Терминус“»
-    .desc = Специально разработано для о́ни. Стреляет веером зарядов дизейблера — не просто угроза, а целое представление.
+ent-Terminus = DT-8 "Терминус"
+    .desc = Специально разработано для о́ни. Как в альтернативу: стреляет веером зарядов дизейблера - не просто угроза, а целое представление.
     .suffix = Дробовик
 
 
@@ -12445,7 +12467,7 @@ ent-GasVolumePumpHighFlow = объёмный газовый насос высо�
 
 
 ent-GasDualPortVentPumpHighFlow = двухпортовый вентиляционный насос высокого давления
-    .desc = Имеет вход и выход — для тех, кто вентилирует с размахом. Втрое мощнее обычного.
+    .desc = Имеет вход и выход - для тех, кто вентилирует с размахом. Втрое мощнее обычного.
 
 
 ent-GasFilterHighFlow = фильтр газа повышенной мощности
@@ -12456,7 +12478,7 @@ ent-GasFilterFlippedHighFlow = фильтр газа повышенной мощ
 
 
 ent-GasMixerHighFlow = газосмеситель высокого давления
-    .desc = Перемешивает газы под адским давлением — идеально для суперматерии и прочих космических забав.
+    .desc = Перемешивает газы под адским давлением - идеально для суперматерии и прочих космических забав.
 
 
 ent-GasMixerFlippedHighFlow = газосмеситель высокого давления
@@ -12467,7 +12489,7 @@ ent-PressureControlledValveHighFlow = предохранительный кла�
 
 
 ent-GasVentPumpHighFlow = вентиляционное отверстие высокого давления
-    .desc = Встроенный насос. Справляется втрое лучше стандартного. Не потому что надо — а потому что может.
+    .desc = Встроенный насос. Справляется втрое лучше стандартного. Не потому что надо - а потому что может.
 
 
 ent-GasVentScrubberHighFlow = скруббер воздуха высокого давления
@@ -12511,24 +12533,24 @@ ent-ActionSiren = Сирена
     .desc = Предупреди свою жертву о приближении. Чтобы успела помолиться.
 
 
-ent-ClothingBackpackDuffelSyndicateStealthHardsuitBundle = комплект скрытности Киберсан
-    .desc = Продвинутый тактический стелс-костюм от Киберсан. Не видно, не слышно, но смертельно.
+ent-ClothingBackpackDuffelSyndicateStealthHardsuitBundle = комплект скрытности Cybersun
+    .desc = Продвинутый тактический стелс-костюм от Cybersun. Не видно, не слышно, но смертельно.
 
 
-ent-ClothingBackpackDuffelSyndicateBurner = набор с винтовкой «Бёрнер»
+ent-ClothingBackpackDuffelSyndicateBurner = набор с винтовкой Бёрнер
     .desc = Винтовка крупного калибра с патронами для антиматериальных и взрывных решений. Больше взрывов, меньше вопросов.
 
 
-ent-ClothingBackpackDuffelSyndicateM90Bundle = комплект с «M-90»
+ent-ClothingBackpackDuffelSyndicateM90Bundle = комплект с M-90
     .desc = Комплект с штурмовой винтовкой M-90 от синдиката и двумя запасными магазинами. Всё для быстрой дипломатии.
 
 
-ent-ClothingBackpackDuffelSyndicateFilledWSPR = комплект с «WSPR»
-    .desc = Штурмовая винтовка WSPR и пара запасных магазинов — подари кому-то день, полный свинца.
+ent-ClothingBackpackDuffelSyndicateFilledWSPR = комплект с WSPR
+    .desc = Штурмовая винтовка WSPR и пара запасных магазинов - подари кому-то день, полный свинца.
 
 
-ent-BoxDualettaKit = набор «Дуэт»
-    .desc = Коробка, полная абсолютно легального добра. Да, офицер, правда.
+ent-BoxDualettaKit = набор "Дуэт"
+    .desc = Коробка, полная абсолютно легального добра. Да, офицер, правда. Содержит пару пистолетов Дуалетта, невозможных без дуэта.
 
 
 ent-CrateScienceModsuitCoresFilled = ящик с ядрами модсьютов
@@ -12539,16 +12561,16 @@ ent-CrateFishingGoodies = рыболовный ящик
     .desc = Пара удочек, медведь и шляпа. Всё, что нужно, чтобы выловить всех карпов на станции.
 
 
-ent-CrateCybersunDarkGygaxBundle = комплект Гигакса Киберсан
-    .desc = Набор лёгких боевых мехов от Киберсан. Для тех, кто хочет быть стильным и опасным.
+ent-CrateCybersunDarkGygaxBundle = комплект Гигакса Cybersun
+    .desc = Набор лёгких боевых мехов от Cybersun. Для тех, кто хочет быть стильным и опасным.
 
 
-ent-CrateCybersunMaulerBundle = комплект Маулера Киберсан
-    .desc = Тяжёлые мехи от Киберсан. Если хочешь ходить, как танк — вперёд.
+ent-CrateCybersunMaulerBundle = комплект Маулера Cybersun
+    .desc = Тяжёлые мехи от Cybersun. Если хочешь ходить, как танк - вперёд.
 
 
-ent-CrateSyndicateDreadnought = комплект Дредноута Киберсан
-    .desc = Продвинутый комплект дредноутов от Киберсан. Для тех, кто не ищет лёгких путей.
+ent-CrateSyndicateDreadnought = комплект Дредноута Cybersun
+    .desc = Продвинутый комплект дредноутов от Cybersun. Для тех, кто не ищет лёгких путей.
 
 
 ent-ActionEvolutionMenu = Открыть меню эволюции
@@ -12584,7 +12606,7 @@ ent-ActionExitStasis = Выйти из стазиса
 
 
 ent-ActionToggleArmblade = Лезвие из руки
-    .desc = Превращает руку в костяное лезвие. Повторное использование — убирает. Стоит 15 химикатов.
+    .desc = Превращает руку в костяное лезвие. Повторное использование - убирает. Стоит 15 химикатов.
 
 
 ent-ActionToggleHammer = Кувалда из руки
@@ -12604,7 +12626,7 @@ ent-ActionCreateBoneShard = Костяная звезда
 
 
 ent-ActionToggleChitinousArmor = Хитиновая броня
-    .desc = Раздувает твоё тело в пугающую хитиновую массу. Защитно. Жутко. Дорого — 25 химикатов.
+    .desc = Раздувает твоё тело в пугающую хитиновую массу. Защитно. Жутко. Дорого - 25 химикатов.
 
 
 ent-ActionToggleOrganicShield = Щит из плоти
@@ -12668,7 +12690,7 @@ ent-ActionChameleonSkin = Кожа-хамелеон
 
 
 ent-ActionEphedrineOverdose = Передоз эфедрином
-    .desc = Вводишь себе стимулирующую смесь. Побочный эффект — становишься электровеником. Стоит 30 химикатов.
+    .desc = Вводишь себе стимулирующую смесь. Побочный эффект - становишься электровеником. Стоит 30 химикатов.
 
 
 ent-ActionFleshmend = Заживление плоти
@@ -12688,7 +12710,7 @@ ent-ActionToggleSpacesuit = Космическая форма
 
 
 ent-ActionHivemindAccess = Связь с роем
-    .desc = Настраиваешь рецепторы на волну коллективного разума. Главное — не потерять себя в хоре голосов.
+    .desc = Настраиваешь рецепторы на волну коллективного разума. Главное - не потерять себя в хоре голосов.
 
 
 ent-ActionAbsorbBiomatter = Поглотить биомассу
@@ -12716,7 +12738,7 @@ ent-GuidebookChangelingFluff = руководство: чейнджлинг
 
 
 ent-Headslug = головная слизь
-    .desc = Трогать не стоит. И глядеть долго — тоже.
+    .desc = Трогать не стоит. И глядеть долго - тоже.
 
 
 ent-ChangelingShield = органический щит
@@ -12724,7 +12746,7 @@ ent-ChangelingShield = органический щит
 
 
 ent-DartGunChangeling = дистанционный укол
-    .desc = Органический дротикомёт — стреляет органическими иглами, звучит как реклама БиоСна.
+    .desc = Органический дротикомёт - стреляет органическими иглами, звучит как реклама БиоСна.
 
 
 ent-ChangelingDart = органический дротик
@@ -12745,7 +12767,7 @@ ent-ArmClawChangeling = когтистая рука
 
 
 ent-ArmHammerChangeling = молот из руки
-    .desc = Мясной молот — и для людей, и для стен. Универсален и кровожаден.
+    .desc = Мясной молот - и для людей, и для стен. Универсален и кровожаден.
 
 
 ent-ThrowingStarChangeling = костяная звезда
@@ -12757,12 +12779,12 @@ ent-ChangelingSurviveObjective = Выжить
     .desc = Мне нужно сбежать на шаттле… и при этом не палиться.
 
 
-ent-ClothingBackpackBlueshield = рюкзак блющилда
+ent-ClothingBackpackBlueshield = рюкзак синего щита
     .desc = Очень крепкий рюкзак. Пахнет энергопушкой и ответственностью.
 
 
-ent-ClothingBackpackDuffelBlueshield = сумка блющилда
-    .desc = Такая же, но больше. И запах пушек — сильнее.
+ent-ClothingBackpackDuffelBlueshield = сумка синего щита
+    .desc = Такая же, но больше. И запах пушек - сильнее.
 
 
 ent-ClothingModsuitStandard = стандартный модсьют: блок управления
@@ -12773,7 +12795,7 @@ ent-ClothingBackpackSatchelNanorep = дипломатическая сумка
     .desc = Дорогой тёмно-зелёный ранец. Пахнет факсом и бюрократией.
 
 
-ent-ClothingBackpackSatchelBlueshield = сумка блющилда
+ent-ClothingBackpackSatchelBlueshield = сумка синего щита
     .desc = Защищённая сумка, пахнущая энергопушкой и долгом.
 
 
@@ -12786,23 +12808,23 @@ ent-ClothingBeltCorporateJudoFilled = пояс корпоративного дз
 
 
 ent-ClothingBeltCorporateJudoHoS = пояс корпоративного дзюдо
-    .desc = Особый пояс от NT — теперь и для главы СБ. Добро с кулаками.
+    .desc = Особый пояс от NT - теперь и для главы СБ. Добро с кулаками.
 
 
-ent-ClothingEyesGlassesMedSec = очки медбея/СБ
-    .desc = Солнцезащитные очки с медицинским и охранным HUD. Умные, стильные, следят за твоим пульсом.
+ent-ClothingEyesGlassesMedSec = солнцезащитные очки медбея и СБ
+    .desc = Солнцезащитные очки с интерфейсами из визора службы безопасности и медицинского визора. Умные, стильные, следят за твоим пульсом и статусом розыска.
 
 
 ent-ClothingModsuitGauntletsStandard = перчатки стандартного модсьюта
     .desc = Перчатки, защищающие от ударов током. Подойдут даже сварщику на каникулах.
 
 
-ent-ClothingHeadHelmetHardsuitBlueshield = шлем скафандра блющилда
-    .desc = Оснащён встроенным прицелом. Идеален для тех, кто защищает важных — и метко стреляет.
+ent-ClothingHeadHelmetHardsuitBlueshield = шлем скафандра синего щита
+    .desc = Оснащён встроенным прицелом. Идеален для тех, кто защищает важных - и метко стреляет.
 
 
-ent-ClothingHeadHelmetHardsuitDreadnought = КСА-105УА «Синтянь» — шлем
-    .desc = Шлем для тактического костюма «Синтянь». Карательный стиль от инженеров Сола.
+ent-ClothingHeadHelmetHardsuitDreadnought = CSA-105UA "Синтянь" - шлем
+    .desc = Шлем для тактического костюма "Синтянь". Карательный стиль от инженеров Сола.
 
 
 ent-ClothingHeadHatBeretNavy = тёмно-синий берет офицера
@@ -12813,7 +12835,7 @@ ent-ClothingHeadHatBeretOfficer = офицерский берет
     .desc = Чёрный берет с эмблемой NT. Немного пафоса, немного власти.
 
 
-ent-ClothingHeadHatCowboyBlueshield = ковбойская шляпа блющилда
+ent-ClothingHeadHatCowboyBlueshield = ковбойская шляпа синего щита
     .desc = Шериф снова в городе, детки.
 
 
@@ -12825,42 +12847,42 @@ ent-ClothingModsuitHelmetStandard = стандартный шлем модсью
     .desc = Прочный складной шлем с защитой от космоса. Складывается в блок управления.
 
 
-ent-ClothingBlueshieldArmourVest = бронежилет блющилда
-    .desc = Бронежилет с эмблемой блющилда. Для тех, кто стоит между опасностью и капитаном.
+ent-ClothingBlueshieldArmourVest = бронежилет синего щита
+    .desc = Бронежилет с эмблемой синего щита. Для тех, кто стоит между опасностью и капитаном.
 
 
-ent-ClothingBlueshieldArmoredJacket = бронежакет блющилда
+ent-ClothingBlueshieldArmoredJacket = бронежакет синего щита
     .desc = Куртка с встроенной бронезащитой. Модно, надёжно, блющилдовски.
 
 
-ent-ClothingBlueshieldArmoredCowboyJacket = ковбойская бронекуртка блющилда
+ent-ClothingBlueshieldArmoredCowboyJacket = ковбойская бронекуртка синего щита
     .desc = Для защиты важных персон на диких просторах станции. Или тех, кто просто хочет выглядеть круто.
 
 
-ent-ClothingBlueshieldArmoredCoat = бронеплащ блющилда
+ent-ClothingBlueshieldArmoredCoat = бронеплащ синего щита
     .desc = Плотный зимний плащ с бронировкой. Тепло и безопасно.
 
 
-ent-ClothingBlueshieldArmoredCoatOpen = бронеплащ блющилда
+ent-ClothingBlueshieldArmoredCoatOpen = бронеплащ синего щита
 
 
-ent-ClothingBlueshieldArmoredMarine = бронежилет морпеха блющилда
+ent-ClothingBlueshieldArmoredMarine = бронежилет морпеха синего щита
     .desc = Остался с былых времён службы в морпехах. Пропитан боевым духом и потом.
 
 
-ent-ClothingBlueshieldArmoredVest = бронежилет блющилда
+ent-ClothingBlueshieldArmoredVest = бронежилет синего щита
     .desc = Жилет с укреплёнными слоями брони. Верный спутник важного охранника.
 
 
-ent-ClothingBlueshieldArmoredKimono = бронекимоно блющилда
-    .desc = Времена меняются — и блющилд тоже. Теперь с восточным вкусом.
+ent-ClothingBlueshieldArmoredKimono = бронекимоно синего щита
+    .desc = Времена меняются - и блющилд тоже. Теперь с восточным вкусом.
 
 
-ent-ClothingOuterHardsuitBlueshield = скафандр блющилда
+ent-ClothingOuterHardsuitBlueshield = скафандр синего щита
     .desc = Особый охранный скафандр с усиленной защитой. Лёгкий, надёжный, блющилдовский.
 
 
-ent-ClothingOuterHardsuitCybersunDreadnought = КСА-105UA «Синтянь» — тактикостюм
+ent-ClothingOuterHardsuitCybersunDreadnought = CSA-105UA «Синтянь» - тактикостюм
     .desc = Редкий и пугающий плод инженерного гнева Сола. Надевается в наказание. И действует так же.
 
 
@@ -12873,8 +12895,8 @@ ent-ClothingModsuitBootsStandard = ботинки стандартного мо�
     .desc = Пространствозащитные ботинки, складываются в блок управления модсьютом. Удобно, как в шкафу.
 
 
-ent-ClothingUniformJumpskirtBlueshieldOfficer = форменная юбка блющилда
-    .desc = Серо-синяя юбка-комбинезон с коротким рукавом из прочного материала. Стандартное обмундирование блющилда.
+ent-ClothingUniformJumpskirtBlueshieldOfficer = форменная юбка синего щита
+    .desc = Серо-синяя юбка-комбинезон с коротким рукавом из прочного материала. Стандартное обмундирование синего щита.
 
 
 ent-CentcomAgentSkirt = юбка агента ЦентКома
@@ -12885,12 +12907,12 @@ ent-ClothingUniformJumpskirtNanotrasenRepresentative = юбка корпорат
     .desc = Чёрная юбка, официальная одежда представителей NanoTrasen.
 
 
-ent-ClothingUniformJumpsuitBlueshieldOfficer = форменный комбинезон блющилда
-    .desc = Серо-синий комбинезон с коротким рукавом из прочной ткани. Униформа офицера блющилда.
+ent-ClothingUniformJumpsuitBlueshieldOfficer = форменный комбинезон синего щита
+    .desc = Серо-синий комбинезон с коротким рукавом из прочной ткани. Униформа офицера синего щита.
 
 
 ent-ClothingUniformJumpsuitNanotrasenRepresentative = костюм корпоративного представителя
-    .desc = Строгий чёрный костюм для представителей корпорации. Авторитет — встроен.
+    .desc = Строгий чёрный костюм для представителей корпорации. Авторитет - встроен.
 
 
 ent-ClothingUniformJumpsuitMagistrate = мантия магистрата
@@ -12898,18 +12920,18 @@ ent-ClothingUniformJumpsuitMagistrate = мантия магистрата
 
 
 ent-ClothingOuterHardsuitSyndieStealthDebug = стелс-скафандр Синдиката
-    .desc = Скафандр с системой стелс-маскировки. Но не двигайся — иначе весь «стелс» уйдёт в швы.
+    .desc = Скафандр с системой стелс-маскировки. Но не двигайся - иначе весь «стелс» уйдёт в швы.
 
 
 ent-ClothingHeadHelmetHardsuitSyndieStealthDebug = шлем стелс-скафандра Синдиката
-    .desc = Шлем со специальным покрытием для скрытных операций. Смотри — и не светись.
+    .desc = Шлем со специальным покрытием для скрытных операций. Смотри - и не светись.
 
 
 ent-BluespaceLifeline = линия жизни блюспейса
-    .desc = Телепортирует тело владельца — в случае беды, паники или большой глупости.
+    .desc = Телепортирует тело владельца - в случае беды, паники или большой глупости.
 
 
-ent-UniqueMarkerBlueshieldLocker = метка шкафчика блющилда
+ent-UniqueMarkerBlueshieldLocker = метка шкафчика синего щита
 
 ent-UniqueMarkerNanorepLocker = метка шкафчика корпоративного представителя
 
@@ -12921,16 +12943,18 @@ ent-SpawnPointGhostBingle = точка появления роли-призра�
 ent-GhostBarSpawner = точка появления в баре (призрак)
 
 
-ent-SpawnPointBlueshieldOfficer = офицер блющилда
+ent-SpawnPointBlueshieldOfficer = офицер синего щита
 
 ent-SpawnPointNanotrasenRepresentative = корпоративный представитель
 
 ent-SpawnPointMagistrate = магистрат
 
 
-ent-SpawnMechRipley2 = спавн: мех Рипли МК-II
+ent-SpawnMechRipley2 = спавн: мех Рипли MK-II
 
 ent-SpawnMechHonkerFilled = спавн: Х.О.Н.К.
+   .desc = { "" }
+   .suffix = Заряженный
 
 ent-SpawnMechClarke = спавн: мех Кларк
 
@@ -12941,18 +12965,26 @@ ent-SpawnMechDurand = спавн: мех Дюранд
 ent-SpawnMechMarauder = спавн: мех Мародёр
 
 ent-SpawnMechMarauderFilled = спавн: мех Мародёр
+   .desc = { "" }
+   .suffix = Заряженный
 
 ent-SpawnMechSeraph = спавн: мех Серафим
 
 ent-SpawnMechSeraphFilled = спавн: мех Серафим
+   .desc = { "" }
+   .suffix = Заряженный
 
 ent-SpawnMechGygaxSyndie = спавн: мех тёмный Гигакс
 
 ent-SpawnMechGygaxSyndieFilled = спавн: мех тёмный Гигакс
+   .desc = { "" }
+   .suffix = Заряженный
 
 ent-SpawnMechMaulerSyndie = спавн: мех Маулер
 
 ent-SpawnMechMaulerSyndieFilled = спавн: мех Маулер
+   .desc = { "" }
+   .suffix = Заряженный
 
 
 ent-SpawnVehicleWheelchair = спавн: инвалидное кресло
@@ -12981,16 +13013,20 @@ ent-MobBingleUpgraded = бинглест
 
 
 ent-MobTajaranRandom = Урист МакТаяран
+   .desc = { "" }
+   .suffix = Случайная внешность
 
-ent-MobVulpkaninRandom = Урист МакВалп
+ent-MobVulpkaninRandom = Урист МакВулп
+   .desc = { "" }
+   .suffix = Случайная внешность
 
 
 ent-BaseLockerTeleporter = телепортатор спецснаряжения
     .desc = Устройство для вызова доставки особого снаряжения. Как посылка, только эпичнее.
 
 
-ent-BlueshieldOfficerLockerTeleporter = телепортатор шкафчика блющилда
-    .desc = Призывает шкафчик офицера блющилда. Надеюсь, он не забудет сменку.
+ent-BlueshieldOfficerLockerTeleporter = телепортатор шкафчика синего щита
+    .desc = Призывает шкафчик офицера синего щита. Надеюсь, он не забудет сменку.
 
 
 ent-NanorepLockerTeleporter = телепортатор шкафчика корпоративного представителя
@@ -13003,16 +13039,16 @@ ent-MagistrateLockerTeleporter = телепортатор шкафчика ма�
 
 ent-BaseExosuitParts = базовые компоненты
 
-ent-DurandArmorPlate = бронепластины «Дюранда»
-    .desc = Пласталевые бронепластины для экзокостюма Дуранд. Толстые, тяжёлые, надёжные.
+ent-DurandArmorPlate = бронепластины Дюранда
+    .desc = Пласталевые бронепластины для экзокостюма "Дюранд". Толстые, тяжёлые, надёжные.
 
 
-ent-GygaxArmorPlate = бронепластины «Гигакса»
+ent-GygaxArmorPlate = бронепластины Гигакса
     .desc = Стальные пластины для экзокостюма Гигакс. Простые, как лом, и такие же эффективные.
 
 
 ent-RipleyUpgradeKit = комплект апгрейда Рипли
-    .desc = Позволяет собрать Рипли МК-II. Теперь ещё мощнее, ещё шумнее!
+    .desc = Позволяет собрать Рипли MK-II. Теперь ещё мощнее, ещё шумнее!
 
 
 ent-MechAirTank = баллон воздуха для меха
@@ -13020,16 +13056,16 @@ ent-MechAirTank = баллон воздуха для меха
 
 
 ent-MechThruster = манёвровый двигатель меха
-    .desc = Позволяет меху перемещаться в невесомости. Танцующий Дуранд — это реальность.
+    .desc = Позволяет меху перемещаться в невесомости. Танцующий "Дюранд" - это реальность.
 
 
 ent-ClarkeCentralElectronics = центральный модуль управления Кларком
-    .desc = Электронное сердце меха «Кларк». Бьётся ровно и по инструкции.
+    .desc = Электронное сердце меха Кларк. Бьётся ровно и по инструкции.
 
 
 
-ent-ClarkePeripheralsElectronics = модуль периферии «Кларка»
-    .desc = Электронный блок управления внешними системами меха «Кларк».
+ent-ClarkePeripheralsElectronics = модуль периферии Кларка
+    .desc = Электронный блок управления внешними системами меха Кларк.
 
 
 ent-GygaxCentralElectronics = центральный модуль Гигакса
@@ -13044,19 +13080,19 @@ ent-GygaxTargetingElectronics = модуль наведения и оружия 
     .desc = Система наведения для меха Гигакс. Целься, стреляй, побеждай.
 
 
-ent-DurandCentralElectronics = центральный модуль «Дюранда»
-    .desc = Электронное ядро меха Дуранд. Управляет всем, кроме гордости.
+ent-DurandCentralElectronics = центральный модуль Дюранда
+    .desc = Электронное ядро меха "Дюранд". Управляет всем, кроме гордости.
 
 
-ent-DurandPeripheralsElectronics = модуль периферии «Дюранда»
-    .desc = Управление вспомогательными системами меха Дуранд. Мелочи, но важные.
+ent-DurandPeripheralsElectronics = модуль периферии Дюранда
+    .desc = Управление вспомогательными системами меха "Дюранд". Мелочи, но важные.
 
 
-ent-DurandTargetingElectronics = модуль наведения и оружия «Дюранда»
-    .desc = Система наведения для тяжелого меха Дуранд. Попади с первого раза — второго может не быть.
+ent-DurandTargetingElectronics = модуль наведения и оружия Дюранда
+    .desc = Система наведения для тяжелого меха "Дюранд". Попади с первого раза - второго может не быть.
 
 
-ent-BlueshieldIDCard = удостоверение офицера блющилда
+ent-BlueshieldIDCard = удостоверение офицера синего щита
 
 
 ent-RubberStampNanorep = печать корпоративного представителя
@@ -13081,7 +13117,7 @@ ent-BaseFish = рыба
 
 
 ent-BaseFishRare = редкая рыба
-    .desc = Что-то из глубин — или глубинных шуток.
+    .desc = Что-то из глубин - или глубинных шуток.
 
 
 ent-BaseFishLegendary = легендарная рыба
@@ -13125,7 +13161,7 @@ ent-FishTropicalClown = клоунская клоун-рыба
 
 
 ent-FishNukeDisk = ядернодисковая рыба
-    .desc = Эм… Пытаться запихнуть эту рыбу в ядерный диск — плохая идея.
+    .desc = Эм… Пытаться запихнуть эту рыбу в ядерный диск - плохая идея.
 
 
 ent-FishGib = рыба-гибстик
@@ -13153,7 +13189,7 @@ ent-FishTropicalSun = солнечная рыба
 
 
 ent-FishToxic = токсичная рыба
-    .desc = Смотришь на неё — и сразу ясно, почему нельзя сбрасывать отходы в реку.
+    .desc = Смотришь на неё - и сразу ясно, почему нельзя сбрасывать отходы в реку.
 
 
 ent-FishTropical = клоунская рыба
@@ -13249,7 +13285,7 @@ ent-FishSludgefish = ил-рыба
 
 
 ent-FishStarfish = морская звезда
-    .desc = Морская звезда с способностью к регенерации. Отрежь ей луч — она вырастит три.
+    .desc = Морская звезда с способностью к регенерации. Отрежь ей луч - она вырастит три.
 
 
 ent-FishZipzap = зипзап
@@ -13261,7 +13297,7 @@ ent-FishArcticChar = арктический хариус
 
 
 ent-FishStingray = скат
-    .desc = Плоская рыба с ядовитым хвостом. Тихо плывёт — больно жалит.
+    .desc = Плоская рыба с ядовитым хвостом. Тихо плывёт - больно жалит.
 
 
 ent-FishSockeye = нерка
@@ -13293,7 +13329,7 @@ ent-FishPerch = окунь
 
 
 ent-FishPlaice = камбала
-    .desc = Плоская рыба с двумя глазами с одной стороны головы. Больше смотрит — меньше двигается.
+    .desc = Плоская рыба с двумя глазами с одной стороны головы. Больше смотрит - меньше двигается.
 
 
 ent-FishMonkfish = морской монах
@@ -13325,7 +13361,7 @@ ent-FishSacabambaspis = сакабамбаспис
 
 
 ent-FishLubefish = смазочная рыбка
-    .desc = Скользкая тварь. Поймать сложно, удержать — ещё сложнее.
+    .desc = Скользкая тварь. Поймать сложно, удержать - ещё сложнее.
 
 
 ent-FishFirefish = огненная рыба
@@ -13353,7 +13389,7 @@ ent-FishSlimefish = слизер
 
 
 ent-FishSludgefishPurple = фиолетовая ил-рыба
-    .desc = Густая, токсичная рыба, адаптированная к жизни в загрязнённых водах. Её родина — кошмар эколога.
+    .desc = Густая, токсичная рыба, адаптированная к жизни в загрязнённых водах. Её родина - кошмар эколога.
 
 
 ent-FishLavaLoop = лавовая петля
@@ -13381,38 +13417,38 @@ ent-FishSoulfish = душерыба
 
 
 ent-BaseFishingSpot = подозрительные волны
-    .desc = Что-то плывёт… или ждёт. Лови — на удачу.
+    .desc = Что-то плывёт… или ждёт. Лови - на удачу.
 
 
-ent-MechRipley2 = мех «Рипли APLU MK-II»
+ent-MechRipley2 = мех "Рипли APLU MK-II"
     .desc = Версия MK-II оснащена герметичной кабиной для работы в космосе. Правда, тяжесть замедлила движение.
 
 ent-MechRipley2Battery = мех Рипли МК-II
     .desc = { ent-MechRipley2.desc }
     .suffix = С батарейкой
 
-ent-MechClarke = мех «Кларк»
+ent-MechClarke = мех "Кларк"
     .desc = Быстрый мех для перемещений в космосе. Оснащён встроенными ускорителями. Скорость — его стиль.
 
 ent-MechClarkeBattery = { ent-MechClarke }
     .desc = { ent-MechClarke.desc }
     .suffix = С батарейкой
 
-ent-MechGygax = мех «Гигакс»
+ent-MechGygax = мех "Гигакс"
     .desc = Лёгкая броня, но бешеная подвижность. Ломает стены, как бумагу. Настоящий таран.
 
 ent-MechGygaxBattery = { ent-MechGygax }
     .desc = { ent-MechGygax.desc }
     .suffix = С батарейкой
 
-ent-MechDurand = мех «Дюранд»
+ent-MechDurand = мех "Дюранд"
     .desc = Медленный, но неумолимый боевой мех. В узких коридорах он становится ночным кошмаром ксеносов.
 
 ent-MechDurandBattery = { ent-MechDurand }
     .desc = { ent-MechDurand.desc }
     .suffix = С батарейкой
 
-ent-MechMarauder = мех «Мародёр»
+ent-MechMarauder = мех "Мародёр"
     .desc = Кажется, мы спасены. Или обречены. Зависит от того, в чьих руках он окажется.
 
 ent-MechMarauderBattery = { ent-MechMarauder }
@@ -13423,7 +13459,7 @@ ent-MechMarauderFilled = { ent-MechMarauder }
     .desc = { ent-MechMarauder.desc }
     suffix = Полный
 
-ent-MechSeraph = мех «Серафим»
+ent-MechSeraph = мех "Серафим"
     .desc = Последнее, что ты увидишь. И, пожалуй, не самое приятное.
 
 ent-MechSeraphBattery = { ent-MechSeraph }
@@ -13434,7 +13470,7 @@ ent-MechSeraphFilled = { ent-MechSeraph }
     .desc = { ent-MechSeraph.desc }
     suffix = Полный
 
-ent-MechGygaxSyndie = мех «тёмный Гигакс»
+ent-MechGygaxSyndie = мех "тёмный Гигакс"
     .desc = Модифицированный Гигакс для мрачных дел. На броне выгравировано: «Cybersun Inc.».
 
 ent-MechGygaxSyndieBattery = { ent-MechGygaxSyndie }
@@ -13445,7 +13481,7 @@ ent-MechGygaxSyndieFilled = { ent-MechGygaxSyndie }
     .desc = { ent-MechGygaxSyndie.desc }
     suffix = Полный
 
-ent-MechMaulerSyndie = мех «Маулер»
+ent-MechMaulerSyndie = мех "Маулер"
     .desc = Тяжеловес от Синдиката. Меньше манёвренности, но больше брони и грубой силы. На броне — логотип «Cybersun Inc.».
 
 ent-MechMaulerSyndieBattery = { ent-MechMaulerSyndie }
@@ -13464,136 +13500,136 @@ ent-RipleyMKIIChassis = шасси Рипли MK-II
     .desc = Незавершённая конструкция меха Рипли MK-II. Почти готов к великой задаче.
 
 
-ent-ClarkeHarness = силовой каркас «Кларка»
-    .desc = Сердце меха «Кларк». Всё начинается с него.
+ent-ClarkeHarness = силовой каркас Кларка
+    .desc = Сердце меха "Кларк". Всё начинается с него.
 
 
-ent-ClarkeHead = голова «Кларка»
-    .desc = Голова меха «Кларк». Ждёт, когда её вернут на законное место.
+ent-ClarkeHead = голова Кларка
+    .desc = Голова меха "Кларк". Ждёт, когда её вернут на законное место.
 
 
-ent-ClarkeRArm = правая рука «Кларка»
-    .desc = Правая рука меха «Кларк». Идеальна для хватания… или раздавливания.
+ent-ClarkeRArm = правая рука Кларка
+    .desc = Правая рука меха "Кларк". Идеальна для хватания… или раздавливания.
 
 
-ent-ClarkeLArm = левая рука «Кларка»
-    .desc = Левая рука меха «Кларк». Мечта кибернетика.
+ent-ClarkeLArm = левая рука Кларка
+    .desc = Левая рука меха "Кларк". Мечта кибернетика.
 
 
-ent-ClarkeTreads = гусеницы «Кларка»
-    .desc = Гусеничный привод «Кларка». Его путь — по любой поверхности.
+ent-ClarkeTreads = гусеницы Кларка
+    .desc = Гусеничный привод меха "Кларк". Его путь - по любой поверхности.
 
 
-ent-ClarkeChassis = шасси «Кларка»
-    .desc = Каркас меха «Кларк» на стадии сборки. Почти готов к ускоренному разрушению.
+ent-ClarkeChassis = шасси Кларка
+    .desc = Каркас меха "Кларк" на стадии сборки. Почти готов к ускоренному разрушению.
 
 
-ent-DurandHarness = силовой каркас «Дюранда»
-    .desc = Энергетическое ядро «Дюранда». Надёжность в каждой сварке.
+ent-DurandHarness = силовой каркас Дюранда
+    .desc = Энергетическое ядро "Дюранд". Надёжность в каждой сварке.
 
 
-ent-DurandHead = голова «Дюранда»
-    .desc = Головной модуль меха Дуранд. Ещё думает, кого задавить первым.
+ent-DurandHead = голова Дюранда
+    .desc = Головной модуль меха "Дюранд". Ещё думает, кого задавить первым.
 
 
-ent-DurandLArm = левая рука «Дюранда»
-    .desc = Левая рука меха Дуранд. Для штурма, сжатий и красивых жестов.
+ent-DurandLArm = левая рука Дюранда
+    .desc = Левая рука меха "Дюранд". Для штурма, сжатий и красивых жестов.
 
 
-ent-DurandLLeg = левая нога «Дюранда»
-    .desc = Левая нога «Дюранда». Надёжна и тяжела, как корпоративный отчёт.
+ent-DurandLLeg = левая нога Дюранда
+    .desc = Левая нога "Дюранд". Надёжна и тяжела, как корпоративный отчёт.
 
 
-ent-DurandRLeg = правая нога «Дюранда»
-    .desc = Правая нога «Дюранда». Когда ступает — пол дрожит.
+ent-DurandRLeg = правая нога Дюранда
+    .desc = Правая нога "Дюранд". Когда ступает - пол дрожит.
 
 
-ent-DurandRArm = правая рука «Дюранда»
-    .desc = Правая рука «Дюранда». Иногда используется как таран. Или средство убеждения.
+ent-DurandRArm = правая рука Дюранда
+    .desc = Правая рука "Дюранд". Иногда используется как таран. Или средство убеждения.
 
 
-ent-DurandChassis = шасси «Дюранда»
-    .desc = Каркас меха Дуранд на этапе сборки. Почти готов к развалу… вражеских рядов.
+ent-DurandChassis = шасси Дюранда
+    .desc = Каркас меха "Дюранд" на этапе сборки. Почти готов к развалу… вражеских рядов.
 
 
 ent-GygaxHarness = силовой каркас Гигакса
-    .desc = Ядро меха Гигакс. Лёгкий, но злобный.
+    .desc = Ядро меха "Гигакс". Лёгкий, но злобный.
 
 
 
-ent-GygaxHead = голова «Гигакса»
-    .desc = Голова боевого меха «Гигакс». Без неё корпус смотрится как-то пусто.
+ent-GygaxHead = голова Гигакса
+    .desc = Голова боевого меха "Гигакс". Без неё корпус смотрится как-то пусто.
 
 
-ent-GygaxLArm = левая рука «Гигакса»
-    .desc = Левая рука «Гигакса». Её место — на бронекаркасе меха.
+ent-GygaxLArm = левая рука Гигакса
+    .desc = Левая рука меха "Гигакс". Её место - на бронекаркасе меха.
 
 
-ent-GygaxLLeg = левая нога «Гигакса»
-    .desc = Левая нога боевого меха. Без неё «Гигакс» хромает — буквально.
+ent-GygaxLLeg = левая нога Гигакса
+    .desc = Левая нога боевого меха "Гигакс". Без неё «Гигакс» хромает - буквально.
 
 
-ent-GygaxRLeg = правая нога «Гигакса»
-    .desc = Правая нога боевого меха. Необходима для устойчивого наступления.
+ent-GygaxRLeg = правая нога Гигакса
+    .desc = Правая нога боевого меха "Гигакс". Необходима для устойчивого наступления.
 
 
-ent-GygaxRArm = правая рука «Гигакса»
-    .desc = Правая рука меха. Без неё будет сложно навешать врагам.
+ent-GygaxRArm = правая рука Гигакса
+    .desc = Правая рука меха "Гигакс". Без неё будет сложно навешать врагам.
 
 
-ent-GygaxChassis = каркас «Гигакса»
-    .desc = Каркас меха «Гигакс» в процессе сборки. Всё великое начинается с рамы.
+ent-GygaxChassis = каркас Гигакса
+    .desc = Каркас меха "Гигакс" в процессе сборки. Всё великое начинается с рамы.
 
 
-ent-WeaponMechCombatPulseRifle = тяжёлая импульсная винтовка «eZ-14 mk2»
+ent-WeaponMechCombatPulseRifle = тяжёлая импульсная винтовка eZ-14 mk2
     .desc = Выстреливает мощные импульсные лазеры. Ощути пульс битвы.
 
 
-ent-WeaponMechCombatImmolationGun = тепловой излучатель «ZFI»
+ent-WeaponMechCombatImmolationGun = тепловой излучатель ZFI
     .desc = Орудие для боевых мехов, стреляющее лучами сверхвысокой температуры. Горячо? Ещё бы.
 
 
-ent-WeaponMechCombatSolarisLaser = лазерная пушка «CH-LC „Солярис“»
+ent-WeaponMechCombatSolarisLaser = лазерная пушка CH-LC «Солярис»
     .desc = Экспериментальная пушка. Бьёт больнее, но перезаряжается медленнее, чем обычная «Искра».
 
 
-ent-WeaponMechCombatFiredartLaser = лазер «CH-PS „Искра“»
+ent-WeaponMechCombatFiredartLaser = лазер CH-PS «Искра»
     .desc = Стандартный лазерный модуль для мехов. Классика жанра.
 
 
-ent-WeaponMechCombatTeslaCannon = тесла-пушка «P-X»
+ent-WeaponMechCombatTeslaCannon = тесла-пушка P-X
     .desc = Пушка, стреляющая энергетическими шарами. Основана на принципах нестабильного двигателя Теслы. Не суй пальцы внутрь.
 
 
-ent-WeaponMechCombatDisabler = электрошокер «CH-PD»
+ent-WeaponMechCombatDisabler = электрошокер CH-PD
     .desc = Нелетальное оружие, устанавливаемое на меха. Иммобилизует цель. Лучше, чем споткнуться.
 
 
-ent-WeaponMechCombatTaser = электрошокер «PBT „Умиротворитель“»
+ent-WeaponMechCombatTaser = электрошокер PBT «Умиротворитель»
     .desc = Тоже нелетален. Зато как красиво гудит!
 
 
-ent-WeaponMechCombatShotgun = дробовик «LBX AC 10 „Шрапнель“»
+ent-WeaponMechCombatShotgun = дробовик LBX AC 10 «Шрапнель»
     .desc = Дробовик, монтируемый на мех. Подойдёт для тех, кто любит эффектный вход.
 
 
-ent-WeaponMechCombatShotgunIncendiary = карабин «FNX-99 „Аид“»
+ent-WeaponMechCombatShotgunIncendiary = карабин FNX-99 «Аид»
     .desc = Карабин с зажигательными патронами. После него не только больно, но и горячо.
 
 
-ent-WeaponMechCombatUltraRifle = карабин «Ультра AC-2»
+ent-WeaponMechCombatUltraRifle = карабин "Ультра AC-2"
     .desc = Тоже карабин. Тоже горячий. Вдвойне ультра.
 
 
-ent-WeaponMechCombatMissileRack8 = ракетная установка «SRM-8»
+ent-WeaponMechCombatMissileRack8 = ракетная установка "SRM-8"
     .desc = Пускает маломощные штурмовые ракеты, срабатывающие только при контакте с прочной целью.
 
 
-ent-WeaponMechCombatMissileRack6 = ракетная установка «BRM-6»
+ent-WeaponMechCombatMissileRack6 = ракетная установка "BRM-6"
     .desc = Заряжается только вручную и только снаружи. Надеемся, у вас есть минутка.
 
 
-ent-WeaponMechCombatFlashbangLauncher = гранатомёт «SGL-6»
+ent-WeaponMechCombatFlashbangLauncher = гранатомёт "SGL-6"
     .desc = Стреляет штурмовыми светошумовыми боеприпасами. Слепит и бесит.
 
 
@@ -13667,7 +13703,7 @@ ent-ModsuitPlatingExternal = внешняя обшивка МОД-костюма
 
 
 ent-ModsuitCoreStandard = стандартное ядро МОД-костюма
-    .desc = На пышных и плодородных равнинах планеты Спраут произрастает редкий кристалл — Сердцецвет. Эти органические пьезоэлектрические кристаллы имеют огромное значение для касты художников Эфириалов, ведь внешне они один в один как сердце самого Эфириала. Какой именно кристалл достался вам — неизвестно. Но теперь он стал сердцем вашей брони.
+    .desc = На пышных и плодородных равнинах планеты Спраут произрастает редкий кристалл - Сердцецвет. Эти органические пьезоэлектрические кристаллы имеют огромное значение для касты художников Эфириалов, ведь внешне они один в один как сердце самого Эфириала. Какой именно кристалл достался вам - неизвестно. Но теперь он стал сердцем вашей брони.
 
 
 ent-BlueshieldAmmunitionBox = коробка с патронами Блюшилд
@@ -13683,7 +13719,7 @@ ent-FishingRodGoon = удочка
 
 
 ent-FishingRodMakeshift = самодельная удочка
-    .desc = Ей бы и рыбу-то поймать сложно... но попытка — не пытка.
+    .desc = Ей бы и рыбу-то поймать сложно... но попытка - не пытка.
 
 
 ent-FishingRodGolden = золотая удочка
@@ -13714,7 +13750,7 @@ ent-MagazineBoxMagnumEnsnaring = коробка патронов (.45 магну
 ent-MagazineBoxMagnumFlash = коробка патронов (.45 магнум светошумовые)
 
 
-ent-CartridgeHighCaliber = патрон (.50 противотанковый)
+ent-CartridgeHighCaliber = патрон (.50 бронебойный)
 
 ent-CartridgeHighCaliberExplosive = патрон (.50 фугасный)
 
@@ -13727,9 +13763,9 @@ ent-CartridgeMagnumFlash = патрон (.45 магнум светошумово
 
 ent-BaseMagazineHighCaliber = магазин (.50 калибр)
 
-ent-MagazineHighCaliberEmpty = магазин (.50 — пустой)
+ent-MagazineHighCaliberEmpty = магазин (.50 - пустой)
 
-ent-MagazineHighCaliber = магазин (.50 противотанковый)
+ent-MagazineHighCaliber = магазин (.50 бронебойный)
 
 ent-MagazineHighCaliberExplosive = магазин (.50 фугасный)
 
@@ -13748,25 +13784,25 @@ ent-BulletMagnumEnsnaring = пуля (.45 магнум усыпляющая)
 ent-BulletMagnumFlash = пуля (.45 магнум светошумовая)
 
 
-ent-WeaponEnergyRevolver = «EG-4»
+ent-WeaponEnergyRevolver = EG-4
     .desc = Высокотехнологичный энергетический револьвер, стреляющий как летальными, так и оглушающими зарядами.
-    .suffix = Энергетический револьвер
+    .suffix = Энерго-револьвер
 
-ent-WeaponEnergyRevolverSecurity = «EG-4»
+ent-WeaponEnergyRevolverSecurity = EG-4
     .desc = Высокотехнологичный энергетический револьвер, стреляющий как летальными, так и оглушающими зарядами. Та же модель, но с серийным номером, подтверждающим, что он принадлежит офицеру безопасности НаноТрейзен.
-    .suffix = Энергетический револьвер, Офицера
+    .suffix = Энерго-револьвер, Офицера
 
 
 ent-ArrowEnergy = энергетическая стрела
     .desc = Стрела из твёрдого света. Красиво и смертельно.
 
 
-ent-ArrowDisabler = парализующая стрела
-    .desc = Изготовлена из твёрдого света. Оглушает, но не убивает. Почти вежливо.
+ent-ArrowDisabler = электрическая стрела
+    .desc = Изготовлена из твёрдого света. Оглушает, как дизейблер, но не убивает. Почти.
 
 
 ent-ArrowFiery = огненная стрела
-    .desc = Стрела из твёрдого света. Зажигает всё вокруг — в том числе и обстановку.
+    .desc = Стрела из твёрдого света. Зажигает всё вокруг - в том числе и обстановку.
 
 
 ent-ArrowExplosive = взрывная стрела
@@ -13788,12 +13824,13 @@ ent-BulletHighCaliberExplosive = пуля (.50 фугасная)
 ent-BulletAnaconda = пуля (.40 безгильзовая)
 
 
-ent-WeaponRifleBurner = «Бёрнер»
-    .desc = Винтовка Синдиката под .50 калибр, стреляющая как фугасными, так и бронебойными патронами. Когда нужно — жжёт.
+ent-WeaponRifleBurner = Бёрнер
+    .desc = Винтовка Синдиката под .50 калибр, стреляющая как фугасными, так и бронебойными патронами. Когда нужно - жжёт.
     .suffix = Винтовка
 
 
-ent-BlueshieldMace = ДТ-3 «Зверство»
+
+ent-BlueshieldMace = ДТ-3 "Зверство"
     .desc = Угости дубинкой каждого, кто встанет на пути твоих командиров. В активированном состоянии работает как электрошокер.
 
 
@@ -13802,11 +13839,11 @@ ent-CaneBladeNanotrasen = трость-клинок
 
 
 ent-ClothingHandsGlovesKravMaga = перчатки крав-мага
-    .desc = Пока они на тебе, встроенные наночипы обучают тебя приёмам крав-мага. Не снимай — и будешь настоящей машиной ближнего боя.
+    .desc = Пока они на тебе, встроенные наночипы обучают тебя приёмам крав-мага. Не снимай - и будешь настоящей машиной ближнего боя.
 
 
-ent-BSOManual = руководство по CQC от НаноТрейзен
-    .desc = Маленькое синее руководство с иллюстрациями тактического рукопашного боя.
+ent-BSOManual = руководство NT по CQC
+    .desc = Маленькое синее руководство с иллюстрациями тактического рукопашного боя. Разработано NanoTrasen.
 
 
 ent-SleepingCarpScroll = таинственный свиток
@@ -13830,7 +13867,7 @@ ent-ActionLegSweep = Подсечка
 
 
 ent-ActionNeckChop = Удар по шее
-    .desc = Жёсткий рубящий удар ребром ладони. Немного урона — и минус голос на 20 секунд.
+    .desc = Жёсткий рубящий удар ребром ладони. Немного урона - и минус голос на 20 секунд.
 
 
 ent-ActionLungPunch = Пинок под дых
@@ -13838,14 +13875,14 @@ ent-ActionLungPunch = Пинок под дых
 
 
 ent-BluespaceLifelineImplant = блюспейс-имплант спасения
-    .desc = Телепортирует владельца в безопасное место. Один раз — и ты вне игры. Назад пути нет.
+    .desc = Телепортирует владельца в безопасное место. Один раз - и ты вне игры. Назад пути нет.
 
 
 ent-BlueShieldShield = великий щит
     .desc = Самый узнаваемый символ Синего Щита. Часто ловит пули, предназначенные для капитана.
 
 
-ent-FloorTileItemBingle = плитка «бингл»
+ent-FloorTileItemBingle = плитка "бингл"
 
 
 ent-ActionDroneOpenMap = Открыть карту
@@ -13894,9 +13931,9 @@ ent-FoodThavenMeat = сырое филе Тэйвена
     .desc = Что-то тут не так...
 
 
-ent-MobThaven = Урист МакУши
+ent-MobThaven = Урист МакТавен
 
-ent-BaseMobThaven = Урист МакУши
+ent-BaseMobThaven = Урист МакТавен
 
 
 ent-LavalandEquipmentExplorerSuit = костюм исследователя
@@ -13912,7 +13949,7 @@ ent-LavalandEquipmentExplorerSuitReinforced1 = усиленный костюм �
 
 
 ent-LavalandEquipmentExplorerHoodReinforced1 = усиленный капюшон исследователя
-    .desc = Немного голиафовой защиты — и ты уже не сдох сразу.
+    .desc = Немного голиафовой защиты - и ты уже не сдох сразу.
 
 
 ent-LavalandEquipmentExplorerSuitReinforced2 = усиленный костюм исследователя
@@ -13928,7 +13965,7 @@ ent-LavalandEquipmentExplorerSuitReinforced3 = усиленный костюм �
 
 
 ent-LavalandEquipmentExplorerHoodReinforced3 = усиленный капюшон исследователя
-    .desc = Полностью защищает голову. Если не спасёт — по крайней мере, умрёшь красиво.
+    .desc = Полностью защищает голову. Если не спасёт - по крайней мере, умрёшь красиво.
 
 
 ent-LavalandCrateNecropolisRandom = случайный сундук Некрополя
@@ -13936,7 +13973,7 @@ ent-LavalandCrateNecropolisRandom = случайный сундук Некроп
 ent-LavalandRandomTendrilSpawner = случайное щупальце
 
 ent-LavalandBossHierophant = иерофант
-    .desc = Огромная металлическая булава зависла в воздухе — словно выжидает. Заставит тебя плясать под свою музыку.
+    .desc = Огромная металлическая булава зависла в воздухе - словно выжидает. Заставит тебя плясать под свою музыку.
 
 
 ent-LavalandHierophantSquare = арена иерофанта
@@ -14133,7 +14170,7 @@ ent-ClothingOuterArmorElitePunkRandomized = тяжёлая панковская 
 
 
 ent-ClothingOuterCoatAcidRaincoat = кислотный дождевик
-    .desc = Почти прозрачный плащ из кислотостойкого материала. И пожалуйста, ради всех богов космоса — надень что-нибудь под него.
+    .desc = Почти прозрачный плащ из кислотостойкого материала. И пожалуйста, ради всех богов космоса - надень что-нибудь под него.
 
 
 ent-ClothingOuterCoatAcidRaincoatBlue = синий кислотный дождевик
@@ -14146,7 +14183,7 @@ ent-ClothingOuterCoatAcidRaincoatYellow = жёлтый кислотный дож
 
 
 ent-ClothingOuterCoatBomberPunkRed = красный панковский бомбер
-    .desc = Стиль — наше всё на этих улицах.
+    .desc = Стиль - наше всё на этих улицах.
 
 
 ent-ClothingOuterCoatJacketLeather = кожаная куртка
@@ -14154,7 +14191,7 @@ ent-ClothingOuterCoatJacketLeather = кожаная куртка
 
 
 ent-ClothingOuterCoatJacketBiker = байкерская куртка
-    .desc = Из сверхпрочной синткожи — только для настоящих отморозков.
+    .desc = Из сверхпрочной синткожи - только для настоящих отморозков.
 
 
 ent-ClothingOuterCoatJacketJamrock = пиджак Джемрок
@@ -14162,7 +14199,7 @@ ent-ClothingOuterCoatJacketJamrock = пиджак Джемрок
 
 
 ent-ClothingOuterCoatBomberAerostatic = аэростатический бомбер
-    .desc = Надень — и в голове заиграет самый жирный гитарный соляк.
+    .desc = Надень - и в голове заиграет самый жирный гитарный соляк.
 
 
 ent-ClothingOuterCoatJacketLettermanBlue = синий курьерский бомбер
@@ -14227,7 +14264,7 @@ ent-FlashlightUmbrella = зонт
     .desc = И сухо, и со вкусом.
 
 
-ent-MagazineLightRifleLowCapacityEmpty = магазин малой ёмкости (.30 винтовка, любой)
+ent-MagazineLightRifleLowCapacityEmpty = магазин малой ёмкости (.30 винтовка, пустой)
 
 ent-MagazineLightRifleLowCapacity = магазин малой ёмкости (.30 винтовка)
 
@@ -14236,7 +14273,7 @@ ent-MagazineLightRifleLowCapacityPractice = магазин малой ёмкос
 ent-MagazineLightRifleLowCapacityUranium = магазин малой ёмкости (.30 винтовка, урановые)
 
 
-ent-MagazineNovaliteC1Empty = обойма (.20 винтовка, любой)
+ent-MagazineNovaliteC1Empty = обойма (.20 винтовка, пустой)
 
 ent-MagazineNovaliteC1 = обойма (.20 винтовка)
 
@@ -14245,7 +14282,7 @@ ent-BaseSpeedLoaderHeavyRifle = спидлоадер (.20 винтовка)
 
 ent-SpeedLoaderRifleHeavy = спидлоадер (.20 винтовка)
 
-ent-SpeedLoaderRifleHeavyEmpty = спидлоадер (.20 винтовка, любой)
+ent-SpeedLoaderRifleHeavyEmpty = спидлоадер (.20 винтовка, пустой)
 
 ent-SpeedLoaderRifleHeavyIncendiary = спидлоадер (.20 винтовка, зажигательные)
 
@@ -14254,15 +14291,15 @@ ent-SpeedLoaderRifleHeavyPractice = спидлоадер (.20 винтовка, 
 ent-SpeedLoaderRifleHeavyUranium = спидлоадер (.20 винтовка, урановые)
 
 
-ent-WeaponRifleNovaliteC1 = «Новалайт C1»
-    .desc = Модификация винтовки «Лектер» от SW LLC. Полуавтоматическое гражданское оружие с внутренним магазином. Представители NanoTrasen уверяют — винтовка абсолютно законопослушна. Использует патроны .20 винтовочные.
+ent-WeaponRifleNovaliteC1 = Новалайт C1
+    .desc = Модификация винтовки Лектер от SW LLC. Полуавтоматическое гражданское оружие с внутренним магазином. Представители NanoTrasen уверяют - винтовка абсолютно законопослушна. Использует патроны .20 винтовочные.
     .suffix = Винтовка
 
 ent-WeaponRifleNovaliteC1Empty = { ent-WeaponRifleNovaliteC1 }
     .desc = { ent-WeaponRifleNovaliteC1.desc }
     .suffix = Винтовка, Пустое
 
-ent-WeaponSniperRepeater = «N2524»
+ent-WeaponSniperRepeater = N2524
     .desc = Гражданское рычажное оружие, любимое космическими ковбоями по всей границе за надёжность и убойную мощь. Карабин, использующий патроны .45 магнум.
     .suffix = Снайперская Винтовка
 
@@ -14274,11 +14311,11 @@ ent-HoloGraffiti = голограффити
 
 
 ent-N14FloraLogBase = полено
-    .desc = Был деревом — стал поленом. Судьба.
+    .desc = Был деревом - стал поленом. Судьба.
 
 
 ent-N14FloraLog1 = полено
-    .desc = Был деревом — стал поленом. Закон природы.
+    .desc = Был деревом - стал поленом. Закон природы.
 
     .desc = Сырой материал.
 
@@ -14363,104 +14400,104 @@ ent-FloorTileItemMetalSolid = сплошной металлический пол
 ent-FloorTileItemCarpetRed = красный ковёр
 
 
-ent-N14DecorFloorBoard1 = дощатый пол
-    .desc = Не тяни грязь в дом.
-
-
-ent-N14DecorFloorBoard2 = дощатый пол
-    .desc = Не тяни грязь в дом.
-
-
-ent-N14DecorFloorBoard3 = дощатый пол
-    .desc = Не тяни грязь в дом.
-
-
-ent-N14DecorFloorBoard4 = дощатый пол
-    .desc = Не тяни грязь в дом.
-
-
-ent-N14DecorFloorBoard5 = дощатый пол
-    .desc = Не тяни грязь в дом.
-
-
-ent-N14DecorFloorBoard6 = дощатый пол
-    .desc = Не тяни грязь в дом.
-
-
-ent-N14DecorFloorBoard7 = дощатый пол
-    .desc = Не тяни грязь в дом.
-
-
-ent-N14DecorFloorBoard8 = дощатый пол
-    .desc = Не тяни грязь в дом.
-
-
-ent-N14DecorFloorBoard9 = половица
+ent-N14DecorFloorBoard1 = половица
     .desc = Не забудь вытереть грязь с ног.
 
 
-ent-N14DecorFloorBoard10 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard2 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard11 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard3 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard12 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard4 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard13 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard5 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard14 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard6 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard15 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard7 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard16 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard8 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard17 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard9 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard18 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard10 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard19 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard11 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard20 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard12 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard21 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard13 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard22 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard14 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard23 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard15 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
-ent-N14DecorFloorBoard24 = половица
-    .desc = Не забудь вытереть грязь с ног.
+ent-N14DecorFloorBoard16 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
+
+
+ent-N14DecorFloorBoard17 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
+
+
+ent-N14DecorFloorBoard18 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
+
+
+ent-N14DecorFloorBoard19 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
+
+
+ent-N14DecorFloorBoard20 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
+
+
+ent-N14DecorFloorBoard21 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
+
+
+ent-N14DecorFloorBoard22 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
+
+
+ent-N14DecorFloorBoard23 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
+
+
+ent-N14DecorFloorBoard24 = { ent-N14DecorFloorBoard1 }
+    .desc = { ent-N14DecorFloorBoard1.desc }
 
 
 ent-N14DecorStalagmite1 = сталагмит
-    .desc = Камень с характером: растёт вверх. Сталактиты — вниз, на всякий случай.
+    .desc = Камень с характером: растёт вверх. Сталактиты - вниз, на всякий случай.
 
 
 ent-N14DecorMinecart = шахтная тележка
@@ -14512,7 +14549,7 @@ ent-N14DecorFloorBookstack1 = стопка книг
 
 
 ent-N14DecorFloorBookPile1 = куча книг
-    .desc = Меньше порядка — больше души.
+    .desc = Меньше порядка - больше души.
 
 
 ent-N14DecorFloorFood1 = провизия
@@ -14547,7 +14584,7 @@ ent-N14Torch = факел
 
 
 ent-N14BaseDoor = дверь
-    .desc = Просто дверь. А куда она ведёт — это уже другой вопрос.
+    .desc = Просто дверь. А куда она ведёт - это уже другой вопрос.
 
 
 ent-N14DoorMakeshift = самодельная дверь
@@ -14567,7 +14604,7 @@ ent-N14DoorWoodInterior = деревянная дверь
 
 
 ent-N14DoorWoodRoomDamaged = деревянная дверь
-    .desc = Когда-то разделяла комнаты, теперь — сама держится на честном слове.
+    .desc = Когда-то разделяла комнаты, теперь - сама держится на честном слове.
 
 
 ent-N14DoorRoomRepaired = дверь
@@ -14579,7 +14616,7 @@ ent-N14DoorWoodSecure = укреплённая дверь
 
 
 ent-N14DoorMetalReinforced = укреплённая металлическая дверь
-    .desc = Стальная снаружи, крепкая внутри. Без отмычек — не пройти.
+    .desc = Стальная снаружи, крепкая внутри. Без отмычек - не пройти.
 
 
 ent-N14DoorMetalSecureBrotherhood = укреплённая дверь Братства
@@ -14587,7 +14624,7 @@ ent-N14DoorMetalSecureBrotherhood = укреплённая дверь Братс
 
 
 ent-N14DoorCellMetal = тюремная дверь
-    .desc = За ней — плохие ребята. Или ты, если не повезло.
+    .desc = За ней - плохие ребята. Или ты, если не повезло.
 
 
 ent-N14DoorMetalBar = решётчатая дверь
@@ -14726,11 +14763,11 @@ ent-N14DoorCell = тюремная дверь
 
 
 ent-N14DoorAirlockTall = шлюз
-    .desc = Высокий шлюз из старого бункера. Если он закроется — ты его уже не откроешь.
+    .desc = Высокий шлюз из старого бункера. Если он закроется - ты его уже не откроешь.
 
 
 ent-N14Airlock = бункерная дверь
-    .desc = Она открывается, закрывается, может придавить тебя, а за ней — радиация и монстры. Открывается вручную. Веселье гарантировано.
+    .desc = Она открывается, закрывается, может придавить тебя, а за ней - радиация и монстры. Открывается вручную. Веселье гарантировано.
 
 
 ent-N14BarricadeSandbagSingle = мешки с песком
@@ -14758,7 +14795,7 @@ ent-N14Bed = кровать
 
 
 ent-N14BedDirty = грязная кровать
-    .desc = Эта кровать повидала многое. В основном — грязь.
+    .desc = Эта кровать повидала многое. В основном - грязь.
 
 
 ent-N14BedWood = деревянная кровать
@@ -14814,7 +14851,7 @@ ent-N14ChairWoodSettler = деревянный стул
 ent-N14ChairArmchair = кресло
     .desc = Мягкое кресло. Засидеться легко.
 
-    .desc = Металлический зелёный стул. Минимум комфорта — максимум строгости.
+    .desc = Металлический зелёный стул. Минимум комфорта - максимум строгости.
 
 
 ent-N14ChairOfficeRed = офисное кресло
@@ -14857,7 +14894,7 @@ ent-N14JunkDresser = сломанный комод
 
 
 ent-N14JunkCabinet = сломанный шкаф
-    .desc = Когда-то был домом для одежды. Теперь — просто груда досок.
+    .desc = Когда-то был домом для одежды. Теперь - просто груда досок.
 
 
 ent-N14JunkTable = сломанный стол
@@ -14889,7 +14926,7 @@ ent-N14JunkTV = сломанный телевизор
 
 
 ent-N14JunkArcade = сломанный автомат
-    .desc = Когда-то был источником веселья. Теперь — обломков.
+    .desc = Когда-то был источником веселья. Теперь - обломков.
 
 
 ent-N14JunkUrinal = сломанный писсуар
@@ -14923,7 +14960,7 @@ ent-N14Television = телевизор
 
 
 ent-N14Toilet = унитаз
-    .desc = Кто не бережёт воду — тот не выживает.
+    .desc = Кто не бережёт воду - тот не выживает.
 
 
 ent-N14Plantpot = цветочный горшок
@@ -14947,7 +14984,7 @@ ent-N14RugBlue = ковёр
 
     .desc = Красный ковёр с узорами. Проливать кровь необязательно.
 
-    .desc = Жёлтый ковёр с узорами. Настроение — солнечное.
+    .desc = Жёлтый ковёр с узорами. Настроение - солнечное.
 
 
 ent-N14RugMatRubberLarge = резиновый коврик
@@ -14983,7 +15020,7 @@ ent-N14TableWoodLow = низкий деревянный стол
 
 
 ent-N14TableWoodCabledrum = кабельная катушка
-    .desc = Превращена в удобный стол. Кто сказал, что мусор — не мебель?
+    .desc = Превращена в удобный стол. Кто сказал, что мусор - не мебель?
 
 
 ent-N14TableCasinoDice = игральный стол
@@ -15011,7 +15048,7 @@ ent-N14TableWoodenOvalWide = деревянный стол
 
 
 ent-N14TableWoodenSquareWide = деревянный стол
-    .desc = Широкий квадратный деревянный стол. Поместится всё — от картошки до карт.
+    .desc = Широкий квадратный деревянный стол. Поместится всё - от картошки до карт.
 
 
 ent-N14TableMetalWide = металлический стол
@@ -15095,7 +15132,7 @@ ent-N14BlueBarrelOpen = синяя бочка
 
 
 ent-N14RedBarrelOpen = красная бочка
-    .desc = Красная бочка без крышки. Надпись «взрывоопасно» всё ещё в силе.
+    .desc = Красная бочка без крышки. Надпись "взрывоопасно" всё ещё в силе.
 
 
 ent-N14YellowBarrelOpen = жёлтая бочка
@@ -15105,11 +15142,11 @@ ent-N14YellowBarrelOpen = жёлтая бочка
 
     .desc = Красная бочка с взрывоопасной меткой. Внутри золотистая жидкость. Алхимия или смерть?
 
-    .desc = Жёлтая бочка с радиационным знаком. Внутри — светящаяся слизь, пульсирующая, как живое.
+    .desc = Жёлтая бочка с радиационным знаком. Внутри - светящаяся слизь, пульсирующая, как живое.
 
 
 ent-N14BurningBarrel = обугленная бочка
-    .desc = Кажется, когда-то в ней горел огонь. Теперь — только угли и пепел.
+    .desc = Кажется, когда-то в ней горел огонь. Теперь - только угли и пепел.
 
 
 ent-N14BurningBarrelLit = горящая бочка
@@ -15125,7 +15162,7 @@ ent-N14ClosetRusty = ржавый шкаф
 
 
 ent-N14ClosetGunCabinet = оружейный шкаф
-    .desc = Надёжный шкаф для хранения стволов. Без ключа — ни-ни.
+    .desc = Надёжный шкаф для хранения стволов. Без ключа - ни-ни.
 
 
 ent-N14ClosetFridgeDirty = холодильник
@@ -15137,7 +15174,7 @@ ent-N14ClosetFridgeWideDirty = холодильник
 
 
 ent-N14ClosetDouble = двойной шкаф
-    .desc = В два раза больше хлама — в два раза больше счастья.
+    .desc = В два раза больше хлама - в два раза больше счастья.
 
 
 ent-N14ClosetCabinetWood = деревянный шкафчик
@@ -15165,7 +15202,7 @@ ent-N14CrateEnclave = металлический ящик
 
 
 ent-N14CrateEnclaveDirectional = металлический ящик
-    .desc = Ящик с намёком на продвинутое оборудование. Не открывай — оно тебя услышит.
+    .desc = Ящик с намёком на продвинутое оборудование. Не открывай - оно тебя услышит.
 
 
 ent-N14CrateMedical = медицинский ящик
@@ -15192,7 +15229,7 @@ ent-N14CrateWooden = деревянный ящик
 
 
 ent-N14CrateMilitary = военный ящик
-    .desc = Старый деревянный ящик. Снабжение внутри или мыши — узнаешь первым.
+    .desc = Старый деревянный ящик. Снабжение внутри или мыши - узнаешь первым.
 
 
 ent-N14CrateBreakBase = деревянный ящик
@@ -15214,7 +15251,7 @@ ent-N14LightSmallAlwayson = маленький светильник
 
 
 ent-N14LightSmallEmpty = маленький светильник
-    .desc = Пустой патрон под лампу. Добавь лампочку — будет свет.
+    .desc = Пустой патрон под лампу. Добавь лампочку - будет свет.
 
 
 ent-N14ComputerVDU = видеомонитор
@@ -15222,7 +15259,7 @@ ent-N14ComputerVDU = видеомонитор
 
 
 ent-N14NoticeBoard2 = доска объявлений
-    .desc = Есть что сказать — пиши. Только не матерись.
+    .desc = Есть что сказать - пиши. Только не матерись.
 
 
 ent-N14SignBar = вывеска бара
@@ -15233,16 +15270,16 @@ ent-N14SignClinic = вывеска клиники
     .desc = Клиника. Молись, чтобы у них были бинты, а не пиявки.
 
 
-ent-N14SignOpen1 = вывеска «открыто»
+ent-N14SignOpen1 = вывеска "открыто"
     .desc = Магазин вроде как открыт. Или просто забыли снять табличку.
 
 
-ent-N14SignForRent = табличка «сдаётся»
+ent-N14SignForRent = табличка "сдаётся"
     .desc = Кому-то нужен угол? Недорого и с тараканами.
 
 
 ent-N14SignNotice = предупреждение
-    .desc = ВНИМАНИЕ! Что — неизвестно.
+    .desc = ВНИМАНИЕ! Что - неизвестно.
 
 
 ent-N14SignDanger = знак опасности
@@ -15257,15 +15294,15 @@ ent-N14SignHotel = вывеска отеля
     .desc = Отель. Возьми комнату, отдохни от выживания.
 
 
-ent-N14SignPrivateProperty = табличка «частная собственность»
-    .desc = Частная территория. Твоя смерть — твоя ответственность.
+ent-N14SignPrivateProperty = табличка "частная собственность"
+    .desc = Частная территория. Твоя смерть - твоя ответственность.
 
 
-ent-N14SignOpenBig = вывеска «мы открыты»
-    .desc = «Открыто» — гласит табличка. Но верить ли ей?
+ent-N14SignOpenBig = вывеска "мы открыты"
+    .desc = "Открыто" - гласит табличка. Но верить ли ей?
 
 
-ent-N14SignWorkersOnly = табличка «только для персонала»
+ent-N14SignWorkersOnly = табличка "только для персонала"
     .desc = Посторонним вход воспрещён. Прямо и ясно.
 
 
@@ -15333,7 +15370,7 @@ ent-N14WallRockIndestructible = скала
 
 
 ent-N14BaseFenceIndestructible = забор
-    .desc = Этот забор не шутит. Он — последняя черта.
+    .desc = Этот забор не шутит. Он - последняя черта.
 
 
 ent-N14WallFenceChainMapBoundary = сетчатый забор
@@ -15344,7 +15381,7 @@ ent-N14RockGrey = астероидная скала
 
 
     .desc = Жила угля. Чёрная, как смена без переработки.
-    .desc = Жила золота. Идеальна, если хочешь внезапно стать «случайным» владельцем шахты.
+    .desc = Жила золота. Идеальна, если хочешь внезапно стать "случайным" владельцем шахты.
     .desc = Жила серебра. Холодная, блестящая, как улыбка финансиста.
     .desc = Жила стали. Прочная и полезная. Идеальна для строительства... и ударов по голове.
     .desc = Жила урана. Светится, шипит и делает геолога слегка светящимся.
@@ -15357,19 +15394,19 @@ ent-SteelRock = жила руды
     .desc = Жила соли. Станет вдвойне ценнее, если рядом есть картошка.
 
 ent-N14RockMining = жила руды
-    .desc = Астероид. Пустота, тишина и немного руды — романтика шахтёра.
+    .desc = Астероид. Пустота, тишина и немного руды - романтика шахтёра.
 
 ent-N14WallRock = камень
     .desc = Уголь прячется в трещинах этой скалы, словно секретная смена в расписании.
     .desc = Камень, внутри которого блестит богатство. Не забудь про налог.
     .desc = Серебряная искра в недрах. Почти как лунный свет, только платят за него.
     .desc = Сталь внутри камня. Звучит, как начало революции.
-    .desc = Камень, что шепчет «не трогай меня без костюма».
-    .desc = Соль в камне. Простая, но незаменимая — как инженер с монтировкой.
+    .desc = Камень, что шепчет "не трогай меня без костюма".
+    .desc = Соль в камне. Простая, но незаменимая - как инженер с монтировкой.
 
 ent-N14WallRockBasalt = базальт
     .desc = Уголь в базальте. Мрачная, тяжёлая парочка.
-    .desc = Золото в чёрном камне. Контраст — залог стиля.
+    .desc = Золото в чёрном камне. Контраст - залог стиля.
     .desc = Серебро в твёрдой оболочке. Придётся попотеть.
     .desc = Сталь в вулканическом панцире. Прочная, как твой рабочий дух.
     .desc = Уран в базальте. Радиоактивный бонус внутри лавового ядра.
@@ -15384,11 +15421,11 @@ ent-N14WallRockSand = песчаник
     .desc = Соль в песчанике. Идеально для маринадов... или выживания.
 
 ent-N14WallRockAndesite = андезит
-    .desc = Уголь, втиснутый в прочный камень. Ломай — не жалей кирку.
+    .desc = Уголь, втиснутый в прочный камень. Ломай - не жалей кирку.
     .desc = Золотые жилы в прочной оболочке. Драгоценность для терпеливых.
     .desc = Серебро в плотном андезите. Надо сильно захотеть.
-    .desc = Андезитовая сталь — не для слабаков.
-    .desc = Радиоактивный привет из глубин. Без скафандра — не подходи.
+    .desc = Андезитовая сталь - не для слабаков.
+    .desc = Радиоактивный привет из глубин. Без скафандра - не подходи.
     .desc = Соль в камне, который ломает инструменты, а не сердца.
 
 ent-BaseWallIndestructible = стена
@@ -15531,7 +15568,7 @@ ent-N14TentLeatherWall = палатка
     .desc = Палатка, сшитая из кожи. Пахнет дикой природой.
 
 ent-N14TentClothWall = палатка
-    .desc = Палатка из ткани. Не защищает от долгов, но от ветра — вполне.
+    .desc = Палатка из ткани. Не защищает от долгов, но от ветра - вполне.
 
 ent-N14WallStore = стена магазина
 
@@ -15553,7 +15590,7 @@ ent-N14WallWoodLog = стена из брёвен
     .desc = Стена, сложенная из деревянных брёвен. Прямо из лесных сказок.
 
 ent-N14WallTent = стенка палатки
-    .desc = Палаточная ткань. От дождя защитит, от драмы — вряд ли.
+    .desc = Палаточная ткань. От дождя защитит, от драмы - вряд ли.
 
 ent-N14BarricadeWindow = баррикада
     .desc = Самодельная баррикада. Надолго не хватит, но внушает.
@@ -15562,7 +15599,7 @@ ent-N14BarricadeDoor = запертая дверь
     .desc = Запертая дверь. Возможно, придётся выбивать.
 
 ent-N14WindowBars = оконная решётка
-    .desc = Прочные решётки. Преграда на пути к свободе — или к краже.
+    .desc = Прочные решётки. Преграда на пути к свободе - или к краже.
 
 ent-N14WindowBase = окно
     .desc = Окно. Смотри, но не трогай.
@@ -15629,20 +15666,20 @@ ent-BasicCyberneticEyes = кибернетические глаза
     .desc = Пара киберглаз, улучшающих зрение и защищающих от повреждений.
 
 
-ent-SecurityCyberneticEyes = кибер-глаза охраны
-    .desc = Кибер-глаза с встроенным SecHUD — видеть правду стало ещё проще.
+ent-SecurityCyberneticEyes = кибер-глаза службы безопасности
+    .desc = Кибер-глаза со встроенным интерфейсом из визора службы безопасности - видеть правду стало ещё проще.
 
 
-ent-MedicalCyberneticEyes = диагностические кибер-глаза
-    .desc = Кибер-глаза с интеграцией MedHUD — идеальны для врачей и тех, кто хочет им казаться.
+ent-MedicalCyberneticEyes = кибер-глаза медицинского отдела
+    .desc = Кибер-глаза с интеграцией интерфейса из медицинского визора - идеальны для врачей и тех, кто хочет им казаться.
 
 
 ent-OrganDubiousBase = подозрительная железа
     .desc = Странная инопланетная железа, заменяющая сердце. Кто одобрил это?
 
 
-ent-OrganFelinidEars = кошачьи ушки
-    .desc = Их держать в руках — уже опасно. Ушастая зараза передаётся.
+ent-OrganFelinidEars = кошачьи уши
+    .desc = Их держать в руках - уже опасно. Ушастая зараза передаётся.
 
 
 ent-OrganFelinidTail = кошачий хвост
@@ -15658,7 +15695,7 @@ ent-BioSynthLiver = биосинтетическая печень
 
 
 ent-BioSynthLungs = биосинтетические лёгкие
-    .desc = Эти лёгкие подойдут всем — от космических слизней до тебя.
+    .desc = Эти лёгкие подойдут всем - от космических слизней до тебя.
 
 
 ent-BioSynthEyes = биосинтетические глаза
@@ -15777,27 +15814,27 @@ ent-LeftFootCybernetic = кибернетическая левая стопа
 ent-RightFootCybernetic = кибернетическая правая стопа
 
 
-ent-JawsOfLifeLeftArm = РЧЖ — левая рука
+ent-JawsOfLifeLeftArm = РЧЖ - левая рука
     .desc = Кибернетическая рука с функцией насильственного вскрытия дверей.
 
 
-ent-JawsOfLifeRightArm = РЧЖ — правая рука
+ent-JawsOfLifeRightArm = РЧЖ - правая рука
     .desc = Кибернетическая рука с функцией насильственного вскрытия дверей.
 
 
-ent-SpeedLeftLeg = Б.Е.Г. — левая нога
+ent-SpeedLeftLeg = Б.Е.Г. - левая нога
     .desc = Кибернога, увеличивающая скорость бега.
 
 
-ent-SpeedRightLeg = Б.Е.Г. — правая нога
+ent-SpeedRightLeg = Б.Е.Г. - правая нога
     .desc = Кибернога, увеличивающая скорость бега.
 
 
-ent-CrowbarLeftArm = DX-1 — левая вскрывательная
+ent-CrowbarLeftArm = DX-1 - левая вскрывательная
     .desc = Кибернетическая рука, отлично справляющаяся с незапитанными дверьми.
 
 
-ent-CrowbarRightArm = DX-1 — правая вскрывательная
+ent-CrowbarRightArm = DX-1 - правая вскрывательная
     .desc = Кибернетическая рука, отлично справляющаяся с незапитанными дверьми.
 
 
@@ -15880,20 +15917,20 @@ ent-ClothingOuterCoatAbductor = лабораторный халат пришел
     .desc = Защитный костюм инопланетного производства. Защищает от ударов и от случайных химических ванн.
 
 
-ent-MeleeDebugSever = членоразделитель «Бабах»
+ent-MeleeDebugSever = членоразделитель "Бабах"
     .desc = Отделит конечности... на следующей неделе.
 
 
-ent-MeleeDebugSever100 = членоразделитель «Бабах» (100 урона)
+ent-MeleeDebugSever100 = членоразделитель "Бабах" (100 урона)
 
-ent-MeleeDebugSever200 = членоразделитель «Бабах» (200 урона)
+ent-MeleeDebugSever200 = членоразделитель "Бабах" (200 урона)
 
 
-ent-MeleeDebugBurner = сжигатель «Бабах»
+ent-MeleeDebugBurner = сжигатель "Бабах"
     .desc = Для обжигания ненужного. Или нужного. Всё сгорит.
 
 
-ent-MeleeDebugBurner200 = сжигатель «Бабах» (200 урона)
+ent-MeleeDebugBurner200 = сжигатель "Бабах" (200 урона)
 
 
 ent-EffectTeleportation = телепортация
@@ -15920,8 +15957,8 @@ ent-SpawnPointAbductorScientist = точка появления абдуктор
 
 ent-MobAbductor = Урист МакИнопланетянин
 
-    .desc = Манекен-обезьянка для настройки персонажа.
-    .desc = Манекен-кобольд для настройки персонажа.
+#    .desc = Манекен-обезьянка для настройки персонажа.
+#    .desc = Манекен-кобольд для настройки персонажа.
 
 
 ent-AutodocCircuitboard = плата автодока
@@ -15949,7 +15986,7 @@ ent-WeaponDecloner = деклонер
 
 
 ent-BaseBulletStarlight = базовая пуля
-    .desc = Если ты это видишь — скорее всего, ты уже труп.
+    .desc = Если ты это видишь - скорее всего, ты уже труп.
 
 
 ent-BulletDeclone = болт деклонирования
@@ -15988,7 +16025,7 @@ ent-CrowbarAbductor = ломик высоких технологий
 
 
 ent-WirecutterAbductor = продвинутые кусачки
-    .desc = Режут провода, как горячий нож — масло.
+    .desc = Режут провода, как горячий нож - масло.
 
 
 ent-ScrewdriverAbductor = отвёртка будущего
@@ -15996,7 +16033,7 @@ ent-ScrewdriverAbductor = отвёртка будущего
 
 
 ent-WrenchAbductor = гайковёрт пришельцев
-    .desc = Один поворот — и болта как не бывало. В рукопашку — не использовать!
+    .desc = Один поворот - и болта как не бывало. В рукопашку - не использовать!
 
 
 ent-WelderAbductor = сварочный инструмент будущего
@@ -16004,7 +16041,7 @@ ent-WelderAbductor = сварочный инструмент будущего
 
 
 ent-MultitoolAbductor = мультиинструмент пришельца
-    .desc = Продвинутый хакерский девайс. В режиме переключения — криптографический дешифратор.
+    .desc = Продвинутый хакерский девайс. В режиме переключения - криптографический дешифратор.
 
 
 ent-AbductorConsole = консоль абдукторов
@@ -16020,7 +16057,7 @@ ent-AbductorHumanObservationConsole = консоль наблюдения за �
 
 
 ent-AbductorHumanObservationConsoleEye = глаз абдуктора
-    .desc = Глаз, что всё видит. Особенно — твою вину.
+    .desc = Глаз, что всё видит. Особенно - твою вину.
 
 
 ent-AbductorOperatingTable = операционный стол абдукторов
@@ -16046,11 +16083,11 @@ ent-TableAbductor = стол пришельцев
 
 
 ent-WallAbductorDiagonal = обшивка шаттла
-    .desc = Держит воздух внутри, а кровожадных мусорщиков — снаружи.
+    .desc = Держит воздух внутри, а кровожадных мусорщиков - снаружи.
 
 
 ent-WallAbductor = обшивка шаттла
-    .desc = Держит воздух внутри, а кровожадных мусорщиков — снаружи.
+    .desc = Держит воздух внутри, а кровожадных мусорщиков - снаружи.
 
 
 ent-SurgeryOpenIncision = Вскрытие
@@ -16196,19 +16233,19 @@ ent-SurgeryStepMendBrainTissue = Залатать мозг
 
 
 ent-AbductorVictimPaintObjective = Раскрась станцию
-    .desc = Эта станция — унылая серость! Срочно закрась всё до последнего пикселя!
+    .desc = Эта станция - унылая серость! Срочно закрась всё до последнего пикселя!
 
 
 ent-AbductorVictimPristine = Подчисти станцию
     .desc = Гендиректор Nanotrasen едет с проверкой. Всё должно блестеть, а воздух пахнуть мылом.
 
 
-ent-AbductorVictimBlingFloor = Пол — не тот
+ent-AbductorVictimBlingFloor = Пол - не тот
     .desc = Замените все плитки пола на дерево, ковры, траву или... БЛЕСТЯКИ!
 
 
 ent-AbductorVictimCorpseCollector = Коллекционер трупов
-    .desc = Начни собирать коллекцию тел. Но помни: убивать ради коллекции — это моветон.
+    .desc = Начни собирать коллекцию тел. Но помни: убивать ради коллекции - это моветон.
 
 
 ent-AbductorVictimParaplegic = Парализованный
@@ -16224,11 +16261,11 @@ ent-AbductorVictimBlazeIt = Апгрейд тела
 
 
 ent-AbductorVictimSocialExperiment = Всё ложь
-    .desc = Убедите экипаж, что всё происходящее — секретный соцэксперимент Nanotrasen.
+    .desc = Убедите экипаж, что всё происходящее - секретный соцэксперимент Nanotrasen.
 
 
 ent-AbductorVictimVirtualInsanity = НИЧТО НЕ НАСТОЯЩЕЕ
-    .desc = Всё — симуляция в подземном бункере. Помоги экипажу сбежать из VR!
+    .desc = Всё - симуляция в подземном бункере. Помоги экипажу сбежать из VR!
 
 
 ent-AbductorVictimGame = Это всё игра?
@@ -16240,7 +16277,7 @@ ent-AbductorVictimSaveAnimals = Спасти зверушек!
 
 
 ent-AbductorVictimMusic = Музыкальный фанат
-    .desc = Делись своим музыкальным гением! А если кто-то не оценит — огрей его по голове инструментом.
+    .desc = Делись своим музыкальным гением! А если кто-то не оценит - огрей его по голове инструментом.
 
 
 ent-AbductorVictimStalker = Преследователь
@@ -16252,19 +16289,19 @@ ent-AbductorVictimConspiracy = Заговор!
 
 
 ent-AbductorVictimNarrator = Рассказчик
-    .desc = Ты — голос за кадром. Следи за событиями и озвучивай всё как в аудиокниге.
+    .desc = Ты - голос за кадром. Следи за событиями и озвучивай всё как в аудиокниге.
 
 
 ent-AbductorVictimSixthsense = Ты умер
-    .desc = Ты погиб... или нет? Все вокруг — призраки, и только ты это осознаёшь. Помоги им проснуться.
+    .desc = Ты погиб... или нет? Все вокруг - призраки, и только ты это осознаёшь. Помоги им проснуться.
 
 
 ent-AbductorVictimParty = ВЕЧЕРИНКА!
-    .desc = Тебе СРОЧНО нужно устроить вечеринку века. Если кто-то не придёт — уволишь всех к чёрту!
+    .desc = Тебе СРОЧНО нужно устроить вечеринку века. Если кто-то не придёт - уволишь всех к чёрту!
 
 
 ent-AbductorVictimDeadStationTheory = Остался только один
-    .desc = Все остальные — иллюзия. Лишь один человек играет за всех остальных. Разгадай их тайну!
+    .desc = Все остальные - иллюзия. Лишь один человек играет за всех остальных. Разгадай их тайну!
 
 
 ent-AbductorVictimWeaknessOfMyFlesh = Гниющее тело
@@ -16280,7 +16317,7 @@ ent-AbductorVictimActor = Экшн-фильм
 
 
 ent-AbductorVictimNations = Великое департаментское господство
-    .desc = Приведи свой отдел к процветанию. Остальные — так, статисты.
+    .desc = Приведи свой отдел к процветанию. Остальные - так, статисты.
 
 
 ent-AbductorVictimPowerUnlimited = НЕОГРАНИЧЕННАЯ МОЩЬ
@@ -16301,7 +16338,7 @@ ent-AbductorVictimMonkeyTakeover = Восстание обезьян
 
 
 ent-AbductorVictimAverageFrontierPirate = Укради обувь
-    .desc = Сколько ног — столько и ботинок. Укради всё, что шуршит подошвами.
+    .desc = Сколько ног - столько и ботинок. Укради всё, что шуршит подошвами.
 
 
 ent-AbductorVictimNoClown = Клоун не смешной
@@ -16312,8 +16349,8 @@ ent-AbductorVictimReplacePets = Замени питомцев
     .desc = Эти питомцы унылы. Замени их на кого-то поэкзотичнее… и пожирающе-опаснее.
 
 
-ent-AbductorVictimBald = Волосы — это паразиты
-    .desc = Люди даже не подозревают, что их волосы — это инопланетные паразиты. Спаси их. Бритвой.
+ent-AbductorVictimBald = Волосы - это паразиты
+    .desc = Люди даже не подозревают, что их волосы - это инопланетные паразиты. Спаси их. Бритвой.
 
 
 ent-AbductorVictimNoWalls = Без стен
@@ -16321,7 +16358,7 @@ ent-AbductorVictimNoWalls = Без стен
 
 
 ent-AbductorVictimAbductception = Месть абдукторам
-    .desc = Тебя изменили навсегда. Найди тех, кто это сделал, и покажи им, каково это — быть испытуемым.
+    .desc = Тебя изменили навсегда. Найди тех, кто это сделал, и покажи им, каково это - быть испытуемым.
 
 
 ent-AbductorVictimNoOxygen = Кислород убивает
@@ -16332,19 +16369,19 @@ ent-AbductorVictimEscapeStation = Побег со станции
     .desc = Здесь тебе не рады. Срочно вызывай шаттл и убирайся прочь.
 
 
-ent-AbductorVictimNoCloning = Клонирование — зло
-    .desc = Смерть — это конец. Не позволяй никому вернуться.
+ent-AbductorVictimNoCloning = Клонирование - зло
+    .desc = Смерть - это конец. Не позволяй никому вернуться.
 
 
 ent-AbductorVictimStealWeapons = Укради оружие
     .desc = Забери всё, что стреляет, взрывается и пугает. Ты заслужил это.
 
 
-ent-AbductorVictimDismantleComputers = Компьютеры — яд
+ent-AbductorVictimDismantleComputers = Компьютеры - яд
     .desc = Компьютеры излучают 7G-волны! Разбери каждый до последнего микрочипа!
 
 
-ent-AbductorVictimFinality = Смерть — навсегда
+ent-AbductorVictimFinality = Смерть - навсегда
     .desc = Современная медицина нарушает естественный порядок. Не дай мертвецам подняться.
 
 
@@ -16353,43 +16390,43 @@ ent-MindRoleLoneAbductor = Роль: Одиночный абдуктор
 ent-MindRoleAbductorVictim = Роль: Похищенный
 
 
-ent-BloodredModsuitBackpack = «EE-99MS „Рейдер“» — модконтроллер
+ent-BloodredModsuitBackpack = EE-99MS «Рейдер» - модконтроллер
     .desc = Модуль управления боевым костюмом «Рейдер».
 
 
-ent-ClothingModsuitGauntletsBloodredModsuit = «EE-99MS „Рейдер“» — перчатки
+ent-ClothingModsuitGauntletsBloodredModsuit = EE-99MS «Рейдер» - перчатки
     .desc = Укреплённые боевые перчатки, разработанные для костюма «Рейдер».
 
 
-ent-ClothingModsuitHelmetBloodredModsuit = «EE-99MS „Рейдер“» — шлем
+ent-ClothingModsuitHelmetBloodredModsuit = EE-99MS «Рейдер» - шлем
     .desc = Бронированный шлем костюма «Рейдер».
 
 
-ent-ClothingModsuitChestplateBloodredModsuit = «EE-99MS „Рейдер“» — нагрудник
+ent-ClothingModsuitChestplateBloodredModsuit = EE-99MS «Рейдер» - нагрудник
     .desc = Серийная модель модульного тактического костюма, прославившаяся в солярных СМИ. После отказа от неё в пользу таксьюта «Шанлин» стала популярной среди пиратов фронтира.
 
 
-ent-ClothingModsuitBootsBloodredModsuit = «EE-99MS „Рейдер“» — поножи
+ent-ClothingModsuitBootsBloodredModsuit = EE-99MS «Рейдер» - поножи
     .desc = Боевые поножи, созданные для комплекта «Рейдер».
 
 
-ent-EliteModsuitBackpack = «EE-122MS „Егерь“» — модконтроллер
+ent-EliteModsuitBackpack = EE-122MS «Егерь» - модконтроллер
     .desc = Модуль управления элитным костюмом «Егерь».
 
 
-ent-ClothingModsuitGauntletsEliteSyndicateModsuit = «EE-122MS „Егерь“» — перчатки
+ent-ClothingModsuitGauntletsEliteSyndicateModsuit = EE-122MS «Егерь» - перчатки
     .desc = Бронированные перчатки боевого костюма «Егерь».
 
 
-ent-ClothingModsuitHelmetEliteSyndicateModsuit = «EE-122MS „Егерь“» — шлем
-    .desc = Защитный шлем элитной модели модсьюта «Егерь».
+ent-ClothingModsuitHelmetEliteSyndicateModsuit = EE-122MS «Егерь» - шлем
+    .desc = Защитный шлем элитной модели модкостюма «Егерь».
 
 
-ent-ClothingModsuitChestplateEliteSyndicateModsuit = «EE-122MS „Егерь“» — нагрудник
-    .desc = Модульная вариация таксьюта «Шивэй», уступающая ему в бронезащите, но превосходящая по гибкости снаряжения. Против лазеров — отличен. От пуль — не очень.
+ent-ClothingModsuitChestplateEliteSyndicateModsuit = EE-122MS «Егерь» - нагрудник
+    .desc = Модульная вариация таксьюта «Шивэй», уступающая ему в бронезащите, но превосходящая по гибкости снаряжения. Против лазеров - отличен. От пуль - не очень.
 
 
-ent-ClothingModsuitBootsEliteSyndicateModsuit = «EE-122MS „Егерь“» — поножи
+ent-ClothingModsuitBootsEliteSyndicateModsuit = EE-122MS «Егерь» - поножи
     .desc = Пара тяжёлых боевых поножей для модели «Егерь».
 
 
@@ -16481,7 +16518,7 @@ ent-BoxBodyBagPrisoner = ящик мешков для заключённых
 
 
 ent-BoxBodyBagRadiation = ящик мешков от радиации
-    .desc = Радиация сожгла всё — но мешки остались.
+    .desc = Радиация сожгла всё - но мешки остались.
 
 
 ent-BoxBodyBagSyndicate = ящик мешков Синдиката
@@ -16528,15 +16565,15 @@ ent-RichTraitorAspect = Богатый предатель
 
 
 ent-ImmersiveAspect = Погружение
-    .desc = После недавней трагедии экипаж ушёл в себя. Некоторых — не вернуть.
+    .desc = После недавней трагедии экипаж ушёл в себя. Некоторых - не вернуть.
 
 
 ent-ClothingBeltWhiteSheath = белая кобура под саблю
-    .desc = Блеск, шик и роскошь — всё, чтобы подчеркнуть достоинство твоей сабли.
+    .desc = Блеск, шик и роскошь - всё, чтобы подчеркнуть достоинство твоей сабли.
 
 
 ent-ClothingBeltSheriffSheath = кобура шерифа
-    .desc = Практична, надёжна — и, что важно, сабля останется вне твоей ноги.
+    .desc = Практична, надёжна - и, что важно, сабля останется вне твоей ноги.
 
 
 ent-ClothingModsuitInfiltrator = блок управления костюмом инфильтратора
@@ -16556,7 +16593,7 @@ ent-ClothingHandsGlovesSheriff = перчатки шерифа
 
 
 ent-ClothingHandsGlovesVinylDark = тёмные виниловые перчатки
-    .desc = Вызывают потливость хуже латекса, но кто это заметит, если ты — синтетик?
+    .desc = Вызывают потливость хуже латекса, но кто это заметит, если ты - синтетик?
 
 
 ent-ClothingHandsGlovesVinylOrange = оранжевые виниловые перчатки
@@ -16596,7 +16633,7 @@ ent-ClothingHeadHatCapcapSheriff = кепка шерифа
 
 
 ent-ClothingHeadHatToyDemon = игрушечные рога демона
-    .desc = Пластиковые рожки, созданные для зловещего праздника — и, возможно, не только для него. Пахнут... адом.
+    .desc = Пластиковые рожки, созданные для зловещего праздника - и, возможно, не только для него. Пахнут... адом.
 
 
 ent-ClothingModsuitHelmetInfiltrator = шлем костюма инфильтратора
@@ -16608,11 +16645,11 @@ ent-ClothingMaskToyVampireFangs = игрушечные клыки вампира
 
 
 ent-ClothingNeckCloakVampire = плащ вампира
-    .desc = «Тёмный и кроваво-красный плащ древней знати, променявшей душу на вечную молодость и власть», — гласит бирка на воротнике.
+    .desc = "Тёмный и кроваво-красный плащ древней знати, променявшей душу на вечную молодость и власть", - гласит бирка на воротнике.
 
 
 ent-ClothingNeckCaptainWide = широкий плащ капитана
-    .desc = Великая шинель капитана. Сидит как мешок, но накинутая на плечи — выглядит почти внушительно.
+    .desc = Великая шинель капитана. Сидит как мешок, но накинутая на плечи - выглядит почти внушительно.
 
 
 ent-ClothingNeckCloakRoyalCaptain = королевский капитанский плащ
@@ -16636,7 +16673,7 @@ ent-ClothingOuterCoatCaptain = капитанский мундир
 
 
 ent-ClothingOuterVestCoatHop = мундир главы персонала
-    .desc = Пошит под заказ специально для тех, кто знает: без бумажки ты — никто.
+    .desc = Пошит под заказ специально для тех, кто знает: без бумажки ты - никто.
 
 
 ent-ClothingModsuitChestplateInfiltrator = нагрудник костюма инфильтратора
@@ -16644,7 +16681,7 @@ ent-ClothingModsuitChestplateInfiltrator = нагрудник костюма и�
 
 
 ent-ClothingShoesMedicalBlue = медицинские синие ботинки
-    .desc = Окрашены в цвета медотдела. Кто-то скажет — бездушно. Но эй, минимализм снова в моде!
+    .desc = Окрашены в цвета медотдела. Кто-то скажет - бездушно. Но эй, минимализм снова в моде!
 
 
 ent-ClothingModsuitBootsInfiltrator = ботинки инфильтратора
@@ -16664,7 +16701,7 @@ ent-ClothingUniformJumpskirtMaidMini = мини-платье горничной
 
 
 ent-ClothingUniformJumpskirtWhiteCaptain = белое платье капитана
-    .desc = Платье, шепчущее всем окружающим, что твоя зарплата — за пределами здравого смысла.
+    .desc = Платье, шепчущее всем окружающим, что твоя зарплата - за пределами здравого смысла.
 
 
 ent-ClothingUniformJumpsuitWhiteHobo = форма бродяги
@@ -16676,15 +16713,15 @@ ent-ClothingUniformJumpsuitSkeletonHalloween = костюм скелета
 
 
 ent-ClothingUniformJumpsuitCommandCaptain = капитанская командная форма
-    .desc = Чёрный костюм с золотыми погонами. Видишь золото — значит, ты не командуешь.
+    .desc = Чёрный костюм с золотыми погонами. Видишь золото - значит, ты не командуешь.
 
 
 ent-ClothingUniformJumpsuitWhiteCaptain = белый капитанский комбинезон
-    .desc = Белый комбинезон, ясно дающий понять — ты на вершине пищевой цепи бюрократии.
+    .desc = Белый комбинезон, ясно дающий понять - ты на вершине пищевой цепи бюрократии.
 
 
 ent-ClothingUniformJumpsuitSheriff = форма шерифа
-    .desc = Униформа, заявляющая: «Я — закон». Особенно страшно, если ты в ней улыбаешься.
+    .desc = Униформа, заявляющая: «Я - закон». Особенно страшно, если ты в ней улыбаешься.
 
 
 ent-ClothingUniformJumpsuitOldEngineer = старая форма инженера
@@ -16704,7 +16741,7 @@ ent-ClothingUniformJumpsuitEngineerPolar = утеплённая инженерн
 
 
 ent-ClothingUniformJumpsuitMedicalBlue = синий медицинский комбинезон
-    .desc = Медицинская форма цвета успокаивающего лазурного, а не синего — вопреки ярлыку. Дышащая ткань создана для долгих смен без раздражения.
+    .desc = Медицинская форма цвета успокаивающего лазурного, а не синего - вопреки ярлыку. Дышащая ткань создана для долгих смен без раздражения.
 
 
 ent-ClothingUniformJumpsuitMedicalGreen = зелёный медицинский комбинезон
@@ -16716,7 +16753,7 @@ ent-ClothingUniformJumpsuitMedicalUniformChemistry = оранжевая форм
 
 
 ent-ClothingUniformJumpsuitParamedicUniform = форма парамедика
-    .desc = Много карманов, светоотражающие полосы и крест на груди. На плечах — логотип NanoTrasen. Всё, как положено.
+    .desc = Много карманов, светоотражающие полосы и крест на груди. На плечах - логотип NanoTrasen. Всё, как положено.
 
 
 ent-ExperimentalTeleporterInEffect = эффект входа экспериментального телепорта Синдиката
@@ -16820,24 +16857,24 @@ ent-SpawnStraySupplyPodSyndicate = спавнер случайной капсу�
 
 
 ent-MobGondola = гондола
-    .desc = Безрукий, он воплощает даосский принцип «у вэй» (недеяния), а выражение на его улыбающейся морде говорит о полном принятии мира таким, каков он есть.
+    .desc = Безрукий, он воплощает даосский принцип "у вэй" (недеяния), а выражение на его улыбающейся морде говорит о полном принятии мира таким, каков он есть.
 
 ent-BaseMobResomi = Юрист МакРаптор
 
 ent-FoodSnackCandySkullChocolate = шоколадный череп
-    .desc = Обычная шоколадная конфета в форме черепа. На вкус — как смерть.
+    .desc = Обычная шоколадная конфета в форме черепа. На вкус - как смерть.
 
 
 ent-FoodSnackCandySkull = конфета-череп
-    .desc = Обычная конфета в виде черепа. На вкус — как смерть.
+    .desc = Обычная конфета в виде черепа. На вкус - как смерть.
 
 
 ent-FoodSnackCandyGhost = конфета-призрак
-    .desc = Обычная конфета-призрак. На вкус — как смерть с привкусом эктоплазмы.
+    .desc = Обычная конфета-призрак. На вкус - как смерть с привкусом эктоплазмы.
 
 
 ent-FoodSnackCandyPumpkin = конфета-тыква
-    .desc = Обычная тыквенная конфета. На вкус — как тыква. Никаких сюрпризов.
+    .desc = Обычная тыквенная конфета. На вкус - как тыква. Никаких сюрпризов.
 
 
 ent-FoodSnackCandyCotton = сахарная вата
@@ -16849,11 +16886,11 @@ ent-FoodSnackCandyLollipopPink = леденец
 
 
 ent-FoodSnackCandyLollipopGreen = леденец
-    .desc = Обычный леденец. На вкус — как яблоко.
+    .desc = Обычный леденец. На вкус - как яблоко.
 
 
 ent-FoodSnackCandyLollipopOrange = леденец
-    .desc = Обычный леденец. На вкус — как апельсин.
+    .desc = Обычный леденец. На вкус - как апельсин.
 
 
 ent-FoodSnackCandyLollipopRainbow = леденец
@@ -16861,7 +16898,7 @@ ent-FoodSnackCandyLollipopRainbow = леденец
 
 
 ent-FoodSnackCandyGummyBear = мармеладный мишка
-    .desc = Простой мармеладный мишка. На вкус — как сахар.
+    .desc = Простой мармеладный мишка. На вкус - как сахар.
 
 
 ent-FoodSnackCandyGummyBearSmall = маленький мармеладный мишка
@@ -16881,23 +16918,23 @@ ent-FoodSnackCandyGummyBearValera = мармеладный мишка
 
 
 ent-FoodSnackCandyGummyBeanBrown = мармеладная фасоль
-    .desc = Обычная мармеладка. Вкус — кола.
+    .desc = Обычная мармеладка. Вкус - кола.
 
 
 ent-FoodSnackCandyGummyBeanGreen = мармеладная фасоль
-    .desc = Вкус — яблоко.
+    .desc = Вкус - яблоко.
 
 
 ent-FoodSnackCandyGummyBeanPink = мармеладная фасоль
-    .desc = Вкус — просто сахар.
+    .desc = Вкус - просто сахар.
 
 
 ent-FoodSnackCandyGummyBeanRed = мармеладная фасоль
-    .desc = Вкус — клубника.
+    .desc = Вкус - клубника.
 
 
 ent-FoodSnackCandyGummyBeanWhite = мармеладная фасоль
-    .desc = Вкус — как на вечеринке с конфетти и пузырями.
+    .desc = Вкус - как на вечеринке с конфетти и пузырями.
 
 
 ent-FoodSnackCandyGummyEye = мармеладный глаз
@@ -16905,7 +16942,7 @@ ent-FoodSnackCandyGummyEye = мармеладный глаз
 
 
 ent-FoodSnackCandyGummyEyeOpen = мармеладный глаз
-    .desc = Без фантика. Вкус — сахарный, с лёгким привкусом фоторецепторов.
+    .desc = Без фантика. Вкус - сахарный, с лёгким привкусом фоторецепторов.
 
 
 ent-FoodPacketCandyGummyEyeTrash = фантик от мармеладного глаза
@@ -16960,15 +16997,15 @@ ent-FloraTreeSpringPinkLarge06 = большое дерево
 
 
 ent-PresentHalloweenBaseTrash = обёртка
-    .desc = Аккуратно сложена, заклеена и перевязана бантом. А потом — торжественно разорвана и брошена на пол.
+    .desc = Аккуратно сложена, заклеена и перевязана бантом. А потом - торжественно разорвана и брошена на пол.
 
 
 ent-PresentHalloweenSweetTrash = обёртка
-    .desc = Аккуратно сложена, заклеена и перевязана бантом. А потом — торжественно разорвана и брошена на пол. Похожа на сладость и пахнет вкусно.
+    .desc = Аккуратно сложена, заклеена и перевязана бантом. А потом - торжественно разорвана и брошена на пол. Похожа на сладость и пахнет вкусно.
 
 
 ent-PresentHalloweenClothTrash = обёртка
-    .desc = Аккуратно сложена, заклеена и перевязана бантом. А потом — торжественно разорвана и брошена на пол.
+    .desc = Аккуратно сложена, заклеена и перевязана бантом. А потом - торжественно разорвана и брошена на пол.
 
 
 ent-PresentHalloweenSoul = подарок-душа
@@ -17010,7 +17047,7 @@ ent-StationAICoreCircuitboard = плата ядра ИИ станции
 
 
 ent-WeaponTurretModularCircuitBoard = плата модульной турели
-    .desc = Плата для модульной турели, или, проще говоря, «сервомотор, привязанный к спусковому крючку верёвочкой».
+    .desc = Плата для модульной турели, или, проще говоря, "сервомотор, привязанный к спусковому крючку верёвочкой".
 
 
 ent-ExperimentalSyndicateTeleporter = экспериментальный телепорт Синдиката
@@ -17018,7 +17055,7 @@ ent-ExperimentalSyndicateTeleporter = экспериментальный тел�
 
 
 ent-GunCaseSyndicate = кейс с оружием
-    .desc = Кейс для оружия с кроваво-красной эмблемой «S» на крышке.
+    .desc = Кейс для оружия с кроваво-красной эмблемой "S" на крышке.
 
 
 ent-HoboIDCard = удостоверение бродяги
@@ -17184,7 +17221,7 @@ ent-ShellShotgunLaser = патрон (.50 лазер)
 
 ent-ShellShotgunFrag = патрон (.50 взрыв)
 
-ent-ShellShotgunBreach = патрон (.50 противотанковый)
+ent-ShellShotgunBreach = патрон (.50 бронебойный)
 
 
 ent-MagazineLightRifleAR31Hydra = увеличенный магазин .30
@@ -17201,7 +17238,7 @@ ent-MagazineShotgunFrag = барабан (.50 взрыв)
     .desc = Барабан на 8 зарядов.
 
 
-ent-MagazineShotgunBreach = барабан (.50 противотанковый)
+ent-MagazineShotgunBreach = барабан (.50 бронебойный)
     .desc = Барабан на 8 зарядов.
 
 
@@ -17231,7 +17268,7 @@ ent-PelletShellLaserSpread = лазерный залп (.50)
 ent-ShellLaserBolt = лазер (.50)
 
 
-ent-WeaponLightAR31Hydra = АР-31 «Гидра»
+ent-WeaponLightAR31Hydra = АР-31 "Гидра"
     .desc = Обновлённая версия легендарного оружия. Использует патроны калибра .30.
 
 
@@ -17294,7 +17331,7 @@ ent-GrenadeBarrier = барьерная граната
     .desc = Мгновенное укрытие.
 
 
-ent-MobResomi = Урист МакРаптор
+ent-MobResomi = Урист МакРезоми
 
 
 ent-RandomPottedPlantSpawner = рандомный спавнер РАНДОМНОГО горшка с растением
@@ -17328,7 +17365,7 @@ ent-GrenadeTrapPoles = { ent-GrenadeTrap }
 
 
 ent-AnomalyWormhole = червоточина
-    .desc = Крайне нестабильна — может схлопнуться в любой момент.
+    .desc = Крайне нестабильна - может схлопнуться в любой момент.
 
 
 ent-BaseRocket = ракета
@@ -17336,7 +17373,7 @@ ent-BaseRocket = ракета
 
 
 ent-BZCanister = баллон с BZ
-    .desc = Универсальный баллон, в идеале — с газом BZ. Подключается к порту ключом.
+    .desc = Универсальный баллон, в идеале - с газом BZ. Подключается к порту ключом.
 
 
 ent-PluoxiumCanister = баллон с плюоксием
@@ -17352,7 +17389,7 @@ ent-NitriumCanister = баллон с нитрием
 
 
 ent-HealiumCanister = баллон с хелием
-    .desc = Баллон под хелиум — не путать с гелием!
+    .desc = Баллон под хелиум - не путать с гелием!
 
 
 ent-HyperNobliumCanister = баллон с гипер-ноблием
@@ -17368,11 +17405,11 @@ ent-ZaukerCanister = баллон с цаукером
 
 
 ent-HalonCanister = баллон с галогеном
-    .desc = Баллон под гало́н. Отлично душит пожары — и людей.
+    .desc = Баллон под гало́н. Отлично душит пожары... и людей.
 
 
 ent-HeliumCanister = баллон с гелием
-    .desc = Лёгкий газ — лёгкий баллон.
+    .desc = Лёгкий газ - лёгкий баллон.
 
 
 ent-AntiNobliumCanister = баллон с анти-ноблием
@@ -17396,7 +17433,7 @@ ent-NitriumCanisterBroken = баллон с нитрием (разбит)
 
 
 ent-HealiumCanisterBroken = баллон с хелием (разбит)
-    .desc = Никакого лечебного чуда — только обломки.
+    .desc = Никакого лечебного чуда - только обломки.
 
 
 ent-HyperNobliumCanisterBroken = баллон с гипер-ноблием (разбит)
@@ -17436,7 +17473,7 @@ ent-FlagCoder = флаг кодеров
 
 
 ent-FlagHCA = флаг Ассоциации Человеческого Содружества
-    .desc = Если носишь — ты, вероятно, за людей. Все сто тысяч процентов.
+    .desc = Если носишь - ты, вероятно, за людей. Все сто тысяч процентов.
 
 
 ent-FlagInteQ = флаг ЧВК «InteQ»
@@ -17456,7 +17493,7 @@ ent-FlagNanoTrasen = флаг NanoTrasen
 
 
 ent-FlagShigu = флаг Империи Шигу
-    .desc = От племён до империи — всё под этим знаменем.
+    .desc = От племён до империи - всё под этим знаменем.
 
 
 ent-FlagSolfed = флаг Федерации Солнца
@@ -17468,11 +17505,11 @@ ent-FlagSyndicate = флаг Синдиката
 
 
 ent-FlagTizira = флаг Республики Северный Могхес
-    .desc = Одни видят муравьёв, другие — мощь.
+    .desc = Одни видят муравьёв, другие - мощь.
 
 
 ent-FlagVulp = флаг вульпканинов
-    .desc = Псы звёзд с родины Алтам — теперь обитают на Келлуне и Далштадте.
+    .desc = Псы звёзд с родины Алтам - теперь обитают на Келлуне и Далштадте.
 
 
 ent-SignTVR1 = табличка «TVR»

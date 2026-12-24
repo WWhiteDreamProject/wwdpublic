@@ -2,17 +2,17 @@ ent-DebugGenerator = { ent-BaseGenerator }
     .suffix = DEBUG
     .desc = { ent-BaseGenerator.desc }
 
-ent-DebugConsumer = потребитель
+ent-DebugConsumer = потребитель энергии
     .suffix = DEBUG
-    .desc = потребляет энергию
+    .desc = Потребляет энергию (50).
 
-ent-DebugBatteryStorage = аккумулятор для хранения
+ent-DebugBatteryStorage = аккумулятор энергии
     .suffix = DEBUG
-    .desc = хранит энергию
+    .desc = Хранит энергию.
 
 ent-DebugBatteryDischarger = разрядник аккумулятора
     .suffix = DEBUG
-    .desc = разряжает аккумулятор
+    .desc = Разряжает аккумулятор.
 
 ent-DebugSMES = { ent-BaseSMES }
     .suffix = DEBUG
@@ -26,6 +26,6 @@ ent-DebugAPC = { ent-BaseAPC }
     .suffix = DEBUG
     .desc = { ent-BaseAPC.desc }
 
-ent-DebugPowerReceiver = power receiver
+ent-DebugPowerReceiver = приёмник энергии
     .suffix = DEBUG
-    .desc = { "" }
+    .desc = Показывает, есть ли энергия.

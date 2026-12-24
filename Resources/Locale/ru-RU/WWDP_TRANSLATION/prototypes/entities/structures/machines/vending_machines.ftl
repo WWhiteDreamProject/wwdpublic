@@ -58,7 +58,7 @@ ent-VendingMachineDinnerware = Кухонно-пластальная повар�
     .suffix = { "" }
 
 ent-VendingMachineDiscount = Дискаунтер Дэна
-    .desc = Торговый автомат с закусками из печально известной франшизы «Дискаунтер Дэна».
+    .desc = Торговый автомат с закусками из печально известной франшизы "Дискаунтер Дэна".
     .suffix = { "" }
 
 ent-VendingMachineEngivend = ИнжеМат
@@ -82,7 +82,7 @@ ent-VendingMachineNutri = БотаМакс
     .suffix = { "" }
 
 ent-VendingMachineSec = СБТех
-    .desc = Торговый автомат с экпипировкой СБ. На табличке написано «ТОЛЬКО ДЛЯ СОТРУДНИКОВ СЛУЖБЫ БЕЗОПАСНОСТИ».
+    .desc = Торговый автомат с экпипировкой СБ. На табличке написано "ТОЛЬКО ДЛЯ СОТРУДНИКОВ СЛУЖБЫ БЕЗОПАСНОСТИ".
     .suffix = { "" }
 
 ent-VendingMachineSmartFridge = Умный холодильник
@@ -101,7 +101,7 @@ ent-VendingMachineTheater = ТеатроШкаф
     .desc = Торговый автомат с костюмами.
     .suffix = { "" }
 
-ent-VendingMachineVendomat = Торгомат
+ent-VendingMachineVendomat = ТоргоМат
     .desc = Только лучшее надежное оборудование в космосе!
     .suffix = { "" }
 
@@ -210,7 +210,7 @@ ent-LoveVendingMachine = Элеонора
     .suffix = { "" }
 
 ent-VendingMachineHappyHonk = ХэппиХонк
-    .desc = Раздатчик «Хэппи Хонк Мил», сделанных Honk! Co.
+    .desc = Раздатчик "Хэппи Хонк Мил", сделанных Honk! Co.
     .suffix = { "" }
 
 ent-VendingMachineCentDrobe = ЦентШкаф

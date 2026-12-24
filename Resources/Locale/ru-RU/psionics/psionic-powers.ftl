@@ -200,7 +200,7 @@ psionic-familiar-despawn-text = {CAPITALIZE($entity)} уходит туда, о�
 assay-begin = Воздух вокруг {CAPITALIZE($entity)} начинает мерцать.
 assay-self = Я — ЕСМЬ.
 no-powers = {CAPITALIZE($entity)} так и не пробудится от сна в этой жизни.
-assay-body = «Я взываю к сущности {CAPITALIZE($entity)}: Усиление — {$amplification}, Подавление — {$dampening}, Потенция — {$potentia}.»
+assay-body = "Я взываю к сущности {CAPITALIZE($entity)}: Усиление — {$amplification}, Подавление — {$dampening}, Потенция — {$potentia}."
 assay-power-initialization-feedback =
     Я вновь погружаюсь в свет снов и жадно пью из чаши знания. Прикосновение ноосферы к другим становится для меня явным,
     я способен прозреть их суть, накладывая волю на их души.

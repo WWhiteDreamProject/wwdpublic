@@ -1,0 +1,12 @@
+# Hats
+
+- type: loadout
+  id: LoadoutHeadHatDarkSombrero
+  category: Head
+  cost: 0
+  exclusive: true
+  items:
+    - ClothingHeadHatDarkSombrero
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: LoadoutHead
