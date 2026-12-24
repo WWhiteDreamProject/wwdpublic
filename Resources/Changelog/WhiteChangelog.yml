@@ -5536,3 +5536,14 @@ Entries:
   id: 580
   time: '2026-12-24T13:51:00.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1218
+- author: Myaflic
+  changes:
+    - type: Tweak
+      message: Простым ЛКМ по кукле теперь можно трогать, а не обнимать.
+    - type: Fix
+      message: >-
+        Попап «Вы ~~обняли~~ трогаете Уриста» пишется только тому, кто произвёл
+        необходимое действие.
+  id: 581
+  time: '2026-12-24T14:38:54.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1220
