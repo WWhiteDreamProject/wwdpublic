@@ -1,6 +1,6 @@
+using Content.Server._White.Storages.Systems;
 using Content.Server.Popups;
-using Content.Server.Storage.Components;
-using Content.Server.Storage.EntitySystems;
+using Content.Shared._White.Storages.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Lock;
 using Content.Shared.Movement.Events;
@@ -85,7 +85,7 @@ public sealed class ResistLockerSystem : EntitySystem
             if (TryComp<LockComponent>(args.Args.Target.Value, out var lockComponent))
                 _lockSystem.Unlock(uid, args.Args.User, lockComponent);
 
-            _entityStorage.TryOpenStorage(args.Args.User, uid);
+            _entityStorage.TryOpen(uid, args.Args.User);
         }
 
         args.Handled = true;

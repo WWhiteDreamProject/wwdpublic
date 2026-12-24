@@ -1,6 +1,5 @@
 using Content.Shared._EE.Shadowling.Components;
-using Content.Shared.Storage.Components;
-
+using Content.Shared._White.Storages.Systems;
 
 namespace Content.Shared._EE.Shadowling;
 
@@ -16,16 +15,16 @@ public sealed class ShadowlingAscensionEggInteractionSystem : EntitySystem
         base.Initialize();
 
         // The egg shouldn't be interactable by any means
-        SubscribeLocalEvent<ShadowlingAscensionEggComponent, StorageOpenAttemptEvent>(OnEggOpenAttempt);
-        SubscribeLocalEvent<ShadowlingAscensionEggComponent, StorageCloseAttemptEvent>(OnEggCloseAttempt);
+        SubscribeLocalEvent<ShadowlingAscensionEggComponent, AttemptOpenStorageEvent>(OnEggOpenAttempt);
+        SubscribeLocalEvent<ShadowlingAscensionEggComponent, AttemptCloseStorageEvent>(OnEggCloseAttempt);
     }
 
-    private void OnEggOpenAttempt(EntityUid uid, ShadowlingAscensionEggComponent component, ref StorageOpenAttemptEvent args)
+    private void OnEggOpenAttempt(EntityUid uid, ShadowlingAscensionEggComponent component, ref AttemptOpenStorageEvent args)
     {
         args.Cancelled = true;
     }
 
-    private void OnEggCloseAttempt(EntityUid uid, ShadowlingAscensionEggComponent component, ref StorageCloseAttemptEvent args)
+    private void OnEggCloseAttempt(EntityUid uid, ShadowlingAscensionEggComponent component, ref AttemptCloseStorageEvent args)
     {
         args.Cancelled = true;
     }

@@ -312,7 +312,6 @@ entities:
       parent: 55
     - type: EntityStorage
       open: True
-      removedMasks: 20
 - proto: ClothingHandsGlovesMercFingerless
   entities:
   - uid: 161

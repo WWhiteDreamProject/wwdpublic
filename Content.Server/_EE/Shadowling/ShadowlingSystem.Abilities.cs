@@ -1,5 +1,5 @@
-using Content.Server.Storage.Components;
 using Content.Shared._EE.Shadowling;
+using Content.Shared._White.Storages.Components;
 using Content.Shared.Inventory;
 
 
@@ -40,7 +40,7 @@ public sealed partial class ShadowlingSystem
             TryComp<EntityStorageComponent>(egg, out var eggStorage))
         {
             eggComp.ShadowlingInside = uid;
-            _entityStorage.Insert(uid, egg, eggStorage);
+            _entityStorage.Insert((egg, eggStorage), uid);
         }
 
         // It should be noted that Shadowling shouldn't be able to take damage during this process.

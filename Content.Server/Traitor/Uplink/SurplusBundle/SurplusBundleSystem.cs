@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Server.Storage.EntitySystems;
+using Content.Server._White.Storages.Systems;
 using Content.Server.Store.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Store;
@@ -36,7 +36,7 @@ public sealed class SurplusBundleSystem : EntitySystem
         foreach (var item in content)
         {
             var dode = Spawn(item.ProductEntity, cords);
-            _entityStorage.Insert(dode, ent);
+            _entityStorage.Insert(ent.Owner, dode);
         }
     }
 

@@ -61906,7 +61906,6 @@ entities:
       parent: 2
     - type: EntityStorage
       open: True
-      removedMasks: 20
     - type: PlaceableSurface
       isPlaceable: True
 - proto: CrateMaterialPlastic
@@ -61953,7 +61952,6 @@ entities:
       parent: 2
     - type: EntityStorage
       open: True
-      removedMasks: 28
     - type: PlaceableSurface
       isPlaceable: True
 - proto: CrateNPCDuck
@@ -61964,25 +61962,7 @@ entities:
       pos: -17.5,47.5
       parent: 2
     - type: EntityStorage
-      air:
-        volume: 800
-        immutable: False
-        temperature: 75.31249
-        moles:
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
-        - 0
       open: True
-      removedMasks: 28
     - type: PlaceableSurface
       isPlaceable: True
 - proto: CrateNPCGoat

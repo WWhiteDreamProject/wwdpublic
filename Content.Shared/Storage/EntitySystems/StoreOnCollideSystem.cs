@@ -1,4 +1,5 @@
-﻿using Content.Shared.Lock;
+﻿using Content.Shared._White.Storages.Systems;
+using Content.Shared.Lock;
 using Content.Shared.Storage.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Network;
@@ -19,7 +20,7 @@ internal sealed class StoreOnCollideSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<StoreOnCollideComponent, StartCollideEvent>(OnCollide);
-        SubscribeLocalEvent<StoreOnCollideComponent, StorageAfterOpenEvent>(AfterOpen);
+        SubscribeLocalEvent<StoreOnCollideComponent, StorageOpenedEvent>(AfterOpen);
         // TODO: Add support to stop colliding after throw, wands will need a WandComp
     }
 
@@ -31,7 +32,7 @@ internal sealed class StoreOnCollideSystem : EntitySystem
         TryLockStorage(ent);
     }
 
-    private void AfterOpen(Entity<StoreOnCollideComponent> ent, ref StorageAfterOpenEvent args)
+    private void AfterOpen(Entity<StoreOnCollideComponent> ent, ref StorageOpenedEvent args)
     {
         var comp = ent.Comp;
 
@@ -50,7 +51,7 @@ internal sealed class StoreOnCollideSystem : EntitySystem
         if (ent.Comp.Disabled || storageEnt == target || Transform(target).Anchored || _storage.IsOpen(storageEnt) || _whitelist.IsWhitelistFail(comp.Whitelist, target))
             return;
 
-        _storage.Insert(target, storageEnt);
+        _storage.Insert(storageEnt, target);
 
     }
 

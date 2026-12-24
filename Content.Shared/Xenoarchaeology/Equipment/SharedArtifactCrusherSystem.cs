@@ -3,6 +3,7 @@ using Content.Shared.Storage.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Content.Shared.Emag.Systems;
+using Content.Shared._White.Storages.Systems;
 
 namespace Content.Shared.Xenoarchaeology.Equipment;
 
@@ -22,8 +23,8 @@ public abstract class SharedArtifactCrusherSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ArtifactCrusherComponent, ComponentInit>(OnInit);
-        SubscribeLocalEvent<ArtifactCrusherComponent, StorageAfterOpenEvent>(OnStorageAfterOpen);
-        SubscribeLocalEvent<ArtifactCrusherComponent, StorageOpenAttemptEvent>(OnStorageOpenAttempt);
+        SubscribeLocalEvent<ArtifactCrusherComponent, StorageOpenedEvent>(OnStorageAfterOpen);
+        SubscribeLocalEvent<ArtifactCrusherComponent, AttemptOpenStorageEvent>(OnStorageOpenAttempt);
         SubscribeLocalEvent<ArtifactCrusherComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<ArtifactCrusherComponent, GotEmaggedEvent>(OnEmagged);
     }
@@ -33,7 +34,7 @@ public abstract class SharedArtifactCrusherSystem : EntitySystem
         ent.Comp.OutputContainer = ContainerSystem.EnsureContainer<Container>(ent, ent.Comp.OutputContainerName);
     }
 
-    private void OnStorageAfterOpen(Entity<ArtifactCrusherComponent> ent, ref StorageAfterOpenEvent args)
+    private void OnStorageAfterOpen(Entity<ArtifactCrusherComponent> ent, ref StorageOpenedEvent args)
     {
         StopCrushing(ent);
         ContainerSystem.EmptyContainer(ent.Comp.OutputContainer);
@@ -54,7 +55,7 @@ public abstract class SharedArtifactCrusherSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnStorageOpenAttempt(Entity<ArtifactCrusherComponent> ent, ref StorageOpenAttemptEvent args)
+    private void OnStorageOpenAttempt(Entity<ArtifactCrusherComponent> ent, ref AttemptOpenStorageEvent args)
     {
         if (ent.Comp.AutoLock && ent.Comp.Crushing)
             args.Cancelled = true;
