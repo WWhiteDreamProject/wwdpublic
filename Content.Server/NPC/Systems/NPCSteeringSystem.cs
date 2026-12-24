@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Controllers;
 using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -10,9 +12,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Climbing.Systems;
 using Content.Shared.CombatMode;
 using Content.Shared.Interaction;
-using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
-using Content.Shared.Movement.Systems;
 using Content.Shared.NPC;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
@@ -64,7 +64,6 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
     [Dependency] private readonly SharedCombatModeSystem _combat = default!;
 
     private EntityQuery<FixturesComponent> _fixturesQuery;
-    private EntityQuery<MovementSpeedModifierComponent> _modifierQuery;
     private EntityQuery<NpcFactionMemberComponent> _factionQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<TransformComponent> _xformQuery;
@@ -93,7 +92,6 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
 
         Log.Level = LogLevel.Info;
         _fixturesQuery = GetEntityQuery<FixturesComponent>();
-        _modifierQuery = GetEntityQuery<MovementSpeedModifierComponent>();
         _factionQuery = GetEntityQuery<NpcFactionMemberComponent>();
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
         _xformQuery = GetEntityQuery<TransformComponent>();
@@ -329,9 +327,8 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
         var (layer, mask) = _physics.GetHardCollision(uid);
 
         // Use rotation relative to parent to rotate our context vectors by.
-        var offsetRot = -_mover.GetParentGridAngle(mover);
-        _modifierQuery.TryGetComponent(uid, out var modifier);
-        var moveSpeed = GetSprintSpeed(uid, modifier);
+        var offsetRot = -_mover.GetRelativeRotation((uid, mover)); // WD EDIT
+        var moveSpeed = mover.SprintSpeed; // WD EDIT
         var body = _physicsQuery.GetComponent(uid);
         var dangerPoints = steering.DangerPoints;
         dangerPoints.Clear();
@@ -468,15 +465,4 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
         steering.CurrentPath = new Queue<PathPoly>(result.Path);
     }
 
-    // TODO: Move these to movercontroller
-
-    private float GetSprintSpeed(EntityUid uid, MovementSpeedModifierComponent? modifier = null)
-    {
-        if (!Resolve(uid, ref modifier, false))
-        {
-            return MovementSpeedModifierComponent.DefaultBaseSprintSpeed;
-        }
-
-        return modifier.CurrentSprintSpeed;
-    }
 }

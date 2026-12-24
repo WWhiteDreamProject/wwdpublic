@@ -5,11 +5,9 @@
   description: He's da rat. He make da roolz.
   components:
   - type: CombatMode
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3.00
-    baseSprintSpeed : 5.00
-  - type: InputMover
-  - type: MobMover
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 5
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
@@ -99,7 +97,6 @@
   - type: Tag
     tags:
       - CannotSuicide
-      - FootstepSound
   - type: NoSlip
   - type: RatKing
     hungerPerArmyUse: 25
@@ -141,6 +138,7 @@
     color: "#808080"
     activateSound: null
     deactivateSound: null
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   id: MobRatKingBuff
@@ -190,11 +188,9 @@
   - type: Carriable
     freeHandsRequired: 1
   - type: CombatMode
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3.5
-    baseSprintSpeed : 3.5
-  - type: InputMover
-  - type: MobMover
+  - type: InputMover # WD EDIT
+    walkSpeed: 3.5
+    sprintSpeed: 3.5
   - type: HTN
     rootTask:
       task: RatServantCompound
@@ -304,7 +300,6 @@
   - type: Tag
     tags:
       - CannotSuicide
-      - FootstepSound
   - type: NoSlip
   - type: MobPrice
     price: 500 # rat wealth
@@ -334,6 +329,7 @@
     color: "#808080"
     activateSound: null
     deactivateSound: null
+  - type: FootstepSound # WD EDIT
 
 - type: weightedRandomEntity
   id: RatKingLoot

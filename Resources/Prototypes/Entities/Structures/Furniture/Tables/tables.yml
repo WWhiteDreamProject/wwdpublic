@@ -296,9 +296,12 @@
   - type: Construction
     graph: Table
     node: TableGlass
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepTile
+  # WD EDIT END
 
 - type: entity
   id: TableReinforcedGlass
@@ -353,9 +356,12 @@
   - type: Construction
     graph: Table
     node: TableReinforcedGlass
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepTile
+  # WD EDIT END
 
 - type: entity
   id: TablePlasmaGlass
@@ -410,9 +416,12 @@
   - type: Construction
     graph: Table
     node: TablePlasmaGlass
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepTile
+  # WD EDIT END
 
 - type: entity
   id: TableBrass
@@ -502,9 +511,12 @@
   - type: Tag
     tags:
     - Wooden
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepWood
+  # WD EDIT END
 
 - type: entity
   id: TableCarpet
@@ -545,9 +557,12 @@
   - type: Tag
     tags:
     - Wooden
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepCarpet
+  # WD EDIT END
 
 - type: entity
   id: TableStone
@@ -572,9 +587,12 @@
         acts: [ "Destruction" ]
   - type: IconSmooth
     key: stonetable
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepFloor
+  # WD EDIT END
 
 - type: entity
   id: TableWeb
@@ -606,9 +624,12 @@
   - type: Construction
     graph: WebStructures
     node: table
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepCarpet
+  # WD EDIT END
 
 # Fancy tables
 
@@ -645,9 +666,12 @@
   - type: Tag
     tags:
     - Wooden
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepCarpet
+  # WD EDIT END
 
 - type: entity
   id: TableFancyBlue
@@ -853,9 +877,12 @@
   - type: Construction
     graph: Table
     node: CounterWood
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepWood
+  # WD EDIT END
 
 - type: entity
   id: TableCounterMetal

@@ -15,9 +15,9 @@
   - type: Hands
   - type: HumanoidAppearance
     species: Lamia
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 4
-    baseSprintSpeed : 6
+  - type: InputMover # WD EDIT
+    walkSpeed: 4
+    sprintSpeed: 6
   - type: MovedByPressure
   - type: Hunger
   - type: Thirst

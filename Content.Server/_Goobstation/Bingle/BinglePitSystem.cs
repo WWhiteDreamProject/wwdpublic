@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Controllers;
 using System.Numerics;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -228,8 +229,8 @@ public sealed class BinglePitSystem : EntitySystem
             EnsureComp<StunnedComponent>(args.User);
     }
 
-    private void OnUpdateCanMove(EntityUid uid, BinglePitFallingComponent component, UpdateCanMoveEvent args)
-        => args.Cancel();
+    private void OnUpdateCanMove(EntityUid uid, BinglePitFallingComponent component, ref UpdateCanMoveEvent args)
+        => args.CanMove = false;
 
     private void ScaleUpPit(EntityUid uid, BinglePitComponent component)
     {

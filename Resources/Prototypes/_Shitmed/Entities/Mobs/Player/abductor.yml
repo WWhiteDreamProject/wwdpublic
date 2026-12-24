@@ -26,11 +26,11 @@
       - Abductor
       - AbductorScientist
       - CanPilot
-      - FootstepSound
       - DoorBumpOpener
   - type: SurgeryIgnoreClothing
   - type: SurgerySpeedModifier
     speedModifier: 5 # WWDP
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   name: lone abductor
@@ -103,12 +103,12 @@
     tags:
       - Abductor
       - CanPilot
-      - FootstepSound
       - DoorBumpOpener
   - type: AbductorScientist # Should be removed when we have proper teleportation system
   - type: Loadout
     prototypes:
       - AbductorAgentGear
+  - type: FootstepSound # WD EDIT
 
 # Gearsets
 

@@ -8,6 +8,9 @@
     sprite: _Shitmed/Structures/Tables/abductor_table.rsi
   - type: Icon
     sprite: _Shitmed/Structures/Tables/abductor_table.rsi
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepFloor
+  # WD EDIT END

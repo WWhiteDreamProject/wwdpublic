@@ -32,7 +32,6 @@
   - type: Tag
     tags:
     - CanPilot
-    - FootstepSound
     - DoorBumpOpener
   - type: MeleeWeapon
     soundHit:
@@ -71,6 +70,7 @@
     understands:
     - TauCetiBasic
   - type: PressureImmunity
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   parent: BaseSpeciesDummy

@@ -9,7 +9,6 @@
     showExamineInfo: true
   - type: Input
     context: "human"
-  - type: MobMover
   - type: InputMover
   - type: Respirator
   - type: Alerts

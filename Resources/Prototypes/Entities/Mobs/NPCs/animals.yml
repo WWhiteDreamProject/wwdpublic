@@ -4,9 +4,9 @@
   id: MobBat
   description: Some cultures find them terrifying, others crunchy on the teeth.
   components:
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3
-    baseSprintSpeed : 6
+  - type: InputMover # WD EDIT
+    walkSpeed : 3
+    sprintSpeed : 6
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -86,9 +86,9 @@
   description: Nice to have, but you can't build a civilization on a foundation of honey alone.
   components:
   - type: CombatMode
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3
-    baseSprintSpeed : 7
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 7
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -168,7 +168,6 @@
         Poison: 2
         Piercing: 1
   - type: InputMover
-  - type: MobMover
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
@@ -370,9 +369,9 @@
     thresholds:
       0: Alive
       1: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.5
-    baseSprintSpeed : 5
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.5
+    sprintSpeed: 5
   - type: DamageStateVisuals
     states:
       Alive:
@@ -550,9 +549,9 @@
       0: Alive
       40: Critical
       60: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.5
-    baseSprintSpeed : 4
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.5
+    sprintSpeed: 4
     weightlessAcceleration: 1.5
     weightlessFriction: 1
     weightlessModifier: 1
@@ -745,9 +744,9 @@
       0: Alive
       40: Critical
       60: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.5
-    baseSprintSpeed : 4
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.5
+    sprintSpeed: 4
     weightlessAcceleration: 1.5
     weightlessFriction: 1
     weightlessModifier: 1.12
@@ -989,9 +988,9 @@
   id: MobButterfly
   description: Despite popular misconceptions, it's not actually made of butter.
   components:
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3
-    baseSprintSpeed : 6
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 6
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -1424,9 +1423,9 @@
   id: MobKangaroo
   description: A large marsupial herbivore. It has powerful hind legs, with nails that resemble long claws.
   components:
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3.5
-    baseSprintSpeed: 4.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 3.5
+    sprintSpeed: 4.5
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -1468,7 +1467,6 @@
   - type: Tag
     tags:
     - DoorBumpOpener
-    - FootstepSound
   - type: GhostRole
     prob: 0.25
     name: ghost-role-information-kangaroo-name
@@ -1478,9 +1476,12 @@
   - type: Vocal
     sounds:
       Unsexed: Kangaroo
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       collection: FootstepBounce
+  # WD EDIT END
   - type: Puller
     needsHands: false
   - type: StaminaDamageOnHit
@@ -1504,6 +1505,7 @@
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   name: boxing kangaroo
@@ -1805,9 +1807,9 @@
       0: Alive
       60: Critical
       125: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3.5
-    baseSprintSpeed: 5
+  - type: InputMover # WD EDIT
+    walkSpeed: 3.5
+    sprintSpeed: 5
   - type: MeleeWeapon
     soundHit:
       collection: AlienClaw
@@ -1982,9 +1984,9 @@
       0: Alive
       10: Critical
       20: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.5
-    baseSprintSpeed : 5
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.5
+    sprintSpeed: 5
   - type: DamageStateVisuals
     states:
       Alive:
@@ -2258,9 +2260,9 @@
   id: MobLizard
   description: A harmless dragon.
   components:
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 3
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 3
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -2315,9 +2317,9 @@
   id: MobSlug
   description: And they called this a lizard?
   components:
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2
-    baseSprintSpeed : 3
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 5
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -2364,9 +2366,9 @@
   id: MobFrog
   description: Hop hop hop. Lookin' moist.
   components:
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3
-    baseSprintSpeed: 6
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 6
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -2427,9 +2429,9 @@
   id: MobParrot
   description: Infiltrates your domain, spies on you, and somehow still a cool pet.
   components:
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.5
-    baseSprintSpeed : 6
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.5
+    sprintSpeed: 6
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -2558,11 +2560,9 @@
   id: MobGrenadePenguin
   description: A small penguin with a grenade strapped around its neck. Harvested by the Syndicate from icy shit-hole planets.
   components:
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3
-    baseSprintSpeed: 5
-  - type: InputMover
-  - type: MobMover
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 5
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
@@ -2755,7 +2755,6 @@
   - type: Tag
     tags:
     - DoorBumpOpener
-    - FootstepSound
   - type: Prying # Open door from xeno.yml.
     pryPowered: true
     force: true
@@ -2794,7 +2793,6 @@
     factions:
     - Xeno
   - type: InputMover
-  - type: MobMover
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
@@ -2893,9 +2891,12 @@
     damage:
       types:
         Piercing: 8
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       collection: FootstepClownFast
+  # WD EDIT END
   - type: Speech
     speechVerb: Cluwne
   - type: Bloodstream
@@ -3241,7 +3242,6 @@
         Piercing: 5
         Slash: 5
   - type: InputMover
-  - type: MobMover
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
@@ -3576,9 +3576,9 @@
   id: MobSloth
   description: Very slow animal. For people with low energy.
   components:
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 0.5
-    baseSprintSpeed : 1
+  - type: InputMover # WD EDIT
+    walkSpeed: 0.5
+    sprintSpeed: 1
   - type: Sprite
     drawdepth: Mobs
     sprite: Mobs/Pets/sloth.rsi
@@ -3752,9 +3752,9 @@
       0: Alive
       40: Critical
       60: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.5
-    baseSprintSpeed : 4
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.5
+    sprintSpeed: 4
   - type: Inventory
     speciesId: hamster
     templateId: hamster
@@ -3985,9 +3985,9 @@
       0: Alive
       30: Critical
       60: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.5
-    baseSprintSpeed : 4.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.5
+    sprintSpeed: 4.5
   - type: Grammar
     attributes:
       gender: epicene

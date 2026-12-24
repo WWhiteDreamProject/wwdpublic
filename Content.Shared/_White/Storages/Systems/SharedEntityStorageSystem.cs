@@ -1,5 +1,7 @@
 ﻿using System.Linq;
 using System.Numerics;
+using Content.Shared._White.Containers;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared._White.Physics.Systems;
 using Content.Shared._White.Storages.Components;
 using Content.Shared.ActionBlocker;
@@ -9,7 +11,6 @@ using Content.Shared.Foldable;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Lock;
-using Content.Shared.Movement.Events;
 using Content.Shared.Popups;
 using Content.Shared.Storage;
 using Content.Shared.Tools.Systems;
@@ -29,7 +30,7 @@ namespace Content.Shared._White.Storages.Systems;
 /// Handles entity storages: lockers, crates, boxes and anything else that swallows entities when closed
 /// and spits them out when opened.
 /// </summary>
-public abstract partial class SharedEntityStorageSystem : EntitySystem
+public abstract class SharedEntityStorageSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _gameTiming = default!;
 
@@ -62,14 +63,12 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
         SubscribeLocalEvent<EntityStorageComponent, DestructionEventArgs>(OnDestruction);
         SubscribeLocalEvent<EntityStorageComponent, FoldAttemptEvent>(OnFoldAttempt);
         SubscribeLocalEvent<EntityStorageComponent, GetVerbsEvent<InteractionVerb>>(OnGetVerbs);
-        SubscribeLocalEvent<EntityStorageComponent, ContentsRelayedToStorageEvent<MoveInputEvent>>(OnMoveInput);
+        SubscribeLocalEvent<EntityStorageComponent, ContainerRelayedEvent<MoveInputEvent>>(OnMoveInput);
         SubscribeLocalEvent<EntityStorageComponent, LockToggleAttemptEvent>(OnLockToggleAttempt);
         SubscribeLocalEvent<EntityStorageComponent, UpdateCollisionEvent>(OnUpdateCollision);
         SubscribeLocalEvent<EntityStorageComponent, WeldableAttemptEvent>(OnWeldableAttempt);
 
         SubscribeLocalEvent<InsideEntityStorageComponent, EntGotRemovedFromContainerMessage>(OnGotRemoved);
-
-        InitializeRelay();
 
         StorageQuery = GetEntityQuery<EntityStorageComponent>();
         _transformQuery = GetEntityQuery<TransformComponent>();
@@ -163,7 +162,7 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
         args.Cancelled = true;
     }
 
-    private void OnMoveInput(Entity<EntityStorageComponent> ent, ref ContentsRelayedToStorageEvent<MoveInputEvent> args)
+    private void OnMoveInput(Entity<EntityStorageComponent> ent, ref ContainerRelayedEvent<MoveInputEvent> args)
     {
         if (!ent.Comp.Contents.Contains(args.Args.Entity) && !HasComp<HandsComponent>(args.Args.Entity))
             return;

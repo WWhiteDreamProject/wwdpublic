@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement.Systems;
+using Content.Shared._White.Movement.Components;
 using System.Numerics;
 using Content.Server.Antag.Mimic;
 using Content.Server.GameTicking.Rules;
@@ -11,7 +13,6 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Physics.Systems;
 using System.Linq;
 using Robust.Shared.Physics;
-using Content.Shared.Movement.Components;
 using Content.Shared.Damage;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC;
@@ -42,6 +43,7 @@ public sealed class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRule
     [Dependency] private readonly NPCSystem _npc = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
     [Dependency] private readonly AdvertiseSystem _advertise = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifier = default!; // WD EDIT
 
 
     protected override void Started(EntityUid uid, MobReplacementRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
@@ -147,8 +149,10 @@ public sealed class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRule
         };
         melee.Damage = dspec;
 
-        var movementSpeed = EnsureComp<MovementSpeedModifierComponent>(uid);
-        (movementSpeed.BaseSprintSpeed, movementSpeed.BaseWalkSpeed) = (component.MimicMoveSpeed, component.MimicMoveSpeed);
+        // WD EDIT START
+        var acceleration = CompOrNull<MovementModifierComponent>(uid)?.BaseAcceleration ?? CompOrNull<InputMoverComponent>(uid)?.Acceleration ?? 20f;
+        _movementSpeedModifier.ChangeBaseSpeed(uid, acceleration, component.MimicMoveSpeed, component.MimicMoveSpeed);
+        // WD EDIT END
 
         var htn = EnsureComp<HTNComponent>(uid);
         htn.RootTask = new HTNCompoundTask() { Task = component.MimicAIType };

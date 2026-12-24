@@ -14,7 +14,11 @@
     range: 10
     volume: -10
     enabled: false
-  - type: InputMover
+  - type: InputMover # WD EDIT
+    acceleration: 8
+    friction: 5 # wheels dont stop instantly
+    sprintSpeed: 6
+    walkSpeed: 4.5 # default walking speed
   - type: Clickable
   - type: InteractionOutline
   - type: Access
@@ -53,11 +57,6 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-  - type: MovementSpeedModifier
-    acceleration: 8
-    friction: 5 # wheels dont stop instantly
-    baseSprintSpeed: 6
-    baseWalkSpeed: 4.5 # default walking speed
   - type: ItemSlots
     slots:
       key_slot:
@@ -219,11 +218,11 @@
     requiredHands: 0
     engineRunning: true
     renderOver: South, SouthEast, SouthWest
-  - type: MovementSpeedModifier
+  - type: InputMover # WD EDIT
     acceleration: 10
     friction: 10
-    baseSprintSpeed: 3.5
-    baseWalkSpeed: 2.5
+    sprintSpeed: 3.5
+    walkSpeed: 2.5
   - type: StaticPrice
     price: 75
 

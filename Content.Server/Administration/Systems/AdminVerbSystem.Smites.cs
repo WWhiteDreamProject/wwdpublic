@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Systems;
 using System.Threading;
 using Content.Server._White.Storages.Systems;
 using Content.Server.Administration.Commands;
@@ -67,7 +69,7 @@ public sealed partial class AdminVerbSystem
     [Dependency] private readonly GhostKickManager _ghostKickManager = default!;
     [Dependency] private readonly SharedGodmodeSystem _sharedGodmodeSystem = default!;
     [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifierSystem = default!;
     [Dependency] private readonly PolymorphSystem _polymorphSystem = default!;
     [Dependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
     [Dependency] private readonly PopupSystem _popupSystem = default!;
@@ -774,10 +776,17 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Texture(new ("/Textures/Interface/AdminActions/run-walk-swap.png")),
             Act = () =>
             {
-                var movementSpeed = EnsureComp<MovementSpeedModifierComponent>(args.Target);
-                (movementSpeed.BaseSprintSpeed, movementSpeed.BaseWalkSpeed) = (movementSpeed.BaseWalkSpeed, movementSpeed.BaseSprintSpeed);
+                // WD EDIT START
+                if (!TryComp<InputMoverComponent>(args.Target, out var mover))
+                    return;
 
-                Dirty(args.Target, movementSpeed);
+                var modifier = CompOrNull<MovementModifierComponent>(args.Target);
+                _movementSpeedModifierSystem.ChangeBaseSpeed(
+                    args.Target,
+                    modifier?.BaseAcceleration ?? mover.Acceleration,
+                    modifier?.BaseWalkSpeed ?? mover.WalkSpeed,
+                    modifier?.BaseSprintSpeed ?? mover.SprintSpeed);
+                // WD EDIT END
 
                 _popupSystem.PopupEntity(Loc.GetString("admin-smite-run-walk-swap-prompt"), args.Target,
                     args.Target, PopupType.LargeCaution);
@@ -825,8 +834,7 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Texture(new ("/Textures/Interface/AdminActions/super_speed.png")),
             Act = () =>
             {
-                var movementSpeed = EnsureComp<MovementSpeedModifierComponent>(args.Target);
-                _movementSpeedModifierSystem?.ChangeBaseSpeed(args.Target, 400, 8000, 40, movementSpeed);
+                _movementSpeedModifierSystem?.ChangeBaseSpeed(args.Target, 40, 8000, 400); // WD EDIT
 
                 _popupSystem.PopupEntity(Loc.GetString("admin-smite-super-speed-prompt"), args.Target,
                     args.Target, PopupType.LargeCaution);

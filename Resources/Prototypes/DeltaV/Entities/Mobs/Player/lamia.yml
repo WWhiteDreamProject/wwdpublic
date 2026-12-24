@@ -18,7 +18,6 @@
   - type: Mind
   - type: Input
     context: "human"
-  - type: MobMover
   - type: InputMover
   - type: Respirator
     damage:

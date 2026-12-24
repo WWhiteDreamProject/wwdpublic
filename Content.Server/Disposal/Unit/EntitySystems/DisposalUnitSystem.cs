@@ -7,6 +7,8 @@ using Content.Server.Disposal.Tube.Components;
 using Content.Server.Disposal.Unit.Components;
 using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
+using Content.Shared._White.Containers;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Atmos;
 using Content.Shared.Database;
@@ -22,7 +24,6 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Item;
-using Content.Shared.Movement.Events;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Verbs;
@@ -68,7 +69,7 @@ public sealed class DisposalUnitSystem : SharedDisposalUnitSystem
         // Shouldn't need re-anchoring.
         SubscribeLocalEvent<DisposalUnitComponent, AnchorStateChangedEvent>(OnAnchorChanged);
         // TODO: Predict me when hands predicted
-        SubscribeLocalEvent<DisposalUnitComponent, ContainerRelayMovementEntityEvent>(OnMovement);
+        SubscribeLocalEvent<DisposalUnitComponent, ContainerRelayedEvent<MoveInputEvent>>(OnMovement); // WD EDIT
         SubscribeLocalEvent<DisposalUnitComponent, PowerChangedEvent>(OnPowerChange);
         SubscribeLocalEvent<DisposalUnitComponent, ComponentInit>(OnDisposalInit);
 
@@ -326,8 +327,13 @@ public sealed class DisposalUnitSystem : SharedDisposalUnitSystem
     }
 
     // TODO: This should just use the same thing as entity storage?
-    private void OnMovement(EntityUid uid, SharedDisposalUnitComponent component, ref ContainerRelayMovementEntityEvent args)
+    private void OnMovement(EntityUid uid, SharedDisposalUnitComponent component, ref ContainerRelayedEvent<MoveInputEvent> args) // WD EDIT
     {
+        // WD EDIT START
+        if (!args.Args.HasDirectionalMovement)
+            return;
+        // WD EDIT END
+
         var currentTime = GameTiming.CurTime;
 
         if (!_actionBlockerSystem.CanMove(args.Entity))

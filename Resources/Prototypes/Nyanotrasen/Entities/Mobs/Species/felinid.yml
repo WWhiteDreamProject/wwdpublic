@@ -90,7 +90,6 @@
   - type: Tag
     tags:
     - CanPilot
-    - FootstepSound
     - DoorBumpOpener
     - FelinidEmotes
   - type: Inventory
@@ -132,6 +131,7 @@
             sprite: _White/Mobs/Species/Human/displacement.rsi
             state: suit
         # WD EDIT END
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   save: false

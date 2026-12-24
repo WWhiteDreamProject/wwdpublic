@@ -217,9 +217,9 @@
         Unsexed: MaleShadowkin
     - type: TypingIndicator
       proto: alien
-    - type: MovementSpeedModifier
-      baseWalkSpeed: 2.7
-      baseSprintSpeed: 4.5
+    - type: InputMover # WD EDIT
+      walkSpeed: 2.7
+      sprintSpeed: 4.5
     - type: EyeDamageOnFlashing
     - type: Speech
       allowedEmotes: ['Mars', 'Wurble']
@@ -241,9 +241,9 @@
     - type: Tag
       tags:
       - CanPilot
-      - FootstepSound
       - DoorBumpOpener
       - ShadowkinEmotes
+    - type: FootstepSound # WD EDIT
 
 - type: entity
   save: false

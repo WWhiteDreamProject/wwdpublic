@@ -115,7 +115,6 @@
   - type: Tag
     tags:
     - CanPilot
-    - FootstepSound
     - DoorBumpOpener
     - VulpEmotes
   - type: Inventory
@@ -126,6 +125,7 @@
           32:
             sprite: Mobs/Species/Human/displacement.rsi
             state: jumpsuit-female
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   save: false

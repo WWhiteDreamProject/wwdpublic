@@ -1,6 +1,7 @@
 using Content.Server.Administration;
 using Content.Shared.Administration;
-using Content.Shared.Movement.Systems;
+using Content.Shared.CCVar;
+using Robust.Shared.Configuration;
 using Robust.Shared.Console;
 
 namespace Content.Server.Movement;
@@ -25,7 +26,6 @@ public sealed class LockEyesCommand : IConsoleCommand
             return;
         }
 
-        var system = IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<SharedMoverController>();
-        system.CameraRotationLocked = value;
+        IoCManager.Resolve<IConfigurationManager>().SetCVar(CCVars.CameraRotationLocked, value); // WD EDIT
     }
 }

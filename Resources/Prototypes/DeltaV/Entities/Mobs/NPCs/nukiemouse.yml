@@ -58,9 +58,9 @@
       0: Alive
       40: Critical
       60: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3
-    baseSprintSpeed : 4.9
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 4.9
   - type: Reactive
     groups:
       Flammable: [Touch]
@@ -111,7 +111,6 @@
     - Trash
     - Mouse
     - Meat
-    - FootstepSound
     - Radio
   - type: Puller
     needsHands: False
@@ -170,3 +169,4 @@
     interactSuccessSpawn: EffectHearts
     interactSuccessSound:
       path: /Audio/Animals/mouse_squeak.ogg
+  - type: FootstepSound # WD EDIT

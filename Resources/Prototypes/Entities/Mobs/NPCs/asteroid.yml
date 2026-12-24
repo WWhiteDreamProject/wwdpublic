@@ -49,9 +49,9 @@
         Base: goliath
       Dead:
         Base: goliath_dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.00
-    baseSprintSpeed : 2.00
+  - type: InputMover # WD EDIT
+    sprintSpeed: 2
+    walkSpeed: 2
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -83,7 +83,6 @@
     tags:
     - CannotSuicide
     - Goliath
-    - FootstepSound
   - type: NoSlip
   - type: Butcherable
     spawned:
@@ -92,6 +91,7 @@
     - id: MaterialGoliathHide1
       amount: 3
   - type: Fauna # Lavaland Change
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   id: ActionGoliathTentacle
@@ -201,9 +201,9 @@
         Base: hivelord
       Dead:
         Base: hivelord_dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3.5
-    baseSprintSpeed : 4.0
+  - type: InputMover # WD EDIT
+    sprintSpeed: 3.5
+    walkSpeed: 4
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -252,9 +252,9 @@
     sprite: Mobs/Aliens/Asteroid/hivelord.rsi
     layers:
     - state: hivelordbrood
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3.5
-    baseSprintSpeed : 4.0
+  - type: InputMover # WD EDIT
+    walkSpeed: 3.5
+    sprintSpeed: 4
   - type: MobThresholds
     thresholds:
       0: Alive

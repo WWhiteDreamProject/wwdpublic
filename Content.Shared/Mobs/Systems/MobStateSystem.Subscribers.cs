@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Buckle.Components;
 using Content.Shared.CCVar;
@@ -10,7 +11,6 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Pointing;
@@ -20,7 +20,6 @@ using Content.Shared.Standing;
 using Content.Shared.Strip.Components;
 using Content.Shared.Throwing;
 using Robust.Shared.Configuration;
-using Robust.Shared.Physics.Components;
 
 namespace Content.Shared.Mobs.Systems;
 
@@ -45,6 +44,7 @@ public partial class MobStateSystem
         SubscribeLocalEvent<MobStateComponent, PickupAttemptEvent>(CheckAct);
         SubscribeLocalEvent<MobStateComponent, StartPullAttemptEvent>(CheckAct);
         SubscribeLocalEvent<MobStateComponent, UpdateCanMoveEvent>(OnMoveAttempt);
+        SubscribeLocalEvent<MobStateComponent, RelayInputMoveAttemptEvent>(OnRelayInputMoveAttempt); // WD EDIT
         SubscribeLocalEvent<MobStateComponent, StandAttemptEvent>(CheckAct);
         SubscribeLocalEvent<MobStateComponent, PointAttemptEvent>(CheckAct);
         SubscribeLocalEvent<MobStateComponent, TryingToSleepEvent>(OnSleepAttempt);
@@ -81,29 +81,44 @@ public partial class MobStateSystem
                 || ent.Comp.CurrentState is MobState.SoftCritical && !ent.Comp.AllowBreakingPullingWhileSoftCrit
                 || ent.Comp.CurrentState is MobState.Dead && !ent.Comp.AllowBreakingPullingWhileDead)
             {
-                args.Cancel();
+                args.CanMove = false;
                 return;
             }
         }
         // WWDP edit end
 
-        if (ent.Comp.CurrentState is MobState.Alive
+        if (CanMoveInCurrentState(ent))
+            return;
+
+        args.CanMove = false;
+    }
+
+    // WD EDIT START
+    private void OnRelayInputMoveAttempt(Entity<MobStateComponent> ent, ref RelayInputMoveAttemptEvent args)
+    {
+        if (CanMoveInCurrentState(ent))
+            return;
+
+        args.Cancelled = true;
+    }
+
+    private bool CanMoveInCurrentState(Entity<MobStateComponent> ent)
+    {
+        return ent.Comp.CurrentState is MobState.Alive
             || ent.Comp.CurrentState is MobState.Critical
             && ent.Comp.AllowMovementWhileCrit
             && _configurationManager.GetCVar(CCVars.AllowMovementWhileCrit)
             || ent.Comp.CurrentState is MobState.SoftCritical
             && ent.Comp.AllowMovementWhileSoftCrit
             || ent.Comp.CurrentState is MobState.Dead
-            && ent.Comp.AllowMovementWhileDead)
-            return;
-
-        args.Cancel();
+            && ent.Comp.AllowMovementWhileDead;
     }
+    // WD EDIT END
 
     // WWDP edit; no breaking pulling while in crit
     private void OnPull(EntityUid uid, MobStateComponent component, PullMessage args)
     {
-        _blocker.UpdateCanMove(uid);
+        _mover.RefreshCanMove(uid); // WD EDIT
     }
     // WWDP edit end
 
@@ -163,7 +178,7 @@ public partial class MobStateSystem
         if (_timing.ApplyingState)
             return;
 
-        _blocker.UpdateCanMove(target); //update movement anytime a state changes
+        _mover.RefreshCanMove(target); // WD EDIT
         switch (state)
         {
             case MobState.Alive:

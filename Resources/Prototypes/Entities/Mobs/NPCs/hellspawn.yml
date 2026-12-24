@@ -32,9 +32,9 @@
   - type: Damageable
     damageContainer: BiologicalMetaphysical
     damageModifierSet: HellSpawn
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 3
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 3
   - type: Sprite
     sprite: Mobs/Demons/hellspawn.rsi
     layers:
@@ -77,7 +77,6 @@
     tags:
       - CannotSuicide
       - DoorBumpOpener
-      - FootstepSound
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -95,11 +94,15 @@
       types:
         Blunt: 150
         Structural: 70
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       collection: FootstepThud
+  # WD EDIT END
   - type: PointLight
     radius: 2
     energy: 4.5
     color: "#ff4242"
     castShadows: false
+  - type: FootstepSound # WD EDIT

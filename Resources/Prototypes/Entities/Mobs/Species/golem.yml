@@ -216,7 +216,6 @@
 #   - type: MindContainer
 #   - type: Input
 #     context: "human"
-#   - type: MobMover
 #   - type: InputMover
 #   - type: Alerts
 #   - type: Actions

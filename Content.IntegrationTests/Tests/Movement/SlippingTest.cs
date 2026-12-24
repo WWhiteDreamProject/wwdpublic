@@ -1,8 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
-using Content.IntegrationTests.Tests.Interaction;
-using Content.Shared.CCVar;
-using Content.Shared.Movement.Components;
+using Content.Shared._White.CCVar;
 using Content.Shared.Slippery;
 using Content.Shared.Stunnable;
 using Robust.Shared.Configuration;
@@ -34,7 +32,7 @@ public sealed class SlippingTest : MovementTest
     public async Task BananaSlipTest()
     {
         var sys = SEntMan.System<SlipTestSystem>();
-        var sprintWalks = sys.Config.GetCVar(CCVars.DefaultWalk);
+        var defaultSprinting = sys.Config.GetCVar(WhiteCVars.DefaultSprinting);
         await SpawnTarget("TrashBananaPeel");
 
         // var modifier = Comp<MovementSpeedModifierComponent>(Player).SprintSpeedModifier;
@@ -45,14 +43,14 @@ public sealed class SlippingTest : MovementTest
         Assert.That(sys.Slipped, Does.Not.Contain(SEntMan.GetEntity(Player)));
 
         // Walking over the banana slowly does not trigger a slip.
-        await SetKey(EngineKeyFunctions.Walk, sprintWalks ? BoundKeyState.Down : BoundKeyState.Up); // WD EDIT
+        await SetKey(EngineKeyFunctions.Walk, defaultSprinting ? BoundKeyState.Up : BoundKeyState.Down); // WD EDIT
         await Move(DirectionFlag.East, 1f);
         Assert.That(Delta(), Is.LessThan(0.5f));
         Assert.That(sys.Slipped, Does.Not.Contain(SEntMan.GetEntity(Player)));
         AssertComp<KnockedDownComponent>(false, Player);
 
         // Moving at normal speeds does trigger a slip.
-        await SetKey(EngineKeyFunctions.Walk, sprintWalks ? BoundKeyState.Up : BoundKeyState.Down); // WD EDIT
+        await SetKey(EngineKeyFunctions.Walk, defaultSprinting ? BoundKeyState.Down : BoundKeyState.Up); // WD EDIT
         await Move(DirectionFlag.West, 1f);
         Assert.That(sys.Slipped, Does.Contain(SEntMan.GetEntity(Player)));
         AssertComp<KnockedDownComponent>(true, Player);

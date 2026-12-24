@@ -110,11 +110,11 @@
     requiredHands: 0
     engineRunning: true
     renderOver: South, SouthEast, SouthWest
-  - type: MovementSpeedModifier
+  - type: InputMover # WD EDIT
     acceleration: 10
     friction: 3.5
-    baseSprintSpeed: 2.5
-    baseWalkSpeed: 1.5
+    sprintSpeed: 2.5
+    walkSpeed: 1.5
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic

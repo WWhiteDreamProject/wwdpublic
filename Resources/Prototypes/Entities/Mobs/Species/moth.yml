@@ -55,10 +55,11 @@
       Male: UnisexMoth
       Female: UnisexMoth
       Unsexed: UnisexMoth
-  - type: MovementSpeedModifier
+  - type: InputMover
     weightlessAcceleration: 2.5 # Move around more easily in space.
     weightlessModifier: 1.1
     weightlessFriction: 2 # makes you turn more sharply while weightless
+    canMoveInAir: true
   - type: Flammable
     damage:
       types:
@@ -132,7 +133,6 @@
       state: "creampie_moth"
       visible: false
   - type: FootPrints
-  - type: CanMoveInAir
   - type: Inventory
     speciesId: moth
     femaleDisplacements:
@@ -141,14 +141,14 @@
           32:
             sprite: Mobs/Species/Human/displacement.rsi
             state: jumpsuit-female
-# WWDP EDIT START
+  # WD EDIT START
   - type: Tag
     tags:
     - CanPilot
-    - FootstepSound
     - DoorBumpOpener
     - MothEmotes
-# WWDP EDIT END
+  - type: FootstepSound
+  # WD EDIT END
 
 - type: entity
   parent: BaseSpeciesDummy
