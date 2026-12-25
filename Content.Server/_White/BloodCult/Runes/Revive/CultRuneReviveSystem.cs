@@ -35,7 +35,8 @@ public sealed class CultRuneReviveSystem : EntitySystem
     private void OnReviveRuneInvoked(Entity<CultRuneReviveComponent> ent, ref InvokeRuneEvent args)
     {
         var charges = _bloodCultRule.GetRevivalCharges();
-        if (charges <= 0)
+        var cost = ent.Comp.ChargesUsed;
+        if (charges < cost)
         {
             _popup.PopupEntity(Loc.GetString("blood-cult-rune-revive-no-charges"), args.User, args.User);
             args.Cancel();
@@ -60,8 +61,8 @@ public sealed class CultRuneReviveSystem : EntitySystem
         }
 
         var victim = possibleTargets.First();
+        _bloodCultRule.SetRevivalCharges(charges - cost);
         Revive(victim, args.User, ent);
-        _bloodCultRule.SetRevivalCharges(charges - 1);
     }
 
     private void Revive(EntityUid target, EntityUid user, Entity<CultRuneReviveComponent> rune)
