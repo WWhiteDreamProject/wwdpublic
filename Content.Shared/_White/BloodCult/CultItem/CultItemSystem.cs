@@ -33,7 +33,7 @@ public sealed class CultItemSystem : EntitySystem
 
     private void OnActivate(Entity<CultItemComponent> ent, ref ActivateInWorldEvent args)
     {
-        if (_entityWhitelist.IsWhitelistPass(ent.Comp.Whitelist, args.User))
+        if (args.Handled || _entityWhitelist.IsWhitelistPass(ent.Comp.Whitelist, args.User))
             return;
 
         args.Handled = true;
@@ -42,7 +42,8 @@ public sealed class CultItemSystem : EntitySystem
 
     private void OnUseInHand(Entity<CultItemComponent> ent, ref UseInHandEvent args)
     {
-        if (_entityWhitelist.IsWhitelistPass(ent.Comp.Whitelist, args.User) ||
+        if (args.Handled ||
+            _entityWhitelist.IsWhitelistPass(ent.Comp.Whitelist, args.User) ||
             // Allow non-cultists to remove embedded cultist weapons and getting knocked down afterwards on pickup
             TryComp<EmbeddableProjectileComponent>(ent.Owner, out var embeddable) && embeddable.EmbeddedIntoUid != null)
             return;

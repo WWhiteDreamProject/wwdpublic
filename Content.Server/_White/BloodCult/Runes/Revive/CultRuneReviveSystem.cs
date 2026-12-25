@@ -4,6 +4,7 @@ using Content.Server.EUI;
 using Content.Server.Ghost;
 using Content.Server.Mind;
 using Content.Server.Popups;
+using Content.Shared._Shitmed.Targeting;
 using Content.Shared._White.BloodCult.BloodCultist;
 using Content.Shared._White.BloodCult.Runes.Components;
 using Content.Shared.Damage;
@@ -35,7 +36,8 @@ public sealed class CultRuneReviveSystem : EntitySystem
     private void OnReviveRuneInvoked(Entity<CultRuneReviveComponent> ent, ref InvokeRuneEvent args)
     {
         var charges = _bloodCultRule.GetRevivalCharges();
-        if (charges <= 0)
+        var cost = ent.Comp.ChargesUsed;
+        if (charges < cost)
         {
             _popup.PopupEntity(Loc.GetString("blood-cult-rune-revive-no-charges"), args.User, args.User);
             args.Cancel();
@@ -60,17 +62,22 @@ public sealed class CultRuneReviveSystem : EntitySystem
         }
 
         var victim = possibleTargets.First();
-        Revive(victim, args.User, ent);
-        _bloodCultRule.SetRevivalCharges(charges - 1);
+        if (!Revive(victim, args.User, ent))
+        {
+            args.Cancel();
+            return;
+        }
+
+        _bloodCultRule.SetRevivalCharges(charges - cost);
     }
 
-    private void Revive(EntityUid target, EntityUid user, Entity<CultRuneReviveComponent> rune)
+    private bool Revive(EntityUid target, EntityUid user, Entity<CultRuneReviveComponent> rune)
     {
         var deadThreshold = _threshold.GetThresholdForState(target, MobState.Dead);
-        _damageable.TryChangeDamage(target, rune.Comp.Healing);
+        _damageable.TryChangeDamage(target, rune.Comp.Healing, targetPart: TargetBodyPart.All);
 
         if (!TryComp<DamageableComponent>(target, out var damageable) || damageable.TotalDamage > deadThreshold)
-            return;
+            return false;
 
         _mobState.ChangeMobState(target, MobState.Critical, origin: user);
         if (!_mind.TryGetMind(target, out _, out var mind))
@@ -81,9 +88,10 @@ public sealed class CultRuneReviveSystem : EntitySystem
         }
 
         if (mind?.Session is not { } playerSession || mind.CurrentEntity == target)
-            return;
+            return true;
 
         // notify them they're being revived.
         _eui.OpenEui(new ReturnToBodyEui(mind, _mind), playerSession);
+        return true;
     }
 }

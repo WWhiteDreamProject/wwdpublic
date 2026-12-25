@@ -1,5 +1,6 @@
 ﻿using Content.Server.Popups;
 using Content.Shared._White.BloodCult;
+using Content.Shared._White.BloodCult.Items.VeilShifter;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
@@ -13,7 +14,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server._White.BloodCult.Items.VeilShifter;
 
-public sealed class VeilShifterSystem : EntitySystem
+public sealed class VeilShifterSystem : SharedVeilShifterSystem
 {
     [Dependency] private readonly IRobustRandom _random = default!;
 
@@ -29,18 +30,23 @@ public sealed class VeilShifterSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<VeilShifterComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<VeilShifterComponent, UseInHandEvent>(OnUseInHand);
     }
 
     private void OnExamined(Entity<VeilShifterComponent> veil, ref ExaminedEvent args) =>
         args.PushMarkup(Loc.GetString("veil-shifter-description", ("charges", veil.Comp.Charges)));
 
-    private void OnUseInHand(Entity<VeilShifterComponent> veil, ref UseInHandEvent args)
+    protected override void OnUseInHand(Entity<VeilShifterComponent> veil, ref UseInHandEvent args)
     {
-        if (args.Handled || veil.Comp.Charges == 0 || !Teleport(veil, args.User))
+        base.OnUseInHand(veil, ref args);
+        if (args.Handled)
+            return;
+
+        var user = args.User;
+        if (veil.Comp.Charges == 0 || !Teleport(veil, user))
             return;
 
         veil.Comp.Charges--;
+        Dirty(veil);
         if (veil.Comp.Charges == 0)
             _appearance.SetData(veil, GenericCultVisuals.State, false);
 

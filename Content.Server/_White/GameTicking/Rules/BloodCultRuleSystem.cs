@@ -19,6 +19,7 @@ using Content.Server.Roles;
 using Content.Server.RoundEnd;
 using Content.Shared._White.BloodCult.BloodCultist;
 using Content.Shared._White.BloodCult.Components;
+using Content.Shared._White.BloodCult.Construct;
 using Content.Shared._White.BloodCult.CultItem;
 using Content.Shared._White.BloodCult.Spells;
 using Content.Shared.Cloning;
@@ -85,6 +86,9 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
 
     private void OnCultistComponentInit(Entity<BloodCultistComponent> cultist, ref ComponentInit args)
     {
+        if (HasComp<ConstructComponent>(cultist))
+            return;
+
         RaiseLocalEvent(cultist, new MoodEffectEvent("CultFocused"));
         _language.AddLanguage(cultist, cultist.Comp.CultLanguageId);
 
@@ -98,6 +102,13 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
 
     private void OnCultistComponentRemoved(Entity<BloodCultistComponent> cultist, ref ComponentRemove args)
     {
+        if (HasComp<ConstructComponent>(cultist))
+        {
+            if (!TerminatingOrDeleted(cultist.Owner))
+                RemoveObjectiveAndRole(cultist.Owner);
+            return;
+        }
+
         var query = QueryActiveRules();
         while (query.MoveNext(out _, out var cult, out _))
             cult.Cultists.Remove(cultist);
@@ -122,6 +133,9 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
 
     private void OnCultistsStateChanged(Entity<BloodCultistComponent> cultist, ref MobStateChangedEvent args)
     {
+        if (HasComp<ConstructComponent>(cultist))
+            return;
+
         if (args.NewMobState == MobState.Dead)
             CheckWinCondition();
     }
@@ -284,6 +298,8 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
 
         if (_role.MindHasRole<BloodCultistRoleComponent>(mindId))
             _role.MindRemoveRole<BloodCultistRoleComponent>(mindId);
+
+        _role.MindRemoveRole(mindId, "MindRoleBloodCultConstruct");
     }
 
     public bool CanDrawRendingRune(EntityUid user)
@@ -547,7 +563,7 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
         if (cultRule.LeaderSelected)
             return;
 
-        var candidats = cultRule.Cultists;
+        var candidats = new List<Entity<BloodCultistComponent>>(cultRule.Cultists);
         candidats.RemoveAll(
             entity =>
                 TryComp(entity, out PullableComponent? pullable) && pullable.BeingPulled ||

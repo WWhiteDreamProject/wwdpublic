@@ -312,17 +312,7 @@ public abstract class SharedRoleSystem : EntitySystem
         if (!found)
             return false;
 
-        foreach (var role in delete)
-        {
-            var removingMessage = new RoleRemovingEvent(mind.Owner, mind.Comp, role, Comp<MindRoleComponent>(role)); // WWDP EDIT
-            RaiseLocalEvent(mind, removingMessage); // WWDP EDIT
-            _entityManager.DeleteEntity(role);
-        }
-
-        var update = MindRolesUpdate(mind);
-
-        var message = new RoleRemovedEvent(mind.Owner, mind.Comp, update);
-        RaiseLocalEvent(mind, message, true);
+        RemoveRoleEntities((mind.Owner, mind.Comp), delete);
 
         _adminLogger.Add(LogType.Mind,
             LogImpact.Low,
@@ -330,6 +320,77 @@ public abstract class SharedRoleSystem : EntitySystem
 
         return true;
     }
+
+    // WD EDIT START
+    /// <summary>
+    ///     Removes all instances of a specific mind role prototype from a mind.
+    /// </summary>
+    public bool MindRemoveRole(Entity<MindComponent?> mind, EntProtoId protoId)
+    {
+        if (!Resolve(mind.Owner, ref mind.Comp))
+            return false;
+
+        var delete = new List<EntityUid>();
+        foreach (var role in mind.Comp.MindRoles)
+        {
+            if (MetaData(role).EntityPrototype?.ID != protoId.Id)
+                continue;
+
+            if (!HasComp<MindRoleComponent>(role))
+            {
+                Log.Error($"Encountered mind role entity {ToPrettyString(role)} without a {nameof(MindRoleComponent)}");
+                continue;
+            }
+
+            delete.Add(role);
+        }
+
+        if (delete.Count == 0)
+            return false;
+
+        RemoveRoleEntities((mind.Owner, mind.Comp), delete);
+
+        _adminLogger.Add(LogType.Mind,
+            LogImpact.Low,
+            $"All roles with prototype '{protoId}' removed from mind of {ToPrettyString(mind.Comp.OwnedEntity)}");
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Removes all roles from a mind.
+    /// </summary>
+    public void MindClearRoles(Entity<MindComponent?> mind)
+    {
+        if (!Resolve(mind.Owner, ref mind.Comp) || mind.Comp.MindRoles.Count < 1)
+            return;
+
+        var delete = new List<EntityUid>(mind.Comp.MindRoles);
+        RemoveRoleEntities((mind.Owner, mind.Comp), delete);
+
+        _adminLogger.Add(LogType.Mind,
+            LogImpact.Low,
+            $"All roles removed from mind of {ToPrettyString(mind.Comp.OwnedEntity)}");
+    }
+
+    private void RemoveRoleEntities(Entity<MindComponent> mind, List<EntityUid> delete)
+    {
+        foreach (var role in delete)
+        {
+            if (TryComp<MindRoleComponent>(role, out var roleComp))
+            {
+                var removingMessage = new RoleRemovingEvent(mind.Owner, mind.Comp, role, roleComp);
+                RaiseLocalEvent(mind, removingMessage);
+            }
+
+            _entityManager.DeleteEntity(role);
+        }
+
+        var update = MindRolesUpdate((mind.Owner, mind.Comp));
+        var message = new RoleRemovedEvent(mind.Owner, mind.Comp, update);
+        RaiseLocalEvent(mind, message, true);
+    }
+    // WD EDIT END
 
     // Removing the mind role's reference on component shutdown
     // to make sure the reference gets removed even if the mind role entity was deleted by outside code

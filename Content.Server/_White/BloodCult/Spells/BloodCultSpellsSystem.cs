@@ -1,4 +1,5 @@
 ﻿using Content.Server.Actions;
+using Content.Server.Body.Components;
 using Content.Server.DoAfter;
 using Content.Server.Emp;
 using Content.Server.Hands.Systems;
@@ -134,6 +135,13 @@ public sealed class BloodCultSpellsSystem : EntitySystem
             return;
         }
 
+        // Can't do blood magic in a robot or pAI
+        if (!HasComp<BloodstreamComponent>(cultist))
+        {
+            _popup.PopupEntity(Loc.GetString("blood-cult-spells-no-blood"), cultist, cultist, PopupType.LargeCaution);
+            return;
+        }
+
         var createSpellEvent = new CreateSpeellDoAfterEvent
         {
             ActionProtoId = args.SelectedItem
@@ -219,6 +227,13 @@ public sealed class BloodCultSpellsSystem : EntitySystem
         if (cultist.Comp.SelectedSpells.Count >= cultist.Comp.MaxSpells)
         {
             _popup.PopupEntity(Loc.GetString("blood-cult-spells-too-many"), cultist, cultist, PopupType.Medium);
+            return;
+        }
+
+        // Can't do blood magic in a robot or pAI
+        if (!HasComp<BloodstreamComponent>(cultist))
+        {
+            _popup.PopupEntity(Loc.GetString("blood-cult-spells-no-blood"), cultist, cultist, PopupType.LargeCaution);
             return;
         }
 

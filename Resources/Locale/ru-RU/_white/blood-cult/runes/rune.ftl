@@ -4,3 +4,4 @@ blood-cult-rune-started-erasing = Начинаю стирать руну...
 blood-cult-rune-erased = Руна исчезла.
 blood-cult-rune-not-enough-cultists = Слишком мало культистов для проведения ритуала!
 blood-cult-rune-no-targets = Жертв не обнаружено!
+blood-cult-rune-cooldown = Магия руны ещё восстанавливается!

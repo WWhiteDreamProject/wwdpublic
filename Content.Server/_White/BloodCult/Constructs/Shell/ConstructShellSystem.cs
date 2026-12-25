@@ -1,4 +1,5 @@
-﻿using Content.Server._White.BloodCult.Constructs.SoulShard;
+﻿using System.Linq;
+using Content.Server._White.BloodCult.Constructs.SoulShard;
 using Content.Server.Mind;
 using Content.Server.Popups;
 using Content.Shared._White.RadialSelector;
@@ -26,7 +27,9 @@ public sealed class ConstructShellSystem : EntitySystem
 
         SubscribeLocalEvent<ConstructShellComponent, GetVerbsEvent<ExamineVerb>>(OnGetVerbs);
         SubscribeLocalEvent<ConstructShellComponent, ComponentInit>(OnShellInit);
-        SubscribeLocalEvent<ConstructShellComponent, ContainerIsInsertingAttemptEvent>(OnInteractUsing);
+        SubscribeLocalEvent<ConstructShellComponent, ItemSlotInsertAttemptEvent>(OnSlotInsertAttempt);
+        SubscribeLocalEvent<ConstructShellComponent, ContainerIsInsertingAttemptEvent>(OnInsertAttempt);
+        SubscribeLocalEvent<ConstructShellComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<ConstructShellComponent, RadialSelectorSelectedMessage>(OnConstructSelected);
         SubscribeLocalEvent<ConstructShellComponent, ComponentRemove>(OnShellRemove);
     }
@@ -76,36 +79,70 @@ public sealed class ConstructShellSystem : EntitySystem
         _slots.AddItemSlot(shell, shell.Comp.ShardSlotId, shell.Comp.ShardSlot);
     }
 
-    private void OnInteractUsing(Entity<ConstructShellComponent> shell, ref ContainerIsInsertingAttemptEvent args)
+    private void OnSlotInsertAttempt(Entity<ConstructShellComponent> shell, ref ItemSlotInsertAttemptEvent args)
     {
-        var shellUid = shell.Owner;
-        if (!TryComp(args.EntityUid, out SoulShardComponent? soulShard) ||
-            _ui.IsUiOpen(shellUid, RadialSelectorUiKey.Key))
+        if (args.Slot.ID != shell.Comp.ShardSlotId || args.Cancelled)
             return;
 
-        if (!TryComp<MindContainerComponent>(args.EntityUid, out var mindContainer) || !mindContainer.HasMind)
+        if (!TryComp<MindContainerComponent>(args.Item, out var mindContainer) || !mindContainer.HasMind)
         {
-            _popup.PopupEntity(Loc.GetString("soul-shard-try-insert-no-soul"), shell);
+            if (args.User != null)
+                _popup.PopupEntity(Loc.GetString("soul-shard-try-insert-no-soul"), shell, args.User.Value);
+
+            args.Cancelled = true;
+        }
+    }
+
+    private void OnInsertAttempt(Entity<ConstructShellComponent> shell, ref ContainerIsInsertingAttemptEvent args)
+    {
+        if (args.Container.ID != shell.Comp.ShardSlotId)
+            return;
+
+        if (!TryComp(args.EntityUid, out SoulShardComponent? _) ||
+            _ui.IsUiOpen(shell.Owner, RadialSelectorUiKey.Key))
+        {
             args.Cancel();
             return;
         }
+
+        if (!TryComp<MindContainerComponent>(args.EntityUid, out var mindContainer) || !mindContainer.HasMind)
+            args.Cancel();
+    }
+
+    private void OnInserted(Entity<ConstructShellComponent> shell, ref EntInsertedIntoContainerMessage args)
+    {
+        var shellUid = shell.Owner;
+        if (args.Container.ID != shell.Comp.ShardSlotId ||
+            !TryComp(args.Entity, out SoulShardComponent? soulShard) ||
+            _ui.IsUiOpen(shellUid, RadialSelectorUiKey.Key))
+            return;
 
         _slots.SetLock(shell, shell.Comp.ShardSlotId, true);
         _ui.SetUiState(shellUid,
             RadialSelectorUiKey.Key,
             new TrackedRadialSelectorState(soulShard.IsBlessed ? shell.Comp.PurifiedConstructs : shell.Comp.Constructs));
 
-        _ui.TryToggleUi(shellUid, RadialSelectorUiKey.Key, args.EntityUid);
+        _ui.TryToggleUi(shellUid, RadialSelectorUiKey.Key, args.Entity);
     }
 
     private void OnConstructSelected(Entity<ConstructShellComponent> shell, ref RadialSelectorSelectedMessage args)
     {
-        if (!_mind.TryGetMind(args.Actor, out var mindId, out _))
+        if (!_mind.TryGetMind(args.Actor, out var mindId, out var mind))
+            return;
+
+        var isBlessed = _slots.GetItemOrNull(shell, shell.Comp.ShardSlotId) is { } shard &&
+                        TryComp<SoulShardComponent>(shard, out var soulShard) &&
+                        soulShard.IsBlessed;
+
+        var selected = args.SelectedItem;
+        var allowed = isBlessed ? shell.Comp.PurifiedConstructs : shell.Comp.Constructs;
+        if (allowed.All(entry => entry.Prototype != selected))
             return;
 
         _ui.CloseUi(shell.Owner, RadialSelectorUiKey.Key);
-        var construct = Spawn(args.SelectedItem, _transform.GetMapCoordinates(shell));
-        _mind.TransferTo(mindId, construct);
+        var construct = Spawn(selected, _transform.GetMapCoordinates(shell));
+        _mind.UnVisit(mindId, mind);
+        _mind.TransferTo(mindId, construct, mind: mind);
         Del(shell);
     }
 
