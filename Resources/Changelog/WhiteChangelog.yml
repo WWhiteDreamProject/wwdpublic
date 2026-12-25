@@ -5565,3 +5565,12 @@ Entries:
   id: 583
   time: '2026-12-25T18:08:01.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1222
+- author: Kutos
+  changes:
+    - type: Tweak
+      message: 'Стоимость импланта светового копья: 12 -> 16'
+    - type: Tweak
+      message: 'Минимальная стоимость импланта светового копья по скидке: 3 -> 5'
+  id: 584
+  time: '2026-12-25T19:10:03.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1223
