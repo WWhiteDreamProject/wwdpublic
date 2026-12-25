@@ -20,7 +20,7 @@
     - RandomRockAnomalySpawner
     - AnomalyLiquid
     - AnomalyFlora
-    - AnomalyShadow
+    #- AnomalyShadow # WD EDIT
     - AnomalyTech
     #- AnomalySanta 
     rareChance: 0.3
@@ -59,7 +59,7 @@
     prototypes:
     - AnomalyTrapPyroclastic
     - AnomalyTrapElectricity
-    - AnomalyTrapShadow
+    #- AnomalyTrapShadow # WD EDIT
     - AnomalyTrapIce
     - AnomalyTrapFlora
     - AnomalyTrapBluespace
