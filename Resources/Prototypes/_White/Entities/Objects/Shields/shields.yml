@@ -22,6 +22,8 @@
       components:
       - BloodCultist
   - type: StunOnCollide
+    stunAmount: 0
+    KnockdownAmount: 3
     blacklist:
       components:
       - BloodCultist
