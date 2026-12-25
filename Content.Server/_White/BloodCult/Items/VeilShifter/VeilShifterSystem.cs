@@ -1,5 +1,8 @@
-﻿using Content.Server.Popups;
+﻿using Content.Server.Hands.Systems;
+using Content.Server.Popups;
 using Content.Shared._White.BloodCult;
+using Content.Shared._White.BloodCult.BloodCultist;
+using Content.Shared._White.BloodCult.CultItem;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
@@ -19,6 +22,7 @@ public sealed class VeilShifterSystem : EntitySystem
 
     [Dependency] private readonly AppearanceSystem _appearance = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
+    [Dependency] private readonly HandsSystem _hands = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
@@ -29,7 +33,7 @@ public sealed class VeilShifterSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<VeilShifterComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<VeilShifterComponent, UseInHandEvent>(OnUseInHand);
+        SubscribeLocalEvent<VeilShifterComponent, UseInHandEvent>(OnUseInHand, before: [typeof(CultItemSystem)]);
     }
 
     private void OnExamined(Entity<VeilShifterComponent> veil, ref ExaminedEvent args) =>
@@ -37,7 +41,19 @@ public sealed class VeilShifterSystem : EntitySystem
 
     private void OnUseInHand(Entity<VeilShifterComponent> veil, ref UseInHandEvent args)
     {
-        if (args.Handled || veil.Comp.Charges == 0 || !Teleport(veil, args.User))
+        if (args.Handled)
+            return;
+
+        var user = args.User;
+        if (!HasComp<BloodCultistComponent>(user))
+        {
+            args.Handled = true;
+            _popup.PopupEntity(Loc.GetString("veil-shifter-non-cultist", ("item", Name(veil))), veil, user);
+            _hands.TryDrop(user, veil.Owner);
+            return;
+        }
+
+        if (veil.Comp.Charges == 0 || !Teleport(veil, user))
             return;
 
         veil.Comp.Charges--;
