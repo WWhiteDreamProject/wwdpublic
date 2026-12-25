@@ -5558,3 +5558,10 @@ Entries:
   id: 582
   time: '2026-12-24T15:04:44.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1211
+- author: Kutos
+  changes:
+    - type: Remove
+      message: ТЕНЕВЫЕ АНОМАЛИИ ВЫРЕЗАНЫ
+  id: 583
+  time: '2026-12-25T18:08:01.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1222
