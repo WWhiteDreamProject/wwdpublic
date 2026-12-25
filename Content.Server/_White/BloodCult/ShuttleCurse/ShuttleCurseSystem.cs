@@ -3,7 +3,9 @@ using Content.Server.Chat.Systems;
 using Content.Server.Popups;
 using Content.Server.RoundEnd;
 using Content.Server.Shuttles.Systems;
+using Content.Shared._White.BloodCult.BloodCultist;
 using Content.Shared.Interaction;
+using Content.Shared.Popups;
 using Robust.Server.Audio;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -34,6 +36,14 @@ public sealed class ShuttleCurseSystem : EntitySystem
     {
         if (args.Handled)
             return;
+
+        args.Handled = true;
+
+        if (!HasComp<BloodCultistComponent>(args.User))
+        {
+            _popup.PopupEntity(Loc.GetString("shuttle-curse-cant-activate"), orb, args.User, PopupType.MediumCaution);
+            return;
+        }
 
         var charges = _bloodCultRule.GetShuttleCurseCharges();
         if (charges <= 0)

@@ -57,6 +57,7 @@ public sealed class TwistedConstructionSystem : EntitySystem
         if (_mind.TryGetMind(target, out var mindId, out var mind))
         {
             var shard = Spawn(SoulShard, pos);
+            _mind.UnVisit(mindId, mind);
             _mind.TransferTo(mindId, shard, mind: mind);
 
             if (_container.TryGetContainer(replacement, "Shard", out var container))

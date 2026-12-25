@@ -113,7 +113,7 @@
   parent: BloodCultRuneBase
   id: BloodCultRuneSummoning
   name: rune of summoning
-  description: Summons a single cultist to the rune. Requires 2 invokers.
+  description: Summons a single cultist to the rune. Requires 3 invokers.
   components:
   - type: Sprite
     layers:

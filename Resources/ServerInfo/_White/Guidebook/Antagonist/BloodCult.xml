@@ -34,7 +34,7 @@
   ## Ритуальный Кинжал
 
   <Box>
-    <GuideEntityEmbed Entity="RitualDagger" Caption="Ritual Dagger"/>
+    <GuideEntityEmbed Entity="RitualDagger" Caption="Ритуальный кинжал"/>
   </Box>
 
   Твой кинжал — это не просто оружие, это священный инструмент культа, служащий одновременно пером и клеймом.
@@ -172,7 +172,7 @@
     <Box>
       <GuideEntityEmbed Entity="ActionBloodCultEmp" Caption="Электромагнитный импульс"/>
     </Box>
-    Мгновенно создаёт мощный ЭМИ-импульс, выводя из строя электронику, энергодубинки СБ и оборудование поблизости.
+    Мгновенно создаёт мощный ЭМИ-импульс на 20 секунд, выводя из строя электронику, энергодубинки СБ и оборудование поблизости.
 
     <Box>
       <GuideEntityEmbed Entity="ActionBloodCultSummonCombatEquipment" Caption="Призыв боевого снаряжения"/>

@@ -62,17 +62,22 @@ public sealed class CultRuneReviveSystem : EntitySystem
         }
 
         var victim = possibleTargets.First();
+        if (!Revive(victim, args.User, ent))
+        {
+            args.Cancel();
+            return;
+        }
+
         _bloodCultRule.SetRevivalCharges(charges - cost);
-        Revive(victim, args.User, ent);
     }
 
-    private void Revive(EntityUid target, EntityUid user, Entity<CultRuneReviveComponent> rune)
+    private bool Revive(EntityUid target, EntityUid user, Entity<CultRuneReviveComponent> rune)
     {
         var deadThreshold = _threshold.GetThresholdForState(target, MobState.Dead);
         _damageable.TryChangeDamage(target, rune.Comp.Healing, targetPart: TargetBodyPart.All);
 
         if (!TryComp<DamageableComponent>(target, out var damageable) || damageable.TotalDamage > deadThreshold)
-            return;
+            return false;
 
         _mobState.ChangeMobState(target, MobState.Critical, origin: user);
         if (!_mind.TryGetMind(target, out _, out var mind))
@@ -83,9 +88,10 @@ public sealed class CultRuneReviveSystem : EntitySystem
         }
 
         if (mind?.Session is not { } playerSession || mind.CurrentEntity == target)
-            return;
+            return true;
 
         // notify them they're being revived.
         _eui.OpenEui(new ReturnToBodyEui(mind, _mind), playerSession);
+        return true;
     }
 }

@@ -158,6 +158,6 @@ public sealed class CultRuneOfferingSystem : EntitySystem
         _damageable.TryChangeDamage(target, rune.Comp.ConvertHealing, ignoreResistances: true, targetPart: TargetBodyPart.All);
 
         var dagger = Spawn(rune.Comp.DaggerProto, Transform(rune).Coordinates);
-        _hands.TryPickupAnyHand(target, dagger);
+        _hands.TryPickupAnyHand(target, dagger, checkActionBlocker: false);
     }
 }

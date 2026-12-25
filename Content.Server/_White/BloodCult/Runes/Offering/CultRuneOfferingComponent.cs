@@ -26,7 +26,7 @@ public sealed partial class CultRuneOfferingComponent : Component
     public int AliveSacrificeInvokersAmount = 3;
 
     /// <summary>
-    ///     The amount of charges revive rune system should recieve on sacrifice/convert.
+    ///     The amount of charges revive rune system should recieve on sacrifice.
     /// </summary>
     [DataField]
     public int ReviveChargesPerOffering = 1;
@@ -39,9 +39,6 @@ public sealed partial class CultRuneOfferingComponent : Component
 
     [DataField]
     public EntProtoId SoulShardProto = "SoulShard";
-
-    [DataField]
-    public EntProtoId SoulShardGhostProto = "SoulShardGhost";
 
     [DataField]
     public DamageSpecifier ConvertHealing = new()
