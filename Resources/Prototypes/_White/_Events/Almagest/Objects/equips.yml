@@ -7,9 +7,9 @@
   - type: Unremoveable
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitAlmagestRed
-  - type: ClothingGrantComponent
-    component:
-    - type: SurgeryIgnoreClothing
+  # - type: ClothingGrantComponent
+  #   component:
+  #   - type: SurgeryIgnoreClothing
   - type: GiftIgnore
 
 - type: entity
@@ -20,9 +20,9 @@
   - type: Unremoveable
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitAlmagestBlue
-  - type: ClothingGrantComponent
-    component:
-    - type: SurgeryIgnoreClothing
+  # - type: ClothingGrantComponent
+  #   component:
+  #   - type: SurgeryIgnoreClothing
   - type: GiftIgnore
 
 - type: entity

@@ -1,6 +1,6 @@
 # Fun
 - type: entity
-  parent: [BaseSimpleMob, MobCombat]
+  parent: [BaseSimpleMob, BaseMobCombat]
   id: MobFunPetuch
   name: popetuchen
   description: Cheats - ban, camping - ban, insults - ban, insulting the administration - execution then ban.
@@ -38,10 +38,9 @@
     attackRate: 0.1
     animation: WeaponArcSmash
     damage:
-      types:
-        Blunt: 9999
-        Shock: 9999
-        Structural: 9999
+      Blunt: 9999
+      Shock: 9999
+      Structural: 9999
   - type: Fixtures
     fixtures:
       fix1:

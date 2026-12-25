@@ -1,10 +1,10 @@
 ﻿using Content.Server.Chat.Managers;
 using Content.Shared._White.Movement.Systems;
 using Content.Server.Popups;
-using Content.Shared._Shitmed.Medical.Surgery;
+using Content.Shared._White.Damage.Components;
+using Content.Shared._White.Damage.Systems;
 using Content.Shared.Alert;
 using Content.Shared.Chat;
-using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -434,9 +434,6 @@ public sealed class MoodSystem : EntitySystem
                 protoId = threshold.Key;
                 value = threshold.Value;
             }
-
-        if (HasComp<NoScreamComponent>(uid)) // WWDP painkillers
-            protoId = "HealthNoDamage";
 
         var ev = new MoodEffectEvent(protoId);
         RaiseLocalEvent(uid, ev);

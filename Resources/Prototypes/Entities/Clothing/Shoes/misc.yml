@@ -165,8 +165,10 @@
   - type: HideLayerClothing
     force: true
     slots:
-    - LFoot
-    - RFoot
+    # WD EDIT START
+    - enum.BodyProviderType.LeftFoot
+    - enum.BodyProviderType.RightFoot
+    # WD EDIT END
   # WD EDIT START: FootstepModifier -> FootstepSoundModifier
   - type: FootstepSoundModifier
     priority: 2
@@ -187,8 +189,10 @@
   - type: HideLayerClothing
     force: true
     slots:
-    - LFoot
-    - RFoot
+    # WD EDIT START
+    - enum.BodyProviderType.LeftFoot
+    - enum.BodyProviderType.RightFoot
+    # WD EDIT END
   # WD EDIT START: FootstepModifier -> FootstepSoundModifier
   - type: FootstepSoundModifier
     priority: 2

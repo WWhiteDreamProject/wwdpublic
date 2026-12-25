@@ -1,3 +1,4 @@
+using Content.Shared._White.Damage.Systems;
 using Content.Server._White.Storages.Systems;
 using Content.Shared._White.Movement.Components;
 using Content.Shared._White.Movement.Controllers;
@@ -6,7 +7,6 @@ using Content.Shared._White.Storages.Systems;
 using Content.Shared.Access.Components;
 using Content.Shared.CardboardBox;
 using Content.Shared.CardboardBox.Components;
-using Content.Shared.Damage;
 using Content.Shared.Interaction;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
@@ -106,10 +106,12 @@ public sealed class CardboardBoxSystem : SharedCardboardBoxSystem
     //Relay damage to the mover
     private void OnDamage(EntityUid uid, CardboardBoxComponent component, DamageChangedEvent args)
     {
-        if (args.DamageDelta != null && args.DamageIncreased)
-        {
-            _damageable.TryChangeDamage(component.Mover, args.DamageDelta, origin: args.Origin);
-        }
+        // WD EDIT START
+        if (!component.Mover.HasValue || !args.Damage.AnyPositive())
+            return;
+
+        _damageable.TryChangeDamage(component.Mover.Value, args.Damage, origin: args.Origin);
+        // WD EDIT END
     }
 
     private void OnEntInserted(EntityUid uid, CardboardBoxComponent component, EntInsertedIntoContainerMessage args)

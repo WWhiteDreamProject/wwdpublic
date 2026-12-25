@@ -7,8 +7,8 @@
   - type: Sprite
     layers:
     - state: green
-    - sprite: Mobs/Species/Human/parts.rsi
+    - sprite: _White/Bodies/Parts/Humanoids/human.rsi # WD EDIT
       state: full
   - type: ConditionalSpawner
     prototypes:
-    - MobHuman
+    - MobHumanoidHuman # WD EDIT: MobHuman -> MobHumanoidHuman

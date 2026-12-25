@@ -2,7 +2,7 @@ using Content.Shared.Construction.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 using System.Numerics;
 using Content.Server.Shuttles.Systems;
-using Content.Shared.Damage;
+using Content.Shared._White.Damage;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 

@@ -1,0 +1,14 @@
+- type: markingCategory
+  id: FacialHair
+  layers:
+  - enum.MarkingVisualLayers.FacialHair
+
+- type: markingCategory
+  id: Hair
+  layers:
+  - enum.MarkingVisualLayers.Hair
+
+- type: markingCategory
+  id: PeriocularHair
+  layers:
+  - enum.MarkingVisualLayers.Face

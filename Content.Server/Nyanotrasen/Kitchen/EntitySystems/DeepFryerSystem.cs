@@ -14,6 +14,11 @@ using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
+using Content.Shared._White.Damage;
+using Content.Shared._White.Damage.Components;
+using Content.Shared._White.Damage.Prototypes;
+using Content.Shared._White.Damage.Systems;
+using Content.Shared._White.Nutrition.Components;
 using Content.Shared._White.Containers;
 using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Chemistry.Components;
@@ -236,14 +241,14 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
         }
 
         // Damage non-food items and mobs.
-        if ((!HasComp<FoodComponent>(item) || HasComp<MobStateComponent>(item)) &&
+        if ((!HasComp<IngestibleComponent>(item) || HasComp<MobStateComponent>(item)) &&
             TryComp<DamageableComponent>(item, out var damageableComponent))
         {
             var damage = new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>(CookingDamageType),
                 CookingDamageAmount);
 
-            var result = _damageableSystem.TryChangeDamage(item, damage, origin: uid);
-            if (result?.GetTotal() > FixedPoint2.Zero)
+            var result = _damageableSystem.ChangeDamage(item, damage, origin: uid); // WD EDIT
+            if (result.GetTotal() > FixedPoint2.Zero) // WD EDIT
             {
                 // TODO: Smoke, waste, sound, or some indication.
             }
@@ -255,7 +260,7 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
     /// </summary>
     private void BurnItem(EntityUid uid, DeepFryerComponent component, EntityUid item)
     {
-        if (HasComp<FoodComponent>(item) &&
+        if (HasComp<IngestibleComponent>(item) &&
             !HasComp<MobStateComponent>(item) &&
             MetaData(item).EntityPrototype?.ID != component.CharredPrototype)
         {
@@ -353,8 +358,9 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
 
         MakeCrispy(item);
 
-        if (TryComp(item, out FoodComponent? foodComp))
-            foodComp.MoodletsOnEat.Add(component.DeepFriedMoodletPrototype);
+        /* TODO
+        if (TryComp(item, out IngestibleComponent? foodComp))
+            foodComp.MoodletsOnEat.Add(component.DeepFriedMoodletPrototype);*/
 
         var oilToUse = 0;
 
@@ -774,7 +780,7 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
             TryComp<FlavorProfileComponent>(args.Slice, out var sliceFlavorProfileComponent))
         {
             sliceFlavorProfileComponent.Flavors.UnionWith(sourceFlavorProfileComponent.Flavors);
-            sliceFlavorProfileComponent.IgnoreReagents.UnionWith(sourceFlavorProfileComponent.IgnoreReagents);
+            sliceFlavorProfileComponent.Ignored.UnionWith(sourceFlavorProfileComponent.Ignored);
         }
     }
 }

@@ -1,0 +1,30 @@
+- type: markingGroup
+  id: Human
+  parent: Undergarments
+  data:
+    Bandages:
+      limit: 4
+    Coloration:
+      limit: 8
+    Earrings:
+      limit: 2
+    Ears:
+      limit: 1
+    Face:
+      limit: 4
+    FacialHair:
+      limit: 1
+    Hair:
+      limit: 1
+    Head:
+      limit: 1
+    Nose:
+      limit: 1
+    PeriocularHair:
+      limit: 1
+    Scars:
+      limit: 4
+    Tattoos:
+      limit: 4
+    Wristwear:
+      limit: 2

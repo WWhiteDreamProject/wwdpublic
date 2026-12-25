@@ -1,0 +1,34 @@
+- type: markingGroup
+  id: Felinid
+  parent: Undergarments
+  data:
+    Coloration:
+      limit: 4
+    Earrings:
+      limit: 2
+    Ears:
+      required: true
+      default: [ EarsFelinidDefault ]
+      limit: 1
+    Face:
+      limit: 4
+    FacialHair:
+      limit: 1
+    Hair:
+      limit: 1
+    Head:
+      limit: 1
+    Nose:
+      limit: 1
+    PeriocularHair:
+      limit: 1
+    Scars:
+      limit: 4
+    Tail:
+      required: true
+      default: [ TailFelinidDefault ]
+      limit: 1
+    Tattoos:
+      limit: 4
+    Wristwear:
+      limit: 2

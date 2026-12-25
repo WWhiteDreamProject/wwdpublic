@@ -100,8 +100,6 @@
         acts: [ "Destruction" ]
   - type: Input
     context: "human"
-  - type: Body
-    prototype: Bot
   - type: GuideHelp
     guides:
     - Robotics
