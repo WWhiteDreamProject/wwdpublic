@@ -9,6 +9,8 @@ blood-cult-role-greeting = Геометр Крови, Нар'Си, отправ�
     Работайте сообща с собратьями, чтобы призвать в этот мир аватар своей древней богини.
 
 blood-cult-role-briefing-short = Говорите вслух на своём древнем языке, чтобы вас услышали все члены культа.
+blood-cult-role-briefing-construct = Говорите вслух на древнем языке, чтобы связаться со своими создателями.
+blood-cult-role-briefing-purified-construct = Помогите экипажу одолеть жуткий культ, похитивший вашу жизнь.
 blood-cult-role-briefing-rending-locations = Место для разрыва измерений находится около {$location}, {$coordinates}
 blood-cult-role-briefing-emergency-rending =
     { $amount ->

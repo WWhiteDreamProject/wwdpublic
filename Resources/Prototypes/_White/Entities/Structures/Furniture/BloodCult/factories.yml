@@ -83,7 +83,7 @@
   - type: TimedFactory
     entries:
     - prototype: MirrorShieldBloodCult
-    - prototype: EldritchLongsword
+#    - prototype: EldritchLongsword
     - prototype: ClothingOuterBloodCultArmor
     - prototype: ClothingOuterRobesBloodCult
     - prototype: UnholyHalberd

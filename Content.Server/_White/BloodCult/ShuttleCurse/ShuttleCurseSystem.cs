@@ -65,7 +65,6 @@ public sealed class ShuttleCurseSystem : EntitySystem
             Loc.GetString("shuttle-curse-system-failure"),
             colorOverride: Color.Gold);
 
-        _popup.PopupEntity(Loc.GetString("shuttle-curse-success"), args.User, args.User);
         _bloodCultRule.SetShuttleCurseCharges(charges - 1);
 
         _audio.PlayEntity(orb.Comp.ScatterSound, Filter.Pvs(orb), orb, true);

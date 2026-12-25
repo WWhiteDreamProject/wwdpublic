@@ -4,6 +4,7 @@ using Content.Server.EUI;
 using Content.Server.Ghost;
 using Content.Server.Mind;
 using Content.Server.Popups;
+using Content.Shared._Shitmed.Targeting;
 using Content.Shared._White.BloodCult.BloodCultist;
 using Content.Shared._White.BloodCult.Runes.Components;
 using Content.Shared.Damage;
@@ -68,7 +69,7 @@ public sealed class CultRuneReviveSystem : EntitySystem
     private void Revive(EntityUid target, EntityUid user, Entity<CultRuneReviveComponent> rune)
     {
         var deadThreshold = _threshold.GetThresholdForState(target, MobState.Dead);
-        _damageable.TryChangeDamage(target, rune.Comp.Healing);
+        _damageable.TryChangeDamage(target, rune.Comp.Healing, targetPart: TargetBodyPart.All);
 
         if (!TryComp<DamageableComponent>(target, out var damageable) || damageable.TotalDamage > deadThreshold)
             return;

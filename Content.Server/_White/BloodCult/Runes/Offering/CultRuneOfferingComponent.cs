@@ -35,6 +35,9 @@ public sealed partial class CultRuneOfferingComponent : Component
     public TimeSpan SacrificeDelay = TimeSpan.FromSeconds(5);
 
     [DataField]
+    public EntProtoId DaggerProto = "RitualDagger";
+
+    [DataField]
     public EntProtoId SoulShardProto = "SoulShard";
 
     [DataField]

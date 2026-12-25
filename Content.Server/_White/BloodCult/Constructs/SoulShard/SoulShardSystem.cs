@@ -1,7 +1,9 @@
-﻿using Content.Shared._Goobstation.Bible;
+﻿using Content.Server._White.BloodCult.Constructs.SoulShard;
+using Content.Server._White.Objectives.Components;
 using Content.Server.Mind;
 using Content.Server.Popups;
 using Content.Server.Roles;
+using Content.Shared._Goobstation.Bible;
 using Content.Shared._White.BloodCult;
 using Content.Shared._White.BloodCult.BloodCultist;
 using Content.Shared.Interaction;
@@ -22,6 +24,9 @@ public sealed class SoulShardSystem : EntitySystem
     [Dependency] private readonly MindSystem _mind = default!;
     [Dependency] private readonly SharedRoleSystem _roleSystem = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
+
+    private static readonly EntProtoId ConstructRole = "MindRoleBloodCultConstruct";
+    private static readonly EntProtoId PurifiedRole = "MindRolePurifiedConstruct";
 
     public override void Initialize()
     {
@@ -75,14 +80,26 @@ public sealed class SoulShardSystem : EntitySystem
         _appearanceSystem.SetData(shard, SoulShardVisualState.Blessed, true);
         _lightSystem.SetColor(shard, shard.Comp.BlessedLightColor);
         shard.Comp.IsBlessed = true;
+
+        if (_mind.TryGetMind(shard, out var mindId, out var mind))
+        {
+            var objectives = mind.Objectives.FindAll(HasComp<PickBloodCultTargetComponent>);
+            foreach (var obj in objectives)
+                _mind.TryRemoveObjective(mindId, mind, mind.Objectives.IndexOf(obj));
+
+            _roleSystem.MindClearRoles((mindId, mind));
+            _roleSystem.MindAddRole(mindId, PurifiedRole, mind: mind);
+        }
     }
 
     private void OnShardMindAdded(Entity<SoulShardComponent> shard, ref MindAddedMessage args)
     {
-        if (!TryComp<MindContainerComponent>(shard, out var mindContainer) || !mindContainer.HasMind)
+        if (!TryComp<MindContainerComponent>(shard, out var mindContainer) || !mindContainer.HasMind ||
+            mindContainer.Mind is not { } mindId)
             return;
 
-        _roleSystem.MindTryRemoveRole<TraitorRoleComponent>(mindContainer.Mind.Value);
+        _roleSystem.MindClearRoles(mindId);
+        _roleSystem.MindAddRole(mindId, shard.Comp.IsBlessed ? PurifiedRole : ConstructRole);
         UpdateGlowVisuals(shard, true);
     }
 
@@ -95,17 +112,22 @@ public sealed class SoulShardSystem : EntitySystem
         var shadeUid = Spawn(proto, position);
         _mind.TransferTo(mindId, shadeUid);
         _mind.UnVisit(mindId);
+        shard.Comp.ShadeUid = shadeUid;
     }
 
     private void DespawnShade(Entity<SoulShardComponent> shard)
     {
-        if (!_mind.TryGetMind(shard.Comp.ShadeUid!.Value, out var mindId, out _))
+        if (shard.Comp.ShadeUid is not { } shadeUid)
+            return;
+
+        if (_mind.TryGetMind(shadeUid, out var mindId, out _))
         {
             _mind.TransferTo(mindId, shard);
             _mind.UnVisit(mindId);
         }
 
-        Del(shard.Comp.ShadeUid);
+        Del(shadeUid);
+        shard.Comp.ShadeUid = null;
     }
 
     private void UpdateGlowVisuals(Entity<SoulShardComponent> shard, bool state)

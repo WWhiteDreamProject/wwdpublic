@@ -18,7 +18,9 @@ using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Content.Shared.Station.Components;
+using Content.Shared.Timing;
 using Content.Shared.UserInterface;
+using Content.Shared._Shitmed.Targeting;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -39,6 +41,7 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private readonly UseDelaySystem _useDelay = default!;
     [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
 
     public override void Initialize()
@@ -134,6 +137,13 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
         if (!HasComp<BloodCultistComponent>(args.User))
             return;
 
+        if (TryComp<UseDelayComponent>(rune, out var useDelay) && !_useDelay.TryResetDelay((rune, useDelay), checkDelayed: true))
+        {
+            _popup.PopupEntity(Loc.GetString("blood-cult-rune-cooldown"), rune, args.User);
+            args.Handled = true;
+            return;
+        }
+
         var cultists = GatherCultists(rune, rune.Comp.RuneActivationRange);
         if (cultists.Count < rune.Comp.RequiredInvokers)
             return;
@@ -227,10 +237,10 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
         if (TryComp(user, out BloodCultEmpoweredComponent? empowered))
         {
             foreach (var (key, value) in damage.DamageDict)
-                damage.DamageDict[key] = value * empowered.RuneDamageMultiplier;
+                newDamage.DamageDict[key] = value * empowered.RuneDamageMultiplier;
         }
 
-        _damageable.TryChangeDamage(user, newDamage, true);
+        _damageable.TryChangeDamage(user, newDamage, true, targetPart: TargetBodyPart.Arms);
     }
 
     private EntityUid SpawnRune(EntityUid user, EntProtoId rune)

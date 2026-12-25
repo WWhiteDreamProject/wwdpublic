@@ -26,7 +26,8 @@ public sealed class ConstructShellSystem : EntitySystem
 
         SubscribeLocalEvent<ConstructShellComponent, GetVerbsEvent<ExamineVerb>>(OnGetVerbs);
         SubscribeLocalEvent<ConstructShellComponent, ComponentInit>(OnShellInit);
-        SubscribeLocalEvent<ConstructShellComponent, ContainerIsInsertingAttemptEvent>(OnInteractUsing);
+        SubscribeLocalEvent<ConstructShellComponent, ContainerIsInsertingAttemptEvent>(OnInsertAttempt);
+        SubscribeLocalEvent<ConstructShellComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<ConstructShellComponent, RadialSelectorSelectedMessage>(OnConstructSelected);
         SubscribeLocalEvent<ConstructShellComponent, ComponentRemove>(OnShellRemove);
     }
@@ -76,26 +77,39 @@ public sealed class ConstructShellSystem : EntitySystem
         _slots.AddItemSlot(shell, shell.Comp.ShardSlotId, shell.Comp.ShardSlot);
     }
 
-    private void OnInteractUsing(Entity<ConstructShellComponent> shell, ref ContainerIsInsertingAttemptEvent args)
+    private void OnInsertAttempt(Entity<ConstructShellComponent> shell, ref ContainerIsInsertingAttemptEvent args)
     {
-        var shellUid = shell.Owner;
-        if (!TryComp(args.EntityUid, out SoulShardComponent? soulShard) ||
-            _ui.IsUiOpen(shellUid, RadialSelectorUiKey.Key))
+        if (args.Container.ID != shell.Comp.ShardSlotId)
             return;
+
+        if (!TryComp(args.EntityUid, out SoulShardComponent? _) ||
+            _ui.IsUiOpen(shell.Owner, RadialSelectorUiKey.Key))
+        {
+            args.Cancel();
+            return;
+        }
 
         if (!TryComp<MindContainerComponent>(args.EntityUid, out var mindContainer) || !mindContainer.HasMind)
         {
             _popup.PopupEntity(Loc.GetString("soul-shard-try-insert-no-soul"), shell);
             args.Cancel();
-            return;
         }
+    }
+
+    private void OnInserted(Entity<ConstructShellComponent> shell, ref EntInsertedIntoContainerMessage args)
+    {
+        var shellUid = shell.Owner;
+        if (args.Container.ID != shell.Comp.ShardSlotId ||
+            !TryComp(args.Entity, out SoulShardComponent? soulShard) ||
+            _ui.IsUiOpen(shellUid, RadialSelectorUiKey.Key))
+            return;
 
         _slots.SetLock(shell, shell.Comp.ShardSlotId, true);
         _ui.SetUiState(shellUid,
             RadialSelectorUiKey.Key,
             new TrackedRadialSelectorState(soulShard.IsBlessed ? shell.Comp.PurifiedConstructs : shell.Comp.Constructs));
 
-        _ui.TryToggleUi(shellUid, RadialSelectorUiKey.Key, args.EntityUid);
+        _ui.TryToggleUi(shellUid, RadialSelectorUiKey.Key, args.Entity);
     }
 
     private void OnConstructSelected(Entity<ConstructShellComponent> shell, ref RadialSelectorSelectedMessage args)

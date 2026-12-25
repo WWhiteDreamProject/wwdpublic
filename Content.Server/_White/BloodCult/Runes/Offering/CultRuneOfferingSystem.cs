@@ -2,8 +2,10 @@ using Content.Server._White.GameTicking.Rules;
 using Content.Server.Bible.Components;
 using Content.Server.Body.Systems;
 using Content.Server.Cuffs;
+using Content.Server.Hands.Systems;
 using Content.Server.Mind;
 using Content.Server.Stunnable;
+using Content.Shared._Shitmed.Targeting;
 using Content.Shared._White.BloodCult.BloodCultist;
 using Content.Shared._White.BloodCult.Runes;
 using Content.Shared._White.BloodCult.Runes.Components;
@@ -13,6 +15,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.StatusEffect;
+using Robust.Server.GameObjects;
 using System.Linq;
 
 namespace Content.Server._White.BloodCult.Runes.Offering;
@@ -24,11 +27,13 @@ public sealed class CultRuneOfferingSystem : EntitySystem
     [Dependency] private readonly BodySystem _body = default!;
     [Dependency] private readonly CuffableSystem _cuffable = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private readonly HandsSystem _hands = default!;
     [Dependency] private readonly MindSystem _mind = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
     [Dependency] private readonly StunSystem _stun = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private readonly TransformSystem _transform = default!;
 
     public override void Initialize()
     {
@@ -86,8 +91,6 @@ public sealed class CultRuneOfferingSystem : EntitySystem
         if (invokersTotal < rune.Comp.ConvertInvokersAmount)
             return false;
 
-        var charges = _bloodCultRule.GetRevivalCharges();
-        _bloodCultRule.SetRevivalCharges(charges + rune.Comp.ReviveChargesPerOffering);
         Convert(rune, target, user);
         return true;
     }
@@ -125,20 +128,20 @@ public sealed class CultRuneOfferingSystem : EntitySystem
 
     private void Sacrifice(Entity<CultRuneOfferingComponent> rune, EntityUid target)
     {
-        var charges = _bloodCultRule.GetRevivalCharges();
-        _bloodCultRule.SetRevivalCharges(charges + rune.Comp.ReviveChargesPerOffering);
-        var transform = Transform(target);
-
-        if (!_mind.TryGetMind(target, out var mindId, out _))
-            Spawn(rune.Comp.SoulShardGhostProto, transform.Coordinates);
-        else
-        {
-            var shard = Spawn(rune.Comp.SoulShardProto, transform.Coordinates);
-            _mind.TransferTo(mindId, shard);
-            _mind.UnVisit(mindId);
-        }
+        var hasMind = _mind.TryGetMind(target, out var mindId, out var mind);
+        var coords = _transform.GetMapCoordinates(target);
 
         _body.GibBody(target);
+
+        if (!hasMind)
+            return;
+
+        var shard = Spawn(rune.Comp.SoulShardProto, coords);
+        _mind.TransferTo(mindId, shard, mind: mind);
+        _mind.UnVisit(mindId);
+
+        var charges = _bloodCultRule.GetRevivalCharges();
+        _bloodCultRule.SetRevivalCharges(charges + rune.Comp.ReviveChargesPerOffering);
     }
 
     private void Convert(Entity<CultRuneOfferingComponent> rune, EntityUid target, EntityUid user)
@@ -152,6 +155,9 @@ public sealed class CultRuneOfferingSystem : EntitySystem
         }
 
         _statusEffects.TryRemoveStatusEffect(target, "Muted");
-        _damageable.TryChangeDamage(target, rune.Comp.ConvertHealing);
+        _damageable.TryChangeDamage(target, rune.Comp.ConvertHealing, ignoreResistances: true, targetPart: TargetBodyPart.All);
+
+        var dagger = Spawn(rune.Comp.DaggerProto, Transform(rune).Coordinates);
+        _hands.TryPickupAnyHand(target, dagger);
     }
 }

@@ -331,6 +331,37 @@ public abstract class SharedRoleSystem : EntitySystem
         return true;
     }
 
+    // WD EDIT START
+    /// <summary>
+    ///     Removes all roles from a mind.
+    /// </summary>
+    public void MindClearRoles(Entity<MindComponent?> mind)
+    {
+        if (!Resolve(mind.Owner, ref mind.Comp) || mind.Comp.MindRoles.Count < 1)
+            return;
+
+        var delete = new List<EntityUid>(mind.Comp.MindRoles);
+        foreach (var role in delete)
+        {
+            if (TryComp<MindRoleComponent>(role, out var roleComp))
+            {
+                var removingMessage = new RoleRemovingEvent(mind.Owner, mind.Comp, role, roleComp);
+                RaiseLocalEvent(mind, removingMessage);
+            }
+
+            _entityManager.DeleteEntity(role);
+        }
+
+        var update = MindRolesUpdate(mind);
+        var message = new RoleRemovedEvent(mind.Owner, mind.Comp, update);
+        RaiseLocalEvent(mind, message, true);
+
+        _adminLogger.Add(LogType.Mind,
+            LogImpact.Low,
+            $"All roles removed from mind of {ToPrettyString(mind.Comp.OwnedEntity)}");
+    }
+    // WD EDIT END
+
     // Removing the mind role's reference on component shutdown
     // to make sure the reference gets removed even if the mind role entity was deleted by outside code
     private void OnComponentShutdown(Entity<MindRoleComponent> ent, ref ComponentShutdown args)
