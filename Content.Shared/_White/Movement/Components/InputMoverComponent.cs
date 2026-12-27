@@ -150,14 +150,10 @@ public sealed partial class InputMoverComponent : Component
     public bool CanMoveWeightless;
 
     /// <summary>
-    /// Inverts the meaning of <see cref="MoveButtons.Walk"/>.
-    /// If true, the entity walks by default and holding the button makes it sprint,
-    /// if false, the entity sprints by default and holding the button makes it walk.
+    /// Controls the meaning of <see cref="MoveButtons.Walk"/>.
+    /// If true, the entity sprints by default and holding the button makes it walk,
+    /// if false, the entity walks by default and holding the button makes it sprint.
     /// </summary>
-    /// <remarks>
-    /// Despite the name, it is set from the client's <c>DefaultWalk</c> CVar for players.
-    /// Kept as is to preserve the behaviour of the old component.
-    /// </remarks>
     [ViewVariables, AutoNetworkedField]
     public bool DefaultSprinting = true;
 
@@ -180,7 +176,7 @@ public sealed partial class InputMoverComponent : Component
     /// Whether the entity is currently sprinting, taking <see cref="DefaultSprinting"/> into account.
     /// </summary>
     [ViewVariables]
-    public bool Sprinting => DefaultSprinting ? (HeldMoveButtons & MoveButtons.Walk) != 0x0 : (HeldMoveButtons & MoveButtons.Walk) == 0x0;
+    public bool Sprinting => DefaultSprinting ? (HeldMoveButtons & MoveButtons.Walk) == 0x0 : (HeldMoveButtons & MoveButtons.Walk) != 0x0; // WD EDIT
 
     /// <summary>
     /// Entity our movement is relative to, the grid or map we are on.
