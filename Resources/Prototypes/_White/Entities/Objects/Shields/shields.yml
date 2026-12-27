@@ -23,7 +23,7 @@
       - BloodCultist
   - type: StunOnCollide
     stunAmount: 0
-    KnockdownAmount: 3
+    knockdownAmount: 3
     blacklist:
       components:
       - BloodCultist
