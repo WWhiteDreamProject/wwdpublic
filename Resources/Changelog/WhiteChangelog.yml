@@ -5574,3 +5574,12 @@ Entries:
   id: 584
   time: '2026-12-25T19:10:03.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1223
+- author: Spatison
+  changes:
+    - type: Tweak
+      message: >-
+        Зеркальный щит крававого культа вместо 5-ти секундного стана, сбивает
+        цель с ног на 3 секунды.
+  id: 585
+  time: '2026-12-25T20:03:10.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1224
