@@ -44,9 +44,9 @@
   productEntity: MindSlaveImplanter
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 2
+    Telecrystal: 5
   cost:
-    Telecrystal: 6
+    Telecrystal: 10
   categories:
   - UplinkImplants
 
