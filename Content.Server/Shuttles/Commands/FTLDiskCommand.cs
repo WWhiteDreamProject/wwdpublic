@@ -154,7 +154,7 @@ public sealed class FTLDiskCommand : LocalizedCommands
                 {
                     if (_entManager.TryGetComponent<HandsComponent>(entity, out var handsComponent) && handsSystem.TryGetEmptyHand(entity, out var emptyHand, handsComponent))
                     {
-                        handsSystem.TryPickup(entity, cdCaseUid, emptyHand, checkActionBlocker: false, handsComp: handsComponent);
+                        handsSystem.TryPickup(entity, cdCaseUid, emptyHand.Value.Name, checkActionBlocker: false, handsComp: handsComponent);
                     }
                 }
                 else // the case was messed up, put disk inhand
@@ -163,7 +163,7 @@ public sealed class FTLDiskCommand : LocalizedCommands
 
                     if (_entManager.TryGetComponent<HandsComponent>(entity, out var handsComponent) && handsSystem.TryGetEmptyHand(entity, out var emptyHand, handsComponent))
                     {
-                        handsSystem.TryPickup(entity, cdUid, emptyHand, checkActionBlocker: false, handsComp: handsComponent);
+                        handsSystem.TryPickup(entity, cdUid, emptyHand.Value.Name, checkActionBlocker: false, handsComp: handsComponent);
                     }
                 }
             }

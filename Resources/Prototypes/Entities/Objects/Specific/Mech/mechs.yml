@@ -45,9 +45,9 @@
     hidden: true
     attackRate: 1.3333
     damage:
-      types:
-        Blunt: 25 #thwack
-        Structural: 20
+      # WD EDIT: Migrated damage format
+      Blunt: 25
+      Structural: 20
     soundHit:
       collection: MetalThud
   - type: Puller
@@ -175,8 +175,8 @@
     hidden: true
     attackRate: 1
     damage:
-      types:
-        Blunt: 14 #intentionally shit so people realize that going into combat with the ripley is usually a bad idea.
+      # WD EDIT: Migrated damage format
+      Blunt: 14
   - type: InputMover # WD EDIT
     walkSpeed: 2.25
     sprintSpeed: 3.6
@@ -265,9 +265,9 @@
     hidden: true
     attackRate: 1.25
     damage:
-      types:
-        Blunt: 10 #thwack
-        Structural: 2
+      # WD EDIT: Migrated damage format
+      Blunt: 10
+      Structural: 2
   - type: InputMover # WD EDIT
     walkSpeed: 2.4
     sprintSpeed: 3.7
@@ -334,9 +334,9 @@
     hidden: true
     attackRate: 1.25
     damage:
-      types:
-        Blunt: 10 #thwack
-        Structural: 2
+      # WD EDIT: Migrated damage format
+      Blunt: 10
+      Structural: 2
   - type: InputMover # WD EDIT
     walkSpeed: 2.25
     sprintSpeed: 3.6

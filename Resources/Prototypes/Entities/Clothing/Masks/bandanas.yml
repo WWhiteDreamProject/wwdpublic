@@ -13,7 +13,9 @@
     - MASK
     foldedHideLayers: []
     unfoldedHideLayers:
-    - Snout
+    # WD EDIT START
+    - enum.MarkingVisualLayers.Snout
+    # WD EDIT END
   - type: Mask
     disableOnFolded: true
   - type: IngestionBlocker
@@ -32,7 +34,9 @@
     - ClothMade
   - type: HideLayerClothing
     slots:
-    - Snout
+    # WD EDIT START
+    - enum.MarkingVisualLayers.Snout
+    # WD EDIT END
     hideOnToggle: true
 
 - type: entity

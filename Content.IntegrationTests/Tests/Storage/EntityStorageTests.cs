@@ -1,5 +1,6 @@
+using Content.Shared._White.Damage.Systems;
 using Content.Server._White.Storages.Systems;
-using Content.Shared.Damage;
+using Content.Shared._White.Damage;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 
@@ -16,7 +17,7 @@ public sealed class EntityStorageTests
   components:
   - type: EntityStorage
   - type: Damageable
-    damageContainer: Inorganic
+    container: Inorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -55,9 +56,8 @@ public sealed class EntityStorageTests
         Assert.That(sys.IsEntityInContainer(crowbar));
 
         // Damage the box
-        var damage = new DamageSpecifier();
-        damage.DamageDict.Add("Blunt", 100);
-        await server.WaitPost(() => server.System<DamageableSystem>().TryChangeDamage(box, damage));
+        var damage = new DamageSpecifier("Blunt", 100);
+        await server.WaitPost(() => server.System<DamageableSystem>().ChangeDamage(box, damage)); // WD EDIT
 
         // Box has been destroyed, contents have been emptied. Destruction uses deffered deletion.
         Assert.That(server.EntMan.IsQueuedForDeletion(box));

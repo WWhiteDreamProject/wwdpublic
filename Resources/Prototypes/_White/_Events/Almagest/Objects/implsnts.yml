@@ -77,7 +77,7 @@
   components:
   - type: SubdermalImplant
     permanent: true
-  - type: AddComponentsImplant
-    componentsToAdd:
-    - type: SurgerySpeedModifier
-      speedModifier: 3
+  # - type: AddComponentsImplant
+  #   componentsToAdd:
+  #   - type: SurgerySpeedModifier
+  #     speedModifier: 3

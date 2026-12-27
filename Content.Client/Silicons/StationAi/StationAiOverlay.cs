@@ -1,4 +1,3 @@
-using Content.Shared._White.Movement.Components;
 using System.Numerics;
 using Content.Shared.Silicons.StationAi;
 using Robust.Client.Graphics;
@@ -51,13 +50,6 @@ public sealed class StationAiOverlay : Overlay
         var worldBounds = args.WorldBounds;
 
         var playerEnt = _player.LocalEntity;
-
-        // Shitmed - Starlight Abductors Change Start
-        if (_entManager.TryGetComponent(playerEnt, out StationAiOverlayComponent? stationAiOverlay)
-            && stationAiOverlay.AllowCrossGrid
-            && _entManager.TryGetComponent(playerEnt, out InputMoverRelayComponent? relay))
-            playerEnt = relay.Target; // WD EDIT
-        // Shitmed Change End
 
         _entManager.TryGetComponent(playerEnt, out TransformComponent? playerXform);
         var gridUid = playerXform?.GridUid ?? EntityUid.Invalid;

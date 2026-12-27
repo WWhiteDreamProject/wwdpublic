@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Body.Systems;
+using Content.Server._White.Respirator.Systems;
 using Content.Server.Construction;
 using Content.Server.Construction.Components;
 using Content.Shared._White.Storages.Components;
@@ -27,8 +27,8 @@ public sealed class EntityStorageSystem : SharedEntityStorageSystem
         SubscribeLocalEvent<EntityStorageComponent, MapInitEvent>(OnMapInit);
 
         SubscribeLocalEvent<InsideEntityStorageComponent, AtmosExposedGetAirEvent>(OnAtmosExposedGetAir);
-        SubscribeLocalEvent<InsideEntityStorageComponent, InhaleLocationEvent>(OnInhaleLocation);
-        SubscribeLocalEvent<InsideEntityStorageComponent, ExhaleLocationEvent>(OnExhaleLocation);
+        SubscribeLocalEvent<InsideEntityStorageComponent, GetInhaleLocationEvent>(OnInhaleLocation);
+        SubscribeLocalEvent<InsideEntityStorageComponent, GetExhaleLocationEvent>(OnExhaleLocation);
     }
 
     #region Event Handling
@@ -67,7 +67,7 @@ public sealed class EntityStorageSystem : SharedEntityStorageSystem
         args.Handled = true;
     }
 
-    private void OnInhaleLocation(Entity<InsideEntityStorageComponent> ent, ref InhaleLocationEvent args)
+    private void OnInhaleLocation(Entity<InsideEntityStorageComponent> ent, ref GetInhaleLocationEvent args)
     {
         if (!StorageQuery.TryComp(ent.Comp.Storage, out var storage))
             return;
@@ -78,7 +78,7 @@ public sealed class EntityStorageSystem : SharedEntityStorageSystem
         args.Gas = storage.Air;
     }
 
-    private void OnExhaleLocation(Entity<InsideEntityStorageComponent> ent, ref ExhaleLocationEvent args)
+    private void OnExhaleLocation(Entity<InsideEntityStorageComponent> ent, ref GetExhaleLocationEvent args)
     {
         if (!StorageQuery.TryComp(ent.Comp.Storage, out var storage))
             return;

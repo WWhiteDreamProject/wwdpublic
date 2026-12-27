@@ -20,8 +20,8 @@
     soundNoDamage:
       path: "/Audio/Effects/Fluids/splat.ogg"
     damage:
-      types:
-        Blunt: 0
+      # WD EDIT: Migrated damage format
+      Blunt: 0
   - type: SolutionContainerManager
     solutions:
       beaker:
@@ -48,8 +48,8 @@
     interfaces:
       enum.TransferAmountUiKey.Key:
         type: TransferAmountBoundUserInterface
-  - type: Drink
-    solution: beaker
+  - type: Ingestible # WD Ingestible
+    solutionName: beaker # WD Ingestible
   - type: Appearance
   - type: SolutionContainerVisuals
     maxFillLevels: 6
@@ -80,17 +80,17 @@
         acts: [ "Destruction" ]
   - type: DamageOnLand
     damage:
-      types:
-        Blunt: 10 # glass resistance set reduces damage. Need to land twice (w/o hitting wall)
+      # WD EDIT: Migrated damage format
+      Blunt: 10
   - type: DamageOtherOnHit
     damage:
-      types:
-        Blunt: 5
+      # WD EDIT: Migrated damage format
+      Blunt: 5
   - type: DamageOnHighSpeedImpact
     minimumSpeed: 2
     damage:
-      types:
-        Blunt: 5
+      # WD EDIT: Migrated damage format
+      Blunt: 5
   - type: StaticPrice
     price: 30
   - type: DnaSubstanceTrace
@@ -117,8 +117,8 @@
     soundNoDamage:
       path: "/Audio/Effects/Fluids/splat.ogg"
     damage:
-      types:
-        Blunt: 0
+      # WD EDIT: Migrated damage format
+      Blunt: 0
   - type: SolutionContainerManager
     solutions:
       beaker:
@@ -145,8 +145,8 @@
     interfaces:
       enum.TransferAmountUiKey.Key:
         type: TransferAmountBoundUserInterface
-  - type: Drink
-    solution: beaker
+  - type: Ingestible # WD Ingestible
+    solutionName: beaker # WD Ingestible
   - type: Appearance
   - type: SolutionContainerVisuals
     maxFillLevels: 6
@@ -489,8 +489,8 @@
     deleteOnCollide: false
     onlyCollideWhenShot: true
     damage:
-      types:
-        Piercing: 5
+      # WD EDIT: Migrated damage format
+      Piercing: 5
   - type: Tag
     tags:
     - Syringe
@@ -587,7 +587,7 @@
     size: Tiny
     sprite: Objects/Specific/Chemistry/pills.rsi
   - type: Pill
-  - type: Food
+  - type: Ingestible
     delay: 0.6
     forceFeedDelay: 2
     transferAmount: null
@@ -598,7 +598,7 @@
     ignoreReagents: []
   - type: SolutionContainerManager
     solutions:
-      food:
+      ingestible: # WD Ingestible
         maxVol: 20
   - type: ExplosionResistance
     damageCoefficient: 0.025 # survives conventional explosives but not minibombs and nukes
@@ -611,13 +611,13 @@
         damage: 10
       behaviors:
       - !type:SpillBehavior
-        solution: food
+        solution: ingestible # WD Ingestible
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: SolutionSpiker
-    sourceSolution: food
+    sourceSolution: ingestible
   - type: Extractable
-    grindableSolutionName: food
+    grindableSolutionName: ingestible
   - type: StaticPrice
     price: 0
   - type: Tag
@@ -647,7 +647,7 @@
     areaInsertRadius: 1
     storageInsertSound: /Audio/Effects/pill_insert.ogg
     storageRemoveSound: /Audio/Effects/pill_remove.ogg
-    whitelist: 
+    whitelist:
       tags:
       - Pill
   - type: Dumpable

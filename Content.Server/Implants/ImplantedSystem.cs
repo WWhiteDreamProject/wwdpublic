@@ -1,4 +1,4 @@
-using Content.Server.Body.Components;
+using Content.Shared._White.Gibbable.Systems;
 using Content.Shared.Implants.Components;
 using Content.Shared.Storage;
 using Robust.Shared.Containers;

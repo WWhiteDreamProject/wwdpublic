@@ -1,4 +1,18 @@
-﻿- type: entityCategory
+- type: entityCategory
+  id: Dolls
+  name: entity-category-name-dolls
+  hideSpawnMenu: true
+
+- type: entityCategory
+  id: Particles
+  name: entity-category-name-particles
+  hideSpawnMenu: true
+
+- type: entityCategory
+  id: Wounds
+  name: entity-category-name-wounds
+
+- type: entityCategory
   id: StatusEffects
   name: entity-category-name-status-effects
   hideSpawnMenu: true

@@ -64,11 +64,9 @@
     soundHit:
       collection: Punch
     damage:
-      types:
-        Blunt: 1
+      Blunt: 1
   - type: DamageOtherOnHit
-    damage:
-      types:
+    damage: {}
 
 - type: entity
   id: BookSpaceEncyclopedia
@@ -225,8 +223,8 @@
   - type: MeleeWeapon
     wideAnimationRotation: 180
     damage:
-      types:
-        Blunt: 6
+      # WD EDIT: Migrated damage format
+      Blunt: 6
   - type: GuideHelp
     guides:
     - Security

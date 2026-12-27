@@ -1,0 +1,40 @@
+- type: markingGroup
+  id: Oni
+  parent: Undergarments
+  data:
+    Bandages:
+      limit: 4
+    Coloration:
+      limit: 8
+    Earrings:
+      limit: 2
+    Ears:
+      required: true
+      default: [ PointyEarsUpwards ]
+      limit: 1
+    Face:
+      limit: 4
+    FacialHair:
+      limit: 1
+    Hair:
+      limit: 1
+    Head:
+      limit: 1
+    Horns:
+      required: true
+      default: [ HornsOniDoubleCurved ]
+      limit: 1
+    Legs:
+      limit: 2
+    Nose:
+      limit: 1
+    PeriocularHair:
+      limit: 1
+    Scars:
+      limit: 4
+    Tattoos:
+      limit: 4
+    Tusks:
+      limit: 1
+    Wristwear:
+      limit: 2

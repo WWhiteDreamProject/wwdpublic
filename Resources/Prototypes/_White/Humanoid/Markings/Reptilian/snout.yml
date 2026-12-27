@@ -1,0 +1,91 @@
+﻿- type: marking
+  id: BaseSnoutReptilian
+  parent: [BaseSnout, BaseReptilian]
+  abstract: true
+
+- type: marking
+  id: SnoutReptilianEasternDragon
+  parent: BaseSnoutReptilian
+  definitions:
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: eastern_dragon-primary
+    index: primary
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: eastern_dragon-secondary
+    index: secondary
+
+- type: marking
+  id: SnoutReptilianEasternDragonWithMustache
+  parent: BaseSnoutReptilian
+  definitions:
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: eastern_dragon-primary
+    index: primary
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: eastern_dragon-secondary
+    index: secondary
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: eastern_dragon-mustache
+    index: mustache
+
+- type: marking
+  id: SnoutReptilianGuilmon
+  parent: BaseSnoutReptilian
+  definitions:
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: guilmon
+
+- type: marking
+  id: SnoutReptilianRound
+  parent: BaseSnoutReptilian
+  definitions:
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: round
+
+- type: marking
+  id: SnoutReptilianSharp
+  parent: BaseSnoutReptilian
+  definitions:
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: sharp
+
+- type: marking
+  id: SnoutReptilianSplotch
+  parent: BaseSnoutReptilian
+  definitions:
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: splotch-primary
+    index: primary
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: splotch-secondary
+    index: secondary
+
+- type: marking
+  id: SnoutReptilianTall
+  parent: BaseSnoutReptilian
+  forcedColoring: true
+  definitions:
+  - layer: enum.MarkingVisualLayers.Snout
+    sprite:
+      sprite: _White/Humanoid/Markings/Reptilian/snout.rsi
+      state: tall

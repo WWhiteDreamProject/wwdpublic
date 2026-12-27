@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from https://github.com/tgstation/tgstation/commit/b30e2934e7585bad901dd12a35d0635f1fc292c1 and https://github.com/tgstation/tgstation/commit/6b0af0febe578f47ae280781682ea7a3d77f508a. Modified by PixelTheKermit(github) and MilenVolf(github). Underwing made by Ubaser(github). A taken from https://github.com/fulpstation/fulpstation/commit/b21af07f57c2c4fb1cdcdb4162ca222da97ed54c. Mint made by Floofers(github). Selene made by bogus_0451(discord). Bee, beetle, firefly, glasswing, luna, rhino_beetle, snoth and true_butterfly made by Carousel(github) for Impstation.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "aspen_classic",
+      "directions": 4
+    },
+    {
+      "name": "atlas_classic",
+      "directions": 4
+    },
+    {
+      "name": "bee-primary",
+      "directions": 4
+    },
+    {
+      "name": "bee-secondary",
+      "directions": 4
+    },
+    {
+      "name": "bee-tertiary",
+      "directions": 4
+    },
+    {
+      "name": "beetle-primary",
+      "directions": 4
+    },
+    {
+      "name": "beetle-secondary",
+      "directions": 4
+    },
+    {
+      "name": "beetle-tertiary",
+      "directions": 4
+    },
+    {
+      "name": "brown_classic",
+      "directions": 4
+    },
+    {
+      "name": "bushy-primary",
+      "directions": 4
+    },
+    {
+      "name": "bushy-secondary",
+      "directions": 4
+    },
+    {
+      "name": "charred",
+      "directions": 4
+    },
+    {
+      "name": "deathhead-primary",
+      "directions": 4
+    },
+    {
+      "name": "deathhead-secondary",
+      "directions": 4
+    },
+    {
+      "name": "deathhead_classic",
+      "directions": 4
+    },
+    {
+      "name": "fan_huescale",
+      "directions": 4
+    },
+    {
+      "name": "fan_whitescale",
+      "directions": 4
+    },
+    {
+      "name": "feathery",
+      "directions": 4
+    },
+    {
+      "name": "feathery_classic",
+      "directions": 4
+    },
+    {
+      "name": "firefly",
+      "directions": 4
+    },
+    {
+      "name": "firewatch-primary",
+      "directions": 4
+    },
+    {
+      "name": "firewatch-secondary",
+      "directions": 4
+    },
+    {
+      "name": "firewatch_classic",
+      "directions": 4
+    },
+    {
+      "name": "glasswing-primary",
+      "directions": 4
+    },
+    {
+      "name": "glasswing-secondary",
+      "directions": 4
+    },
+    {
+      "name": "glasswing-tertiary",
+      "directions": 4
+    },
+    {
+      "name": "gothic",
+      "directions": 4
+    },
+    {
+      "name": "gothic_classic",
+      "directions": 4
+    },
+    {
+      "name": "jungle",
+      "directions": 4
+    },
+    {
+      "name": "jungle_classic",
+      "directions": 4
+    },
+    {
+      "name": "ladybug",
+      "directions": 4
+    },
+    {
+      "name": "lovers_classic",
+      "directions": 4
+    },
+    {
+      "name": "luna-primary",
+      "directions": 4
+    },
+    {
+      "name": "luna-secondary",
+      "directions": 4
+    },
+    {
+      "name": "luna_classic",
+      "directions": 4
+    },
+    {
+      "name": "maple",
+      "directions": 4
+    },
+    {
+      "name": "mint_classic",
+      "directions": 4
+    },
+    {
+      "name": "moffra-primary",
+      "directions": 4
+    },
+    {
+      "name": "moffra-secondary",
+      "directions": 4
+    },
+    {
+      "name": "moffra_classic",
+      "directions": 4
+    },
+    {
+      "name": "monarch_classic",
+      "directions": 4
+    },
+    {
+      "name": "moonfly_classic",
+      "directions": 4
+    },
+    {
+      "name": "oakworm",
+      "directions": 4
+    },
+    {
+      "name": "oakworm_classic",
+      "directions": 4
+    },
+    {
+      "name": "plain_classic",
+      "directions": 4
+    },
+    {
+      "name": "plasmafire-primary",
+      "directions": 4
+    },
+    {
+      "name": "plasmafire-secondary",
+      "directions": 4
+    },
+    {
+      "name": "plasmafire_classic",
+      "directions": 4
+    },
+    {
+      "name": "pointy",
+      "directions": 4
+    },
+    {
+      "name": "poison_classic",
+      "directions": 4
+    },
+    {
+      "name": "ragged_classic",
+      "directions": 4
+    },
+    {
+      "name": "reddish_classic",
+      "directions": 4
+    },
+    {
+      "name": "rhino_beetle-primary",
+      "directions": 4
+    },
+    {
+      "name": "rhino_beetle-secondary",
+      "directions": 4
+    },
+    {
+      "name": "rhino_beetle-tertiary",
+      "directions": 4
+    },
+    {
+      "name": "rosy_classic",
+      "directions": 4
+    },
+    {
+      "name": "royal-primary",
+      "directions": 4
+    },
+    {
+      "name": "royal-secondary",
+      "directions": 4
+    },
+    {
+      "name": "royal_classic",
+      "directions": 4
+    },
+    {
+      "name": "selene-primary",
+      "directions": 4
+    },
+    {
+      "name": "selene-secondary",
+      "directions": 4
+    },
+    {
+      "name": "selene-tertiary",
+      "directions": 4
+    },
+    {
+      "name": "selene_classic",
+      "directions": 4
+    },
+    {
+      "name": "snoth-primary",
+      "directions": 4
+    },
+    {
+      "name": "snoth-secondary",
+      "directions": 4
+    },
+    {
+      "name": "snow_classic",
+      "directions": 4
+    },
+    {
+      "name": "stellar",
+      "directions": 4
+    },
+    {
+      "name": "striped",
+      "directions": 4
+    },
+    {
+      "name": "swirly",
+      "directions": 4
+    },
+    {
+      "name": "true_butterfly-primary",
+      "directions": 4
+    },
+    {
+      "name": "true_butterfly-secondary",
+      "directions": 4
+    },
+    {
+      "name": "true_butterfly-tertiary",
+      "directions": 4
+    },
+    {
+      "name": "underwing-primary",
+      "directions": 4
+    },
+    {
+      "name": "underwing-secondary",
+      "directions": 4
+    },
+    {
+      "name": "whitefly",
+      "directions": 4
+    },
+    {
+      "name": "whitefly_classic",
+      "directions": 4
+    },
+    {
+      "name": "witchwing",
+      "directions": 4
+    },
+    {
+      "name": "witchwing_classic",
+      "directions": 4
+    }
+  ]
+}

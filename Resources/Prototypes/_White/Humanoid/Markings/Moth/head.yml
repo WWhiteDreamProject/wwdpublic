@@ -1,0 +1,248 @@
+﻿- type: marking
+  id: BaseHeadMoth
+  parent: [BaseHead, BaseMoth]
+  abstract: true
+
+- type: marking
+  id: BaseHeadMothClassic
+  parent: BaseHeadMoth
+  abstract: true
+  forcedColoring: true
+  coloring:
+    default:
+      type: !type:SimpleColoring
+        color: "#FFFFFF"
+
+- type: marking
+  id: HeadMothCharred
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: charred
+
+- type: marking
+  id: HeadMothDeathhead
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: deathhead
+
+- type: marking
+  id: HeadMothDeathheadClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: deathhead_classic
+
+- type: marking
+  id: HeadMothFan
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: fan
+
+- type: marking
+  id: HeadMothFirewatch
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: firewatch
+
+- type: marking
+  id: HeadMothFirewatchClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: firewatch_classic
+
+- type: marking
+  id: HeadMothGothic
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: gothic
+
+- type: marking
+  id: HeadMothGothicClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: gothic_classic
+
+- type: marking
+  id: HeadMothJungle
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: jungle
+
+- type: marking
+  id: HeadMothJungleClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: jungle_classic
+
+- type: marking
+  id: HeadMothLoversClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: lovers_classic
+
+- type: marking
+  id: HeadMothMoonfly
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: moonfly
+
+- type: marking
+  id: HeadMothMoonflyClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: moonfly_classic
+
+- type: marking
+  id: HeadMothOakworm
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: oakworm
+
+- type: marking
+  id: HeadMothOakwormClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: oakworm_classic
+
+- type: marking
+  id: HeadMothPointy
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: pointy
+
+- type: marking
+  id: HeadMothPoisonClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: poison_classic
+
+- type: marking
+  id: HeadMothRagged
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: ragged
+
+- type: marking
+  id: HeadMothRaggedClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: ragged_classic
+
+- type: marking
+  id: HeadMothReddishClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: reddish_classic
+
+- type: marking
+  id: HeadMothRoyal
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: royal
+
+- type: marking
+  id: HeadMothRoyalClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: royal_classic
+
+- type: marking
+  id: HeadMothWhitefly
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: whitefly
+
+- type: marking
+  id: HeadMothWhiteflyClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: whitefly_classic
+
+- type: marking
+  id: HeadMothWitchwing
+  parent: BaseHeadMoth
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: witchwing
+
+- type: marking
+  id: HeadMothWitchwingClassic
+  parent: BaseHeadMothClassic
+  definitions:
+  - layer: enum.BodyProviderType.Head
+    sprite:
+      sprite: _White/Humanoid/Markings/Moth/head.rsi
+      state: witchwing_classic

@@ -1,5 +1,5 @@
+using Content.Shared._White.Body.Components;
 using Content.Shared._White.Storages.Systems;
-using Content.Shared.Body.Components;
 using Content.Shared.Morgue.Components;
 using Content.Shared.Standing;
 

@@ -1,0 +1,7 @@
+- type: markingGroup
+  id: Plasmaman
+  whitelisted: true
+  data:
+    Wristwear:
+      whitelisted: false
+      limit: 2

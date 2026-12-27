@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from https://github.com/ParadiseSS13/Paradise/blob/dcd1f5d88a8c5ba9634fc3fce67a76ada45f71dc/icons/mob/sprite_accessories/vox/vox_hair.dmi and greyscaled. Balding, emover, large_comb, padovana, polish and windswept made by Carousel(github) for Impstation.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "afro",
+      "directions": 4
+    },
+    {
+      "name": "balding",
+      "directions": 4
+    },
+    {
+      "name": "braid",
+      "directions": 4
+    },
+    {
+      "name": "braid_long",
+      "directions": 4
+    },
+    {
+      "name": "braid_short",
+      "directions": 4
+    },
+    {
+      "name": "emover",
+      "directions": 4
+    },
+    {
+      "name": "flowing",
+      "directions": 4
+    },
+    {
+      "name": "hawk",
+      "directions": 4
+    },
+    {
+      "name": "horns",
+      "directions": 4
+    },
+    {
+      "name": "kingly",
+      "directions": 4
+    },
+    {
+      "name": "large_comb",
+      "directions": 4
+    },
+    {
+      "name": "mange",
+      "directions": 4
+    },
+    {
+      "name": "mohawk",
+      "directions": 4
+    },
+    {
+      "name": "nights",
+      "directions": 4
+    },
+    {
+      "name": "padovana",
+      "directions": 4
+    },
+    {
+      "name": "polish",
+      "directions": 4
+    },
+    {
+      "name": "ponytail",
+      "directions": 4
+    },
+    {
+      "name": "quills_crested",
+      "directions": 4
+    },
+    {
+      "name": "quills_emperor",
+      "directions": 4
+    },
+    {
+      "name": "quills_keel",
+      "directions": 4
+    },
+    {
+      "name": "quills_keet",
+      "directions": 4
+    },
+    {
+      "name": "quills_short",
+      "directions": 4
+    },
+    {
+      "name": "quills_tiel",
+      "directions": 4
+    },
+    {
+      "name": "razor",
+      "directions": 4
+    },
+    {
+      "name": "razor_clipped",
+      "directions": 4
+    },
+    {
+      "name": "surf",
+      "directions": 4
+    },
+    {
+      "name": "windswept",
+      "directions": 4
+    },
+    {
+      "name": "yasu",
+      "directions": 4
+    }
+  ]
+}
