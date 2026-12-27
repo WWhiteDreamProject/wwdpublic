@@ -11,7 +11,6 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Mood;
-using Content.Shared.Overlays;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 using Timer = Robust.Shared.Timing.Timer;
@@ -87,7 +86,6 @@ public sealed class MoodSystem : EntitySystem
     private void OnShutdown(EntityUid uid, MoodComponent component, ComponentShutdown args)
     {
         _alerts.ClearAlertCategory(uid, component.MoodCategory);
-        RemComp<SaturationScaleOverlayComponent>(uid);
     }
 
     private void OnRemoveEffect(EntityUid uid, MoodComponent component, MoodRemoveEffectEvent args)
@@ -325,7 +323,6 @@ public sealed class MoodSystem : EntitySystem
             mood.NeutralMoodThreshold = component.MoodThresholds.GetValueOrDefault(MoodThreshold.Neutral);
         }
 
-        RefreshShaders(uid, component.CurrentMoodLevel);
         UpdateCurrentThreshold(uid, component);
     }
 
@@ -365,13 +362,6 @@ public sealed class MoodSystem : EntitySystem
             _alerts.ClearAlertCategory(uid, component.MoodCategory);
 
         component.LastThreshold = component.CurrentMoodThreshold;
-    }
-
-    private void RefreshShaders(EntityUid uid, float mood)
-    {
-        EnsureComp<SaturationScaleOverlayComponent>(uid, out var comp);
-        comp.SaturationScale = mood / 50;
-        Dirty(uid, comp);
     }
 
     private void SetCritThreshold(EntityUid uid, MoodComponent component, int modifier)

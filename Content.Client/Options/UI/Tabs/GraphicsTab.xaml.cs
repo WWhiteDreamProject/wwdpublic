@@ -70,7 +70,6 @@ public sealed partial class GraphicsTab : Control
             125);
         // WD EDIT END
         Control.AddOptionCheckBox(CCVars.HudFpsCounterVisible, FpsCounterCheckBox);
-        Control.AddOptionCheckBox(CCVars.MoodVisualEffects, MoodVisualEffectsCheckBox);
         Control.AddOptionCheckBox(WhiteCVars.PixelSnapCamera, PixelSnapCameraCheckBox); // WD EDIT
 
         Control.Initialize();
