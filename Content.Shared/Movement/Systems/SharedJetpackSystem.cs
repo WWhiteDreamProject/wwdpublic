@@ -127,6 +127,7 @@ public abstract class SharedJetpackSystem : EntitySystem
             _physics.SetBodyStatus(uid, physics, BodyStatus.OnGround);
 
         _movementSpeedModifier.RefreshWeightlessModifiers(uid);
+        _mover.RefreshCanMoveWeightless(uid); // WD EDIT
     }
 
     private void OnJetpackToggle(EntityUid uid, JetpackComponent component, ToggleJetpackEvent args)
