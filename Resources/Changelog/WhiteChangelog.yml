@@ -5613,3 +5613,14 @@ Entries:
   id: 588
   time: '2026-12-28T09:17:41.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1229
+- author: Myaflic
+  changes:
+    - type: Fix
+      message: https://github.com/WWhiteDreamProject/wwdpublic/issues/1032
+    - type: Tweak
+      message: >-
+        При осмотре персонажа надпись «Его руки связаны!» теперь цианового
+        цвета.
+  id: 589
+  time: '2026-12-28T09:21:38.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1233
