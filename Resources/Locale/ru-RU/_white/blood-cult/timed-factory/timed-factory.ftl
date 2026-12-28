@@ -1,6 +1,6 @@
-timed-factory-cooldown = Кузня ещё заряжается. Осталось { $cooldown }
+timed-factory-cooldown = Сооружение ещё заряжается, подожди { $cooldown }
     { $cooldown ->
-        [one] секунда
+        [one] секунду
         [few] секунды
        *[other] секунд
     }.

@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Numerics;
 using Content.Server.Popups;
+using Content.Shared._Shitmed.Targeting;
 using Content.Shared._White.BloodCult;
 using Content.Shared._White.BloodCult.BloodCultist;
 using Content.Shared._White.BloodCult.Components;
@@ -132,7 +133,7 @@ public sealed class PylonSystem : EntitySystem
         foreach (var target in targets)
         {
             if (HasComp<BloodCultistComponent>(target) && !_mobState.IsDead(target))
-                _damageable.TryChangeDamage(target, pylon.Comp.Healing, true);
+                _damageable.TryChangeDamage(target, pylon.Comp.Healing, true, targetPart: TargetBodyPart.All);
         }
     }
 }

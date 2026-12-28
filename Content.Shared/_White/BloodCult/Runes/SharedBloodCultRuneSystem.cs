@@ -1,5 +1,6 @@
 using Content.Shared._White.BloodCult.BloodCultist;
 using Content.Shared._White.BloodCult.Runes.Components;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Examine;
 using Content.Shared.Ghost;
 using Content.Shared.Humanoid;
@@ -7,6 +8,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Whitelist;
+using Robust.Shared.Player;
 
 namespace Content.Shared._White.BloodCult.Runes;
 
@@ -14,6 +16,7 @@ public abstract class SharedBloodCultRuneSystem : EntitySystem
 {
     [Dependency] protected readonly EntityWhitelistSystem EntityWhitelist = default!;
 
+    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
     [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
@@ -48,7 +51,11 @@ public abstract class SharedBloodCultRuneSystem : EntitySystem
     {
         var runeTransform = Transform(rune);
         var entities = _entityLookup.GetEntitiesInRange(runeTransform.Coordinates, range);
-        entities.RemoveWhere(entity => !HasComp<BloodCultistComponent>(entity));
+        entities.RemoveWhere(entity =>
+            !HasComp<BloodCultistComponent>(entity) ||
+            !HasComp<ActorComponent>(entity) ||
+            !_blocker.CanConsciouslyPerformAction(entity) ||
+            !_blocker.CanSpeak(entity));
         return entities;
     }
 

@@ -15,6 +15,9 @@
   canBuildInImpassable: false
   conditions:
   - !type:TileNotBlocked
+  entityWhitelist:
+    components:
+    - BloodCultist
 
 - type: construction
   id: BloodCultFactoryAltar
@@ -33,6 +36,9 @@
   canBuildInImpassable: false
   conditions:
   - !type:TileNotBlocked
+  entityWhitelist:
+    components:
+    - BloodCultist
 
 - type: construction
   id: BloodCultFactoryForge
@@ -51,6 +57,9 @@
   canBuildInImpassable: false
   conditions:
   - !type:TileNotBlocked
+  entityWhitelist:
+    components:
+    - BloodCultist
 
 - type: construction
   id: BloodCultFactoryArchives
@@ -69,6 +78,9 @@
   canBuildInImpassable: false
   conditions:
   - !type:TileNotBlocked
+  entityWhitelist:
+    components:
+    - BloodCultist
 
 - type: construction
   id: BloodCultDoor
@@ -87,6 +99,9 @@
   canBuildInImpassable: false
   conditions:
   - !type:TileNotBlocked
+  entityWhitelist:
+    components:
+    - BloodCultist
 
 - type: construction
   id: BloodCultGirder
@@ -105,3 +120,6 @@
   canBuildInImpassable: false
   conditions:
   - !type:TileNotBlocked
+  entityWhitelist:
+    components:
+    - BloodCultist

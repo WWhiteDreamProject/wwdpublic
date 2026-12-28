@@ -2,23 +2,28 @@ using System.Linq;
 using System.Numerics;
 using Content.Server._White.GameTicking.Rules;
 using Content.Server.Bible.Components;
+using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.Chemistry.Components;
 using Content.Server.DoAfter;
 using Content.Server.Fluids.Components;
 using Content.Server.Popups;
+using Content.Server.Station.Components;
 using Content.Shared._Goobstation.Bible;
 using Content.Shared._White.BloodCult.BloodCultist;
 using Content.Shared._White.BloodCult.Empower;
 using Content.Shared._White.BloodCult.Runes;
 using Content.Shared._White.BloodCult.Runes.Components;
+using Content.Shared.Body.Part;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Content.Shared.Station.Components;
+using Content.Shared.Timing;
 using Content.Shared.UserInterface;
+using Content.Shared._Shitmed.Targeting;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -33,12 +38,14 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
 
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly BloodCultRuleSystem _bloodCultRule = default!;
+    [Dependency] private readonly BodySystem _body = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly DoAfterSystem _doAfter = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private readonly UseDelaySystem _useDelay = default!;
     [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
 
     public override void Initialize()
@@ -97,7 +104,9 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
         if (!_protoManager.TryIndex(args.SelectedRune, out var runeSelector) || EntityWhitelist.IsWhitelistFail(ent.Comp.Whitelist, args.Actor))
             return;
 
-        if (!HasComp<StationMemberComponent>(Transform(ent).GridUid))
+        if (Transform(args.Actor).GridUid is not { } gridUid ||
+            !HasComp<StationMemberComponent>(gridUid) ||
+            !HasComp<BecomesStationComponent>(gridUid))
         {
             _popup.PopupEntity(Loc.GetString("blood-cult-rune-cant-draw"), args.Actor, args.Actor);
             return;
@@ -134,6 +143,13 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
         if (!HasComp<BloodCultistComponent>(args.User))
             return;
 
+        if (TryComp<UseDelayComponent>(rune, out var useDelay) && _useDelay.IsDelayed((rune, useDelay)))
+        {
+            _popup.PopupEntity(Loc.GetString("blood-cult-rune-cooldown"), rune, args.User);
+            args.Handled = true;
+            return;
+        }
+
         var cultists = GatherCultists(rune, rune.Comp.RuneActivationRange);
         if (cultists.Count < rune.Comp.RequiredInvokers)
             return;
@@ -142,6 +158,9 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
         RaiseLocalEvent(rune, invokeRuneEvent);
         if (invokeRuneEvent.Cancelled)
             return;
+
+        if (useDelay != null)
+            _useDelay.TryResetDelay((rune, useDelay));
 
         foreach (var cultist in cultists)
         {
@@ -227,10 +246,12 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
         if (TryComp(user, out BloodCultEmpoweredComponent? empowered))
         {
             foreach (var (key, value) in damage.DamageDict)
-                damage.DamageDict[key] = value * empowered.RuneDamageMultiplier;
+                newDamage.DamageDict[key] = value * empowered.RuneDamageMultiplier;
         }
 
-        _damageable.TryChangeDamage(user, newDamage, true);
+        var armCount = _body.GetBodyChildrenOfType(user, BodyPartType.Arm).Count();
+        var partMultiplier = armCount > 0 ? 1f / armCount : 1f;
+        _damageable.TryChangeDamage(user, newDamage, true, partMultiplier: partMultiplier, targetPart: TargetBodyPart.Arms);
     }
 
     private EntityUid SpawnRune(EntityUid user, EntProtoId rune)

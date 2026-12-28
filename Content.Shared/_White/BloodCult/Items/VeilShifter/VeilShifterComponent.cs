@@ -1,11 +1,12 @@
-﻿using Robust.Shared.Audio;
+using Robust.Shared.Audio;
+using Robust.Shared.GameStates;
 
-namespace Content.Server._White.BloodCult.Items.VeilShifter;
+namespace Content.Shared._White.BloodCult.Items.VeilShifter;
 
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class VeilShifterComponent : Component
 {
-    [DataField]
+    [DataField, AutoNetworkedField]
     public int Charges = 4;
 
     [DataField]
