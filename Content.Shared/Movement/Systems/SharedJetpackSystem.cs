@@ -21,6 +21,7 @@ public abstract class SharedJetpackSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
+    [Dependency] private readonly SharedMoverController _mover = default!; // WD EDIT
 
     public override void Initialize()
     {
@@ -112,6 +113,7 @@ public abstract class SharedJetpackSystem : EntitySystem
         userComp.WeightlessFriction = component.Friction;
         userComp.WeightlessFrictionNoInput = component.Friction;
         _movementSpeedModifier.RefreshWeightlessModifiers(user);
+        _mover.RefreshCanMoveWeightless(user); // WD EDIT
     }
 
     private void RemoveUser(EntityUid uid, JetpackComponent component)

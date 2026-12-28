@@ -65,6 +65,12 @@ namespace Content.Shared.Friction
                 if (body.LinearVelocity.Equals(Vector2.Zero) && body.AngularVelocity.Equals(0f))
                     continue;
 
+                // WD EDIT START
+                // Grids manage their own damping, including zero damping during FTL.
+                if (_gridQuery.HasComp(uid))
+                    continue;
+                // WD EDIT END
+
                 if (!_xformQuery.TryGetComponent(uid, out var xform))
                 {
                     Log.Error($"Unable to get transform for {ToPrettyString(uid)} in tilefrictioncontroller");
@@ -109,7 +115,7 @@ namespace Content.Shared.Friction
                 PhysicsSystem.SetAngularDamping(uid, body, friction);
 
                 if (body.BodyType != BodyType.KinematicController)
-                    continue; // WD EDIT: return -> continue
+                    continue;
 
                 // Physics engine doesn't apply damping to Kinematic Controllers so we have to do it here.
                 // BEWARE YE TRAVELLER:
