@@ -5606,3 +5606,10 @@ Entries:
   id: 587
   time: '2026-12-28T09:09:54.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1226
+- author: Kutos
+  changes:
+    - type: Tweak
+      message: 'исправлено переключение режима ходьбы по умолчанию '
+  id: 588
+  time: '2026-12-28T09:17:41.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1229
