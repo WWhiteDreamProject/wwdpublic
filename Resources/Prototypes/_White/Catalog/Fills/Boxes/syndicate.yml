@@ -350,7 +350,7 @@
   suffix: Syndicate kit, Raider
   components:
   - type: SyndicateKitValue
-    expectedCost: 49
+    expectedCost: 28
   - type: StorageFill
     contents:
     - id: ClothingEyesHudSyndicate
@@ -363,6 +363,10 @@
     - id: WeaponPistolMPR10Xyphos 
     - id: MagazinePistol
     - id: EnergyShield
+    - id: C4
+      amount: 2
+    - id: CombatMedipen
+    - id: Stimpack
 
 - type: entity
   parent: BoxSyndicateKit
