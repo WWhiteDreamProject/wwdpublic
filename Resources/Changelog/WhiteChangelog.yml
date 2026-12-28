@@ -5596,3 +5596,13 @@ Entries:
   id: 586
   time: '2026-12-28T09:08:12.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1232
+- author: Kutos
+  changes:
+    - type: Tweak
+      message: >-
+        теперь если онлайн ниже 20, то агенты синдиката получают штраф на кол-во
+        ТК. Вам не нужно 20 тк чтобы заробастить одного СБшника в отделе.
+        Достаточно будет мыла. 
+  id: 587
+  time: '2026-12-28T09:09:54.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1226
