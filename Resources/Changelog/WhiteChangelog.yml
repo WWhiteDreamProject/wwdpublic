@@ -5583,3 +5583,16 @@ Entries:
   id: 585
   time: '2026-12-25T20:03:10.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1224
+- author: Spatison
+  changes:
+    - type: Fix
+      message: >-
+        Исправлена ошибка, из-за которой шаттлы останавливались в
+        гиперпространстве.
+    - type: Fix
+      message: >-
+        Исправлена ошибка, из-за которой персонаж не мог передвигаться в
+        невесомости после включения джетпака.
+  id: 586
+  time: '2026-12-28T09:08:12.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1232
