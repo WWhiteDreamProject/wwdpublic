@@ -54,5 +54,5 @@ humanoid-appearance-component-examine-selfaware = Вы - { $species } { $age }.
 
 examine-entity-description-wrapper = [font size=11][italic][color=SlateGray]{ $description }[/color][/italic][/font]
 
-examine-handcuffed = [color=orange]{CAPITALIZE(POSS-ADJ($ent))} руки связаны![/color]
-examine-handcuffed-selfaware = [color=orange]Ваши руки связаны![/color]
+examine-handcuffed = [color=7d91ff]{CAPITALIZE(POSS-ADJ($ent))} руки связаны![/color]
+examine-handcuffed-selfaware = [color=7d91ff]Ваши руки связаны![/color]
