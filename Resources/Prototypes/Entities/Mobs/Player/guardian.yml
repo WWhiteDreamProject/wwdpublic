@@ -21,11 +21,9 @@
   - type: GhostTakeoverAvailable
   - type: Input
     context: "human"
-  - type: MobMover
-  - type: InputMover
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 4
-    baseSprintSpeed: 5.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 4
+    sprintSpeed: 5.5
   - type: DamageOnHighSpeedImpact
     damage:
       types:
@@ -209,9 +207,12 @@
   - type: GhostTakeoverAvailable
   - type: NameIdentifier
     group: Holoparasite
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       collection: FootstepClown
+  # WD EDIT END
   - type: Speech
     speechVerb: Cluwne
   - type: TypingIndicator
@@ -243,7 +244,6 @@
   - type: Tag
     tags:
     - CannotSuicide
-    - FootstepSound
     - NoPaint
   - type: Inventory
     templateId: holoclown
@@ -276,6 +276,7 @@
   - type: HTN
     rootTask:
       task: SimpleHumanoidHostileCompound
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   id: ActionToggleGuardian

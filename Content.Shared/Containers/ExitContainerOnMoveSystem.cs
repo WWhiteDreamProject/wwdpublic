@@ -1,5 +1,6 @@
+using Content.Shared._White.Containers;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Climbing.Systems;
-using Content.Shared.Movement.Events;
 using Robust.Shared.Containers;
 
 namespace Content.Shared.Containers;
@@ -13,11 +14,16 @@ public sealed class ExitContainerOnMoveSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ExitContainerOnMoveComponent, ContainerRelayMovementEntityEvent>(OnContainerRelay);
+        SubscribeLocalEvent<ExitContainerOnMoveComponent, ContainerRelayedEvent<MoveInputEvent>>(OnContainerRelay); // WD EDIT
     }
 
-    private void OnContainerRelay(Entity<ExitContainerOnMoveComponent> ent, ref ContainerRelayMovementEntityEvent args)
+    private void OnContainerRelay(Entity<ExitContainerOnMoveComponent> ent, ref ContainerRelayedEvent<MoveInputEvent> args) // WD EDIT
     {
+        // WD EDIT START
+        if (!args.Args.HasDirectionalMovement)
+            return;
+        // WD EDIT END
+
         var (_, comp) = ent;
         if (!TryComp<ContainerManagerComponent>(ent, out var containerManager))
             return;

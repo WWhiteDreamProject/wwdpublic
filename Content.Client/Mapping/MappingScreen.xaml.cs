@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Decals;
 using Content.Client.Decals.UI;
+using Content.Client._White.UserInterface.Controls;
 using Content.Client.UserInterface.Screens;
 using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Content.Shared.Decals;
@@ -42,6 +43,8 @@ public sealed partial class MappingScreen : InGameScreen
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
+
+        DecalColorPicker.HideColorDescription(); // WWDP EDIT - no color name label in the map tool
 
         var visibilityUIController = UserInterfaceManager.GetUIController<MappingVisibilityUIController>();
 

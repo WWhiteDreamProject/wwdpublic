@@ -1,8 +1,9 @@
+using Content.Server._White.Storages.Systems;
 using Content.Shared._Goobstation.CrematorImmune;
 using Content.Server.Ghost;
 using Content.Server.Morgue.Components;
-using Content.Server.Storage.Components;
-using Content.Server.Storage.EntitySystems;
+using Content.Shared._White.Storages.Components;
+using Content.Shared._White.Storages.Systems;
 using Content.Shared.Database;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
@@ -12,7 +13,6 @@ using Content.Shared.Morgue;
 using Content.Shared.Popups;
 using Content.Shared.Standing;
 using Content.Shared.Storage;
-using Content.Shared.Storage.Components;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -38,7 +38,7 @@ public sealed class CrematoriumSystem : EntitySystem
         SubscribeLocalEvent<CrematoriumComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<CrematoriumComponent, GetVerbsEvent<AlternativeVerb>>(AddCremateVerb);
         SubscribeLocalEvent<CrematoriumComponent, SuicideByEnvironmentEvent>(OnSuicideByEnvironment);
-        SubscribeLocalEvent<ActiveCrematoriumComponent, StorageOpenAttemptEvent>(OnAttemptOpen);
+        SubscribeLocalEvent<ActiveCrematoriumComponent, AttemptOpenStorageEvent>(OnAttemptOpen);
     }
 
     private void OnExamine(EntityUid uid, CrematoriumComponent component, ExaminedEvent args)
@@ -67,7 +67,7 @@ public sealed class CrematoriumSystem : EntitySystem
         }
     }
 
-    private void OnAttemptOpen(EntityUid uid, ActiveCrematoriumComponent component, ref StorageOpenAttemptEvent args)
+    private void OnAttemptOpen(EntityUid uid, ActiveCrematoriumComponent component, ref AttemptOpenStorageEvent args)
     {
         args.Cancelled = true;
     }
@@ -144,7 +144,7 @@ public sealed class CrematoriumSystem : EntitySystem
             _containers.Insert(ash, storage.Contents);
         }
 
-        _entityStorage.OpenStorage(uid, storage);
+        _entityStorage.TryOpen((uid, storage), force: true);
         _audio.PlayPvs(component.CremateFinishSound, uid);
     }
 
@@ -168,17 +168,17 @@ public sealed class CrematoriumSystem : EntitySystem
             ("victim", Identity.Entity(victim, EntityManager))),
             victim, Filter.PvsExcept(victim), true, PopupType.LargeCaution);
 
-        if (_entityStorage.CanInsert(victim, uid))
+        if (_entityStorage.CanInsert(uid, victim))
         {
-            _entityStorage.CloseStorage(uid);
+            _entityStorage.TryClose(uid, force: true);
             _standing.Down(victim, false);
-            _entityStorage.Insert(victim, uid);
+            _entityStorage.Insert(uid, victim);
         }
         else
         {
             EntityManager.DeleteEntity(victim);
         }
-        _entityStorage.CloseStorage(uid);
+        _entityStorage.TryClose(uid, force: true);
         Cremate(uid, component);
         args.Handled = true;
     }

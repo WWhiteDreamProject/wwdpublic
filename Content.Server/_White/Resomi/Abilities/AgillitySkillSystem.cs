@@ -1,22 +1,16 @@
-using Content.Shared.Actions;
-using Content.Shared.Alert;
-using Content.Shared.Maps;
-using Robust.Shared.Containers;
-using Robust.Shared.Map;
-using Robust.Shared.Timing;
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Systems;
 using Content.Shared._White.Resomi;
-using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using Content.Shared._White.Resomi.Abilities;
+using Content.Shared.Actions;
 using Content.Shared.Damage.Components;
-using Robust.Shared.Physics;
 
 namespace Content.Server._White.Resomi.Abilities;
 
 public sealed class AgillitySkillSystem : SharedAgillitySkillSystem
 {
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifier = default!;
 
     private Entity<BaseActionComponent> _action = default!;
 
@@ -49,7 +43,7 @@ public sealed class AgillitySkillSystem : SharedAgillitySkillSystem
 
     private void ActivateAgility(Entity<AgillitySkillComponent> ent, Entity<BaseActionComponent> action)
     {
-        if (!TryComp<MovementSpeedModifierComponent>(ent.Owner, out var comp))
+        if (!TryComp<MovementModifierComponent>(ent.Owner, out var comp))
             return;
 
         _popup.PopupEntity(Loc.GetString("agility-activated-massage"), ent.Owner, ent.Owner);
@@ -65,7 +59,7 @@ public sealed class AgillitySkillSystem : SharedAgillitySkillSystem
 
     private void DeactivateAgility(EntityUid uid, AgillitySkillComponent component, Entity<BaseActionComponent> action)
     {
-        if (!TryComp<MovementSpeedModifierComponent>(uid, out var comp))
+        if (!TryComp<MovementModifierComponent>(uid, out var comp))
             return;
 
         _popup.PopupEntity(Loc.GetString("agility-deactivated-massage"), uid, uid);

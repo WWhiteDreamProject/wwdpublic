@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Server.Storage.EntitySystems;
+using Content.Server._White.Storages.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Robust.Server.GameObjects;
@@ -115,8 +115,8 @@ public sealed class HandTests
         var storage = server.System<EntityStorageSystem>();
         await server.WaitPost(() =>
         {
-            storage.OpenStorage(box);
-            storage.CloseStorage(box);
+            storage.TryOpen(box, force: true);
+            storage.TryClose(box, force: true);
         });
         await pair.RunTicksSync(5);
         Assert.That(containerSystem.IsEntityInContainer(player), Is.True);

@@ -22,6 +22,8 @@
     thresholds:
       0: Alive
       100: Dead
+  - type: Damageable
+    damageModifierSet: CultJuggernaut
   - type: ActionGrant
     actions:
     - ActionBloodCultForceWall

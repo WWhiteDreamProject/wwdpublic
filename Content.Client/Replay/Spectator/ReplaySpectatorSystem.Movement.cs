@@ -1,4 +1,4 @@
-using Content.Shared.Movement.Components;
+using Content.Shared._White.Movement.Components;
 using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Map;
@@ -12,7 +12,7 @@ public sealed partial class ReplaySpectatorSystem
     public DirectionFlag Direction;
 
     /// <summary>
-    /// Fallback speed if the observer ghost has no <see cref="MovementSpeedModifierComponent"/>.
+    /// Fallback speed if the observer ghost has no <see cref="MovementModifierComponent"/>.
     /// </summary>
     public const float DefaultSpeed = 12;
 
@@ -50,7 +50,7 @@ public sealed partial class ReplaySpectatorSystem
         if (Direction == DirectionFlag.None)
         {
             if (TryComp(player, out InputMoverComponent? cmp))
-                _mover.LerpRotation(player, cmp, frameTime);
+                _mover.LerpRotation((player, cmp), frameTime); // WD EDIT
 
             return;
         }
@@ -65,7 +65,7 @@ public sealed partial class ReplaySpectatorSystem
         if (!TryComp(player, out InputMoverComponent? mover))
             return;
 
-        _mover.LerpRotation(player, mover, frameTime);
+        _mover.LerpRotation((player, mover), frameTime); // WD EDIT
 
         var effectiveDir = Direction;
         if ((Direction & DirectionFlag.North) != 0)
@@ -94,10 +94,10 @@ public sealed partial class ReplaySpectatorSystem
         if (xform.ParentUid.IsValid())
             _transform.SetGridId(player, xform, Transform(xform.ParentUid).GridUid);
 
-        var parentRotation = _mover.GetParentGridAngle(mover);
+        var parentRotation = _mover.GetRelativeRotation((player, mover)); // WD EDIT
         var localVec = effectiveDir.AsDir().ToAngle().ToWorldVec();
         var worldVec = parentRotation.RotateVec(localVec);
-        var speed = CompOrNull<MovementSpeedModifierComponent>(player)?.BaseSprintSpeed ?? DefaultSpeed;
+        var speed = mover.SprintSpeed; // WD EDIT
         var delta = worldVec * frameTime * speed;
         _transform.SetWorldPositionRotation(player, pos + delta, delta.ToWorldAngle(), xform);
     }

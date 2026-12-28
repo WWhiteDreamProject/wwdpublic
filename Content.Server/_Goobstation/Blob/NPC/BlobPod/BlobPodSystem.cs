@@ -1,4 +1,4 @@
-using Content.Server._Goobstation.Blob.Components;
+using Content.Shared._White.Movement.Controllers;
 using Content.Server.DoAfter;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.NPC.HTN;
@@ -15,8 +15,6 @@ using Content.Shared.Humanoid;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Rejuvenate;
 using Robust.Server.Audio;
 using Robust.Shared.Containers;
@@ -118,7 +116,7 @@ public sealed class BlobPodSystem : SharedBlobPodSystem
         if (HasComp<ActorComponent>(ent))
         {
             _npc.SleepNPC(target);
-            _mover.SetRelay(ent, target);
+            _mover.SetRelay(ent.Owner, target); // WD EDIT
         }
 
         return true;

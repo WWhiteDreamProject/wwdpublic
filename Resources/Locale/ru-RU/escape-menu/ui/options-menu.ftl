@@ -152,7 +152,6 @@ ui-options-header-text-other = Прочее (текст)
 
 ui-options-hotkey-keymap = Использовать клавиши QWERTY (США)
 ui-options-hotkey-toggle-walk = Переключать шаг\бег
-ui-options-hotkey-default-walk = Ходить по умолчанию
 
 ui-options-function-move-up = Двигаться вверх
 ui-options-function-move-left = Двигаться налево

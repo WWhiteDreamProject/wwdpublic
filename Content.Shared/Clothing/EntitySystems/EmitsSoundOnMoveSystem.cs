@@ -1,3 +1,4 @@
+using Content.Shared._White.Footsteps.Systems;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Gravity;
 using Content.Shared.Inventory;
@@ -26,7 +27,7 @@ public sealed class EmitsSoundOnMoveSystem : EntitySystem
         _clothingQuery = GetEntityQuery<ClothingComponent>();
         SubscribeLocalEvent<EmitsSoundOnMoveComponent, GotEquippedEvent>(OnEquipped);
         SubscribeLocalEvent<EmitsSoundOnMoveComponent, GotUnequippedEvent>(OnUnequipped);
-        SubscribeLocalEvent<EmitsSoundOnMoveComponent, InventoryRelayedEvent<MakeFootstepSoundEvent>>(OnFootstep);
+        SubscribeLocalEvent<EmitsSoundOnMoveComponent, InventoryRelayedEvent<AfterFootstepSoundEvent>>(OnFootstep);
     }
 
     private void OnEquipped(EntityUid uid, EmitsSoundOnMoveComponent component, GotEquippedEvent args)
@@ -39,7 +40,7 @@ public sealed class EmitsSoundOnMoveSystem : EntitySystem
         component.IsSlotValid = true;
     }
 
-    private void OnFootstep(Entity<EmitsSoundOnMoveComponent> ent, ref InventoryRelayedEvent<MakeFootstepSoundEvent> args)
+    private void OnFootstep(Entity<EmitsSoundOnMoveComponent> ent, ref InventoryRelayedEvent<AfterFootstepSoundEvent> args)
     {
         var uid = ent.Owner;
         var component = ent.Comp;

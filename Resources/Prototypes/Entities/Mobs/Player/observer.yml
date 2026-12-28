@@ -10,14 +10,14 @@
     drawdepth: Ghosts
   - type: FTLSmashImmune
   - type: CargoSellBlacklist
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 12
-    baseWalkSpeed: 8
+  - type: InputMover # WD EDIT
+    sprintSpeed: 12
+    walkSpeed: 8
+    canMoveInAir: true
   - type: MovementIgnoreGravity
   - type: Physics
     bodyType: KinematicController
     bodyStatus: InAir
-  - type: CanMoveInAir
   - type: Fixtures
     fixtures:
       fix1:
@@ -191,9 +191,9 @@
     - PsionicInvisibility
     - Normal
   - type: Examiner
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 8
-    baseWalkSpeed: 5
+  - type: InputMover # WD EDIT
+    sprintSpeed: 8
+    walkSpeed: 5
   - type: Psionic
     removable: false
     roller: false

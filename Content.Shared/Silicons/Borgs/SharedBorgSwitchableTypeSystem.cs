@@ -1,7 +1,8 @@
-﻿using Content.Shared.Actions;
+﻿using Content.Shared._White.Footsteps.Components;
+using Content.Shared._White.Footsteps.Systems;
+using Content.Shared.Actions;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
-using Content.Shared.Movement.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -20,6 +21,7 @@ public abstract class SharedBorgSwitchableTypeSystem : EntitySystem
     [Dependency] private readonly SharedUserInterfaceSystem _userInterface = default!;
     [Dependency] protected readonly IPrototypeManager Prototypes = default!;
     [Dependency] private readonly InteractionPopupSystem _interactionPopup = default!;
+    [Dependency] private readonly FootstepSoundModifierSystem _footstepSoundModifier = default!; // WD EDIT
 
     [ValidatePrototypeId<EntityPrototype>]
     public const string ActionId = "ActionSelectBorgType";
@@ -117,9 +119,9 @@ public abstract class SharedBorgSwitchableTypeSystem : EntitySystem
             _interactionPopup.SetInteractFailureString((entity.Owner, popup), prototype.PetFailureString);
         }
 
-        if (TryComp(entity, out FootstepModifierComponent? footstepModifier))
+        if (TryComp(entity, out FootstepSoundModifierComponent? footstepModifier))
         {
-            footstepModifier.FootstepSoundCollection = prototype.FootstepCollection;
+            _footstepSoundModifier.SetSound((entity.Owner, footstepModifier), prototype.FootstepCollection); // WD EDIT
         }
     }
 }

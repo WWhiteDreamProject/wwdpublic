@@ -1,5 +1,8 @@
+using Content.Shared._White.Movement.Controllers;
+using Content.Shared._White.Movement.Systems;
 using System.Numerics;
 using System.Threading;
+using Content.Server._White.Movement.Controllers;
 using Content.Server.DoAfter;
 using Content.Server.Resist;
 using Content.Server.Popups;
@@ -16,8 +19,6 @@ using Content.Shared.Verbs;
 using Content.Shared.Climbing.Events;
 using Content.Shared.Carrying;
 using Content.Shared.Contests;
-using Content.Shared.Movement.Events;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Standing;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Inventory.VirtualItem;
@@ -47,10 +48,11 @@ namespace Content.Server.Carrying
         [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
         [Dependency] private readonly EscapeInventorySystem _escapeInventorySystem = default!;
         [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
+        [Dependency] private readonly MovementModifierSystem _movementSpeed = default!;
         [Dependency] private readonly PseudoItemSystem _pseudoItem = default!;
         [Dependency] private readonly ContestsSystem _contests = default!;
         [Dependency] private readonly TransformSystem _transform = default!;
+        [Dependency] private readonly MoverController _mover = default!; // WD EDIT
 
         public override void Initialize()
         {
@@ -187,9 +189,9 @@ namespace Content.Server.Carrying
                 _escapeInventorySystem.AttemptEscape(uid, component.Carrier, escape, _contests.MassContest(uid, component.Carrier, false, 2f));
         }
 
-        private void OnMoveAttempt(EntityUid uid, BeingCarriedComponent component, UpdateCanMoveEvent args)
+        private void OnMoveAttempt(EntityUid uid, BeingCarriedComponent component, ref UpdateCanMoveEvent args)
         {
-            args.Cancel();
+            args.CanMove = false;
         }
 
         private void OnStandAttempt(EntityUid uid, BeingCarriedComponent component, StandAttemptEvent args)
@@ -277,7 +279,7 @@ namespace Content.Server.Carrying
             carryingComp.Carried = carried;
             carriedComp.Carrier = carrier;
 
-            _actionBlockerSystem.UpdateCanMove(carried);
+            _mover.RefreshCanMove(carried); // WD EDIT
         }
 
         public bool TryCarry(EntityUid carrier, EntityUid toCarry, CarriableComponent? carriedComp = null)
@@ -302,7 +304,7 @@ namespace Content.Server.Carrying
             RemComp<CarryingSlowdownComponent>(carrier);
             RemComp<BeingCarriedComponent>(carried);
             RemComp<KnockedDownComponent>(carried);
-            _actionBlockerSystem.UpdateCanMove(carried);
+            _mover.RefreshCanMove(carried); // WD EDIT
             _virtualItemSystem.DeleteInHandsMatching(carrier, carried);
             _transform.AttachToGridOrMap(carried);
             _standingState.Stand(carried);

@@ -1,3 +1,4 @@
+using Content.Client._White.Movement.Controllers;
 using Content.Shared.Input;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
@@ -11,6 +12,7 @@ namespace Content.Client.Shuttles.Systems
     {
         [Dependency] private readonly IInputManager _input = default!;
         [Dependency] private readonly IPlayerManager _playerManager = default!;
+        [Dependency] private readonly MoverController _mover = default!; // WD EDIT
 
         public override void Initialize()
         {
@@ -60,7 +62,7 @@ namespace Content.Client.Shuttles.Systems
             }
 
             component.Console = console;
-            ActionBlockerSystem.UpdateCanMove(uid);
+            _mover.RefreshCanMove(uid); // WD EDIT
             _input.Contexts.SetActiveContext("shuttle");
         }
     }

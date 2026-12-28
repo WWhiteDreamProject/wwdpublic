@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Controllers;
 using System.Linq;
 using Content.Shared.Access.Components;
 using Content.Shared.ActionBlocker;
@@ -11,8 +13,6 @@ using Content.Shared.Interaction.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mech.Components;
 using Content.Shared.Mech.Equipment.Components;
-using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Whitelist;
@@ -168,7 +168,7 @@ public abstract class SharedMechSystem : EntitySystem
     {
         if (!RemComp<MechPilotComponent>(pilot))
             return;
-        RemComp<RelayInputMoverComponent>(pilot);
+        RemComp<InputMoverRelayComponent>(pilot);
         RemComp<InteractionRelayComponent>(pilot);
 
         _actions.RemoveProvidedActions(pilot, mech);

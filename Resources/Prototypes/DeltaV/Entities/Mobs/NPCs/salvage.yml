@@ -17,7 +17,6 @@
       prototypes:
         - RadioGuardGear
     - type: InputMover
-    - type: MobMover
     - type: HTN
       rootTask:
         task: SimpleHumanoidHostileCompound

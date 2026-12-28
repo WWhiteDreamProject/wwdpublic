@@ -22,7 +22,6 @@
   - type: Tag
     tags:
     - CanPilot
-    - FootstepSound
     - DoorBumpOpener
     - SpiderCraft
     - AnomalyHost
@@ -131,6 +130,7 @@
   - type: Inventory
     templateId: arachnid
     speciesId: arachnid
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   parent: BaseSpeciesDummy

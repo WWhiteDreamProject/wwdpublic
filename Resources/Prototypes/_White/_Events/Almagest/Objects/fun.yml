@@ -10,9 +10,9 @@
     drawdepth: Effects
     layers:
     - state: petuch
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 5
-    baseSprintSpeed: 5
+  - type: InputMover # WD EDIT
+    walkSpeed: 5
+    sprintSpeed: 5
   - type: AmbientSound
     range: 10
     volume: -5

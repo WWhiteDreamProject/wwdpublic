@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._White.Hands.Components;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Hands.Components;
@@ -29,6 +31,8 @@ public abstract partial class SharedHandsSystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<HandsComponent, GetGrabRangeEvent>(OnGetGrabRange); // WD EDIT
+
         InitializeInteractions();
         InitializeDrop();
         InitializePickup();
@@ -40,6 +44,16 @@ public abstract partial class SharedHandsSystem
         base.Shutdown();
         CommandBinds.Unregister<SharedHandsSystem>();
     }
+
+    // WD EDIT START
+    private void OnGetGrabRange(Entity<HandsComponent> ent, ref GetGrabRangeEvent args)
+    {
+        if (!ent.Comp.IsAnyHandFree())
+            return;
+
+        args.Range = MathF.Max(args.Range, ent.Comp.GrabRange);
+    }
+    // WD EDIT END
 
     public virtual void AddHand(EntityUid uid, string handName, HandLocation handLocation, HandsComponent? handsComp = null)
     {

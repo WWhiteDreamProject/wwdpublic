@@ -9,6 +9,8 @@ blood-cult-role-greeting = The Geometer of Blood, Nar-Sie, has sent a number of 
     You must work with your brethren to summon an avatar of your eldritch goddess!
 
 blood-cult-role-briefing-short = Use your eldritch language to telepathically contact other members of your brethren.
+blood-cult-role-briefing-construct = Use your eldritch language to contact your eldritch creators.
+blood-cult-role-briefing-purified-construct = Help the crew defeat the eldritch cult that stole your life.
 blood-cult-role-briefing-rending-locations = The veil can be thorn {$location}, {$coordinates}
 blood-cult-role-briefing-emergency-rending = We can draw {$amount} more rending or apocalypse runes!
 

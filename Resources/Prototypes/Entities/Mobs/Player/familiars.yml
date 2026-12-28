@@ -99,9 +99,9 @@
     powersToAdd:
     - TelepathyPower
     - XenoglossyPower
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3
-    baseSprintSpeed : 6
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 6
   - type: Speech
     speechSounds: Squeak
     speechVerb: SmallMob
@@ -162,7 +162,6 @@
         Piercing: 8
         Slash: 7
   - type: InputMover
-  - type: MobMover
   - type: HTN
     rootTask:
       task: SimpleHostileCompound

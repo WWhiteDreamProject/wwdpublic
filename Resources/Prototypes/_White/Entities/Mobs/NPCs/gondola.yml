@@ -60,9 +60,9 @@
   - type: Tag
     tags:
     - VimPilot
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 1
-    baseSprintSpeed: 2
+  - type: InputMover # WD EDIT
+    walkSpeed: 1
+    sprintSpeed: 2
   - type: Speech
     speechVerb: Gondola
     speechSounds: Gondola

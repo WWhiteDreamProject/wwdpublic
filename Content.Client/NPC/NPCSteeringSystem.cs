@@ -1,6 +1,6 @@
 using System.Numerics;
-using Content.Client.Physics.Controllers;
-using Content.Shared.Movement.Components;
+using Content.Client._White.Movement.Controllers;
+using Content.Shared._White.Movement.Components;
 using Content.Shared.NPC;
 using Content.Shared.NPC.Events;
 using Robust.Client.Graphics;
@@ -104,7 +104,7 @@ public sealed class NPCSteeringOverlay : Overlay
                 continue;
 
             args.WorldHandle.DrawCircle(worldPos, 1f, Color.Green, false);
-            var rotationOffset = _entManager.System<MoverController>().GetParentGridAngle(mover);
+            var rotationOffset = _entManager.System<MoverController>().GetRelativeRotation((comp.Owner, mover)) /* WD EDIT */;
 
             foreach (var point in comp.DangerPoints)
             {

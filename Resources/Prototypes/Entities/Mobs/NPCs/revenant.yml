@@ -9,9 +9,9 @@
   - type: Input
     context: "ghost"
   - type: Spectral
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 6
-    baseSprintSpeed: 6
+  - type: InputMover # WD EDIT
+    walkSpeed: 6
+    sprintSpeed: 6
   - type: Sprite
     noRot: true
     drawdepth: Ghosts

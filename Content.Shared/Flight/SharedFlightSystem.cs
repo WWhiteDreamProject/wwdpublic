@@ -1,5 +1,5 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Actions;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -14,7 +14,7 @@ public abstract class SharedFlightSystem : EntitySystem
     [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!;
     [Dependency] private readonly StaminaSystem _staminaSystem = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeed = default!;
 
     public override void Initialize()
     {
@@ -92,7 +92,7 @@ public abstract class SharedFlightSystem : EntitySystem
         _virtualItem.DeleteInHandsMatching(uid, uid);
     }
 
-    private void OnRefreshMoveSpeed(EntityUid uid, FlightComponent component, RefreshMovementSpeedModifiersEvent args)
+    private void OnRefreshMoveSpeed(EntityUid uid, FlightComponent component, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (!component.On)
             return;

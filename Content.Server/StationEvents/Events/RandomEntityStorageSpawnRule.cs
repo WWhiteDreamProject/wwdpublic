@@ -1,10 +1,9 @@
-using Content.Server.GameTicking.Rules.Components;
+using Content.Server._White.Storages.Systems;
 using Content.Server.StationEvents.Components;
-using Content.Server.Storage.Components;
-using Content.Server.Storage.EntitySystems;
 using Content.Shared.GameTicking.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
+using Content.Shared._White.Storages.Components;
 
 namespace Content.Server.StationEvents.Events;
 
@@ -28,7 +27,7 @@ public sealed class RandomEntityStorageSpawnRule : StationEventSystem<RandomEnti
             if (StationSystem.GetOwningStation(ent, xform) != station)
                 continue;
 
-            if (!_entityStorage.CanInsert(spawn, ent, storage))
+            if (!_entityStorage.CanInsert((ent, storage), spawn))
                 continue;
 
             validLockers.Add((ent, storage));
@@ -41,7 +40,7 @@ public sealed class RandomEntityStorageSpawnRule : StationEventSystem<RandomEnti
         }
 
         var (locker, storageComp) = RobustRandom.Pick(validLockers);
-        if (!_entityStorage.Insert(spawn, locker, storageComp))
+        if (!_entityStorage.Insert((locker, storageComp), spawn))
         {
             Del(spawn);
         }

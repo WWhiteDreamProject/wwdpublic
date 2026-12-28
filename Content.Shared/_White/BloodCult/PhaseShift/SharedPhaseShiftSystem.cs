@@ -1,8 +1,8 @@
 ﻿using System.Linq;
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
-using Content.Shared.Movement.Systems;
 using Content.Shared.StatusEffect;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
@@ -16,7 +16,7 @@ namespace Content.Shared._White.BloodCult.PhaseShift;
 public abstract class SharedPhaseShiftSystem : EntitySystem
 {
     [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private readonly MovementModifierSystem _movement = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedStealthSystem _stealth = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
@@ -55,7 +55,7 @@ public abstract class SharedPhaseShiftSystem : EntitySystem
         if (TryComp(ent, out PullableComponent? pullable))
             _pulling.TryStopPull(ent, pullable);
 
-        _movement.RefreshMovementSpeedModifiers(ent);
+        _movement.RefreshMovementSpeedModifiers(ent.Owner);
     }
 
     private void OnRefresh(Entity<PhaseShiftedComponent> ent, ref RefreshMovementSpeedModifiersEvent args) =>
@@ -90,6 +90,6 @@ public abstract class SharedPhaseShiftSystem : EntitySystem
         RemComp<StealthComponent>(ent);
 
         ent.Comp.MovementSpeedBuff = 1;
-        _movement.RefreshMovementSpeedModifiers(ent);
+        _movement.RefreshMovementSpeedModifiers(ent.Owner);
     }
 }

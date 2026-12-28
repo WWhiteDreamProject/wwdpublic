@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Input;
 using Content.Shared.MouseRotator;
 using Content.Shared.Movement.Components;
@@ -12,6 +13,7 @@ public abstract class SharedCombatModeSystem : EntitySystem
 {
     [Dependency] protected readonly IGameTiming Timing = default!;
     // WD EDIT START
+    [Dependency] private readonly SharedMoverController _mover = default!;
     /*[Dependency] private   readonly INetManager _netMan = default!;
     [Dependency] private   readonly SharedActionsSystem _actionsSystem = default!;
     [Dependency] private   readonly SharedPopupSystem _popup = default!;*/

@@ -8,7 +8,7 @@
     range: 5
     whitelist:
       components:
-      - MobMover
+      - InputMover # WD EDIT: MobMover -> InputMover
       - Item
   - type: InstantAction
     useDelay: 40

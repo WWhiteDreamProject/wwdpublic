@@ -61,8 +61,8 @@
   parent: [BaseMobXenomorphDungeon, BaseMobXenomorphSentinel]
   id: MobXenomorphSentinelDungeon
   components:
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 3.2
+  - type: InputMover # WD EDIT
+    sprintSpeed: 3.2
   - type: SlowOnDamage
     speedModifierThresholds:
       150: 0.7

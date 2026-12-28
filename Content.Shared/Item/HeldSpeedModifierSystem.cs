@@ -1,6 +1,6 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Clothing;
 using Content.Shared.Hands;
-using Content.Shared.Movement.Systems;
 
 namespace Content.Shared.Item;
 
@@ -9,7 +9,7 @@ namespace Content.Shared.Item;
 /// </summary>
 public sealed class HeldSpeedModifierSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifier = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

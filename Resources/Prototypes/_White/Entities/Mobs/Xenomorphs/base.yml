@@ -34,9 +34,9 @@
     group: GenericNumber
   - type: CombatMode
     canDisarm: true
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3
-    baseSprintSpeed: 4.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 4.5
   - type: NpcFactionMember
     factions:
     - Xeno
@@ -172,7 +172,7 @@
   - type: Tag
     tags:
     - DoorBumpOpener
-    - FootstepSound
+  - type: FootstepSound
 
 - type: entity
   id: BaseMobXenomorphDungeon

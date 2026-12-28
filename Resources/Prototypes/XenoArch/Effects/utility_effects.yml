@@ -198,9 +198,9 @@
     raffle:
       settings: default
   - type: GhostTakeoverAvailable
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 0.25
-    baseSprintSpeed: 0.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 0.25
+    sprintSpeed: 0.5
 
 - type: artifactEffect
   id: EffectMultitool

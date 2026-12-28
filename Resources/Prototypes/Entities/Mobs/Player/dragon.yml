@@ -38,11 +38,9 @@
   - type: Speech
     speechVerb: LargeMob
   - type: CombatMode
-  - type: MobMover
-  - type: InputMover
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3
-    baseSprintSpeed: 5
+  - type: InputMover # WD EDIT
+    walkSpeed: 3
+    sprintSpeed: 5
     weightlessModifier: 1.5
   - type: RandomSprite
     available:

@@ -22,3 +22,24 @@
     exclusiveAntag: true
     roleType: TeamAntagonist
   - type: BloodCultistRole
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleBloodCultConstruct
+  name: Blood Cult Construct Role
+  components:
+  - type: MindRole
+    antagPrototype: BloodCultist
+    roleType: TeamAntagonist
+  - type: RoleBriefing
+    briefing: blood-cult-role-briefing-construct
+
+- type: entity
+  parent: BaseMindRole
+  id: MindRolePurifiedConstruct
+  name: Purified Construct Role
+  components:
+  - type: MindRole
+    roleType: Neutral
+  - type: RoleBriefing
+    briefing: blood-cult-role-briefing-purified-construct

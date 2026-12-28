@@ -153,7 +153,6 @@
   - type: Physics
     bodyType: Dynamic
     bodyStatus: InAir
-  - type: CanMoveInAir
   - type: RandomWalk
   - type: SingularityDistortion
     intensity: 1000
@@ -161,6 +160,10 @@
   - type: Psionic
     assayFeedback:
     - anomaly-gravity-feedback
+  # WD EDIT START
+  - type: InputMover
+    canMoveInAir: true
+  # WD EDIT END
 
 - type: entity
   id: AnomalyElectricity

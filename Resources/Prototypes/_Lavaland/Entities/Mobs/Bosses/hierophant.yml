@@ -19,11 +19,12 @@
         - MobLayer
   - type: Clickable
   - type: InteractionOutline
-  - type: InputMover
+  - type: InputMover # WD EDIT
+    walkSpeed: 1.5
+    sprintSpeed: 1.5
   - type: Input
     context: "human"
   - type: LagCompensation
-  - type: MobMover
   - type: Actions
   - type: Appearance
   - type: RotationVisuals
@@ -46,9 +47,6 @@
     drawdepth: Mobs
     sprite: _Lavaland/Mobs/Bosses/hierophant.rsi
     state: hierophant
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 1.5
-    baseSprintSpeed: 1.5
   - type: MobThresholds
     thresholds:
       0: Alive

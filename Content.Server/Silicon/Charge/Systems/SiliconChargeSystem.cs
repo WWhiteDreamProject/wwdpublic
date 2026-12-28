@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Systems;
 using Robust.Shared.Random;
 using Content.Shared.Silicon.Components;
 using Content.Server.Power.Components;
@@ -8,9 +9,7 @@ using Content.Server.Atmos.EntitySystems;
 using Content.Server.Popups;
 using Content.Shared.Popups;
 using Content.Shared.Silicon.Systems;
-using Content.Shared.Movement.Systems;
 using Content.Server.Body.Components;
-using Robust.Shared.Containers;
 using Content.Shared.Mind.Components;
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.PowerCell;
@@ -29,7 +28,7 @@ public sealed class SiliconChargeSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly FlammableSystem _flammable = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _moveMod = default!;
+    [Dependency] private readonly MovementModifierSystem _moveMod = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly PowerCellSystem _powerCell = default!;

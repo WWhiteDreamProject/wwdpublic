@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._White.Storages.Systems;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Storage;
@@ -17,8 +18,8 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
 
         SubscribeLocalEvent<PlaceableSurfaceComponent, AfterInteractUsingEvent>(OnAfterInteractUsing);
         SubscribeLocalEvent<PlaceableSurfaceComponent, StorageInteractUsingAttemptEvent>(OnStorageInteractUsingAttempt);
-        SubscribeLocalEvent<PlaceableSurfaceComponent, StorageAfterOpenEvent>(OnStorageAfterOpen);
-        SubscribeLocalEvent<PlaceableSurfaceComponent, StorageAfterCloseEvent>(OnStorageAfterClose);
+        SubscribeLocalEvent<PlaceableSurfaceComponent, StorageOpenedEvent>(OnStorageAfterOpen);
+        SubscribeLocalEvent<PlaceableSurfaceComponent, StorageClosedEvent>(OnStorageAfterClose);
     }
 
         public void SetPlaceable(EntityUid uid, bool isPlaceable, PlaceableSurfaceComponent? surface = null)
@@ -78,12 +79,12 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
         args.Cancelled = true;
     }
 
-    private void OnStorageAfterOpen(Entity<PlaceableSurfaceComponent> ent, ref StorageAfterOpenEvent args)
+    private void OnStorageAfterOpen(Entity<PlaceableSurfaceComponent> ent, ref StorageOpenedEvent args)
     {
         SetPlaceable(ent.Owner, true, ent.Comp);
     }
 
-    private void OnStorageAfterClose(Entity<PlaceableSurfaceComponent> ent, ref StorageAfterCloseEvent args)
+    private void OnStorageAfterClose(Entity<PlaceableSurfaceComponent> ent, ref StorageClosedEvent args)
     {
         SetPlaceable(ent.Owner, false, ent.Comp);
     }

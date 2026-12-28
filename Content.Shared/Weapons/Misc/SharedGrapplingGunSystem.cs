@@ -1,9 +1,9 @@
 using System.Numerics;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.CombatMode;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
-using Content.Shared.Movement.Events;
 using Content.Shared.Physics;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Components;
@@ -28,6 +28,7 @@ public abstract class SharedGrapplingGunSystem : EntitySystem
     [Dependency] private readonly SharedJointSystem _joints = default!;
     [Dependency] private readonly SharedGunSystem _gun = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly SharedMoverController _mover = default!; // WD EDIT
 
     public const string GrapplingJoint = "grappling";
 
@@ -36,7 +37,7 @@ public abstract class SharedGrapplingGunSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<GrapplingProjectileComponent, ProjectileEmbedEvent>(OnGrappleCollide);
         SubscribeLocalEvent<GrapplingProjectileComponent, JointRemovedEvent>(OnGrappleJointRemoved);
-        SubscribeLocalEvent<CanWeightlessMoveEvent>(OnWeightlessMove);
+        SubscribeLocalEvent<JointRelayTargetComponent, UpdateCanMoveWeightlessEvent>(OnWeightlessMove); // WD EDIT
         SubscribeAllEvent<RequestGrapplingReelMessage>(OnGrapplingReel);
 
         SubscribeLocalEvent<GrapplingGunComponent, GunShotEvent>(OnGrapplingShot);
@@ -46,6 +47,8 @@ public abstract class SharedGrapplingGunSystem : EntitySystem
 
     private void OnGrappleJointRemoved(EntityUid uid, GrapplingProjectileComponent component, JointRemovedEvent args)
     {
+        RefreshHolder(args.OtherEntity); // WD EDIT
+
         if (_netManager.IsServer)
             QueueDel(uid);
     }
@@ -97,10 +100,13 @@ public abstract class SharedGrapplingGunSystem : EntitySystem
         SetReeling(hands.ActiveHandEntity.Value, grappling, msg.Reeling, player.Value);
     }
 
-    private void OnWeightlessMove(ref CanWeightlessMoveEvent ev)
+    // WD EDIT START
+    private void OnWeightlessMove(Entity<JointRelayTargetComponent> ent, ref UpdateCanMoveWeightlessEvent ev)
     {
-        if (ev.CanMove || !TryComp<JointRelayTargetComponent>(ev.Uid, out var relayComp))
+        if (ev.CanMove)
             return;
+
+        var relayComp = ent.Comp;
 
         foreach (var relay in relayComp.Relayed)
         {
@@ -111,6 +117,18 @@ public abstract class SharedGrapplingGunSystem : EntitySystem
             }
         }
     }
+
+    /// <summary>
+    /// Recalculates whether the holder of the grappling gun can move while weightless.
+    /// </summary>
+    private void RefreshHolder(EntityUid gun)
+    {
+        if (TerminatingOrDeleted(gun))
+            return;
+
+        _mover.RefreshCanMoveWeightless(Transform(gun).ParentUid);
+    }
+    // WD EDIT END
 
     private void OnGunActivate(EntityUid uid, GrapplingGunComponent component, ActivateInWorldEvent args)
     {
@@ -213,6 +231,7 @@ public abstract class SharedGrapplingGunSystem : EntitySystem
         // Setting velocity directly for mob movement fucks this so need to make them aware of it.
         // joint.Breakpoint = 4000f;
         Dirty(uid, jointComp);
+        RefreshHolder(args.Weapon.Value); // WD EDIT
     }
 
     [Serializable, NetSerializable]

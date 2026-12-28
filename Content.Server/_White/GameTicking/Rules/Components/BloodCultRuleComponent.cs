@@ -19,8 +19,11 @@ public sealed partial class BloodCultRuleComponent : Component
     [DataField]
     public Color EyeColor = Color.FromHex("#f80000");
 
+    /// <summary>
+    ///     How many charges there are for the revival rune to take from, equivalent to number of sacrificed bodies.
+    /// </summary>
     [DataField]
-    public int ReviveCharges = 3;
+    public int ReviveCharges = 9;
 
     [DataField]
     public int ShuttleCurseCharges = 3;

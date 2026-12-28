@@ -14,6 +14,8 @@ using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
+using Content.Shared._White.Containers;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
@@ -35,7 +37,6 @@ using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Movement.Events;
 using Content.Shared.Nyanotrasen.Kitchen;
 using Content.Shared.Nyanotrasen.Kitchen.Components;
 using Content.Shared.Nyanotrasen.Kitchen.UI;
@@ -106,7 +107,7 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
         SubscribeLocalEvent<DeepFryerComponent, DestructionEventArgs>(OnDestruction);
         SubscribeLocalEvent<DeepFryerComponent, ThrowHitByEvent>(OnThrowHitBy);
         SubscribeLocalEvent<DeepFryerComponent, SolutionContainerChangedEvent>(OnSolutionChange);
-        SubscribeLocalEvent<DeepFryerComponent, ContainerRelayMovementEntityEvent>(OnRelayMovement);
+        SubscribeLocalEvent<DeepFryerComponent, ContainerRelayedEvent<MoveInputEvent>>(OnRelayMovement); // WD EDIT
         SubscribeLocalEvent<DeepFryerComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<DeepFryerComponent, CanDropTargetEvent>(OnCanDragDropOn);
         SubscribeLocalEvent<DeepFryerComponent, DragDropTargetEvent>(OnDragDropOn);
@@ -534,9 +535,14 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
     }
 
     private void OnRelayMovement(EntityUid uid, DeepFryerComponent component,
-        ref ContainerRelayMovementEntityEvent args)
+        ref ContainerRelayedEvent<MoveInputEvent> args) // WD EDIT
     {
-        if (!_containerSystem.Remove(args.Entity, component.Storage, destination: Transform(uid).Coordinates))
+        // WD EDIT START
+        if (!args.Args.HasDirectionalMovement)
+            return;
+        // WD EDIT END
+
+        if (!_containerSystem.Remove(args.Entity.AsNullable(), component.Storage, destination: Transform(uid).Coordinates)) // WD EDIT
             return;
 
         _popupSystem.PopupEntity(

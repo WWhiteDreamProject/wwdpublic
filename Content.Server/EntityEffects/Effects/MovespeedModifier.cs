@@ -1,6 +1,6 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.EntityEffects;
-using Content.Shared.Movement.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -64,7 +64,7 @@ public sealed partial class MovespeedModifier : EntityEffect
         IncreaseTimer(status, statusLifetime);
 
         if (modified)
-            args.EntityManager.System<MovementSpeedModifierSystem>().RefreshMovementSpeedModifiers(args.TargetEntity);
+            args.EntityManager.System<MovementModifierSystem>().RefreshMovementSpeedModifiers(args.TargetEntity);
     }
     public void IncreaseTimer(MovespeedModifierMetabolismComponent status, float time)
     {

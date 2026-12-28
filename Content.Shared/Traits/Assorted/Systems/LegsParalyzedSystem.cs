@@ -1,7 +1,6 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Body.Systems;
 using Content.Shared.Buckle.Components;
-using Content.Shared.Movement.Events;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Standing;
 using Content.Shared.Throwing;
 
@@ -9,7 +8,7 @@ namespace Content.Shared.Traits.Assorted.Systems;
 
 public sealed class LegsParalyzedSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifierSystem = default!;
     [Dependency] private readonly StandingStateSystem _standingSystem = default!;
     [Dependency] private readonly SharedBodySystem _bodySystem = default!;
 
@@ -45,7 +44,7 @@ public sealed class LegsParalyzedSystem : EntitySystem
     private void OnUnbuckled(EntityUid uid, Components.LegsParalyzedComponent component, ref UnbuckledEvent args) => _standingSystem.Down(uid);
 
     // WWDP disabled since there is a minimal move speed
-    // private void OnUpdateCanMoveEvent(EntityUid uid, Components.LegsParalyzedComponent component, UpdateCanMoveEvent args) => args.Cancel();
+    // private void OnUpdateCanMoveEvent(EntityUid uid, Components.LegsParalyzedComponent component, ref UpdateCanMoveEvent args) => args.CanMove = false;
 
     private void OnThrowPushbackAttempt(EntityUid uid, Components.LegsParalyzedComponent component, ThrowPushbackAttemptEvent args) => args.Cancel();
 }

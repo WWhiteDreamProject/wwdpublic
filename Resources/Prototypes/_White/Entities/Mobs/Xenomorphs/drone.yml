@@ -67,8 +67,8 @@
   parent: [BaseMobXenomorphDungeon, BaseMobXenomorphDrone]
   id: MobXenomorphDroneDungeon
   components:
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 4
+  - type: InputMover # WD EDIT
+    sprintSpeed: 4
   - type: SlowOnDamage
     speedModifierThresholds:
       105: 0.7

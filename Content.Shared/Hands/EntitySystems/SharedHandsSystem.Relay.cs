@@ -1,7 +1,7 @@
 using Content.Shared._White.Move;
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Camera;
 using Content.Shared.Hands.Components;
-using Content.Shared.Movement.Systems;
 
 namespace Content.Shared.Hands.EntitySystems;
 
@@ -22,5 +22,7 @@ public abstract partial class SharedHandsSystem
         {
             RaiseLocalEvent(held, ref ev);
         }
+
+        args = ev.Args; // WD EDIT: Copy the by-ref struct events back.
     }
 }

@@ -1,11 +1,11 @@
-using Content.Shared.Movement.Systems;
+using Content.Shared._White.Movement.Systems;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.Carrying
 {
     public sealed class CarryingSlowdownSystem : EntitySystem
     {
-        [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
+        [Dependency] private readonly MovementModifierSystem _movementSpeed = default!;
 
         public override void Initialize()
         {
@@ -38,7 +38,7 @@ namespace Content.Shared.Carrying
             component.SprintModifier = state.SprintModifier;
             _movementSpeed.RefreshMovementSpeedModifiers(uid);
         }
-        private void OnRefreshMoveSpeed(EntityUid uid, CarryingSlowdownComponent component, RefreshMovementSpeedModifiersEvent args)
+        private void OnRefreshMoveSpeed(EntityUid uid, CarryingSlowdownComponent component, ref RefreshMovementSpeedModifiersEvent args)
         {
             args.ModifySpeed(component.WalkModifier, component.SprintModifier);
         }

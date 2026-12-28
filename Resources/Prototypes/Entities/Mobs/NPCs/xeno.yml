@@ -8,7 +8,6 @@
   - type: Insulated
   - type: CombatMode
   - type: InputMover
-  - type: MobMover
   - type: HTN
     rootTask:
       task: XenoCompound
@@ -119,7 +118,6 @@
     tags:
     - CannotSuicide
     - DoorBumpOpener
-    - FootstepSound
   - type: NoSlip
   - type: Perishable #Ummmm the acid kills a lot of the bacteria or something
     molsPerSecondPerUnitMass: 0.0005
@@ -144,6 +142,7 @@
     activateSound: null
     deactivateSound: null
   - type: Fauna # Lavaland Change
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   name: praetorian
@@ -203,8 +202,8 @@
     damage:
       groups:
         Brute: 6
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 4
+  - type: InputMover # WD EDIT
+    sprintSpeed: 4
   - type: Fixtures
     fixtures:
       fix1:
@@ -237,7 +236,6 @@
   - type: SlowOnDamage
     speedModifierThresholds:
       150: 0.7
-  - type: MovementSpeedModifier
   - type: MeleeWeapon
     damage:
       groups:
@@ -281,8 +279,8 @@
       0: Alive
       100: Critical
       150: Dead
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 4
+  - type: InputMover # WD EDIT
+    sprintSpeed: 4
   - type: MeleeWeapon
     damage:
       groups:
@@ -314,8 +312,8 @@
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: running
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 6.0
+  - type: InputMover # WD EDIT
+    sprintSpeed: 6.0
   - type: MeleeWeapon
     damage:
       groups:
@@ -424,7 +422,6 @@
       proper: true
       gender: male
   - type: InputMover
-  - type: MobMover
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
@@ -456,13 +453,16 @@
         - MobMask
         layer:
         - MobLayer
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       collection: FootstepSnake
+  # WD EDIT END
   - type: Tag
     tags:
     - DoorBumpOpener
-    - FootstepSound
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   name: space adder

@@ -32,7 +32,6 @@
   - type: Tag
     tags:
     - CanPilot
-    - FootstepSound
     - DoorBumpOpener
   - type: DamageVisuals
     damageOverlayGroups:
@@ -63,6 +62,7 @@
     understands:
     - TauCetiBasic
     - Xeeplian
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   parent: BaseSpeciesDummy

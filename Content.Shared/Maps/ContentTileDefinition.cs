@@ -72,7 +72,10 @@ namespace Content.Shared.Maps
         /// </summary>
         [DataField("barestepSounds")] public SoundSpecifier? BarestepSounds { get; private set; } = new SoundCollectionSpecifier("BarestepHard");
 
-        [DataField("friction")] public float Friction { get; set; } = 0.2f;
+        /// <summary>
+        /// Base friction modifier for this tile.
+        /// </summary>
+        [DataField("friction")] public float Friction { get; set; } = 1f;
 
         [DataField("variants")] public byte Variants { get; set; } = 1;
 
@@ -102,13 +105,6 @@ namespace Content.Shared.Maps
         public float? MobFriction { get; private set; }
 
         /// <summary>
-        ///     "Average" static coefficient of friction for assuming a steel tile. This is only used as a fallback for a fallback for a fallback,
-        ///     except in the case of Space Wind. This default value is assuming an interaction interface of "Rubber on steel tile".
-        /// </summary>
-        [DataField]
-        public float? MobFrictionNoInput;
-
-        /// <summary>
         ///     Accel override for mob mover in <see cref="SharedMoverController"/>
         /// </summary>
         [DataField("mobAcceleration")]
@@ -131,15 +127,15 @@ namespace Content.Shared.Maps
             TileId = id;
         }
 
-        /// <summary>
-        ///     For optionally handling per-tile behavior of airflow simulation. Which is useful for ZAS-like air sim, and for MAS.
-        ///     Intentionally public because I want entities to be able to mess with this, such as ship shielding that prevents air from flowing across a shielded tile.
-        ///     For planet maps, you can instead mark the GridAtmosphere as !Simulated. Which will make the entire atmos system not run on a given grid.
-        /// </summary>
-        [DataField]
-        public bool Reinforced;
-
         [DataField]
         public bool SimulatedTurf = true;
+
+        // WD EDIT START
+        /// <summary>
+        /// Priority for footsteps sound processing by this tile. Priority is ranked from highest to lowest.
+        /// </summary>
+        [DataField]
+        public int FootstepSoundPriority = 5;
+        // WD EDIT END
     }
 }

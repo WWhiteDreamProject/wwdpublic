@@ -4,8 +4,6 @@
   parent: SimpleSpaceMobBase
   description: It's a space tick, watch out for its nasty bite. CentComm reports that 90 percent of logistics leg amputations are due to space tick bites.
   components:
-  - type: InputMover
-  - type: MobMover
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
@@ -20,9 +18,9 @@
       sprite: Mobs/Aliens/Xenos/spacetick.rsi
       scale: 0.8, 0.8
   - type: Physics
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 4
-    baseSprintSpeed : 6
+  - type: InputMover # WD EDIT
+    walkSpeed: 4
+    sprintSpeed: 6
   - type: Fixtures
     fixtures:
       fix1:

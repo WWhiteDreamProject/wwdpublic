@@ -1,3 +1,4 @@
+ui-options-function-default-sprint = Бегать по умолчанию
 ui-options-function-look-up = Присмотреться/Прицелиться
 ui-options-function-toggle-look-up = Удерживать клавишу для прицеливания
 

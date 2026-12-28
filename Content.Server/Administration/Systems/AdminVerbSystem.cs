@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Components;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.UI;
@@ -35,7 +36,6 @@ using Robust.Shared.Toolshed;
 using Robust.Shared.Utility;
 using System.Linq;
 using Content.Server.Silicons.Laws;
-using Content.Shared.Movement.Components;
 using Content.Shared.Silicons.Laws.Components;
 using Robust.Server.Player;
 using Content.Shared.Silicons.StationAi;
@@ -367,7 +367,7 @@ namespace Content.Server.Administration.Systems
                     // For the eye we can find the entity with its laws as the source of the movement relay since the eye
                     // is just a proxy for it to move around and look around the station.
                 }
-                else if (TryComp<MovementRelayTargetComponent>(args.Target, out var relay)
+                else if (TryComp<InputMoverRelayTargetComponent>(args.Target, out var relay)
                          && TryComp(relay.Source, out lawBoundComponent))
                 {
                     target = relay.Source;

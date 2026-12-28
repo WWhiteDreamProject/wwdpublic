@@ -1,6 +1,7 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Controllers;
 using System.Numerics;
 using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
 using Robust.Client.Physics;
@@ -160,7 +161,7 @@ public sealed class EyeLerpingSystem : EntitySystem
         // If we can move then tie our eye to our inputs (these also get lerped so it should be fine).
         if (Resolve(uid, ref mover, false))
         {
-            return -_mover.GetParentGridAngle(mover);
+            return -_mover.GetRelativeRotation((uid, mover)); // WD EDIT
         }
 
         // if not tied to a mover then lock it to map / grid

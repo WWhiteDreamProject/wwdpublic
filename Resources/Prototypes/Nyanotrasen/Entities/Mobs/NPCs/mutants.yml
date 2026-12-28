@@ -114,7 +114,6 @@
       factions:
         - SimpleHostile
     - type: InputMover
-    - type: MobMover
     - type: HTN
       rootTask:
         task: SimpleHostileCompound

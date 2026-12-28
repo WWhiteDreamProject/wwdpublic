@@ -15,10 +15,10 @@
     damage:
       types:
         Structural: 40
-        Blunt: 50
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 5
-    baseSprintSpeed: 5
+        Blunt: 3
+  - type: InputMover # WD EDIT
+    walkSpeed: 5
+    sprintSpeed: 5
   - type: MobThresholds
     thresholds:
       0: Alive

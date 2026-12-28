@@ -1,11 +1,7 @@
-using Content.Shared.ActionBlocker;
-using Content.Shared.Buckle.Components;
-using Content.Shared.Movement.Events;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.StepTrigger.Systems;
-using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
-using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Chasm;
@@ -16,9 +12,9 @@ namespace Content.Shared.Chasm;
 public sealed class ChasmSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly SharedMoverController _mover = default!; // WD EDIT
 
     public override void Initialize()
     {
@@ -49,7 +45,7 @@ public sealed class ChasmSystem : EntitySystem
             if (ev.Cancelled)
             {
                 RemComp<ChasmFallingComponent>(uid);
-                _blocker.UpdateCanMove(uid);
+                _mover.RefreshCanMove(uid); // WD EDIT
                 continue;
             }
             // Lavaland Change end: Jaunter
@@ -72,7 +68,7 @@ public sealed class ChasmSystem : EntitySystem
         var falling = AddComp<ChasmFallingComponent>(tripper);
 
         falling.NextDeletionTime = _timing.CurTime + falling.DeletionTime;
-        _blocker.UpdateCanMove(tripper);
+        _mover.RefreshCanMove(tripper); // WD EDIT
 
         if (playSound)
             _audio.PlayPredicted(component.FallingSound, chasm, tripper);
@@ -83,8 +79,8 @@ public sealed class ChasmSystem : EntitySystem
         args.Continue = true;
     }
 
-    private void OnUpdateCanMove(EntityUid uid, ChasmFallingComponent component, UpdateCanMoveEvent args)
+    private void OnUpdateCanMove(EntityUid uid, ChasmFallingComponent component, ref UpdateCanMoveEvent args)
     {
-        args.Cancel();
+        args.CanMove = false;
     }
 }

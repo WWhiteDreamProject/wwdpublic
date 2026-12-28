@@ -1,4 +1,4 @@
-using Content.Server.Storage.EntitySystems;
+using Content.Server._White.Storages.Systems;
 using Content.Shared.Damage;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -47,8 +47,8 @@ public sealed class EntityStorageTests
         var storage = server.System<EntityStorageSystem>();
         await server.WaitPost(() =>
         {
-            storage.OpenStorage(box);
-            storage.CloseStorage(box);
+            storage.TryOpen(box, force: true);
+            storage.TryClose(box, force: true);
         });
 
         // Crowbar is now in the box
@@ -66,8 +66,8 @@ public sealed class EntityStorageTests
         // Opening and closing the soon-to-be-deleted box should not re-insert the crowbar
         await server.WaitPost(() =>
         {
-            storage.OpenStorage(box);
-            storage.CloseStorage(box);
+            storage.TryOpen(box, force: true);
+            storage.TryClose(box, force: true);
         });
         Assert.That(sys.IsEntityInContainer(crowbar), Is.False);
 

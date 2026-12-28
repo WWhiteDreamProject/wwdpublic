@@ -43,9 +43,9 @@
     thresholds:
       0: Alive
       25: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 5
+  - type: InputMover
+    walkSpeed: 2
+    sprintSpeed: 5
   - type: MeleeWeapon
     soundHit:
       path: /Audio/Weapons/Xeno/alien_claw_flesh1.ogg

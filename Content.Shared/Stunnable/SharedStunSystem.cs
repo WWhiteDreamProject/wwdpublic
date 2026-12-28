@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement.Controllers;
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Interaction;
@@ -10,7 +12,6 @@ using Content.Shared.Hands;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Events;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Standing;
 using Content.Shared.Jittering;
 using Content.Shared.Speech.EntitySystems;
@@ -24,7 +25,6 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Content.Shared.Actions.Events;
 using Content.Shared.Climbing.Components;
-using Content.Shared._Goobstation.MartialArts.Components;
 
 namespace Content.Shared.Stunnable;
 
@@ -35,7 +35,7 @@ public abstract class SharedStunSystem : EntitySystem
     [Dependency] private readonly ActionBlockerSystem _blocker = default!;
     [Dependency] private readonly SharedBroadphaseSystem _broadphase = default!;
     [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifier = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
     [Dependency] private readonly StandingStateSystem _standingState = default!;
@@ -45,12 +45,13 @@ public abstract class SharedStunSystem : EntitySystem
     [Dependency] private readonly SharedStutteringSystem _stutter = default!; // Stun meta
     [Dependency] private readonly SharedJitteringSystem _jitter = default!; // Stun meta
     [Dependency] private readonly ClothingModifyStunTimeSystem _modify = default!; // goob edit
+    [Dependency] private readonly SharedMoverController _mover = default!; // WD EDIT
 
     /// <summary>
     /// Friction modifier for knocked down players.
     /// Doesn't make them faster but makes them slow down... slower.
     /// </summary>
-    public const float KnockDownFrictionModifier = 1f; // WWDP edit
+    public const float KnockDownFrictionModifier = 0.5f; // WWDP edit
 
     public override void Initialize()
     {
@@ -121,7 +122,7 @@ public abstract class SharedStunSystem : EntitySystem
 
     private void UpdateCanMove(EntityUid uid, StunnedComponent component, EntityEventArgs args)
     {
-        _blocker.UpdateCanMove(uid);
+        _mover.RefreshCanMove(uid); // WD EDIT
     }
 
     private void OnStunOnContactStartup(Entity<StunOnContactComponent> ent, ref ComponentStartup args)
@@ -185,7 +186,7 @@ public abstract class SharedStunSystem : EntitySystem
         _movementSpeedModifier.RefreshMovementSpeedModifiers(uid);
     }
 
-    private void OnRefreshMovespeed(EntityUid uid, SlowedDownComponent component, RefreshMovementSpeedModifiersEvent args)
+    private void OnRefreshMovespeed(EntityUid uid, SlowedDownComponent component, ref RefreshMovementSpeedModifiersEvent args)
     {
         args.ModifySpeed(component.WalkSpeedModifier, component.SprintSpeedModifier);
     }
@@ -338,12 +339,12 @@ public abstract class SharedStunSystem : EntitySystem
 
     #region Attempt Event Handling
 
-    private void OnMoveAttempt(EntityUid uid, StunnedComponent stunned, UpdateCanMoveEvent args)
+    private void OnMoveAttempt(EntityUid uid, StunnedComponent stunned, ref UpdateCanMoveEvent args)
     {
         if (stunned.LifeStage > ComponentLifeStage.Running)
             return;
 
-        args.Cancel();
+        args.CanMove = false;
     }
 
     private void OnAttempt(EntityUid uid, StunnedComponent stunned, CancellableEntityEventArgs args)

@@ -1,4 +1,4 @@
-using Content.Shared.ActionBlocker;
+using Content.Client._White.Movement.Controllers;
 using Content.Shared.Cuffs;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Humanoid;
@@ -9,7 +9,7 @@ namespace Content.Client.Cuffs;
 
 public sealed class CuffableSystem : SharedCuffableSystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private readonly MoverController _mover = default!; // WD EDIT
 
     public override void Initialize()
     {
@@ -31,7 +31,7 @@ public sealed class CuffableSystem : SharedCuffableSystem
             return;
 
         component.CanStillInteract = cuffState.CanStillInteract;
-        _actionBlocker.UpdateCanMove(uid);
+        _mover.RefreshCanMove(uid); // WD EDIT
 
         var ev = new CuffedStateChangeEvent();
         RaiseLocalEvent(uid, ref ev);

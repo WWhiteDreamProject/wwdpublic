@@ -66,8 +66,9 @@
             max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: FootstepModifier
-    footstepSoundCollection:
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepResin
   - type: PlasmaGainModifier
   - type: ItemPlacer

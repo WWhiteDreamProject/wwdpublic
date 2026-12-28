@@ -33,6 +33,6 @@
   parent: BaseMobJaunt
   categories: [ HideSpawnMenu ]
   components:
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 12
-    baseWalkSpeed: 8
+  - type: InputMover # WD EDIT
+    sprintSpeed: 12
+    walkSpeed: 8

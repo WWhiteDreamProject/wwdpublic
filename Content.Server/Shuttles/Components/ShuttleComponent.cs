@@ -64,5 +64,10 @@ namespace Content.Server.Shuttles.Components
 
         [DataField("angularDamping"), ViewVariables(VVAccess.ReadWrite)]
         public float AngularDamping = 0.05f;
+
+        // WD EDIT START
+        [ViewVariables]
+        public bool CanPiloting = false;
+        // WD EDIT END
     }
 }

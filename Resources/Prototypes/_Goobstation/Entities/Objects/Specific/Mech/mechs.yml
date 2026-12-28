@@ -55,9 +55,12 @@
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+  # WD EDIT END
   - type: Mech
     baseState: ripleymkii
     openState: ripleymkii-open
@@ -73,9 +76,9 @@
     damage:
       types:
         Blunt: 20
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 1
-    baseSprintSpeed: 2
+  - type: InputMover # WD EDIT
+    walkSpeed: 1
+    sprintSpeed: 2
   - type: Damageable
     damageModifierSet: MediumArmorNT
   - type: StaticPrice
@@ -113,9 +116,12 @@
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+  # WD EDIT END
   - type: Mech
     baseState: clarke
     openState: clarke-open
@@ -131,10 +137,10 @@
     damage:
       types:
         Blunt: 26
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2.5
-    baseSprintSpeed: 4.5
-  - type: CanMoveInAir
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.5
+    sprintSpeed: 4.5
+    canMoveInAir: true
   - type: MovementAlwaysTouching
   - type: StaticPrice
     price: 1500
@@ -184,9 +190,12 @@
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+  # WD EDIT END
   - type: Mech
     baseState: gygax
     openState: gygax-open
@@ -203,11 +212,11 @@
       types:
         Blunt: 25
         Structural: 180
-  - type: CanMoveInAir
   - type: MovementAlwaysTouching        
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 2.6
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 2.6
+    canMoveInAir: true
   - type: StaticPrice
     price: 3000
   - type: Tag
@@ -243,9 +252,12 @@
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+  # WD EDIT END
   - type: Mech
     baseState: durand
     openState: durand-open
@@ -263,12 +275,12 @@
       types:
         Blunt: 40
         Structural: 220
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 1.5
-    baseSprintSpeed: 2
+  - type: InputMover # WD EDIT
+    walkSpeed: 1.5
+    sprintSpeed: 2
+    canMoveInAir: true
   - type: Damageable
     damageModifierSet: MediumArmorNT
-  - type: CanMoveInAir
   - type: MovementAlwaysTouching
   - type: Repairable
     fuelCost: 30
@@ -310,9 +322,12 @@
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+  # WD EDIT END
   - type: Mech
     baseState: marauder
     openState: marauder-open
@@ -331,12 +346,12 @@
       types:
         Blunt: 40
         Structural: 200
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 1
-    baseSprintSpeed: 1.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 1
+    sprintSpeed: 1.5
+    canMoveInAir: true
   - type: Damageable
     damageModifierSet: HeavyArmorNT
-  - type: CanMoveInAir
   - type: MovementAlwaysTouching
   - type: Repairable
     fuelCost: 30
@@ -383,9 +398,12 @@
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+  # WD EDIT END
   - type: Mech
     baseState: seraph
     openState: seraph-open
@@ -404,12 +422,12 @@
       types:
         Blunt: 60
         Structural: 400
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2.2
-    baseSprintSpeed: 3.7
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.2
+    sprintSpeed: 3.7
+    canMoveInAir: true
   - type: Damageable
     damageModifierSet: HeavyArmorNT
-  - type: CanMoveInAir
   - type: MovementAlwaysTouching
   - type: Repairable
     fuelCost: 30
@@ -459,9 +477,12 @@
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+  # WD EDIT END
   - type: Mech
     baseState: darkgygax
     openState: darkgygax-open
@@ -480,12 +501,12 @@
       types:
         Blunt: 30
         Structural: 200
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2.2
-    baseSprintSpeed: 3.7
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.2
+    sprintSpeed: 3.7
+    canMoveInAir: true
   - type: Damageable
     damageModifierSet: MediumArmorSyndi
-  - type: CanMoveInAir
   - type: MovementAlwaysTouching
   - type: Repairable
     fuelCost: 40
@@ -532,9 +553,12 @@
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+  # WD EDIT END
   - type: Mech
     baseState: mauler
     openState: mauler-open
@@ -553,12 +577,12 @@
       types:
         Blunt: 50
         Structural: 400
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 1
-    baseSprintSpeed: 1.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 1
+    sprintSpeed: 1.5
+    canMoveInAir: true
   - type: Damageable
     damageModifierSet: HeavyArmorSyndi
-  - type: CanMoveInAir
   - type: MovementAlwaysTouching
   - type: Repairable
     fuelCost: 50

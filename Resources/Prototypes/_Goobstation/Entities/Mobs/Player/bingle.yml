@@ -54,9 +54,9 @@
         Structural: 14 # breaks down the walls and airlocks in 10 hits
         Shock: 5
     bluntStaminaDamageFactor: 2.0
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2 # same as slime
-    baseSprintSpeed : 4
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 4
   - type: Stamina
     critThreshold: 120
   - type: StaminaDamageOnHit # from stunbaton
@@ -66,11 +66,14 @@
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: Bingle
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Effects/Footsteps/slime1.ogg
       params:
         volume: 3
+  # WD EDIT END
   - type: TypingIndicator
     proto: alien
   - type: Speech

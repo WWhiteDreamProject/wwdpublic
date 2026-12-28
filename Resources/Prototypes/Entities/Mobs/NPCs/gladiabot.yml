@@ -78,9 +78,9 @@
         - head
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 3
+  - type: InputMover # WD EDIT
+    walkSpeed: 2
+    sprintSpeed: 3
   - type: HTN
     rootTask:
       task: GladiabotCompound

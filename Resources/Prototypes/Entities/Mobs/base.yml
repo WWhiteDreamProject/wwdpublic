@@ -27,7 +27,6 @@
   - type: Input
     context: "human"
   - type: LagCompensation
-  - type: MobMover
   - type: Actions
   - type: Alerts
   - type: Appearance
@@ -40,7 +39,6 @@
   - type: ContentEye
   - type: CameraRecoil
   - type: MindContainer
-  - type: MovementSpeedModifier
   - type: Polymorphable
   - type: StatusIcon
   - type: LanguageSpeaker # Einstein Engines. This component is required to support speech, although it does not define known languages.
@@ -49,6 +47,7 @@
   - type: OwnInteractionVerbs
     allowedVerbs: [] # TODO: define something here, or don't.
   - type: Penetrated # WD EDIT
+  - type: TileAffected # WD EDIT
 
 - type: entity
   save: false

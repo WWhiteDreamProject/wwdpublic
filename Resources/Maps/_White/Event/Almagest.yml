@@ -597347,28 +597347,8 @@ entities:
     - type: Transform
       pos: 10.5,6.5
       parent: 102764
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.4,-0.4
-            - 0.4,-0.4
-            - 0.4,0.29
-            - -0.4,0.29
-          mask:
-          - Impassable
-          - HighImpassable
-          - LowImpassable
-          layer: []
-          density: 50
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
 - proto: CrateMedicalSurgery
@@ -597540,28 +597520,8 @@ entities:
     - type: Transform
       pos: 3.5,-11.5
       parent: 104709
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.4,-0.4
-            - 0.4,-0.4
-            - 0.4,0.29
-            - -0.4,0.29
-          mask:
-          - Impassable
-          - HighImpassable
-          - LowImpassable
-          layer: []
-          density: 50
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 106652
@@ -597569,28 +597529,8 @@ entities:
     - type: Transform
       pos: -0.5,2.5
       parent: 104709
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.4,-0.4
-            - 0.4,-0.4
-            - 0.4,0.29
-            - -0.4,0.29
-          mask:
-          - Impassable
-          - HighImpassable
-          - LowImpassable
-          layer: []
-          density: 50
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 106653
@@ -597603,28 +597543,8 @@ entities:
     - type: Transform
       pos: -0.5,-2.5
       parent: 104709
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.4,-0.4
-            - 0.4,-0.4
-            - 0.4,0.29
-            - -0.4,0.29
-          mask:
-          - Impassable
-          - HighImpassable
-          - LowImpassable
-          layer: []
-          density: 50
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 106663
@@ -597632,28 +597552,8 @@ entities:
     - type: Transform
       pos: 3.5,-2.5
       parent: 104709
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.4,-0.4
-            - 0.4,-0.4
-            - 0.4,0.29
-            - -0.4,0.29
-          mask:
-          - Impassable
-          - HighImpassable
-          - LowImpassable
-          layer: []
-          density: 50
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 106670
@@ -597690,28 +597590,8 @@ entities:
       parent: 104709
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.4,-0.4
-            - 0.4,-0.4
-            - 0.4,0.29
-            - -0.4,0.29
-          mask:
-          - Impassable
-          - HighImpassable
-          - LowImpassable
-          layer: []
-          density: 50
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 106673
@@ -597733,28 +597613,8 @@ entities:
       parent: 104709
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.4,-0.4
-            - 0.4,-0.4
-            - 0.4,0.29
-            - -0.4,0.29
-          mask:
-          - Impassable
-          - HighImpassable
-          - LowImpassable
-          layer: []
-          density: 50
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 106678
@@ -628553,28 +628413,8 @@ entities:
       parent: 102764
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 75
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 106965
@@ -628637,28 +628477,8 @@ entities:
       parent: 99934
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 75
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
 - proto: LockerEngineerFilled
@@ -628804,28 +628624,8 @@ entities:
       parent: 97534
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 75
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 99178
@@ -628835,28 +628635,8 @@ entities:
       parent: 98605
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 75
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 99179
@@ -628866,28 +628646,8 @@ entities:
       parent: 98605
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 75
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
 - proto: LockerSalvageSpecialistFilled
@@ -691519,28 +691279,8 @@ entities:
       parent: 97534
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 350
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 98198
@@ -691550,28 +691290,8 @@ entities:
       parent: 97534
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 350
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 99471
@@ -691588,28 +691308,8 @@ entities:
       parent: 98605
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 350
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 99473
@@ -691619,28 +691319,8 @@ entities:
       parent: 98605
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 350
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 99474
@@ -691650,28 +691330,8 @@ entities:
       parent: 98605
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 350
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 99475
@@ -691681,28 +691341,8 @@ entities:
       parent: 98605
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 350
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 102309
@@ -691712,28 +691352,8 @@ entities:
       parent: 99934
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 350
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 102310
@@ -691743,28 +691363,8 @@ entities:
       parent: 99934
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 350
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 103521
@@ -691781,28 +691381,8 @@ entities:
       parent: 102764
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 350
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 103523
@@ -691813,28 +691393,8 @@ entities:
       parent: 102764
     - type: Lock
       locked: False
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 350
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
   - uid: 103524
@@ -692108,27 +691668,6 @@ entities:
       parent: 104194
     - type: EntityStorage
       open: True
-      removedMasks: 20
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.45,-0.45
-            - 0.45,-0.45
-            - 0.45,0.45
-            - -0.45,0.45
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          - BlobImpassable
-          layer: []
-          density: 60
-          hard: True
-          restitution: 0
-          friction: 0.4
   - uid: 105277
     components:
     - type: Transform
@@ -692137,27 +691676,6 @@ entities:
       parent: 104194
     - type: EntityStorage
       open: True
-      removedMasks: 20
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.45,-0.45
-            - 0.45,-0.45
-            - 0.45,0.45
-            - -0.45,0.45
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          - BlobImpassable
-          layer: []
-          density: 60
-          hard: True
-          restitution: 0
-          friction: 0.4
   - uid: 105278
     components:
     - type: Transform
@@ -692166,26 +691684,6 @@ entities:
       parent: 104194
     - type: EntityStorage
       open: True
-      removedMasks: 20
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.45,-0.45
-            - 0.45,-0.45
-            - 0.45,0.45
-            - -0.45,0.45
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 60
-          hard: True
-          restitution: 0
-          friction: 0.4
 - proto: SurveillanceCameraWirelessRouterConstructed
   entities:
   - uid: 102333
@@ -738319,28 +737817,8 @@ entities:
     - type: Transform
       pos: -8.5,4.5
       parent: 102764
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 75
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
 - proto: WardrobePrisonFilled
@@ -738367,28 +737845,8 @@ entities:
     - type: Transform
       pos: 2.5,-1.5
       parent: 102764
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape: !type:PolygonShape
-            radius: 0.01
-            vertices:
-            - -0.25,-0.48
-            - 0.25,-0.48
-            - 0.25,0.48
-            - -0.25,0.48
-          mask:
-          - Impassable
-          - MidImpassable
-          - LowImpassable
-          layer: []
-          density: 75
-          hard: True
-          restitution: 0
-          friction: 0.4
     - type: EntityStorage
       open: True
-      removedMasks: 85
     - type: PlaceableSurface
       isPlaceable: True
 - proto: WarningPlasma

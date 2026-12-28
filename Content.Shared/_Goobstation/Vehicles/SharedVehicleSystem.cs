@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Actions;
@@ -7,8 +9,6 @@ using Content.Shared.Buckle.Components;
 using Content.Shared.Hands;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
-using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
@@ -149,7 +149,7 @@ public abstract partial class SharedVehicleSystem : EntitySystem
     {
         var driver = args.Buckle.Owner;
 
-        if (!TryComp(driver, out MobMoverComponent? mover) || ent.Comp.Driver != null)
+        if (ent.Comp.Driver != null)
             return;
 
         ent.Comp.Driver = driver;
@@ -214,7 +214,7 @@ public abstract partial class SharedVehicleSystem : EntitySystem
         if (!TryComp<VehicleComponent>(vehicle, out var vehicleComp) || vehicleComp.Driver != driver)
             return;
 
-        RemComp<RelayInputMoverComponent>(driver);
+        RemComp<InputMoverRelayComponent>(driver);
 
         vehicleComp.Driver = null;
 

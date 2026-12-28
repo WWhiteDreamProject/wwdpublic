@@ -1,15 +1,15 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Clothing;
 using Content.Shared.Damage.Components;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
 using Content.Shared.Inventory;
-using Content.Shared.Movement.Systems;
 
 namespace Content.Shared.Damage
 {
     public sealed class SlowOnDamageSystem : EntitySystem
     {
-        [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
+        [Dependency] private readonly MovementModifierSystem _movementSpeedModifierSystem = default!;
 
         public override void Initialize()
         {
@@ -28,7 +28,7 @@ namespace Content.Shared.Damage
             SubscribeLocalEvent<IgnoreSlowOnDamageComponent, ModifySlowOnDamageSpeedEvent>(OnIgnoreModifySpeed);
         }
 
-        private void OnRefreshMovespeed(EntityUid uid, SlowOnDamageComponent component, RefreshMovementSpeedModifiersEvent args)
+        private void OnRefreshMovespeed(EntityUid uid, SlowOnDamageComponent component, ref RefreshMovementSpeedModifiersEvent args)
         {
             if (!EntityManager.TryGetComponent<DamageableComponent>(uid, out var damage))
                 return;
@@ -87,12 +87,12 @@ namespace Content.Shared.Damage
 
         private void OnIgnoreStartup(Entity<IgnoreSlowOnDamageComponent> ent, ref ComponentStartup args)
         {
-            _movementSpeedModifierSystem.RefreshMovementSpeedModifiers(ent);
+            _movementSpeedModifierSystem.RefreshMovementSpeedModifiers(ent.Owner);
         }
 
         private void OnIgnoreShutdown(Entity<IgnoreSlowOnDamageComponent> ent, ref ComponentShutdown args)
         {
-            _movementSpeedModifierSystem.RefreshMovementSpeedModifiers(ent);
+            _movementSpeedModifierSystem.RefreshMovementSpeedModifiers(ent.Owner);
         }
 
         private void OnIgnoreModifySpeed(Entity<IgnoreSlowOnDamageComponent> ent, ref ModifySlowOnDamageSpeedEvent args)

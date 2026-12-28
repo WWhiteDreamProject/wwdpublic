@@ -35,9 +35,12 @@
       types:
         Blunt: 4
   - type: Clickable
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepHull
+  # WD EDIT END
   - type: RequireProjectileTarget
   - type: ThrownItemImmune
   - type: Tag

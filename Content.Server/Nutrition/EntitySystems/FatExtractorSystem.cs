@@ -2,16 +2,13 @@
 using System.Linq;
 using Content.Server.Construction;
 using Content.Server.Nutrition.Components;
-using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
-using Content.Server.Storage.Components;
-using Content.Shared.Emag.Components;
+using Content.Shared._White.Storages.Components;
+using Content.Shared._White.Storages.Systems;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Power;
-using Content.Shared.Storage.Components;
-using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 
@@ -34,8 +31,8 @@ public sealed class FatExtractorSystem : EntitySystem
         SubscribeLocalEvent<FatExtractorComponent, RefreshPartsEvent>(OnRefreshParts);
         SubscribeLocalEvent<FatExtractorComponent, UpgradeExamineEvent>(OnUpgradeExamine);
         SubscribeLocalEvent<FatExtractorComponent, GotEmaggedEvent>(OnGotEmagged);
-        SubscribeLocalEvent<FatExtractorComponent, StorageAfterCloseEvent>(OnClosed);
-        SubscribeLocalEvent<FatExtractorComponent, StorageAfterOpenEvent>(OnOpen);
+        SubscribeLocalEvent<FatExtractorComponent, StorageClosedEvent>(OnClosed);
+        SubscribeLocalEvent<FatExtractorComponent, StorageOpenedEvent>(OnOpen);
         SubscribeLocalEvent<FatExtractorComponent, PowerChangedEvent>(OnPowerChanged);
     }
 
@@ -61,12 +58,12 @@ public sealed class FatExtractorSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnClosed(EntityUid uid, FatExtractorComponent component, ref StorageAfterCloseEvent args)
+    private void OnClosed(EntityUid uid, FatExtractorComponent component, ref StorageClosedEvent args)
     {
         StartProcessing(uid, component);
     }
 
-    private void OnOpen(EntityUid uid, FatExtractorComponent component, ref StorageAfterOpenEvent args)
+    private void OnOpen(EntityUid uid, FatExtractorComponent component, ref StorageOpenedEvent args)
     {
         StopProcessing(uid, component);
     }

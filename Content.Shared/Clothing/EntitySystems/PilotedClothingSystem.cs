@@ -1,7 +1,7 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Inventory.Events;
-using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Storage;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
@@ -123,11 +123,11 @@ public sealed partial class PilotedClothingSystem : EntitySystem
 
         // Clean up components on the Pilot
         var pilotEnt = entity.Comp.Pilot.Value;
-        RemCompDeferred<RelayInputMoverComponent>(pilotEnt);
+        RemCompDeferred<InputMoverRelayComponent>(pilotEnt);
 
         // Clean up components on the Wearer
         var wearerEnt = entity.Comp.Wearer.Value;
-        RemCompDeferred<MovementRelayTargetComponent>(wearerEnt);
+        RemCompDeferred<InputMoverRelayTargetComponent>(wearerEnt);
         RemCompDeferred<PilotedByClothingComponent>(wearerEnt);
 
         // Raise an event on the Pilot

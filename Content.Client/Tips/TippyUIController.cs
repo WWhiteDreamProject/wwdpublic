@@ -1,8 +1,8 @@
 using System.Numerics;
 using Content.Client.Message;
 using Content.Client.Paper.UI;
+using Content.Shared._White.Footsteps.Components;
 using Content.Shared.CCVar;
-using Content.Shared.Movement.Components;
 using Content.Shared.Tips;
 using Robust.Client.GameObjects;
 using Robust.Client.ResourceManagement;
@@ -104,12 +104,12 @@ public sealed class TippyUIController : UIController
                 ? -WaddleRotation
                 : WaddleRotation;
 
-            if (EntityManager.TryGetComponent(_entity, out FootstepModifierComponent? step) && step.FootstepSoundCollection != null)
+            if (EntityManager.TryGetComponent(_entity, out FootstepSoundModifierComponent? step) && step.Sound != null)
             {
-                var audioParams = step.FootstepSoundCollection.Params
+                var audioParams = step.Sound.Params
                     .AddVolume(-7f)
                     .WithVariation(0.1f);
-                _audio.PlayGlobal(step.FootstepSoundCollection, EntityUid.Invalid, audioParams);
+                _audio.PlayGlobal(step.Sound, EntityUid.Invalid, audioParams);
             }
         }
 

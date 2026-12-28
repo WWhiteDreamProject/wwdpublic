@@ -12,9 +12,12 @@
       - state: bananium
   - type: Transform
     anchored: true
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: FootstepClown
+  # WD EDIT END
   - type: Tag
     tags:
       - Catwalk

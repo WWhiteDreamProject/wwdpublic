@@ -7,9 +7,9 @@
   - type: MeleeWeapon
     soundHit:
         path: /Audio/Effects/pop.ogg
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 6
-    baseSprintSpeed : 6
+  - type: InputMover # WD EDIT
+    walkSpeed: 6
+    sprintSpeed: 6
   - type: Sprite
     sprite: DeltaV/Mobs/Animals/shrimp.rsi
     layers:

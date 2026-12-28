@@ -1,8 +1,8 @@
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Hands;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
-using Content.Shared.Movement.Events;
 
 namespace Content.Shared.Interaction;
 
@@ -32,12 +32,12 @@ public partial class SharedInteractionSystem
             args.Cancelled = true;
     }
 
-    private void OnMoveAttempt(EntityUid uid, BlockMovementComponent component, UpdateCanMoveEvent args)
+    private void OnMoveAttempt(EntityUid uid, BlockMovementComponent component, ref UpdateCanMoveEvent args)
     {
         if (component.LifeStage > ComponentLifeStage.Running)
             return;
 
-        args.Cancel(); // no more scurrying around
+        args.CanMove = false; // no more scurrying around
     }
 
     private void CancelEvent(EntityUid uid, BlockMovementComponent component, CancellableEntityEventArgs args)
@@ -47,12 +47,12 @@ public partial class SharedInteractionSystem
 
     private void OnBlockingStartup(EntityUid uid, BlockMovementComponent component, ComponentStartup args)
     {
-        _actionBlockerSystem.UpdateCanMove(uid);
+        _mover.RefreshCanMove(uid); // WD EDIT
     }
 
     private void OnBlockingShutdown(EntityUid uid, BlockMovementComponent component, ComponentShutdown args)
     {
-        _actionBlockerSystem.UpdateCanMove(uid);
+        _mover.RefreshCanMove(uid); // WD EDIT
     }
 }
 

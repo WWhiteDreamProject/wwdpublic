@@ -1,3 +1,5 @@
+using Content.Shared._White.Movement.Components;
+using Content.Shared._White.Movement.Systems;
 using System.Linq;
 using Content.Shared.ActionBlocker;
 using Content.Shared.CCVar;
@@ -5,10 +7,8 @@ using Content.Shared.DoAfter;
 using Content.Shared.Gravity;
 using Content.Shared.Input;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Body.Components;
 using Content.Shared._Shitmed.Body.Organ;
-using Content.Shared.Standing;
 using Content.Shared.Popups;
 using Content.Shared.Stunnable;
 using Robust.Shared.Configuration;
@@ -16,7 +16,6 @@ using Robust.Shared.Input.Binding;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Serialization;
-using Content.Shared.Movement.Components;
 using Content.Shared.Traits.Assorted.Components;
 
 
@@ -29,7 +28,7 @@ public abstract class SharedLayingDownSystem : EntitySystem
     [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!; // WWDP
     [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
+    [Dependency] private readonly MovementModifierSystem _speed = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedGravitySystem _gravity = default!;
     [Dependency] private readonly SharedPopupSystem _popups = default!;
@@ -128,7 +127,7 @@ public abstract class SharedLayingDownSystem : EntitySystem
 
     private void OnRefreshMovementSpeed(EntityUid uid,
         LayingDownComponent component,
-        RefreshMovementSpeedModifiersEvent args)
+        ref RefreshMovementSpeedModifiersEvent args)
     {
         if (!_standing.IsDown(uid))
             return;
@@ -162,7 +161,7 @@ public abstract class SharedLayingDownSystem : EntitySystem
             || body.LegEntities.Count < body.RequiredLegs
             || HasComp<DebrainedComponent>(uid)
             || HasComp<LegsParalyzedComponent>(uid) // WWDP
-            || TryComp<MovementSpeedModifierComponent>(uid, out var movement) && movement.CurrentWalkSpeed == 0)
+            || TryComp<InputMoverComponent>(uid, out var movement) && movement.WalkSpeed == 0)
             return false;
 
         var args = new DoAfterArgs(EntityManager, uid, layingDown.StandingUpTime, new StandingUpDoAfterEvent(), uid)

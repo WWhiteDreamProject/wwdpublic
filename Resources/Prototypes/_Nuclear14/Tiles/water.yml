@@ -55,11 +55,14 @@
         density: 1000
         hard: false
       # Goobstation - fishing
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundSurface
+  - type: FootstepSoundSurface
+    priority: 4
+    sound:
       collection: N14FootstepWater
       params:
         volume: 8
+  # WD EDIT END
   # Goobstation - fishing
   - type: FishingSpot
     fishList: !type:NestedSelector

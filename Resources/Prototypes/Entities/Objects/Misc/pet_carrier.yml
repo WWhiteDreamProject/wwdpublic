@@ -36,7 +36,11 @@
   - type: EntityStorage
     capacity: 1
     airtight: false
-    itemCanStoreMobs: true
+    # WD EDIT START
+    whitelist:
+      components:
+        - MobState
+    # WD EDIT END
   - type: Weldable
   - type: ResistLocker
   - type: PlaceableSurface

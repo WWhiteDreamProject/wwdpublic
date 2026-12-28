@@ -5527,3 +5527,151 @@ Entries:
   id: 579
   time: '2026-12-19T16:39:50.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1175
+- author: Myaflic
+  changes:
+    - type: Add
+      message: Перевод цветов.
+    - type: Remove
+      message: Текст цвета там, где он только мешает.
+  id: 580
+  time: '2026-12-24T13:51:00.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1218
+- author: Myaflic
+  changes:
+    - type: Tweak
+      message: Простым ЛКМ по кукле теперь можно трогать, а не обнимать.
+    - type: Fix
+      message: >-
+        Попап «Вы ~~обняли~~ трогаете Уриста» пишется только тому, кто произвёл
+        необходимое действие.
+  id: 581
+  time: '2026-12-24T14:38:54.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1220
+- author: Spatison
+  changes:
+    - type: Tweak
+      message: Звук открытия и закрытия шкафов и ящиков теперь слышат все рядом.
+    - type: Fix
+      message: >-
+        Кнопка открытия запертого или заваренного хранилища больше не
+        показывается в меню действий.
+  id: 582
+  time: '2026-12-24T15:04:44.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1211
+- author: Kutos
+  changes:
+    - type: Remove
+      message: ТЕНЕВЫЕ АНОМАЛИИ ВЫРЕЗАНЫ
+  id: 583
+  time: '2026-12-25T18:08:01.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1222
+- author: Kutos
+  changes:
+    - type: Tweak
+      message: 'Стоимость импланта светового копья: 12 -> 16'
+    - type: Tweak
+      message: 'Минимальная стоимость импланта светового копья по скидке: 3 -> 5'
+  id: 584
+  time: '2026-12-25T19:10:03.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1223
+- author: Spatison
+  changes:
+    - type: Tweak
+      message: >-
+        Зеркальный щит крававого культа вместо 5-ти секундного стана, сбивает
+        цель с ног на 3 секунды.
+  id: 585
+  time: '2026-12-25T20:03:10.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1224
+- author: Spatison
+  changes:
+    - type: Fix
+      message: >-
+        Исправлена ошибка, из-за которой шаттлы останавливались в
+        гиперпространстве.
+    - type: Fix
+      message: >-
+        Исправлена ошибка, из-за которой персонаж не мог передвигаться в
+        невесомости после включения джетпака.
+  id: 586
+  time: '2026-12-28T09:08:12.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1232
+- author: Kutos
+  changes:
+    - type: Tweak
+      message: >-
+        теперь если онлайн ниже 20, то агенты синдиката получают штраф на кол-во
+        ТК. Вам не нужно 20 тк чтобы заробастить одного СБшника в отделе.
+        Достаточно будет мыла. 
+  id: 587
+  time: '2026-12-28T09:09:54.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1226
+- author: Kutos
+  changes:
+    - type: Tweak
+      message: 'исправлено переключение режима ходьбы по умолчанию '
+  id: 588
+  time: '2026-12-28T09:17:41.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1229
+- author: Myaflic
+  changes:
+    - type: Fix
+      message: https://github.com/WWhiteDreamProject/wwdpublic/issues/1032
+    - type: Tweak
+      message: >-
+        При осмотре персонажа надпись «Его руки связаны!» теперь цианового
+        цвета.
+  id: 589
+  time: '2026-12-28T09:21:38.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1233
+- author: Kutos
+  changes:
+    - type: Add
+      message: Добавлено руководство с описанием рун, конструктов и кровавых заклятий
+    - type: Add
+      message: Появились отдельные роли для конструктов культа и очищенных
+    - type: Tweak
+      message: >-
+        Руна воскрешения теперь стартует с 9 зарядами вместо 3, а одно
+        воскрешение стоит 3 заряда вместо 1
+    - type: Tweak
+      message: >-
+        Руна подношения теперь дает заряды, только если принести в жертву
+        существо с душой
+    - type: Tweak
+      message: >-
+        Боевые руны теперь бьют по рукам при активации. Руна воскрешения и
+        пилоны, наоборот, лечат все части тела
+    - type: Tweak
+      message: У рун теперь есть кд 5 секунд перед повторным использованием
+    - type: Tweak
+      message: >-
+        Совместной активации рун считаются только активные игроки в сознании,
+        которые могут говорить и действовать
+    - type: Tweak
+      message: Жнецу снижен дробящий урон 50 -> 3
+    - type: Tweak
+      message: >-
+        джаггернауту повышены резисты: дробящий, режущий и колющий урон на 10,
+        термический на 5, а святой проходит x2
+    - type: Fix
+      message: >-
+        Некультисты теперь не могут с помощью читов получить доступ к скрытым
+        рецептам культа
+    - type: Fix
+      message: Без крови больше нельзя использовать кровавые заклятия
+    - type: Fix
+      message: >-
+        Меню конструкта не откроется, если осколок души не получилось вставить в
+        оболочку
+    - type: Fix
+      message: Исправлено заклятие создания конструкта и очищение осколков души
+    - type: Fix
+      message: Всякие мелочи
+    - type: Remove
+      message: >-
+        Из кузницы культа убран длинный меч(только из кузницы, призыв снаряжения
+        все еще работает)
+  id: 590
+  time: '2026-12-28T09:59:02.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1225

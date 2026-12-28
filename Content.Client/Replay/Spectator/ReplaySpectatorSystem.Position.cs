@@ -1,4 +1,4 @@
-using Content.Shared.Movement.Components;
+using Content.Shared._White.Movement.Components;
 using Content.Shared.Station.Components;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
@@ -50,7 +50,7 @@ public sealed partial class ReplaySpectatorSystem
         data.World = (new(xform.MapUid.Value, pos), rot);
 
         if (TryComp(player, out InputMoverComponent? mover))
-            data.Eye = (mover.RelativeEntity, mover.TargetRelativeRotation);
+            data.Eye = (mover.Relative, mover.TargetRelativeRotation); // WD EDIT
 
         data.Entity = player;
 
@@ -148,7 +148,7 @@ public sealed partial class ReplaySpectatorSystem
 
         if (data.Eye != null && TryComp(_player.LocalSession.AttachedEntity, out InputMoverComponent? newMover))
         {
-            newMover.RelativeEntity = data.Eye.Value.Ent;
+            newMover.Relative = data.Eye.Value.Ent; // WD EDIT
             newMover.TargetRelativeRotation = newMover.RelativeRotation = data.Eye.Value.Rot;
         }
     }

@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Server._White.Other.BloodLust;
 using Content.Server.Body.Components;
 using Content.Server.Body.Events;
@@ -18,7 +19,6 @@ using Content.Shared.Forensics;
 using Content.Shared.Forensics.Components;
 using Content.Shared.HealthExaminable;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Popups;
@@ -48,7 +48,7 @@ public sealed class BloodstreamSystem : EntitySystem
     [Dependency] private readonly ForensicsSystem _forensicsSystem = default!;
     [Dependency] private readonly HungerSystem _hunger = default!;
     [Dependency] private readonly ThirstSystem _thirst = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!; // WD EDIT
+    [Dependency] private readonly MovementModifierSystem _movementSpeedModifier = default!; // WD EDIT
 
     public override void Initialize()
     {

@@ -128,7 +128,6 @@
   - type: Tag
     tags:
     - CanPilot
-    - FootstepSound
     - DoorBumpOpener
     - SiliconEmotes
     - SiliconMob
@@ -151,6 +150,7 @@
     bloodReagent: IPCCoolant
     cauterizeMessage: null
   - type: CRTVisionOverlay # WD EDIT
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   save: false

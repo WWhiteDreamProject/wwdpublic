@@ -1,8 +1,7 @@
-using Content.Shared.ActionBlocker;
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared.Emoting;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
-using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Movement.Pulling.Systems;
@@ -14,8 +13,8 @@ namespace Content.Shared.Administration;
 // TODO deduplicate with BlockMovementComponent
 public abstract class SharedAdminFrozenSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
+    [Dependency] private readonly SharedMoverController _mover = default!; // WD EDIT
 
     public override void Initialize()
     {
@@ -68,17 +67,17 @@ public abstract class SharedAdminFrozenSystem : EntitySystem
         UpdateCanMove(uid, component, args);
     }
 
-    private void OnUpdateCanMove(EntityUid uid, AdminFrozenComponent component, UpdateCanMoveEvent args)
+    private void OnUpdateCanMove(EntityUid uid, AdminFrozenComponent component, ref UpdateCanMoveEvent args)
     {
         if (component.LifeStage > ComponentLifeStage.Running)
             return;
 
-        args.Cancel();
+        args.CanMove = false;
     }
 
     private void UpdateCanMove(EntityUid uid, AdminFrozenComponent component, EntityEventArgs args)
     {
-        _blocker.UpdateCanMove(uid);
+        _mover.RefreshCanMove(uid); // WD EDIT
     }
 
     private void OnEmoteAttempt(EntityUid uid, AdminFrozenComponent component, EmoteAttemptEvent args)

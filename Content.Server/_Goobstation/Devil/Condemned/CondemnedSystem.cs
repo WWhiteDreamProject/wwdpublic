@@ -4,20 +4,15 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._White.Movement.Controllers;
 using Content.Shared._Goobstation.Devil;
 using Content.Shared._Goobstation.Devil.Condemned;
 using Content.Shared._Goobstation.Religion;
-using Content.Server.IdentityManagement;
 using Content.Server.Polymorph.Systems;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
-using Content.Shared.Interaction.Components;
-using Content.Shared.Movement.Events;
-using Content.Shared.Polymorph;
 using Content.Shared.Popups;
-using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 
 namespace Content.Server._Goobstation.Devil.Condemned;
@@ -82,7 +77,7 @@ public sealed partial class CondemnedSystem : EntitySystem
             || condemned.Comp.CurrentPhase != CondemnedPhase.Waiting)
             return;
 
-        args.Cancel();
+        args.CanMove = false;
     }
 
     public void StartCondemnation(

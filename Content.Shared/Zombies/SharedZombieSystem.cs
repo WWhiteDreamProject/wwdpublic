@@ -1,4 +1,4 @@
-﻿using Content.Shared.Movement.Systems;
+﻿using Content.Shared._White.Movement.Systems;
 using Content.Shared.NameModifier.EntitySystems;
 
 namespace Content.Shared.Zombies;
@@ -14,7 +14,7 @@ public abstract class SharedZombieSystem : EntitySystem
         SubscribeLocalEvent<ZombieComponent, RefreshNameModifiersEvent>(OnRefreshNameModifiers);
     }
 
-    private void OnRefreshSpeed(EntityUid uid, ZombieComponent component, RefreshMovementSpeedModifiersEvent args)
+    private void OnRefreshSpeed(EntityUid uid, ZombieComponent component, ref RefreshMovementSpeedModifiersEvent args)
     {
         var mod = component.ZombieMovementSpeedDebuff;
         args.ModifySpeed(mod, mod);

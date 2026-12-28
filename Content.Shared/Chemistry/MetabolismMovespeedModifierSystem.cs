@@ -1,5 +1,5 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Chemistry.Components;
-using Content.Shared.Movement.Systems;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Chemistry
@@ -8,7 +8,7 @@ namespace Content.Shared.Chemistry
     public sealed class MetabolismMovespeedModifierSystem : EntitySystem
     {
         [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly MovementSpeedModifierSystem _movespeed = default!;
+        [Dependency] private readonly MovementModifierSystem _movespeed = default!;
 
         private readonly List<Entity<MovespeedModifierMetabolismComponent>> _components = new();
 
@@ -22,7 +22,7 @@ namespace Content.Shared.Chemistry
             SubscribeLocalEvent<MovespeedModifierMetabolismComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovespeed);
         }
 
-        private void OnRefreshMovespeed(EntityUid uid, MovespeedModifierMetabolismComponent component, RefreshMovementSpeedModifiersEvent args)
+        private void OnRefreshMovespeed(EntityUid uid, MovespeedModifierMetabolismComponent component, ref RefreshMovementSpeedModifiersEvent args)
         {
             args.ModifySpeed(component.WalkSpeedModifier, component.SprintSpeedModifier);
         }
@@ -54,7 +54,7 @@ namespace Content.Shared.Chemistry
                 _components.RemoveAt(i);
                 EntityManager.RemoveComponent<MovespeedModifierMetabolismComponent>(metabolism);
 
-                _movespeed.RefreshMovementSpeedModifiers(metabolism);
+                _movespeed.RefreshMovementSpeedModifiers(metabolism.Owner);
             }
         }
     }

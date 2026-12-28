@@ -42,10 +42,9 @@
       partType: Head
     - type: Input
       context: "ghost"
-    - type: MovementSpeedModifier
-      baseWalkSpeed: 0
-      baseSprintSpeed: 0
-    - type: InputMover
+    - type: InputMover # WD EDIT
+      walkSpeed: 0
+      sprintSpeed: 0
     - type: GhostOnMove
 
 - type: entity

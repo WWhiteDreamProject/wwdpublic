@@ -115,7 +115,6 @@
   - type: Tag
     tags:
     - CanPilot
-    - FootstepSound
     - DoorBumpOpener
     - SpiderCraft
   - type: ProtectedFromStepTriggers
@@ -137,9 +136,9 @@
       types:
         Blunt: 0.05 #per second, scales with pressure and other constants. Reduced Damage. This allows medicine to heal faster than damage.
   - type: MovementAlwaysTouching
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 3.0
-    baseSprintSpeed : 5.0
+  - type: InputMover # WD EDIT
+    walkSpeed : 3.0
+    sprintSpeed : 5.0
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
     normalState: Generic_mob_burning
@@ -151,6 +150,7 @@
     leftBarePrint: "footprint-left-bare-spider"
     rightBarePrint: "footprint-right-bare-spider"
   - type: NoSlip
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   save: false

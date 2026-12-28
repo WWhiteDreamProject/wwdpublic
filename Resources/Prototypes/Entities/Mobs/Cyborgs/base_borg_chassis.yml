@@ -30,9 +30,9 @@
         - MobMask
         layer:
         - MobLayer
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.5
-    baseSprintSpeed : 4.5
+  - type: InputMover # WD EDIT
+    walkSpeed: 2.5
+    sprintSpeed: 4.5
   - type: Sprite
     sprite: Mobs/Silicon/chassis.rsi
   - type: RotationVisuals
@@ -157,9 +157,12 @@
     sounds:
       Unsexed: UnisexSilicon
   - type: UnblockableSpeech
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       collection: FootstepBorg
+  # WD EDIT END
   - type: Construction
     graph: Cyborg
     node: cyborg
@@ -234,7 +237,6 @@
   - type: Tag
     tags:
     - DoorBumpOpener
-    - FootstepSound
     - CanPilot
     - SiliconEmotes
     - SiliconMob
@@ -264,6 +266,7 @@
   - type: TwistedConstructionTarget
     replacementProto: ConstructShell
   - type: CRTVisionOverlay
+  - type: FootstepSound
   # WD EDIT END
 
 - type: entity

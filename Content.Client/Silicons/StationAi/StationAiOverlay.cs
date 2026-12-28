@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Components;
 using System.Numerics;
 using Content.Shared.Silicons.StationAi;
 using Robust.Client.Graphics;
@@ -7,7 +8,6 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
-using Content.Shared.Movement.Components; // Shitmed - Starlight Abductors Change
 
 namespace Content.Client.Silicons.StationAi;
 
@@ -55,8 +55,8 @@ public sealed class StationAiOverlay : Overlay
         // Shitmed - Starlight Abductors Change Start
         if (_entManager.TryGetComponent(playerEnt, out StationAiOverlayComponent? stationAiOverlay)
             && stationAiOverlay.AllowCrossGrid
-            && _entManager.TryGetComponent(playerEnt, out RelayInputMoverComponent? relay))
-            playerEnt = relay.RelayEntity;
+            && _entManager.TryGetComponent(playerEnt, out InputMoverRelayComponent? relay))
+            playerEnt = relay.Target; // WD EDIT
         // Shitmed Change End
 
         _entManager.TryGetComponent(playerEnt, out TransformComponent? playerXform);

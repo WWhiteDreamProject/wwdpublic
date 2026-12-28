@@ -1,3 +1,4 @@
+using Content.Shared._White.Movement.Controllers;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared._White.Move;
@@ -8,23 +9,21 @@ using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
 using Content.Shared.IdentityManagement;
-using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Popups;
 using Content.Shared.Pulling.Events;
-using Content.Shared.Rotation;
 using Content.Shared.Standing;
 using Content.Shared.Storage.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
-using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Shared._White.Storages.Systems;
 
 namespace Content.Shared.Buckle;
 
@@ -46,7 +45,7 @@ public abstract partial class SharedBuckleSystem
         SubscribeLocalEvent<BuckleComponent, PullStartedMessage>(OnPullStarted);
         SubscribeLocalEvent<BuckleComponent, UnbuckleAlertEvent>(OnUnbuckleAlert);
 
-        SubscribeLocalEvent<BuckleComponent, InsertIntoEntityStorageAttemptEvent>(OnBuckleInsertIntoEntityStorageAttempt);
+        SubscribeLocalEvent<BuckleComponent, AttemptGotInsertedIntoStorageEvent>(OnBuckleInsertIntoEntityStorageAttempt);
 
         SubscribeLocalEvent<BuckleComponent, PreventCollideEvent>(OnBucklePreventCollide);
         SubscribeLocalEvent<BuckleComponent, DownAttemptEvent>(OnBuckleDownAttempt);
@@ -147,7 +146,7 @@ public abstract partial class SharedBuckleSystem
 
     #endregion
 
-    private void OnBuckleInsertIntoEntityStorageAttempt(EntityUid uid, BuckleComponent component, ref InsertIntoEntityStorageAttemptEvent args)
+    private void OnBuckleInsertIntoEntityStorageAttempt(EntityUid uid, BuckleComponent component, ref AttemptGotInsertedIntoStorageEvent args)
     {
         if (component.Buckled)
             args.Cancelled = true;
@@ -177,10 +176,10 @@ public abstract partial class SharedBuckleSystem
             args.Cancel();
     }
 
-    private void OnBuckleUpdateCanMove(EntityUid uid, BuckleComponent component, UpdateCanMoveEvent args)
+    private void OnBuckleUpdateCanMove(EntityUid uid, BuckleComponent component, ref UpdateCanMoveEvent args)
     {
         if (component.Buckled)
-            args.Cancel();
+            args.CanMove = false;
     }
 
     // WD EDIT START
@@ -219,7 +218,7 @@ public abstract partial class SharedBuckleSystem
 
         buckle.Comp.BuckledTo = strap;
         buckle.Comp.BuckleTime = _gameTiming.CurTime;
-        ActionBlocker.UpdateCanMove(buckle);
+        _mover.RefreshCanMove(buckle.Owner); // WD EDIT
         Appearance.SetData(buckle, StrapVisuals.State, buckle.Comp.Buckled);
         Dirty(buckle);
     }

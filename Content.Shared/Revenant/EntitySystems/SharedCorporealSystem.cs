@@ -1,7 +1,7 @@
+using Content.Shared._White.Movement.Systems;
 using Content.Shared.Physics;
 using Robust.Shared.Physics;
 using System.Linq;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Revenant.Components;
 using Robust.Shared.Physics.Systems;
 
@@ -15,7 +15,7 @@ namespace Content.Shared.Revenant.EntitySystems;
 public abstract class SharedCorporealSystem : EntitySystem
 {
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private readonly MovementModifierSystem _movement = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
 
     public override void Initialize()
@@ -27,7 +27,7 @@ public abstract class SharedCorporealSystem : EntitySystem
         SubscribeLocalEvent<CorporealComponent, RefreshMovementSpeedModifiersEvent>(OnRefresh);
     }
 
-    private void OnRefresh(EntityUid uid, CorporealComponent component, RefreshMovementSpeedModifiersEvent args)
+    private void OnRefresh(EntityUid uid, CorporealComponent component, ref RefreshMovementSpeedModifiersEvent args)
     {
         args.ModifySpeed(component.MovementSpeedDebuff, component.MovementSpeedDebuff);
     }

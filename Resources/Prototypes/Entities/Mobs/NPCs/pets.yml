@@ -724,7 +724,6 @@
     - CannotSuicide
     - VimPilot
     - DoorBumpOpener
-    - FootstepSound
   - type: StealTarget
     stealGroup: AnimalShiva
   - type: SolutionContainerManager
@@ -744,6 +743,7 @@
     tags:
     - Security
     - Brig
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   name: Willow
@@ -766,7 +766,6 @@
     tags:
     - CannotSuicide
     - DoorBumpOpener
-    - FootstepSound
   - type: GhostRole
     prob: 0.25
     name: ghost-role-information-willow-name
@@ -775,6 +774,7 @@
   - type: GhostTakeoverAvailable
   - type: Loadout
     prototypes: [ BoxingKangarooGear ]
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   name: Smile
@@ -803,15 +803,17 @@
     thresholds:
       0: Alive
       200: Dead
-  - type: FootstepModifier
-    footstepSoundCollection:
+  # WD EDIT START: FootstepModifier -> FootstepSoundModifier
+  - type: FootstepSoundModifier
+    priority: 1
+    sound:
       path: /Audio/Effects/Footsteps/slime1.ogg
       params:
         volume: -6
+  # WD EDIT END
   - type: CanEscapeInventory
   - type: Tag
     tags:
-    - FootstepSound
     - CannotSuicide
     - VimPilot
   - type: DamageStateVisuals
@@ -909,6 +911,7 @@
         type: StorageBoundUserInterface
       enum.StoreUiKey.Key:
         type: StoreBoundUserInterface
+  - type: FootstepSound # WD EDIT
 
 - type: entity
   name: Pun Pun

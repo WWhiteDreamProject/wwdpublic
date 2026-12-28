@@ -32,12 +32,11 @@
         density: 13
         mask:
         - GhostImpassable
-  - type: MovementSpeedModifier
-    baseSprintSpeed: 8
-    baseWalkSpeed: 5
   - type: MovementIgnoreGravity
   #- type: PsionicallyInvisible
-  - type: InputMover
+  - type: InputMover # WD EDIT
+    sprintSpeed: 8
+    walkSpeed: 5
   - type: Appearance
   - type: Eye
     drawFov: false
