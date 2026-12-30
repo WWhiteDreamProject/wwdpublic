@@ -1,0 +1,14 @@
+tts-voice-name-dmitri = Дмитрий
+tts-voice-name-irina = Ирина
+tts-voice-name-april420 = Апрель
+tts-voice-name-dict = Диктор
+tts-voice-name-fr6800 = Фр
+tts-voice-name-igm3500 = IGM
+tts-voice-name-kat580 = Кат
+tts-voice-name-mari = Мари
+tts-voice-name-nara426 = Нара
+tts-voice-name-pvo240 = ПВО
+tts-voice-name-sova200 = Сова
+tts-voice-name-sushkov = Сушков
+tts-voice-name-terra5319 = Терра
+tts-voice-name-puriso = Пурисо

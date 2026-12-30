@@ -66,14 +66,14 @@ public abstract class SharedHumanoidAppearanceSystem : EntitySystem
     [ValidatePrototypeId<BodyTypePrototype>]
     public const string DefaultBodyType = "HumanNormal";
 
-    public const string DefaultVoice = "Aidar";
+    public const string DefaultVoice = "Dmitri";
     public const string DefaultBarkVoice = "Txt1";
 
     public static readonly Dictionary<Sex, string> DefaultSexVoice = new()
     {
-        { Sex.Male, "Aidar" },
-        { Sex.Female, "Kseniya" },
-        { Sex.Unsexed, "Baya" },
+        { Sex.Male, "Dmitri" },
+        { Sex.Female, "Irina" },
+        { Sex.Unsexed, "Dmitri" },
     };
     // WD EDIT END
 
