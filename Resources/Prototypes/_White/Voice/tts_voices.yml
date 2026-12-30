@@ -5,18 +5,6 @@
   speaker: ru_RU-april420-medium
 
 - type: ttsVoice
-  id: April682
-  name: tts-voice-name-april682
-  sex: Female
-  speaker: ru_RU-april682-medium
-
-- type: ttsVoice
-  id: April762
-  name: tts-voice-name-april762
-  sex: Female
-  speaker: ru_RU-april762-medium
-
-- type: ttsVoice
   id: Dict
   name: tts-voice-name-dict
   sex: Male
@@ -39,18 +27,6 @@
   name: tts-voice-name-igm3500
   sex: Male
   speaker: ru_RU-igm3500-medium
-
-- type: ttsVoice
-  id: Igm3602
-  name: tts-voice-name-igm3602
-  sex: Male
-  speaker: ru_RU-igm3602-medium
-
-- type: ttsVoice
-  id: Igm3804
-  name: tts-voice-name-igm3804
-  sex: Male
-  speaker: ru_RU-igm3804-medium
 
 - type: ttsVoice
   id: Irina
@@ -105,24 +81,6 @@
   name: tts-voice-name-terra5319
   sex: Female
   speaker: ru_RU-terra-medium_epoch5319
-
-- type: ttsVoice
-  id: Terra5839
-  name: tts-voice-name-terra5839
-  sex: Female
-  speaker: ru_RU-terra-medium_epoch5839
-
-- type: ttsVoice
-  id: Terra5862
-  name: tts-voice-name-terra5862
-  sex: Female
-  speaker: ru_RU-terra5862-medium
-
-- type: ttsVoice
-  id: Terra5871
-  name: tts-voice-name-terra5871
-  sex: Female
-  speaker: ru_RU-terra5871-medium
 
 - type: ttsVoice
   id: Puriso
