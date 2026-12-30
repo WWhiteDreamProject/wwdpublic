@@ -5689,3 +5689,10 @@ Entries:
   id: 592
   time: '2026-12-28T19:04:53.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1237
+- author: Cinkafox
+  changes:
+    - type: Tweak
+      message: Изменены файлы для работы с TTS
+  id: 593
+  time: '2026-12-30T17:59:35.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1238
