@@ -228,15 +228,15 @@
     contents:
     - id: EncryptionKeySyndie
     - id: MindSlaveImplanter
-      amount: 3
+      amount: 2
+    - id: NocturineChemistryBottle
+    - id: HypopenBox
+    - id: RadioJammer
     - id: WeaponShotgunSawn
-    - id: BoxLethalshot
+    - id: BoxBeanbag
     - id: Machete
     - id: Handcuffs
       amount: 3
-    - id: NocturineChemistryBottle
-    - id: NocturineChemistryBottle
-    - id: HypopenBox
     - id: ClothingMaskMuzzle
     - id: ClothingEyesBlindfold
 
