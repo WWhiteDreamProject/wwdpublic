@@ -8,7 +8,6 @@ tts-voice-name-kat580 = Кат
 tts-voice-name-mari = Мари
 tts-voice-name-nara426 = Нара
 tts-voice-name-pvo240 = ПВО
-tts-voice-name-scituzer = Скитузер
 tts-voice-name-sova200 = Сова
 tts-voice-name-sushkov = Сушков
 tts-voice-name-terra5319 = Терра

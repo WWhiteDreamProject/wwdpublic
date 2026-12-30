@@ -59,12 +59,6 @@
   speaker: ru_RU-pvo240-medium
 
 - type: ttsVoice
-  id: Scituzer
-  name: tts-voice-name-scituzer
-  sex: Male
-  speaker: ru_RU-scituzer2-medium
-
-- type: ttsVoice
   id: Sova200
   name: tts-voice-name-sova200
   sex: Female
