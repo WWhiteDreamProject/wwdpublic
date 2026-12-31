@@ -82,7 +82,7 @@ public sealed class TTSSystem : EntitySystem
         var data = ev.IsRadio ? TTSRadioFilter.Apply(ev.Data) : ev.Data;
 
         using var memoryStream = new MemoryStream(data);
-        var audioResource = _audioManager.LoadAudio(memoryStream);
+        var audioResource = _audioManager.LoadAudioWav(memoryStream);
 
         var audioParams = AudioParams.Default
             .WithVolume(AdjustVolume(ev.IsWhisper, ev.IsRadio))
@@ -122,44 +122,5 @@ public sealed class TTSSystem : EntitySystem
     private float AdjustDistance(bool isWhisper)
     {
         return isWhisper ? SharedChatSystem.WhisperMuffledRange : SharedChatSystem.VoiceRange;
-    }
-}
-
-
-public static class AudioManagerHelper
-{
-    // from: https://en.wikipedia.org/wiki/List_of_file_signatures
-    private static readonly byte[] OggSignature = { (byte) 'O', (byte) 'g', (byte) 'g', (byte) 'S' };
-    private static readonly byte[] RiffSignature = { (byte) 'R', (byte) 'I', (byte) 'F', (byte) 'F' };
-    private const int WavSignatureStart = 8; // RIFF????WAVE
-    private static readonly byte[] WavSignature = { (byte) 'W', (byte) 'A', (byte) 'V', (byte) 'E' };
-    private const int MaxSignatureLength = 12; // RIFF????WAVE
-
-    public static AudioStream LoadAudio(this IAudioManager audioManager, Stream fileStream)
-    {
-        var seekableStream = fileStream.CanSeek ? fileStream : fileStream.CopyToMemoryStream();
-        byte[] signature = seekableStream.ReadExact(MaxSignatureLength);
-        seekableStream.Seek(0, SeekOrigin.Begin);
-
-        if (signature[..OggSignature.Length].SequenceEqual(OggSignature))
-        {
-            return audioManager.LoadAudioOggVorbis(seekableStream);
-        }
-
-        if (signature[..RiffSignature.Length].SequenceEqual(RiffSignature)
-            && signature[WavSignatureStart..MaxSignatureLength].SequenceEqual(WavSignature))
-        {
-            return audioManager.LoadAudioWav(seekableStream);
-        }
-
-        throw new NotSupportedException("Unable to load audio files outside of ogg Vorbis or PCM wav");
-    }
-
-    internal static MemoryStream CopyToMemoryStream(this Stream stream)
-    {
-        var ms = new MemoryStream();
-        stream.CopyTo(ms);
-        ms.Seek(0, SeekOrigin.Begin);
-        return ms;
     }
 }
