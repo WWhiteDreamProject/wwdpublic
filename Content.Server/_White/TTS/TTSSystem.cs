@@ -3,12 +3,14 @@ using System.Threading.Tasks;
 using Content.Server._White.Hearing;
 using Content.Server.Chat.Systems;
 using Content.Server.Language;
+using Content.Server.Radio.EntitySystems;
 using Content.Shared._White.CCVar;
 using Content.Shared._White.TTS;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
 using Content.Shared.Language;
 using Content.Shared.Language.Components;
+using Content.Shared.Radio;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -23,6 +25,7 @@ public sealed partial class TTSSystem : EntitySystem
     [Dependency] private readonly TTSManager _ttsManager = default!;
     [Dependency] private readonly SharedTransformSystem _xforms = default!;
     [Dependency] private readonly LanguageSystem _language = default!;
+    [Dependency] private readonly RadioSystem _radio = default!;
 
     private const int MaxMessageChars = 100 * 2; // same as SingleBubbleCharLimit * 2
     private bool _isEnabled;
@@ -31,7 +34,8 @@ public sealed partial class TTSSystem : EntitySystem
     {
         _cfg.OnValueChanged(WhiteCVars.TTSEnabled, v => _isEnabled = v, true);
 
-        SubscribeLocalEvent<TTSComponent, EntitySpokeEvent>(OnEntitySpoke);
+        // Runs before the radio systems so we can read args.Channel before it is cleared.
+        SubscribeLocalEvent<TTSComponent, EntitySpokeEvent>(OnEntitySpoke, before: new[] { typeof(RadioSystem), typeof(HeadsetSystem) });
 
         SubscribeLocalEvent<TransformSpeechEvent>(OnTransformSpeech);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _ttsManager.ResetCache());
@@ -55,16 +59,19 @@ public sealed partial class TTSSystem : EntitySystem
         if (!_prototypeManager.TryIndex(voiceId, out var protoVoice))
             return;
 
+        // Speaking into a radio channel (e.g. ":c Hello") is routed through the whisper path with a channel set.
+        var isRadio = args.Channel != null;
+
         if (args.IsWhisper)
         {
-            HandleWhisper(uid, args.Message, args.Language, protoVoice.Speaker);
+            HandleWhisper(uid, args.Message, args.Language, protoVoice.Speaker, isRadio, args.Channel);
             return;
         }
 
-        HandleSay(uid, args.Message, args.Language, protoVoice.Speaker);
+        HandleSay(uid, args.Message, args.Language, protoVoice.Speaker, isRadio);
     }
 
-    private async void HandleSay(EntityUid uid, string message, LanguagePrototype language, string speaker)
+    private async void HandleSay(EntityUid uid, string message, LanguagePrototype language, string speaker, bool isRadio)
     {
         var normal = await GenerateTTS(message, speaker);
         if (normal is null)
@@ -81,21 +88,22 @@ public sealed partial class TTSSystem : EntitySystem
             if (!session.AttachedEntity.HasValue)
                 continue;
 
-            if (EntityManager.HasComponent<DeafComponent>(session.AttachedEntity.Value))
+            if (HasComp<DeafComponent>(session.AttachedEntity.Value))
                 continue;
 
-            EntityManager.TryGetComponent(session.AttachedEntity.Value, out LanguageSpeakerComponent? lang);
+            TryComp(session.AttachedEntity.Value, out LanguageSpeakerComponent? lang);
+
             if (_language.CanUnderstand(new(session.AttachedEntity.Value, lang), language.ID))
                 nilter.AddPlayer(session);
             else
                 lilter.AddPlayer(session);
         }
 
-        RaiseNetworkEvent(new PlayTTSEvent(normal, GetNetEntity(uid)), nilter);
-        RaiseNetworkEvent(new PlayTTSEvent(obfuscated, GetNetEntity(uid)), lilter, false);
+        RaiseNetworkEvent(new PlayTTSEvent(normal, GetNetEntity(uid), false, isRadio), nilter);
+        RaiseNetworkEvent(new PlayTTSEvent(obfuscated, GetNetEntity(uid), false, isRadio), lilter, false);
     }
 
-    private async void HandleWhisper(EntityUid uid, string message, LanguagePrototype language, string speaker)
+    private async void HandleWhisper(EntityUid uid, string message, LanguagePrototype language, string speaker, bool isRadio, RadioChannelPrototype? channel)
     {
         var normal = await GenerateTTS(message, speaker, true);
         if (normal is null)
@@ -128,8 +136,12 @@ public sealed partial class TTSSystem : EntitySystem
                 lilter.AddPlayer(session);
         }
 
-        RaiseNetworkEvent(new PlayTTSEvent(normal, GetNetEntity(uid), true), nilter);
-        RaiseNetworkEvent(new PlayTTSEvent(obfuscated, GetNetEntity(uid), true), lilter, false);
+        RaiseNetworkEvent(new PlayTTSEvent(normal, GetNetEntity(uid), true, isRadio), nilter);
+        RaiseNetworkEvent(new PlayTTSEvent(obfuscated, GetNetEntity(uid), true, isRadio), lilter, false);
+
+        // Broadcast the voice to every radio listener on the channel.
+        if (isRadio && channel != null && TryGetRadioSource(uid, channel, out var radioSource))
+            BroadcastRadioTts(uid, channel, radioSource, normal, obfuscated, language);
     }
 
     private readonly Dictionary<string, Task<byte[]?>> _ttsTasks = new();

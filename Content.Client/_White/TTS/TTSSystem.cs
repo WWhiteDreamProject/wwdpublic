@@ -4,6 +4,7 @@ using Content.Shared._White.CCVar;
 using Content.Shared.Chat;
 using Content.Shared._White.TTS;
 using Robust.Client.Audio;
+using Robust.Client.ResourceManagement;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -20,6 +21,7 @@ public sealed class TTSSystem : EntitySystem
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IAudioManager _audioManager = default!;
+    [Dependency] private readonly IResourceCache _resourceCache = default!;
 
     private ISawmill _sawmill = default!;
 
@@ -28,13 +30,20 @@ public sealed class TTSSystem : EntitySystem
     /// </summary>
     private const float WhisperFade = 4f;
 
+    /// <summary>
+    /// Reducing the volume of the TTS when it comes through a radio. Will be converted to logarithm.
+    /// </summary>
+    private const float RadioFade = 4f;
+
     private float _volume = 0.0f;
     private static ulong _shareIdx = 0;
 
     private bool _clientSideEnabled;
+    private AudioResource _radioAmbient = default!;
 
     public override void Initialize()
     {
+        _radioAmbient = _resourceCache.GetResource<AudioResource>("/Audio/_White/TTS/radio.wav");
         _sawmill = Logger.GetSawmill("tts");
         _cfg.OnValueChanged(WhiteCVars.TTSVolume, OnTtsVolumeChanged, true);
         _cfg.OnValueChanged(WhiteCVars.VoiceType, OnVoiceTypeChanged, true);
@@ -70,11 +79,16 @@ public sealed class TTSSystem : EntitySystem
 
         _sawmill.Verbose($"Play TTS audio {ev.Data.Length} bytes from {ev.SourceUid} entity");
 
-        using var memoryStream = new MemoryStream(ev.Data);
+        var data = ev.IsRadio ? TTSRadioFilter.Apply(ev.Data) : ev.Data;
+
+        if (ev.IsRadio)
+            PlayRadioAmbient();
+
+        using var memoryStream = new MemoryStream(data);
         var audioResource = _audioManager.LoadAudioWav(memoryStream);
 
         var audioParams = AudioParams.Default
-            .WithVolume(AdjustVolume(ev.IsWhisper))
+            .WithVolume(AdjustVolume(ev.IsWhisper, ev.IsRadio))
             .WithMaxDistance(AdjustDistance(ev.IsWhisper));
 
         if (ev.SourceUid != null)
@@ -89,14 +103,22 @@ public sealed class TTSSystem : EntitySystem
         }
     }
 
-    private float AdjustVolume(bool isWhisper)
+    private float AdjustVolume(bool isWhisper, bool isRadio)
     {
         var volume = SharedAudioSystem.GainToVolume(_volume);
 
         if (isWhisper)
             volume -= SharedAudioSystem.GainToVolume(WhisperFade);
 
+        if (isRadio)
+            volume -= SharedAudioSystem.GainToVolume(RadioFade);
+
         return volume;
+    }
+
+    private void PlayRadioAmbient()
+    {
+        _audio.PlayGlobal(_radioAmbient, null, AudioParams.Default.WithVolume(_volume - RadioFade - RadioFade));
     }
 
     private float AdjustDistance(bool isWhisper)
