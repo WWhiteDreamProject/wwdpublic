@@ -1,4 +1,5 @@
-﻿using Content.Shared._White.TTS;
+﻿using System.Text;
+using Content.Shared._White.TTS;
 using Content.Shared.Dataset;
 using Content.Shared.Prototypes;
 using Content.Shared.Random.Helpers;
@@ -20,9 +21,8 @@ public sealed partial class TTSSystem
         if (!_isEnabled || !_prototypeManager.TryIndex<TTSVoicePrototype>(ev.VoiceId, out var protoVoice))
             return;
 
-        var rawText = _robustRandom.Pick(_prototypeManager.Index(SampleTextsPrototype));
-        var txt = Loc.GetString(rawText);
-        var cacheId = GetCacheId(protoVoice, $"{nameof(VoiceRequestType.Preview)}-{string.GetHashCode(txt)}");
+        var txt = _robustRandom.Pick(_prototypeManager.Index(SampleTextsPrototype));
+        var cacheId = GetCacheId(protoVoice, $"{nameof(VoiceRequestType.Preview)}-{StableHash(txt)}");
 
         var cached = await GetFromCache(cacheId);
         if (cached != null)
@@ -38,5 +38,14 @@ public sealed partial class TTSSystem
         RaiseNetworkEvent(new PlayTTSEvent(soundData), Filter.SinglePlayer(args.SenderSession), false); // not record for replay
 
         await SaveVoiceCache(cacheId, soundData);
+    }
+
+    /// <summary>
+    /// Stable, run-independent hash used for persistent cache file names. Unlike
+    /// <see cref="string.GetHashCode"/>, it produces the same value across processes/restarts.
+    /// </summary>
+    private static string StableHash(string text)
+    {
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(text)));
     }
 }
