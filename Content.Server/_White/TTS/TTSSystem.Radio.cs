@@ -33,7 +33,37 @@ public sealed partial class TTSSystem
             if (receiver == radioSource)
                 continue;
 
-            if (TryGetListeningEntity(receiver, out var listener))
+            // Held radios with an enabled speaker relay the voice in-world (the holder is part of that
+            // audience, at distance zero), so check for a speaker before treating it as a personal listener.
+            if (HasComp<RadioSpeakerComponent>(receiver))
+            {
+                // Intercom / wall-mounted / handheld radio speaker: relay the voice in-world near the speaker,
+                // splitting listeners by whether they understand the language.
+                var nilter = Filter.Empty();
+                var lilter = Filter.Empty();
+                foreach (var session in Filter.Pvs(receiver).Recipients)
+                {
+                    if (!session.AttachedEntity.HasValue)
+                        continue;
+
+                    var listenerUid = session.AttachedEntity.Value;
+                    if (listenerUid == messageSource)
+                        continue;
+
+                    if (HasComp<DeafComponent>(listenerUid))
+                        continue;
+
+                    TryComp(listenerUid, out LanguageSpeakerComponent? lang);
+                    if (_language.CanUnderstand(new(listenerUid, lang), language.ID))
+                        nilter.AddPlayer(session);
+                    else
+                        lilter.AddPlayer(session);
+                }
+
+                RaiseNetworkEvent(new PlayTTSEvent(normal, GetNetEntity(receiver), false, true), nilter);
+                RaiseNetworkEvent(new PlayTTSEvent(obfuscated, GetNetEntity(receiver), false, true), lilter);
+            }
+            else if (TryGetListeningEntity(receiver, out var listener))
             {
                 // Don't echo the speaker's own voice back to them.
                 if (listener == messageSource)
@@ -49,11 +79,6 @@ public sealed partial class TTSSystem
                 var data = _language.CanUnderstand(new(listener, lang), language.ID) ? normal : obfuscated;
 
                 RaiseNetworkEvent(new PlayTTSEvent(data, null, false, true), actor.PlayerSession);
-            }
-            else if (HasComp<RadioSpeakerComponent>(receiver))
-            {
-                // Intercom / wall-mounted radio speaker: relay the voice in-world near the speaker.
-                RaiseNetworkEvent(new PlayTTSEvent(normal, GetNetEntity(receiver), false, true), Filter.Pvs(receiver));
             }
         }
     }

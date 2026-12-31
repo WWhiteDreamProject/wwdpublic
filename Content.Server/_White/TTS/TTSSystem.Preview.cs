@@ -22,7 +22,7 @@ public sealed partial class TTSSystem
 
         var rawText = _robustRandom.Pick(_prototypeManager.Index(SampleTextsPrototype));
         var txt = Loc.GetString(rawText);
-        var cacheId = GetCacheId(protoVoice, $"{nameof(VoiceRequestType.Preview)}-{txt.GetHashCode()}");
+        var cacheId = GetCacheId(protoVoice, $"{nameof(VoiceRequestType.Preview)}-{string.GetHashCode(txt)}");
 
         var cached = await GetFromCache(cacheId);
         if (cached != null)
