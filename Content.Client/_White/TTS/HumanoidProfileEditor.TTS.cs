@@ -62,6 +62,6 @@ public sealed partial class HumanoidProfileEditor
         if (Profile is null)
             return;
 
-        _entManager.System<TTSSystem>().RequestGlobalTTS(VoiceRequestType.Preview,Profile.Voice);
+        _entManager.System<TTSSystem>().RequestGlobalTTS(Profile.Voice);
     }
 }
