@@ -62,9 +62,15 @@ public sealed partial class TTSSystem : EntitySystem
         // Speaking into a radio channel (e.g. ":c Hello") is routed through the whisper path with a channel set.
         var isRadio = args.Channel != null;
 
+        // Capture the actual radio transmitter synchronously, before any TTS generation (await), so that
+        // unequipping a headset mid-generation doesn't cancel the radio copy of an already-transmitted phrase.
+        EntityUid? radioSource = null;
+        if (isRadio && args.Channel != null && TryGetRadioSource(uid, args.Channel, out var src))
+            radioSource = src;
+
         if (args.IsWhisper)
         {
-            HandleWhisper(uid, args.Message, args.Language, protoVoice.Speaker, isRadio, args.Channel);
+            HandleWhisper(uid, args.Message, args.Language, protoVoice.Speaker, isRadio, args.Channel, radioSource);
             return;
         }
 
@@ -103,7 +109,7 @@ public sealed partial class TTSSystem : EntitySystem
         RaiseNetworkEvent(new PlayTTSEvent(obfuscated, GetNetEntity(uid), false), lilter, false);
     }
 
-    private async void HandleWhisper(EntityUid uid, string message, LanguagePrototype language, string speaker, bool isRadio, RadioChannelPrototype? channel)
+    private async void HandleWhisper(EntityUid uid, string message, LanguagePrototype language, string speaker, bool isRadio, RadioChannelPrototype? channel, EntityUid? radioSource)
     {
         var normal = await GenerateTTS(message, speaker, true);
         if (normal is null)
@@ -139,9 +145,10 @@ public sealed partial class TTSSystem : EntitySystem
         RaiseNetworkEvent(new PlayTTSEvent(normal, GetNetEntity(uid), true), nilter);
         RaiseNetworkEvent(new PlayTTSEvent(obfuscated, GetNetEntity(uid), true), lilter, false);
 
-        // Broadcast the voice to every radio listener on the channel.
-        if (isRadio && channel != null && TryGetRadioSource(uid, channel, out var radioSource))
-            BroadcastRadioTts(uid, channel, radioSource, normal, obfuscated, language);
+        // Broadcast the voice to every radio listener on the channel. The transmitter was captured before
+        // generation; only skip if it no longer exists (e.g. deleted while we were generating).
+        if (isRadio && channel != null && radioSource is { } source && !TerminatingOrDeleted(source))
+            BroadcastRadioTts(uid, channel, source, normal, obfuscated, language);
     }
 
     private readonly Dictionary<string, Task<byte[]?>> _ttsTasks = new();
