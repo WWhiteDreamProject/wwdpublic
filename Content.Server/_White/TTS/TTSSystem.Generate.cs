@@ -29,17 +29,16 @@ public sealed partial class TTSSystem
         // Создаем уникальный ключ на основе всех аргументов
         var taskKey = $"{textSanitized}_{speaker}_{isWhisper}";
 
-        // Блокируем доступ к словарю, чтобы избежать гонки
+        // Получаем или создаём задачу под семафором, но не ожидаем её под семафором
+        Task<byte[]?> task;
         await _lock.WaitAsync();
         try
         {
-            // Если задача уже выполняется для этого набора аргументов, ждем её завершения
-            if (_ttsTasks.TryGetValue(taskKey, out var existingTask))
-                return await existingTask;
-
-            // Создаем задачу и сохраняем её в словарь
-            var newTask = _ttsManager.ConvertTextToSpeech(speaker, textSsml);
-            _ttsTasks[taskKey] = newTask;
+            if (!_ttsTasks.TryGetValue(taskKey, out task!))
+            {
+                task = _ttsManager.ConvertTextToSpeech(speaker, textSsml);
+                _ttsTasks[taskKey] = task;
+            }
         }
         finally
         {
@@ -48,8 +47,7 @@ public sealed partial class TTSSystem
 
         try
         {
-            // Ожидаем завершения задачи
-            return await _ttsTasks[taskKey];
+            return await task;
         }
         finally
         {
@@ -57,7 +55,8 @@ public sealed partial class TTSSystem
             await _lock.WaitAsync();
             try
             {
-                _ttsTasks.Remove(taskKey);
+                if (_ttsTasks.TryGetValue(taskKey, out var current) && ReferenceEquals(current, task))
+                    _ttsTasks.Remove(taskKey);
             }
             finally
             {
