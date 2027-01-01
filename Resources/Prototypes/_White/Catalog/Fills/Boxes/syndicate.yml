@@ -1,7 +1,7 @@
 ﻿- type: entity
   name: suspicious cardboard box
   suffix: Empty
-  parent: BoxPlastic # WWDP edit
+  parent: BoxPlastic
   id: BoxSyndicateKit
   description: A box full of ... WHAT?!
   components:
@@ -13,7 +13,7 @@
     - 0,0,5,5
   - type: Sprite
     layers:
-    - state: box_plastic_rib_dark_base # WWDP edit start
+    - state: box_plastic_rib_dark_base
     - state: bg_dark
       map: [ paper ]
       sprite: _White/Objects/Storage/boxes_icon.rsi
@@ -27,7 +27,7 @@
       enum.StorageVisuals.Open:
         top:
           True: { state: box_plastic_synd_open }
-          False: { state: box_plastic_synd } # WWDP end
+          False: { state: box_plastic_synd }
 
 - type: entity
   name: random syndicate kit
@@ -58,11 +58,39 @@
     - BoxSyndicateKitExplosives
     - BoxSyndicateKitImplants
 
+# Every kit listed in RandomSyndicateKitSpawner is validated by SyndicateKitBalanceTest.
+# Prices are pulled from uplink listings (or derived via bundles below).
+# unlistedCost: manual TC estimate for items not sold in the uplink (default 0).
+# expectedCost: total TC including unlisted cost; must stay within minTotalCost..maxTotalCost.
+
+- type: syndicateKitPricing
+  id: DefaultSyndicateKitPricing
+  minTotalCost: 25
+  maxTotalCost: 60
+  bundles:
+  - item: EncryptionKeySyndie
+    bundle: BoxEncryptionKeySyndie
+    count: 2
+  - item: DeathRattleImplanter
+    bundle: BoxDeathRattleImplants
+    count: 6
+  - item: ThrowingKnife
+    bundle: ThrowingKnivesKit
+    count: 4
+  - item: ClothingOuterHardsuitCybersunStealth
+    bundle: ClothingBackpackDuffelSyndicateStealthHardsuitBundle
+    count: 1
+  - item: ClothingOuterArmorRaid
+    bundle: ClothingBackpackDuffelSyndicateRaidBundle
+    count: 1
+
 - type: entity
   parent: BoxSyndicateKit
   id: BoxSyndicateKitRecon
   suffix: Syndicate kit, Recon
   components:
+  - type: SyndicateKitValue
+    expectedCost: 51
   - type: StorageFill
     contents:
     - id: EncryptionKeySyndie
@@ -83,6 +111,8 @@
   id: BoxSyndicateKitStealth
   suffix: Syndicate kit, Stealth
   components:
+  - type: SyndicateKitValue
+    expectedCost: 36
   - type: StorageFill
     contents:
     - id: EncryptionKeySyndie
@@ -97,6 +127,8 @@
   id: BoxSyndicateKitSpy
   suffix: Syndicate kit, Spy
   components:
+  - type: SyndicateKitValue
+    expectedCost: 37
   - type: StorageFill
     contents:
     - id: EncryptionKeyStationMaster
@@ -119,6 +151,8 @@
   id: BoxSyndicateKitMafia
   suffix: Syndicate kit, Mafia
   components:
+  - type: SyndicateKitValue
+    expectedCost: 27
   - type: StorageFill
     contents:
     - id: WeaponSubMachineGunTypewriter
@@ -140,6 +174,8 @@
   id: BoxSyndicateKitMurder
   suffix: Syndicate kit, Murder
   components:
+  - type: SyndicateKitValue
+    expectedCost: 40
   - type: StorageFill
     contents:
     - id: EnergySword
@@ -158,6 +194,8 @@
   id: BoxSyndicateKitHacker
   suffix: Syndicate kit, Hacker
   components:
+  - type: SyndicateKitValue
+    expectedCost: 44
   - type: StorageFill
     contents:
     - id: EncryptionKeyBinarySyndicate
@@ -180,6 +218,8 @@
   id: BoxSyndicateKitGangstaGreen
   suffix: Syndicate kit, Gangsta, Green
   components:
+  - type: SyndicateKitValue
+    expectedCost: 28
   - type: StorageFill
     contents:
     - id: WeaponPistolMPR10Xyphos
@@ -202,6 +242,8 @@
   id: BoxSyndicateKitGangstaRed
   suffix: Syndicate kit, Gangsta, Red
   components:
+  - type: SyndicateKitValue
+    expectedCost: 28
   - type: StorageFill
     contents:
     - id: WeaponPistolMPR10Xyphos
@@ -224,6 +266,8 @@
   id: BoxSyndicateKitSlaver
   suffix: Syndicate kit, Slaver
   components:
+  - type: SyndicateKitValue
+    expectedCost: 34
   - type: StorageFill
     contents:
     - id: EncryptionKeySyndie
@@ -245,6 +289,8 @@
   id: BoxSyndicateKitBond
   suffix: Syndicate kit, Bond
   components:
+  - type: SyndicateKitValue
+    expectedCost: 33
   - type: StorageFill
     contents:
     - id: EncryptionKeySyndie
@@ -264,6 +310,8 @@
   id: BoxSyndicateKitAssassin
   suffix: Syndicate kit, Assassin
   components:
+  - type: SyndicateKitValue
+    expectedCost: 28
   - type: StorageFill
     contents:
     - id: EncryptionKeySyndie
@@ -281,6 +329,10 @@
   id: BoxSyndicateKitGun
   suffix: Syndicate kit, Gun
   components:
+  - type: SyndicateKitValue
+    expectedCost: 28
+    # Bulldog is not in the uplink
+    unlistedCost: 20
   - type: StorageFill
     contents:
     - id: EncryptionKeySyndie
@@ -297,6 +349,8 @@
   id: BoxSyndicateKitRaider
   suffix: Syndicate kit, Raider
   components:
+  - type: SyndicateKitValue
+    expectedCost: 28
   - type: StorageFill
     contents:
     - id: ClothingEyesHudSyndicate
@@ -309,12 +363,18 @@
     - id: WeaponPistolMPR10Xyphos 
     - id: MagazinePistol
     - id: EnergyShield
+    - id: C4
+      amount: 2
+    - id: CombatMedipen
+    - id: Stimpack
 
 - type: entity
   parent: BoxSyndicateKit
   id: BoxSyndicateKitExplosives
   suffix: Syndicate kit, Explosives
   components:
+  - type: SyndicateKitValue
+    expectedCost: 35
   - type: StorageFill
     contents:
     - id: EncryptionKeySyndie
@@ -333,6 +393,8 @@
   id: BoxSyndicateKitImplants
   suffix: Syndicate kit, Implants
   components:
+  - type: SyndicateKitValue
+    expectedCost: 46
   - type: StorageFill
     contents:
     - id: EncryptionKeySyndie

@@ -1941,7 +1941,7 @@
   icon: { sprite: /Textures/Clothing/OuterClothing/Armor/syndie-raid.rsi, state: icon }
   productEntity: ClothingBackpackDuffelSyndicateRaidBundle
   cost:
-    Telecrystal: 40
+    Telecrystal: 8 # WD EDIT
   categories:
   - UplinkWearables
   conditions:
