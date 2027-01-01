@@ -12,6 +12,8 @@ using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 using Content.Shared.Speech;
 using Content.Shared.Ghost; // Nuclear-14
+using Content.Shared._White.TTS; // WWDP
+using Content.Server._White.TTS; // WWDP
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -35,6 +37,7 @@ public sealed class RadioSystem : EntitySystem
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly HearingSystem _hearing = default!;
     [Dependency] private readonly LanguageSystem _language = default!;
+    [Dependency] private readonly TTSSystem _ttsSystem = default!; //WWDP EDIT
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -86,6 +89,16 @@ public sealed class RadioSystem : EntitySystem
 
             if (listener != null && !_language.CanUnderstand(listener, args.Language.ID))
                 msg = args.LanguageObfuscatedChatMsg;
+
+            // WWDP EDIT START
+            _ttsSystem.RequireSpeakTTS(
+                uid,
+                args.MessageSource,
+                args.OriginalChatMsg.Message,
+                args.Language,
+                uid != args.MessageSource ? TTSSendFlags.Radio : TTSSendFlags.Radio | TTSSendFlags.SelfMute,
+                Filter.Entities(uid));
+            // WWDP EDIT END
 
             _netMan.ServerSendMessage(new MsgChatMessage { Message = msg}, actor.PlayerSession.Channel);
         }

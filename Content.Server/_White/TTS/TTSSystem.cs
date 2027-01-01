@@ -126,6 +126,8 @@ public sealed partial class TTSSystem : EntitySystem
             if (HasComp<DeafComponent>(session.AttachedEntity.Value))
                 continue;
 
+            TryComp(session.AttachedEntity.Value, out LanguageSpeakerComponent? lang);
+
             if (flags.HasFlag(TTSSendFlags.Whisper))
             {
                 var xform = xformQuery.GetComponent(session.AttachedEntity.Value);
@@ -133,9 +135,7 @@ public sealed partial class TTSSystem : EntitySystem
                 if (distance > ChatSystem.WhisperMuffledRange)
                     continue;
 
-
-                if (TryComp(session.AttachedEntity.Value, out LanguageSpeakerComponent? lang) &&
-                    _language.CanUnderstand(new(session.AttachedEntity.Value, lang), language.ID) &&
+                if (_language.CanUnderstand(new(session.AttachedEntity.Value, lang), language.ID) &&
                     distance <= ChatSystem.WhisperClearRange)
                     normalListeners.AddPlayer(session);
                 else
@@ -143,8 +143,7 @@ public sealed partial class TTSSystem : EntitySystem
             }
             else
             {
-                if (TryComp(session.AttachedEntity.Value, out LanguageSpeakerComponent? lang) &&
-                    _language.CanUnderstand(new(session.AttachedEntity.Value, lang), language.ID))
+                if (_language.CanUnderstand(new(session.AttachedEntity.Value, lang), language.ID))
                     normalListeners.AddPlayer(session);
                 else
                     obfuscatedListeners.AddPlayer(session);
