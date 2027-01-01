@@ -18,17 +18,16 @@
   # - type: AmmoCounter - WD EDIT
   - type: Gun
     # WD EDIT START
-    bonusAngleIncreaseTurn: 0.3
-    bonusAngleDecay: 50
-    maxBonusAngle: 15
-    minAngle: 13
-    maxAngle: 30
-    # WD EDIT END
+    minAngle: 2
+    maxAngle: 25
+    angleIncrease: 5
+    angleDecay: 8
+    bonusAngleIncreaseMove: 7.5
+    bonusAngleIncreaseTurn: 0.1
+    bonusAngleDecay: 35
+    maxBonusAngle: 3
     fireRate: 8
     burstFireRate: 8
-    # WD EDIT START
-    angleIncrease: 4
-    angleDecay: 10
     # WD EDIT END
     selectedMode: FullAuto
     availableModes:
@@ -152,10 +151,7 @@
   #   maxAngle: -16
   # WD EDIT END
   - type: Gun
-    # WD EDIT START
-    # minAngle: 21
-    # maxAngle: 32
-    # WD EDIT END
+    angleDecay: 15 # WWDP
     fireRate: 10
     shotsPerBurst: 5
     availableModes:

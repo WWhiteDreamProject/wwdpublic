@@ -30,10 +30,17 @@
     delay: 1
   - type: GunRequiresWield
   - type: Gun
-    bonusAngleIncreaseMove: 30    # wwdp
-    bonusAngleIncreaseTurn: 0.4   # wwdp
-    bonusAngleDecay: 45           # wwdp
-    maxBonusAngle: 20             # wwdp
+    # WD EDIT START 
+    minAngle: 0
+    maxAngle: 10
+    angleIncrease: 4
+    angleDecay: 17
+    bonusAngleIncreaseMove: 9.5
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 5
+    projectileSpeed: 40
+    # WD EDIT END
     clumsyProof: true
     fireRate: 1
     selectedMode: SemiAuto

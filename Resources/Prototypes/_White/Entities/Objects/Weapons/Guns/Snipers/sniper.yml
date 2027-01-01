@@ -1,6 +1,6 @@
 - type: entity
   name: DMR-51 Cyclops
-  parent: [BaseWeaponSniper, BaseSyndicateContraband]
+  parent: [WeaponSniperHristov, BaseWeaponSniper, BaseSyndicateContraband]
   id: WeaponSniperDMR51Cyclops
   description: Modification of the AR31 ‘Hydra’ into a marksman rifle. Highly accurate, long-range, and fairly compact. The widespread use of this modification and its effect on middle management forced the Corporation to move its bureaucratic functions into space.
   components:
@@ -16,9 +16,6 @@
   - type: Clothing
     sprite: _White/Objects/Weapons/Guns/Snipers/dmr-51-cyclops.rsi
   - type: Gun
-    angleDecay: 1
-    bonusAngleDecay: 10
-    bonusAngleIncreaseTurn: 1
     fireRate: 0.4
     selectedMode: SemiAuto
     availableModes:
@@ -40,8 +37,8 @@
     capacity: 5
     proto: CartridgeAntiMateriel
   - type: SpeedModifiedOnWield
-    walkModifier: 0.25
-    sprintModifier: 0.25
+    walkModifier: 0.95
+    sprintModifier: 0.95
   - type: Wieldable
   - type: CursorOffsetRequiresWield
   - type: EyeCursorOffset

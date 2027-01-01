@@ -19,8 +19,18 @@
     - Back
     - suitStorage
     equipSound: /Audio/_White/Equip/clothingrustle4.ogg # WD EDIT
-  # - type: AmmoCounter # WD EDIT
+  - type: AmmoCounter
   - type: Gun
+    # WD EDIT START
+    minAngle: 0
+    maxAngle: 75
+    angleIncrease: 25
+    angleDecay: 27
+    bonusAngleIncreaseMove: 9
+    bonusAngleIncreaseTurn: 0.2
+    bonusAngleDecay: 16
+    maxBonusAngle: 5
+    # WD EDIT END
     fireRate: 2 # WD EDIT: 2 -> 1
     selectedMode: SemiAuto
     availableModes:
@@ -30,11 +40,7 @@
     soundEmpty:
       path: /Audio/Weapons/Guns/Empty/empty.ogg
     fireOnDropChance: 0.2
-    # WD EDIT START
-    angleIncrease: 15
-    maxAngle: 75
-    defaultDirection: 1, 0
-    # WD EDIT END
+    defaultDirection: 1, 0 # WWDP
   - type: BallisticAmmoProvider
     whitelist:
       tags:
@@ -140,10 +146,14 @@
     # shotgunSpreadMultiplier: 1.5
     # shotgunProjectileCountModifier: 1.33
     maxAngle: 75
-    angleIncrease: 15
-    angleDecay: 10
+    angleIncrease: 20
+    angleDecay: 22
+    bonusAngleIncreaseMove: 9
+    bonusAngleIncreaseTurn: 0.2
+    bonusAngleDecay: 16
+    maxBonusAngle: 4
   # - type: Wieldable
-  # WD EDIT END
+    # WD EDIT END
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -306,6 +316,7 @@
     autoCycle: true # WD EDIT
   - type: Wieldable
   # - type: GunRequiresWield - WD EDIT
+  - type: Gun
   - type: MeleeWeapon
     attackRate: 1.4
     damage:

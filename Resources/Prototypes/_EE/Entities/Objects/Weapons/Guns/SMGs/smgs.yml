@@ -12,12 +12,20 @@
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
   - type: Gun
-    minAngle: 10
-    maxAngle: 15
+    # WD EDIT START
+    minAngle: 0
+    maxAngle: 10
+    angleIncrease: 3
+    angleDecay: 25
+    bonusAngleIncreaseMove: 9
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 2
     fireRate: 20
     burstFireRate: 20
     shotsPerBurst: 3
-    burstCooldown: 1.1
+    burstCooldown: 1.0
+    # WD EDIT END
     selectedMode: Burst
     soundGunshot:
       path: /Audio/_EE/Weapons/Guns/Gunshots/fpa-90-suppressed-gunshot.ogg

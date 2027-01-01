@@ -36,11 +36,11 @@
   - type: FluxCore
     capacity: 12
     decayRate: 1.25
-    safeFlux: 4.5
+    safeFlux: 10
     baseMalfunctionChance: 0
     maxMalfunctionChance: 0.20
-    baseMalfunctionChanceFlux: 8
-    maxMalfunctionChanceFlux: 11
+    baseMalfunctionChanceFlux: 10
+    maxMalfunctionChanceFlux: 12
     baseDamageMultiplier: 1
     maxDamageMultiplier: 1.5
     baseDamageMultiplierFlux: 8
@@ -58,11 +58,11 @@
   - type: FluxCore
     capacity: 18
     decayRate: 1.25
-    safeFlux: 6.5
+    safeFlux: 12
     baseMalfunctionChance: 0
     maxMalfunctionChance: 0.20
     baseMalfunctionChanceFlux: 12
-    maxMalfunctionChanceFlux: 15
+    maxMalfunctionChanceFlux: 14
     baseDamageMultiplier: 1
     maxDamageMultiplier: 1.5
     baseDamageMultiplierFlux: 12
@@ -82,10 +82,10 @@
   - type: FluxCore
     capacity: 8
     decayRate: 1
-    safeFlux: 2
+    safeFlux: 4.5
     baseMalfunctionChance: 0
     maxMalfunctionChance: 0.20
-    baseMalfunctionChanceFlux: 3
+    baseMalfunctionChanceFlux: 5
     maxMalfunctionChanceFlux: 6
     baseDamageMultiplier: 1
     maxDamageMultiplier: 1.5
@@ -109,11 +109,11 @@
   - type: FluxCore
     capacity: 10
     decayRate: 1
-    safeFlux: 3
+    safeFlux: 6
     baseMalfunctionChance: 0
     maxMalfunctionChance: 0.20
-    baseMalfunctionChanceFlux: 5
-    maxMalfunctionChanceFlux: 8
+    baseMalfunctionChanceFlux: 6
+    maxMalfunctionChanceFlux: 7
     baseDamageMultiplier: 1
     maxDamageMultiplier: 1.5
     baseDamageMultiplierFlux: 5

@@ -85,11 +85,11 @@ public sealed partial class GunComponent : Component
 
     [DataField]
     [AutoNetworkedField]
-    public Angle BonusAngleDecay = Angle.FromDegrees(40);
+    public Angle BonusAngleDecay = Angle.FromDegrees(35);
 
     [DataField]
     [AutoNetworkedField]
-    public Angle MaxBonusAngle = Angle.FromDegrees(30);
+    public Angle MaxBonusAngle = Angle.FromDegrees(6);
 
     [ViewVariables(VVAccess.ReadWrite)]
     [AutoNetworkedField]
@@ -103,13 +103,13 @@ public sealed partial class GunComponent : Component
     /// Bonus spread angle increase per tile traversed (assuming zero travel time)
     /// </summary>
     [DataField, AutoNetworkedField]
-    public Angle BonusAngleIncreaseMove = Angle.FromDegrees(20);
+    public Angle BonusAngleIncreaseMove = Angle.FromDegrees(9.5);
 
     /// <summary>
     /// Bonus spread angle increase per angle turned (assuming instantaneous turn)
     /// </summary>
     [DataField, AutoNetworkedField]
-    public Angle BonusAngleIncreaseTurn = Angle.FromDegrees(0.25);
+    public Angle BonusAngleIncreaseTurn = Angle.FromDegrees(0.1);
     // WWDP EDIT END
 
     /// <summary>

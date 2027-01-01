@@ -15,6 +15,17 @@
     - suitStorage
   - type: AmmoCounter
   - type: Gun
+    #WD EDIT START 
+    minAngle: 2
+    maxAngle: 30
+    angleIncrease: 7
+    angleDecay: 8
+    bonusAngleIncreaseMove: 9.5
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 2
+    projectileSpeed: 35
+    #WD EDIT END
     fireRate: 2
     selectedMode: SemiAuto
     availableModes:
@@ -78,6 +89,17 @@
     size: Huge
   - type: AmmoCounter
   - type: Gun
+    #WD EDIT START 
+    minAngle: 1
+    maxAngle: 10
+    angleIncrease: 4
+    angleDecay: 16
+    bonusAngleIncreaseMove: 9.5
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 5
+    projectileSpeed: 35
+    #WD EDIT END  
     fireRate: 2
     selectedMode: SemiAuto
     availableModes:
@@ -155,11 +177,18 @@
     wideAnimationRotation: 135
   - type: DamageOtherOnHit
     staminaCost: 5
-  # WD EDIT START
+
   - type: Gun
-    bonusAngleIncreaseTurn: 0.2
-    bonusAngleDecay: 50
-    maxBonusAngle: 15
+    # WD EDIT START
+    minAngle: 0
+    maxAngle: 15
+    angleIncrease: 10
+    angleDecay: 20       
+    bonusAngleIncreaseMove: 9.5
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 3
+    projectileSpeed: 35
   # WD EDIT END
 
 - type: entity
@@ -188,10 +217,15 @@
     staminaCost: 5
   # WD EDIT END
   - type: Gun
-    bonusAngleIncreaseMove: 20
-    bonusAngleIncreaseTurn: 0.4
-    bonusAngleDecay: 80
-    maxBonusAngle: 10
+    minAngle: 0
+    maxAngle: 10
+    angleIncrease: 4
+    angleDecay: 17
+    bonusAngleIncreaseMove: 9.5
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 5
+    projectileSpeed: 35
   # WD EDIT END
 
 - type: entity
@@ -217,7 +251,7 @@
 
 - type: entity
   name: retro laser blaster
-  parent: [ BaseWeaponBatterySmall, BaseMajorContraband ]
+  parent: [ BaseWeaponBatterySmall, BaseMajorContraband, BaseWeaponFluxSmall ] # WD EDIT - BaseWeaponFluxSmall
   id: WeaponLaserGun
   description: A weapon using light amplified by the stimulated emission of radiation. Widely used before the paradigm shift to higher capacity but less reliable power sources, it relies on the user's mastery over the art of shooting.
   components:
@@ -233,6 +267,9 @@
   - type: ProjectileBatteryAmmoProvider
     proto: BulletLaser
     fireCost: 100
+  - type: Battery
+    maxCharge: 8000
+    startingCharge: 8000
   # WD EDIT END
   - type: MagazineVisuals
     magState: mag
@@ -254,6 +291,8 @@
     - state: mag-unshaded-4
       map: ["enum.GunVisualLayers.MagUnshaded"]
       shader: unshaded
+  - type: Gun
+    angleIncrease: 8             # WWDP
   - type: MagazineVisuals
     magState: mag
     steps: 5
@@ -505,10 +544,10 @@
     proto: BulletPulse
     fireCost: 75
   # WD EDIT END
+  # WD EDIT START
   - type: Battery
     maxCharge: 40000
     startingCharge: 40000
-  # WD EDIT START
   - type: GunFlux
     heatCost: 1
   # Guns resize
@@ -520,7 +559,7 @@
 
 - type: entity
   name: laser cannon
-  parent: [BaseWeaponBattery, BaseGunWieldable, BaseSecurityContraband]
+  parent: [BaseWeaponBattery, BaseGunWieldable, BaseSecurityContraband, BaseWeaponFlux] # WD EDIT - BaseWeaponFlux
   id: WeaponLaserCannon
   description: A heavy duty, high powered laser weapon.
   components:
@@ -545,6 +584,9 @@
   - type: ProjectileBatteryAmmoProvider
     proto: BulletLaserHeavy
     fireCost: 100
+  - type: Battery
+    maxCharge: 3000
+    startingCharge: 3000
   # WD EDIT END
   - type: MeleeWeapon
     attackRate: 1.4
@@ -678,6 +720,7 @@
   - type: StaticPrice
     price: 100
   - type: Gun
+    angleIncrease: 13 # WWDP
     fireRate: 2
     projectileSpeed: 35 # any higher and this causes issues in lag
     soundGunshot:
@@ -948,6 +991,11 @@
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/antiquelasergun.rsi
   - type: Gun
+    # WD EDIT STAR
+    angleIncrease: 6
+    bonusAngleIncreaseMove: 9
+    maxBonusAngle: 2
+     # WD EDIT END
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
   # WD EDIT START: Projectile > Hitscan
@@ -1146,7 +1194,15 @@
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
   - type: Gun
-    fireRate: 2
+    # WD EDIT START
+    maxAngle: 75
+    angleIncrease: 20
+    angleDecay: 20
+    bonusAngleIncreaseMove: 9
+    bonusAngleIncreaseTurn: 0.2
+    bonusAngleDecay: 16
+    maxBonusAngle: 8
+    # WD EDIT END
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
     uniformSpread: true

@@ -35,6 +35,7 @@
         - DoorPassable
         hard: False
   - type: Conveyor
+    speed: 4
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: BasicDevice
