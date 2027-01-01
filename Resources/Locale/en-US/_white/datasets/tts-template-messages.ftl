@@ -1,0 +1,12 @@
+tts-text-message-1 = The quick brown fox jumps over the lazy dog.
+tts-text-message-2 = Clown, stop throwing banana peels under the officers' feet!
+tts-text-message-3 = Captain, are you sure you want to appoint the clown as Head of Personnel?
+tts-text-message-4 = Sec! There's a person in a grey suit, with a toolbox and wearing a mask! Help!!
+tts-text-message-5 = Scientists, there's a strange anomaly in the bar! It already ate the mime!
+tts-text-message-6 = I hope the engineers are keeping a close eye on the singularity...
+tts-text-message-7 = Did you hear those strange screams in maintenance? I don't think it's safe to go there.
+tts-text-message-8 = Have you seen Hamlet? I think he ran into your kitchen.
+tts-text-message-9 = Is there a doctor here? A man is dying from a poisoned donut! We need help!
+tts-text-message-10 = You need the quartermaster's approval and stamp if you want to order a shipment of shotguns.
+tts-text-message-11 = There's a decompression near the escape shuttle! Engineers, we urgently need your help!
+tts-text-message-12 = Bartender, pour me the strongest wine you have in stock!

@@ -76,7 +76,7 @@ public sealed class TTSManager
     /// </summary>
     /// <param name="speaker">Identifier of speaker</param>
     /// <param name="text">SSML formatted text</param>
-    /// <returns>OGG audio bytes or null if failed</returns>
+    /// <returns>WAV audio bytes or null if failed</returns>
     public async Task<byte[]?> ConvertTextToSpeech(string speaker, string text)
     {
         WantedCount.Inc();
@@ -192,7 +192,7 @@ public sealed class TTSManager
         public int SampleRate { get; private set; } = 24000;
 
         [JsonPropertyName("format")]
-        public string Format { get; private set; } = "ogg";
+        public string Format => "wav";
     }
 
     private struct GenerateVoiceResponse

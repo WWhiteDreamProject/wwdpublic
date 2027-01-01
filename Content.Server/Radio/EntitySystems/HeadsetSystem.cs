@@ -4,6 +4,8 @@ using Content.Server.Emp;
 using Content.Server.Language;
 using Content.Server.Radio.Components;
 using Content.Server.Speech;
+using Content.Shared._White.TTS; // WWDP
+using Content.Server._White.TTS; // WWDP
 using Content.Shared.Chat;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Radio;
@@ -20,6 +22,7 @@ public sealed class HeadsetSystem : SharedHeadsetSystem
     [Dependency] private readonly RadioSystem _radio = default!;
     [Dependency] private readonly HearingSystem _hearing = default!;
     [Dependency] private readonly LanguageSystem _language = default!;
+    [Dependency] private readonly TTSSystem _ttsSystem = default!; //WWDP EDIT
 
     public override void Initialize()
     {
@@ -118,6 +121,17 @@ public sealed class HeadsetSystem : SharedHeadsetSystem
             {
                 Message = canUnderstand ? args.OriginalChatMsg : args.LanguageObfuscatedChatMsg
             };
+
+            // WWDP EDIT START
+            _ttsSystem.RequireSpeakTTS(
+                parent,
+                args.MessageSource,
+                args.OriginalChatMsg.Message,
+                args.Language,
+                parent != args.MessageSource ? TTSSendFlags.Radio : TTSSendFlags.Radio | TTSSendFlags.SelfMute,
+                Filter.Entities(parent));
+            // WWDP EDIT END
+
             _netMan.ServerSendMessage(msg, actor.PlayerSession.Channel);
         }
     }

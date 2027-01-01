@@ -1,6 +1,4 @@
-﻿using System.Threading;
-using System.Threading.Tasks;
-using Content.Server._White.Hearing;
+﻿using Content.Server._White.Hearing;
 using Content.Server.Chat.Systems;
 using Content.Server.Language;
 using Content.Shared._White.CCVar;
@@ -39,156 +37,121 @@ public sealed partial class TTSSystem : EntitySystem
         SubscribeNetworkEvent<RequestPreviewTTSEvent>(OnRequestPreviewTTS);
     }
 
-    private async void OnEntitySpoke(EntityUid uid, TTSComponent component, EntitySpokeEvent args)
+    private void OnEntitySpoke(EntityUid uid, TTSComponent component, EntitySpokeEvent args)
     {
-        if (!_isEnabled || args.Message.Length > MaxMessageChars)
-            return;
-
         if (!args.Language.SpeechOverride.RequireSpeech) // e.g. Sign language
             return;
 
-        var voiceId = component.VoicePrototypeId;
-        var voiceEv = new TransformSpeakerVoiceEvent(uid, voiceId);
-        RaiseLocalEvent(uid, voiceEv);
+        RequireSpeakTTS(uid, args.Message, args.Language, args.IsWhisper ? TTSSendFlags.Whisper : TTSSendFlags.Default);
+    }
+
+    public void RequireSpeakTTS(
+        EntityUid entity,
+        Entity<TTSComponent?> speaker,
+        string message,
+        LanguagePrototype language,
+        TTSSendFlags flags,
+        Filter? filter = null
+    )
+    {
+        if(!Resolve(speaker, ref speaker.Comp))
+            return;
+
+        var voiceId = speaker.Comp.VoicePrototypeId;
+        var voiceEv = new TransformSpeakerVoiceEvent(speaker, voiceId);
+        RaiseLocalEvent(speaker, voiceEv);
         voiceId = voiceEv.VoiceId;
 
+        RequireSpeakTTS(entity, voiceId, message, language, flags, filter);
+    }
+
+    public void RequireSpeakTTS(
+        Entity<TTSComponent?> entity,
+        string message,
+        LanguagePrototype language,
+        TTSSendFlags flags,
+        Filter? filter = null
+    )
+    {
+        if(!Resolve(entity, ref entity.Comp))
+            return;
+
+        var voiceId = entity.Comp.VoicePrototypeId;
+        var voiceEv = new TransformSpeakerVoiceEvent(entity, voiceId);
+        RaiseLocalEvent(entity, voiceEv);
+        voiceId = voiceEv.VoiceId;
+
+        RequireSpeakTTS(entity, voiceId, message, language, flags, filter);
+    }
+
+    public void RequireSpeakTTS(
+        EntityUid uid,
+        ProtoId<TTSVoicePrototype> voiceId,
+        string message,
+        LanguagePrototype language,
+        TTSSendFlags flags,
+        Filter? filter = null
+    )
+    {
         if (!_prototypeManager.TryIndex(voiceId, out var protoVoice))
             return;
 
-        if (args.IsWhisper)
-        {
-            HandleWhisper(uid, args.Message, args.Language, protoVoice.Speaker);
-            return;
-        }
-
-        HandleSay(uid, args.Message, args.Language, protoVoice.Speaker);
+        RequireSpeakTTS(uid, protoVoice.Speaker, message, language, flags, filter);
     }
 
-    private async void HandleSay(EntityUid uid, string message, LanguagePrototype language, string speaker)
+    public async void RequireSpeakTTS(EntityUid uid, string speaker, string message, LanguagePrototype language, TTSSendFlags flags, Filter? filter = null)
     {
-        var normal = await GenerateTTS(message, speaker);
+        if (!_isEnabled || message.Length > MaxMessageChars)
+            return;
+
+        var normal = await GenerateTTS(message, speaker, flags.HasFlag(TTSSendFlags.Whisper));
         if (normal is null)
             return;
 
-        var obfuscated = await GenerateTTS(_language.ObfuscateSpeech(message, language), speaker);
+        var obfuscated = await GenerateTTS(_language.ObfuscateSpeech(message, language), speaker, flags.HasFlag(TTSSendFlags.Whisper));
         if (obfuscated is null)
             return;
 
-        var nilter = Filter.Empty();
-        var lilter = Filter.Empty();
-        foreach (var session in Filter.Pvs(uid).Recipients)
-        {
-            if (!session.AttachedEntity.HasValue)
-                continue;
+        filter ??= Filter.Pvs(uid);
 
-            if (EntityManager.HasComponent<DeafComponent>(session.AttachedEntity.Value))
-                continue;
-
-            EntityManager.TryGetComponent(session.AttachedEntity.Value, out LanguageSpeakerComponent? lang);
-            if (_language.CanUnderstand(new(session.AttachedEntity.Value, lang), language.ID))
-                nilter.AddPlayer(session);
-            else
-                lilter.AddPlayer(session);
-        }
-
-        RaiseNetworkEvent(new PlayTTSEvent(normal, GetNetEntity(uid)), nilter);
-        RaiseNetworkEvent(new PlayTTSEvent(obfuscated, GetNetEntity(uid)), lilter, false);
-    }
-
-    private async void HandleWhisper(EntityUid uid, string message, LanguagePrototype language, string speaker)
-    {
-        var normal = await GenerateTTS(message, speaker, true);
-        if (normal is null)
-            return;
-
-        var obfuscated = await GenerateTTS(_language.ObfuscateSpeech(message, language), speaker, true);
-        if (obfuscated is null)
-            return;
-
-        // TODO: Check obstacles
         var xformQuery = GetEntityQuery<TransformComponent>();
         var sourcePos = _xforms.GetWorldPosition(xformQuery.GetComponent(uid), xformQuery);
-        var nilter = Filter.Empty();
-        var lilter = Filter.Empty();
-        foreach (var session in Filter.Pvs(uid).Recipients)
+        var normalListeners = Filter.Empty();
+        var obfuscatedListeners = Filter.Empty();
+        foreach (var session in filter.Recipients)
         {
             if (!session.AttachedEntity.HasValue)
                 continue;
 
-            var xform = xformQuery.GetComponent(session.AttachedEntity.Value);
-            var distance = (sourcePos - _xforms.GetWorldPosition(xform, xformQuery)).Length();
-            if (distance > ChatSystem.WhisperMuffledRange)
+            if (HasComp<DeafComponent>(session.AttachedEntity.Value))
                 continue;
 
-            EntityManager.TryGetComponent(session.AttachedEntity.Value, out LanguageSpeakerComponent? lang);
-            if (_language.CanUnderstand(new(session.AttachedEntity.Value, lang), language.ID)
-                && distance <= ChatSystem.WhisperClearRange)
-                nilter.AddPlayer(session);
+            TryComp(session.AttachedEntity.Value, out LanguageSpeakerComponent? lang);
+
+            if (flags.HasFlag(TTSSendFlags.Whisper))
+            {
+                var xform = xformQuery.GetComponent(session.AttachedEntity.Value);
+                var distance = (sourcePos - _xforms.GetWorldPosition(xform, xformQuery)).Length();
+                if (distance > ChatSystem.WhisperMuffledRange)
+                    continue;
+
+                if (_language.CanUnderstand(new(session.AttachedEntity.Value, lang), language.ID) &&
+                    distance <= ChatSystem.WhisperClearRange)
+                    normalListeners.AddPlayer(session);
+                else
+                    obfuscatedListeners.AddPlayer(session);
+            }
             else
-                lilter.AddPlayer(session);
-        }
-
-        RaiseNetworkEvent(new PlayTTSEvent(normal, GetNetEntity(uid), true), nilter);
-        RaiseNetworkEvent(new PlayTTSEvent(obfuscated, GetNetEntity(uid), true), lilter, false);
-    }
-
-    private readonly Dictionary<string, Task<byte[]?>> _ttsTasks = new();
-    private readonly SemaphoreSlim _lock = new(1, 1);
-
-    // ReSharper disable once InconsistentNaming
-    private async Task<byte[]?> GenerateTTS(string text, string speaker, bool isWhisper = false)
-    {
-        var textSanitized = Sanitize(text);
-        if (string.IsNullOrEmpty(textSanitized))
-            return null;
-
-        if (char.IsLetter(textSanitized[^1]))
-            textSanitized += ".";
-
-        var ssmlTraits = SoundTraits.RateFast;
-        if (isWhisper)
-            ssmlTraits = SoundTraits.PitchVerylow;
-
-        var textSsml = ToSsmlText(textSanitized, ssmlTraits);
-
-        // Создаем уникальный ключ на основе всех аргументов
-        var taskKey = $"{textSanitized}_{speaker}_{isWhisper}";
-
-        // Блокируем доступ к словарю, чтобы избежать гонки
-        await _lock.WaitAsync();
-        try
-        {
-            // Если задача уже выполняется для этого набора аргументов, ждем её завершения
-            if (_ttsTasks.TryGetValue(taskKey, out var existingTask))
-                return await existingTask;
-
-            // Создаем задачу и сохраняем её в словарь
-            var newTask = _ttsManager.ConvertTextToSpeech(speaker, textSsml);
-            _ttsTasks[taskKey] = newTask;
-        }
-        finally
-        {
-            _lock.Release();
-        }
-
-        try
-        {
-            // Ожидаем завершения задачи
-            return await _ttsTasks[taskKey];
-        }
-        finally
-        {
-            // Удаляем задачу из словаря независимо от результата
-            await _lock.WaitAsync();
-            try
             {
-                _ttsTasks.Remove(taskKey);
-            }
-            finally
-            {
-                _lock.Release();
+                if (_language.CanUnderstand(new(session.AttachedEntity.Value, lang), language.ID))
+                    normalListeners.AddPlayer(session);
+                else
+                    obfuscatedListeners.AddPlayer(session);
             }
         }
+
+        RaiseNetworkEvent(new PlayTTSEvent(normal, GetNetEntity(uid), flags), normalListeners);
+        RaiseNetworkEvent(new PlayTTSEvent(obfuscated, GetNetEntity(uid), flags), obfuscatedListeners, false);
     }
 }
 

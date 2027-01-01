@@ -1,5 +1,10 @@
-﻿using Content.Shared._White.TTS;
+﻿using System.Text;
+using Content.Shared._White.TTS;
+using Content.Shared.Dataset;
+using Content.Shared.Prototypes;
+using Content.Shared.Random.Helpers;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server._White.TTS;
@@ -9,39 +14,20 @@ public sealed partial class TTSSystem
 {
     [Dependency] private readonly IRobustRandom _robustRandom = default!;
 
-    private readonly List<string> _sampleText = new() // TODO: Локализация?
-    {
-        "Съешь же ещё этих мягких французских булок, да выпей чаю.",
-        "Клоун, прекрати разбрасывать банановые кожурки офицерам под ноги!",
-        "Капитан, вы уверены что хотите назначить клоуна на должность главы персонала?",
-        "Эс Бэ! Тут человек в сером костюме, с тулбоксом и в маске! Помогите!!",
-        "Учёные, тут странная аномалия в баре! Она уже съела мима!",
-        "Я надеюсь что инженеры внимательно следят за сингулярностью...",
-        "Вы слышали эти странные крики в техах? Мне кажется туда ходить небезопасно.",
-        "Вы не видели Гамлета? Мне кажется он забегал к вам на кухню.",
-        "Здесь есть доктор? Человек умирает от отравленного пончика! Нужна помощь!",
-        "Вам нужно согласие и печать квартирмейстера, если вы хотите сделать заказ на партию дробовиков.",
-        "Возле эвакуационного шаттла разгерметизация! Инженеры, нам срочно нужна ваша помощь!",
-        "Бармен, налей мне самого крепкого вина, которое есть в твоих запасах!"
-    };
+    [ViewVariables] public ProtoId<LocalizedDatasetPrototype> SampleTextsPrototype = "TtsTemplateMessages";
 
-    /// <summary>
-    /// Вообще не понимаю на какой хрен позволять пользователяем ддосить сервер ттса да и еще своим любым текстом -_-
-    /// </summary>
-    /// <param name="ev"></param>
-    /// <param name="args"></param>
     private async void OnRequestPreviewTTS(RequestPreviewTTSEvent ev, EntitySessionEventArgs args)
     {
         if (!_isEnabled || !_prototypeManager.TryIndex<TTSVoicePrototype>(ev.VoiceId, out var protoVoice))
             return;
 
-        var txt = _robustRandom.Pick(_sampleText);
-        var cacheId = GetCacheId(protoVoice, $"{VoiceRequestType.Preview.ToString()}-{_sampleText.IndexOf(txt)}");
+        var txt = _robustRandom.Pick(_prototypeManager.Index(SampleTextsPrototype));
+        var cacheId = GetCacheId(protoVoice, $"{nameof(VoiceRequestType.Preview)}-{StableHash(txt)}");
 
         var cached = await GetFromCache(cacheId);
         if (cached != null)
         {
-            RaiseNetworkEvent(new PlayTTSEvent(cached), Filter.SinglePlayer(args.SenderSession));
+            RaiseNetworkEvent(new PlayTTSEvent(cached), args.SenderSession);
             return;
         }
 
@@ -52,5 +38,14 @@ public sealed partial class TTSSystem
         RaiseNetworkEvent(new PlayTTSEvent(soundData), Filter.SinglePlayer(args.SenderSession), false); // not record for replay
 
         await SaveVoiceCache(cacheId, soundData);
+    }
+
+    /// <summary>
+    /// Stable, run-independent hash used for persistent cache file names. Unlike
+    /// <see cref="string.GetHashCode"/>, it produces the same value across processes/restarts.
+    /// </summary>
+    private static string StableHash(string text)
+    {
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(text)));
     }
 }

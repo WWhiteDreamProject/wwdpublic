@@ -1,16 +1,15 @@
+using System.IO;
 using Content.Shared._White.Bark;
-using Content.Shared._White.Bark.Systems;
 using Content.Shared._White.CCVar;
 using Content.Shared.Chat;
 using Content.Shared._White.TTS;
-using Content.Shared.GameTicking;
 using Robust.Client.Audio;
 using Robust.Client.ResourceManagement;
 using Robust.Shared.Audio;
+using Robust.Shared.Audio.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
-using Robust.Shared.ContentPack;
-using Robust.Shared.Utility;
+
 
 namespace Content.Client._White.TTS;
 
@@ -21,38 +20,36 @@ namespace Content.Client._White.TTS;
 public sealed class TTSSystem : EntitySystem
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IResourceManager _res = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
+    [Dependency] private readonly IAudioManager _audioManager = default!;
+    [Dependency] private readonly IResourceCache _resourceCache = default!;
 
     private ISawmill _sawmill = default!;
-    private readonly MemoryContentRoot _contentRoot = new();
-    private ResPath _prefix;
 
     /// <summary>
     /// Reducing the volume of the TTS when whispering. Will be converted to logarithm.
     /// </summary>
     private const float WhisperFade = 4f;
 
+    /// <summary>
+    /// Reducing the volume of the TTS when it comes through a radio. Will be converted to logarithm.
+    /// </summary>
+    private const float RadioFade = 4f;
+
     private float _volume = 0.0f;
-    private ulong _fileIdx = 0;
-    private static ulong _shareIdx = 0;
 
     private bool _clientSideEnabled;
+    private AudioResource _radioAmbient = default!;
 
     public override void Initialize()
     {
-        _prefix = ResPath.Root / $"TTS{_shareIdx++}";
+        _radioAmbient = _resourceCache.GetResource<AudioResource>("/Audio/_White/TTS/radio.wav");
         _sawmill = Logger.GetSawmill("tts");
-        _res.AddRoot(_prefix, _contentRoot);
         _cfg.OnValueChanged(WhiteCVars.TTSVolume, OnTtsVolumeChanged, true);
         _cfg.OnValueChanged(WhiteCVars.VoiceType, OnVoiceTypeChanged, true);
-        SubscribeNetworkEvent<PlayTTSEvent>(OnPlayTTS);
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
-    }
 
-    private void OnRoundRestart(RoundRestartCleanupEvent ev)
-    {
-        _contentRoot.Clear();
+        SubscribeNetworkEvent<PlayTTSEvent>(OnPlayTTS);
+        SubscribeLocalEvent<TtsAudioStreamComponent, ComponentShutdown>(OnTtsAudioShutdown);
     }
 
     public override void Shutdown()
@@ -60,10 +57,14 @@ public sealed class TTSSystem : EntitySystem
         base.Shutdown();
         _cfg.UnsubValueChanged(WhiteCVars.TTSVolume, OnTtsVolumeChanged);
         _cfg.UnsubValueChanged(WhiteCVars.VoiceType, OnVoiceTypeChanged);
-        _contentRoot.Dispose();
     }
 
-    public void RequestGlobalTTS(VoiceRequestType text, string voiceId)
+    private void OnTtsAudioShutdown(EntityUid uid, TtsAudioStreamComponent component, ComponentShutdown args)
+    {
+        component.Stream.Dispose();
+    }
+
+    public void RequestGlobalTTS(string voiceId)
     {
         RaiseNetworkEvent(new RequestPreviewTTSEvent(voiceId));
     }
@@ -85,42 +86,58 @@ public sealed class TTSSystem : EntitySystem
 
         _sawmill.Verbose($"Play TTS audio {ev.Data.Length} bytes from {ev.SourceUid} entity");
 
-        var filePath = new ResPath($"{_fileIdx++}.ogg");
-        _contentRoot.AddOrUpdateFile(filePath, ev.Data);
+        var isRadio = ev.TTSFlags.HasFlag(TTSSendFlags.Radio);
+        var muteSelf = ev.TTSFlags.HasFlag(TTSSendFlags.SelfMute);
 
-        var audioResource = new AudioResource();
-        audioResource.Load(IoCManager.Instance!, _prefix / filePath);
+        var data = isRadio ? TTSRadioFilter.Apply(ev.Data) : ev.Data;
+
+        using var memoryStream = new MemoryStream(data);
+        var audioStream = _audioManager.LoadAudioWav(memoryStream);
 
         var audioParams = AudioParams.Default
-            .WithVolume(AdjustVolume(ev.IsWhisper))
-            .WithMaxDistance(AdjustDistance(ev.IsWhisper));
+            .WithVolume(AdjustVolume(ev.TTSFlags))
+            .WithMaxDistance(AdjustDistance(ev.TTSFlags));
+
+        (EntityUid Entity, AudioComponent Component)? playing = null;
 
         if (ev.SourceUid != null)
         {
             var sourceUid = GetEntity(ev.SourceUid.Value);
             if(sourceUid.IsValid())
-                _audio.PlayEntity(audioResource.AudioStream, sourceUid, null, audioParams);
+            {
+                if (isRadio)
+                    _audio.PlayEntity(_radioAmbient, sourceUid, null, audioParams);
+                if(!muteSelf)
+                    playing = _audio.PlayEntity(audioStream, sourceUid, null, audioParams);
+            }
         }
         else
         {
-            _audio.PlayGlobal(audioResource.AudioStream, null, audioParams);
+            if (isRadio)
+                _audio.PlayGlobal(_radioAmbient, null, audioParams);
+            if(!muteSelf)
+                playing = _audio.PlayGlobal(audioStream, null, audioParams);
         }
 
-        _contentRoot.RemoveFile(filePath);
+        if (playing is { } audio)
+            AddComp<TtsAudioStreamComponent>(audio.Entity).Stream = audioStream;
+        else
+            audioStream.Dispose();
     }
 
-    private float AdjustVolume(bool isWhisper)
+    private float AdjustVolume(TTSSendFlags flags)
     {
         var volume = SharedAudioSystem.GainToVolume(_volume);
 
-        if (isWhisper)
+        if (flags.HasFlag(TTSSendFlags.Whisper))
             volume -= SharedAudioSystem.GainToVolume(WhisperFade);
+
+        if (flags.HasFlag(TTSSendFlags.Radio))
+            volume -= SharedAudioSystem.GainToVolume(RadioFade);
 
         return volume;
     }
 
-    private float AdjustDistance(bool isWhisper)
-    {
-        return isWhisper ? SharedChatSystem.WhisperMuffledRange : SharedChatSystem.VoiceRange;
-    }
+    private float AdjustDistance(TTSSendFlags flags) =>
+        flags.HasFlag(TTSSendFlags.Whisper) ? SharedChatSystem.WhisperMuffledRange : SharedChatSystem.VoiceRange;
 }
