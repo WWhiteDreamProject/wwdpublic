@@ -54,7 +54,7 @@
     fireModes:
     - proto: BulletDisabler
       fireCost: 32 # wwdp edit
-      heatCost: 1 # WWDP
+      heatCost: 0.5 # WWDP
       name: disable
       state: disabler
     - proto: BulletLaser # WWDP
