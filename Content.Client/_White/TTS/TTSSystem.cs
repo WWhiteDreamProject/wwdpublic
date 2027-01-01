@@ -6,9 +6,9 @@ using Content.Shared._White.TTS;
 using Robust.Client.Audio;
 using Robust.Client.ResourceManagement;
 using Robust.Shared.Audio;
+using Robust.Shared.Audio.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
-using Robust.Shared.Utility;
 
 
 namespace Content.Client._White.TTS;
@@ -47,7 +47,9 @@ public sealed class TTSSystem : EntitySystem
         _sawmill = Logger.GetSawmill("tts");
         _cfg.OnValueChanged(WhiteCVars.TTSVolume, OnTtsVolumeChanged, true);
         _cfg.OnValueChanged(WhiteCVars.VoiceType, OnVoiceTypeChanged, true);
+
         SubscribeNetworkEvent<PlayTTSEvent>(OnPlayTTS);
+        SubscribeLocalEvent<TtsAudioStreamComponent, ComponentShutdown>(OnTtsAudioShutdown);
     }
 
     public override void Shutdown()
@@ -55,6 +57,11 @@ public sealed class TTSSystem : EntitySystem
         base.Shutdown();
         _cfg.UnsubValueChanged(WhiteCVars.TTSVolume, OnTtsVolumeChanged);
         _cfg.UnsubValueChanged(WhiteCVars.VoiceType, OnVoiceTypeChanged);
+    }
+
+    private void OnTtsAudioShutdown(EntityUid uid, TtsAudioStreamComponent component, ComponentShutdown args)
+    {
+        component.Stream.Dispose();
     }
 
     public void RequestGlobalTTS(string voiceId)
@@ -85,11 +92,13 @@ public sealed class TTSSystem : EntitySystem
         var data = isRadio ? TTSRadioFilter.Apply(ev.Data) : ev.Data;
 
         using var memoryStream = new MemoryStream(data);
-        var audioResource = _audioManager.LoadAudioWav(memoryStream);
+        var audioStream = _audioManager.LoadAudioWav(memoryStream);
 
         var audioParams = AudioParams.Default
             .WithVolume(AdjustVolume(ev.TTSFlags))
             .WithMaxDistance(AdjustDistance(ev.TTSFlags));
+
+        (EntityUid Entity, AudioComponent Component)? playing = null;
 
         if (ev.SourceUid != null)
         {
@@ -99,7 +108,7 @@ public sealed class TTSSystem : EntitySystem
                 if (isRadio)
                     _audio.PlayEntity(_radioAmbient, sourceUid, null, audioParams);
                 if(!muteSelf)
-                    _audio.PlayEntity(audioResource, sourceUid, null, audioParams);
+                    playing = _audio.PlayEntity(audioStream, sourceUid, null, audioParams);
             }
         }
         else
@@ -107,8 +116,13 @@ public sealed class TTSSystem : EntitySystem
             if (isRadio)
                 _audio.PlayGlobal(_radioAmbient, null, audioParams);
             if(!muteSelf)
-                _audio.PlayGlobal(audioResource, null, audioParams);
+                playing = _audio.PlayGlobal(audioStream, null, audioParams);
         }
+
+        if (playing is { } audio)
+            AddComp<TtsAudioStreamComponent>(audio.Entity).Stream = audioStream;
+        else
+            audioStream.Dispose();
     }
 
     private float AdjustVolume(TTSSendFlags flags)
