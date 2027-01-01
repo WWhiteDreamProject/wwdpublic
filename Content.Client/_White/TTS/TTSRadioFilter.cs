@@ -54,9 +54,9 @@ internal static class TTSRadioFilter
         if (new string(reader.ReadChars(4)) != "WAVE")
             return wav;
 
-        int channels = 0;
-        int sampleRate = 0;
-        int bitsPerSample = 0;
+        var channels = 0;
+        var sampleRate = 0;
+        var bitsPerSample = 0;
         var dataOffset = -1;
         var dataLength = 0;
 
@@ -99,7 +99,14 @@ internal static class TTSRadioFilter
         return result;
     }
 
-    private static void Filter(byte[] data, int offset, int length, int channels, int sampleRate, int bitsPerSample)
+    private static void Filter(
+        byte[] data,
+        int offset,
+        int length,
+        int channels,
+        int sampleRate,
+        int bitsPerSample
+        )
     {
         // One-pole filter coefficients.
         var hpAlpha = MathF.Exp(-2f * MathF.PI * HighPassHz / sampleRate);
@@ -123,7 +130,7 @@ internal static class TTSRadioFilter
                 var raw = (short) (data[idx] | (data[idx + 1] << 8));
                 var x = raw / 32768f;
 
-                var y = ProcessSample(ch, x, hpAlpha, lpAlpha, hpState, lpState, hpXPrev, random, holdState, holdCount);
+                var y = ProcessSample(ch, x, hpAlpha, lpAlpha, ref hpState, ref lpState, ref hpXPrev, random, ref holdState, ref holdCount);
 
                 var outSample = (short) (Math.Clamp(y, -1f, 1f) * 32767f);
                 data[idx] = (byte) (outSample & 0xFF);
@@ -138,7 +145,7 @@ internal static class TTSRadioFilter
                 var idx = offset + i;
 
                 var x = (data[idx] - 128) / 128f;
-                var y = ProcessSample(ch, x, hpAlpha, lpAlpha, hpState, lpState, hpXPrev, random, holdState, holdCount);
+                var y = ProcessSample(ch, x, hpAlpha, lpAlpha, ref hpState, ref lpState, ref hpXPrev, random, ref holdState, ref holdCount);
 
                 data[idx] = (byte) Math.Clamp((int) (Math.Clamp(y, -1f, 1f) * 128f + 128f), 0, 255);
             }
@@ -151,12 +158,12 @@ internal static class TTSRadioFilter
         float x,
         float hpAlpha,
         float lpAlpha,
-        float[] hpState,
-        float[] lpState,
-        float[] hpXPrev,
+        ref float[] hpState,
+        ref float[] lpState,
+        ref float[] hpXPrev,
         Random random,
-        float[] holdState,
-        int[] holdCount)
+        ref float[] holdState,
+        ref int[] holdCount)
     {
         // High-pass (removes rumble).
         var hp = hpAlpha * (hpState[channel] + x - hpXPrev[channel]);

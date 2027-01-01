@@ -79,48 +79,51 @@ public sealed class TTSSystem : EntitySystem
 
         _sawmill.Verbose($"Play TTS audio {ev.Data.Length} bytes from {ev.SourceUid} entity");
 
-        var data = ev.IsRadio ? TTSRadioFilter.Apply(ev.Data) : ev.Data;
+        var isRadio = ev.TTSFlags.HasFlag(TTSSendFlags.Radio);
+        var muteSelf = ev.TTSFlags.HasFlag(TTSSendFlags.SelfMute);
+
+        var data = isRadio ? TTSRadioFilter.Apply(ev.Data) : ev.Data;
 
         using var memoryStream = new MemoryStream(data);
         var audioResource = _audioManager.LoadAudioWav(memoryStream);
 
         var audioParams = AudioParams.Default
-            .WithVolume(AdjustVolume(ev.IsWhisper, ev.IsRadio))
-            .WithMaxDistance(AdjustDistance(ev.IsWhisper));
+            .WithVolume(AdjustVolume(ev.TTSFlags))
+            .WithMaxDistance(AdjustDistance(ev.TTSFlags));
 
         if (ev.SourceUid != null)
         {
             var sourceUid = GetEntity(ev.SourceUid.Value);
             if(sourceUid.IsValid())
             {
-                if (ev.IsRadio)
+                if (isRadio)
                     _audio.PlayEntity(_radioAmbient, sourceUid, null, audioParams);
-                _audio.PlayEntity(audioResource, sourceUid, null, audioParams);
+                if(!muteSelf)
+                    _audio.PlayEntity(audioResource, sourceUid, null, audioParams);
             }
         }
         else
         {
-            if (ev.IsRadio)
+            if (isRadio)
                 _audio.PlayGlobal(_radioAmbient, null, audioParams);
-            _audio.PlayGlobal(audioResource, null, audioParams);
+            if(!muteSelf)
+                _audio.PlayGlobal(audioResource, null, audioParams);
         }
     }
 
-    private float AdjustVolume(bool isWhisper, bool isRadio)
+    private float AdjustVolume(TTSSendFlags flags)
     {
         var volume = SharedAudioSystem.GainToVolume(_volume);
 
-        if (isWhisper)
+        if (flags.HasFlag(TTSSendFlags.Whisper))
             volume -= SharedAudioSystem.GainToVolume(WhisperFade);
 
-        if (isRadio)
+        if (flags.HasFlag(TTSSendFlags.Radio))
             volume -= SharedAudioSystem.GainToVolume(RadioFade);
 
         return volume;
     }
 
-    private float AdjustDistance(bool isWhisper)
-    {
-        return isWhisper ? SharedChatSystem.WhisperMuffledRange : SharedChatSystem.VoiceRange;
-    }
+    private float AdjustDistance(TTSSendFlags flags) =>
+        flags.HasFlag(TTSSendFlags.Whisper) ? SharedChatSystem.WhisperMuffledRange : SharedChatSystem.VoiceRange;
 }

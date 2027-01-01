@@ -11,12 +11,12 @@ public enum VoiceRequestType
 
 [Serializable, NetSerializable]
 // ReSharper disable once InconsistentNaming
-public sealed class PlayTTSEvent(byte[] data, NetEntity? sourceUid = null, bool isWhisper = false, bool isRadio = false) : EntityEventArgs
+public sealed class PlayTTSEvent(byte[] data, NetEntity? sourceUid = null, TTSSendFlags flags = TTSSendFlags.Default)
+    : EntityEventArgs
 {
     public byte[] Data { get; } = data;
     public NetEntity? SourceUid { get; } = sourceUid;
-    public bool IsWhisper { get; } = isWhisper;
-    public bool IsRadio { get; } = isRadio;
+    public TTSSendFlags TTSFlags { get; } = flags;
 }
 
 // ReSharper disable once InconsistentNaming
@@ -41,4 +41,15 @@ public sealed class AnnounceTTSEvent(byte[] data, string announcementSound, Audi
     public byte[] Data { get; } = data;
     public string AnnouncementSound { get; } = announcementSound;
     public AudioParams AnnouncementParams{ get; } = announcementParams;
+}
+
+
+[Serializable, NetSerializable]
+[Flags]
+public enum TTSSendFlags
+{
+    Default = 0,
+    Whisper = 1 << 0,
+    Radio = 1 << 1,
+    SelfMute = 1 << 2,
 }

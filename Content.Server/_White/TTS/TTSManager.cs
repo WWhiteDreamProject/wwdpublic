@@ -190,9 +190,6 @@ public sealed class TTSManager
 
         [JsonPropertyName("sample_rate")]
         public int SampleRate { get; private set; } = 24000;
-
-        [JsonPropertyName("format")]
-        public string Format { get; private set; } = "wav";
     }
 
     private struct GenerateVoiceResponse
