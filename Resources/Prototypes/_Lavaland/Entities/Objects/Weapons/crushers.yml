@@ -14,6 +14,16 @@
   - type: UseDelay
     delay: 0.9
   - type: Gun
+    # WD EDIT START
+    minAngle: 2
+    maxAngle: 10
+    angleIncrease: 4
+    angleDecay: 17
+    bonusAngleIncreaseMove: 7.5
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 5
+    # WD EDIT END
     soundGunshot: /Audio/Weapons/plasma_cutter.ogg
     fireRate: 1
     useKey: false

@@ -6,17 +6,24 @@
   - type: Wieldable
     unwieldOnUse: false
     altUseInHand: true
+    
   - type: GunWieldBonus
-    minAngle: -20
-    maxAngle: -30
-    angleDecay: 7 # WWDP
+    #WD EDIT START
+    minAngle: -10
+    maxAngle: -20
+    angleDecay: 10
+    #WD EDIT END
   - type: Gun
-    bonusAngleIncreaseMove: 15    # wwdp
-    bonusAngleIncreaseTurn: 0.4  # wwdp
-    bonusAngleDecay: 40           # wwdp
-    maxBonusAngle: 20             # wwdp
-    minAngle: 21
-    maxAngle: 45 # WWDP
+    #WD EDIT START
+    minAngle: 2
+    maxAngle: 30
+    angleIncrease: 4
+    angleDecay: 7
+    bonusAngleIncreaseMove: 7.5
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 5
+    #WD EDIT END
   - type: DisarmMalus # WWDP
     malus: 0.3
     wieldedBonus: 0.3

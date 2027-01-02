@@ -24,13 +24,16 @@
     - Belt
   - type: AmmoCounter
   - type: Gun
-    bonusAngleIncreaseTurn: 0.2   # wwdp
-    bonusAngleDecay: 50           # wwdp
-    maxBonusAngle: 10             # wwdp
-    minAngle: 2 # WWDP
-    maxAngle: 10 # WWDP
-    angleIncrease: 8 # WWDP
-    angleDecay: 10 # WWDP
+    # WD EDIT START
+    minAngle: 0
+    maxAngle: 15
+    angleIncrease: 10
+    angleDecay: 15
+    bonusAngleIncreaseMove: 9
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 2
+    # WD EDIT END
     selectedMode: SemiAuto
     fireRate: 1.5
     defaultDirection: 1, 0 # wwdp
@@ -136,6 +139,8 @@
     capacity: 6
     chambers: [ True, True, True, True, True, True ]
     ammoSlots: [ null, null, null, null, null, null ]
+  - type: Gun
+    angleIncrease: 7 # WWDP
 
 - type: entity
   name: Inspector

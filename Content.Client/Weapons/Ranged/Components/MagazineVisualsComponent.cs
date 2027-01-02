@@ -12,6 +12,7 @@ public sealed partial class MagazineVisualsComponent : Component
     /// What RsiState we use.
     /// </summary>
     [DataField("magState")] public string? MagState;
+    [DataField("disablerMagState")] public string? DisablerMagState; // WWDP Fix disabler mode
 
     /// <summary>
     /// How many steps there are

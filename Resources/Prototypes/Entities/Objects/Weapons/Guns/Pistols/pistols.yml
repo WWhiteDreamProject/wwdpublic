@@ -27,14 +27,15 @@
     - suitStorage
     - Belt
   - type: Gun
-    # WD EDIT START
-    bonusAngleIncreaseTurn: 0.2
-    bonusAngleDecay: 50
-    maxBonusAngle: 10
-    minAngle: 2
+    # WD EDIT START 
+    minAngle: 0
     maxAngle: 10
     angleIncrease: 4
-    angleDecay: 10
+    angleDecay: 16
+    bonusAngleIncreaseMove: 9
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 2
     defaultDirection: 1, 0
     # WD EDIT END
     fireRate: 6

@@ -16,10 +16,10 @@
   - type: Gun
     resetOnHandSelected: false
     fireRate: 0.4
-    bonusAngleIncreaseMove: 20
+    bonusAngleIncreaseMove: 10
     bonusAngleIncreaseTurn: 0.4
-    bonusAngleDecay: 80
-    maxBonusAngle: 10
+    bonusAngleDecay: 35
+    maxBonusAngle: 6
     soundGunshot:
       path: /Audio/Weapons/click.ogg
   - type: RechargeBasicEntityAmmo

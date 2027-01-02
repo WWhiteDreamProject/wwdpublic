@@ -2,6 +2,7 @@ using Content.Client.Weapons.Ranged.Components;
 using Content.Shared.Rounding;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Client.GameObjects;
+using Content.Shared.DeltaV.Weapons.Ranged;
 
 namespace Content.Client.Weapons.Ranged.Systems;
 
@@ -39,7 +40,16 @@ public sealed partial class GunSystem
         var sprite = args.Sprite;
 
         if (sprite == null) return;
-
+        // WWDP EDIT START
+        var magUnshadedState = component.MagState;
+        
+        if (component.DisablerMagState is { } disablerMagState
+            && args.AppearanceData.TryGetValue(EnergyGunFireModeVisuals.State, out var fireMode)
+            && fireMode is EnergyGunFireModeState.Disabler)
+            {
+                magUnshadedState = disablerMagState;
+            }
+        // WWDP EDIT END
         if (!args.AppearanceData.TryGetValue(AmmoVisuals.MagLoaded, out var magloaded) ||
             magloaded is true)
         {
@@ -79,7 +89,7 @@ public sealed partial class GunSystem
             if (sprite.LayerMapTryGet(GunVisualLayers.MagUnshaded, out _))
             {
                 sprite.LayerSetVisible(GunVisualLayers.MagUnshaded, true);
-                sprite.LayerSetState(GunVisualLayers.MagUnshaded, $"{component.MagState}-unshaded-{step}");
+                sprite.LayerSetState(GunVisualLayers.MagUnshaded, $"{magUnshadedState}-unshaded-{step}"); // WWDP
             }
         }
         else

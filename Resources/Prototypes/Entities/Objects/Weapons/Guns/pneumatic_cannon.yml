@@ -17,7 +17,9 @@
     quickEquip: false
     slots:
     - Back
-  - type: Gun
+  - type: Gun 
+    bonusAngleIncreaseTurn: 0.3      # WWDP
+    maxBonusAngle: 7                 # WWDP 
     fireRate: 2
     selectedMode: SemiAuto
     availableModes:

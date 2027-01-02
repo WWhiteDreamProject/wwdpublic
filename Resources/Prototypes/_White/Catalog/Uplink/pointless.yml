@@ -7,6 +7,11 @@
     Telecrystal: 1
   categories:
   - UplinkPointless
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - NukeOpsUplink
 
 - type: listing
   id: UplinkCrateSyndicateFilledSymbolics

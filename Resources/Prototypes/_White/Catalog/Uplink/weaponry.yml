@@ -295,7 +295,7 @@
   name: uplink-gun-case-l9centaur-name
   description: uplink-gun-case-l9centaur-desc
   icon: { sprite: /Textures/_White/Objects/Weapons/Guns/LMGs/L9-Centaur.rsi, state: icon }
-  productEntity: GunCaseSyndicateFilledL6Saw
+  productEntity: GunCaseSyndicateFilledL9Centaur
   discountCategory: veryRareDiscounts
   discountDownTo:
     Telecrystal: 6

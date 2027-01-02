@@ -24,17 +24,21 @@
     malus: 0.3
     wieldedBonus: 0.3
   - type: GunWieldBonus
+    # WD EDIT START 
     minAngle: -20
     maxAngle: -20
   - type: Gun
-    bonusAngleIncreaseTurn: 0.5   # wwdp
-    maxBonusAngle: 30             # wwdp
-    minAngle: 24
-    maxAngle: 45
-    angleIncrease: 1 # WWDP
-    angleDecay: 16
-    fireRate: 8
-    defaultDirection: 1, 0 # wwdp
+    minAngle: 5
+    maxAngle: 30
+    angleIncrease: 3
+    angleDecay: 20
+    bonusAngleIncreaseMove: 20
+    bonusAngleIncreaseTurn: 0.3
+    bonusAngleDecay: 45
+    maxBonusAngle: 10
+    # WD EDIT END
+    fireRate: 8                   
+    defaultDirection: 1, 0        # WWDP
     selectedMode: FullAuto
     availableModes:
       - FullAuto
@@ -130,10 +134,6 @@
   description: A L6 SAW for use by cyborgs. Creates .30 rifle ammo on the fly from an internal ammo fabricator, which slowly self-charges.
   components:
     - type: Gun
-      minAngle: 4
-      maxAngle: 25
-      angleIncrease: 4
-      angleDecay: 16
       fireRate: 8
       selectedMode: FullAuto
       availableModes:

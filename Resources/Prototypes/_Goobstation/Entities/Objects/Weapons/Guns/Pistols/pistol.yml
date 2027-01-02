@@ -14,10 +14,16 @@
   - type: Clothing
     sprite: _Goobstation/Objects/Weapons/Guns/Pistols/Dualetta.rsi
   - type: Gun
-    minAngle: 1
-    maxAngle: 5
-    angleIncrease: 1
-    angleDecay: 4
+    # WD EDIT START 
+    minAngle: 0                   
+    maxAngle: 15                  
+    angleIncrease: 10           
+    angleDecay: 15                
+    bonusAngleIncreaseMove: 9    
+    bonusAngleIncreaseTurn: 0     
+    bonusAngleDecay: 35          
+    maxBonusAngle: 5              
+    # WD EDIT END
     fireRate: 3 # WWDP, multiply by 2
     availableModes:
     - SemiAuto
@@ -80,6 +86,16 @@
     - suitStorage
     - Belt
   - type: Gun
+    # WD EDIT START
+    minAngle: 0
+    maxAngle: 15
+    angleIncrease: 10
+    angleDecay: 15
+    bonusAngleIncreaseMove: 9
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 5
+    # WD EDIT END
     fireRate: 3
     availableModes:
       - SemiAuto

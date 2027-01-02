@@ -21,8 +21,16 @@
     delay: 1
   - type: GunRequiresWield
   - type: Gun
-    minAngle: 0
-    maxAngle: 5
+    # WD EDIT START 
+    minAngle: 1
+    maxAngle: 15
+    angleIncrease: 4
+    angleDecay: 16
+    bonusAngleIncreaseMove: 9.5
+    bonusAngleIncreaseTurn: 0
+    bonusAngleDecay: 35
+    maxBonusAngle: 5
+    # WD EDIT END
     fireRate: 1
     selectedMode: SemiAuto
     availableModes:

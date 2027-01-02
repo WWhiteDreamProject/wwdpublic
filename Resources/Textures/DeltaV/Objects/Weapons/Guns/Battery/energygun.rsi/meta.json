@@ -39,6 +39,23 @@
 			"name": "mag-unshaded-4"
 		},
 		{
+			
+			"name": "mag-disabler-unshaded-0",
+			"delays": [[ 0.3, 0.3 ]]
+		},
+		{
+			"name": "mag-disabler-unshaded-1"
+		},
+		{
+			"name": "mag-disabler-unshaded-2"
+		},
+		{
+			"name": "mag-disabler-unshaded-3"
+		},
+		{
+			"name": "mag-disabler-unshaded-4"
+		},
+		{
 			"name": "disabler-inhand-left",
 			"directions": 4
 		},

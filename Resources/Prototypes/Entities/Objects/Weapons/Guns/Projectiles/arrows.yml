@@ -36,6 +36,7 @@
   - type: Tag
     tags:
     - Arrow
+    - CrossbowBolt # WWDP
   - type: Projectile
     deleteOnCollide: false
     onlyCollideWhenShot: true
