@@ -51,25 +51,47 @@ public static class PredictedRandomExtensions
         /// </summary>
         public Angle NextAngle()
         {
-            return NextFloat(random) * MathF.Tau;
+            return random.NextFloat() * MathF.Tau;
         }
 
         /// <inheritdoc cref="NextAngle(IPredictedRandom)"/>
         public Angle NextAngle(EntityUid entity)
         {
-            return NextFloat(random, entity) * MathF.Tau;
+            return random.NextFloat(entity) * MathF.Tau;
         }
 
         /// <inheritdoc cref="NextAngle(IPredictedRandom)"/>
         public Angle NextAngle(NetEntity netEntity)
         {
-            return NextFloat(random, netEntity) * MathF.Tau;
+            return random.NextFloat(netEntity) * MathF.Tau;
         }
 
         /// <inheritdoc cref="NextAngle(IPredictedRandom)"/>
         public Angle NextAngle(long seed)
         {
-            return NextFloat(random, seed) * MathF.Tau;
+            return random.NextFloat(seed) * MathF.Tau;
+        }
+
+        /// <summary>
+        /// Get random <see cref="Angle"/> value in range of <paramref name="minValue"/> (included) and <paramref name="maxValue"/> (excluded).
+        /// </summary>
+        /// <param name="minValue">Random value will be greater or equal to this value.</param>
+        /// <param name="maxValue">Random value will be less than this value.</param>
+        public Angle NextAngle(Angle minValue, Angle maxValue)
+        {
+            return random.NextFloat() * (maxValue - minValue) + minValue;
+        }
+
+        /// <inheritdoc cref="NextAngle(IPredictedRandom, Angle, Angle)"/>
+        public Angle NextAngle(EntityUid entity, Angle minValue, Angle maxValue)
+        {
+            return random.NextFloat(entity) * (maxValue - minValue) + minValue;
+        }
+
+        /// <inheritdoc cref="NextAngle(IPredictedRandom, Angle, Angle)"/>
+        public Angle NextAngle(NetEntity netEntity, Angle minValue, Angle maxValue)
+        {
+            return random.NextFloat(netEntity) * (maxValue - minValue) + minValue;
         }
 
         #endregion
@@ -268,6 +290,12 @@ public static class PredictedRandomExtensions
         public Angle NextAngle()
         {
             return NextFloat(random) * MathF.Tau;
+        }
+
+        /// <inheritdoc cref="NextAngle(IPredictedRandom, Angle, Angle)"/>
+        public Angle NextAngle(Angle minValue, Angle maxValue)
+        {
+            return random.NextFloat() * (maxValue - minValue) + minValue;
         }
 
         /// <inheritdoc cref="NextDouble(IPredictedRandom)"/>
