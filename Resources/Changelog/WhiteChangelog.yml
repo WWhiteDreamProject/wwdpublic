@@ -5716,3 +5716,10 @@ Entries:
   id: 595
   time: '2027-01-01T22:13:12.0000000+00:00'
   url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1239
+- author: Myaflic
+  changes:
+    - type: Add
+      message: Кошачьи хвосты для КПБ.
+  id: 596
+  time: '2027-01-02T09:18:01.0000000+00:00'
+  url: https://github.com/WWhiteDreamProject/wwdpublic/pull/1188
