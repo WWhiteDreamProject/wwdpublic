@@ -4,8 +4,8 @@ namespace Content.Shared._White.Random;
 
 public static class PredictedRandomExtensions
 {
-    private const double DoubleFactor = 1.0 / int.MaxValue;
-    private const float FloatFactor = (float)DoubleFactor;
+    private const long SampleCount = 1L << 31;
+    private const double DoubleFactor = 1.0 / SampleCount;
 
     #region Public API
 
@@ -133,25 +133,25 @@ public static class PredictedRandomExtensions
         /// </summary>
         public float NextFloat()
         {
-            return random.Next() * FloatFactor;
+            return UnitFloat(random.Next());
         }
 
         /// <inheritdoc cref="NextFloat(IPredictedRandom)"/>
         public float NextFloat(EntityUid entity)
         {
-            return random.Next(entity) * FloatFactor;
+            return UnitFloat(random.Next(entity));
         }
 
         /// <inheritdoc cref="NextFloat(IPredictedRandom)"/>
         public float NextFloat(NetEntity netEntity)
         {
-            return random.Next(netEntity) * FloatFactor;
+            return UnitFloat(random.Next(netEntity));
         }
 
         /// <inheritdoc cref="NextFloat(IPredictedRandom)"/>
         public float NextFloat(long seed)
         {
-            return random.Next(seed) * FloatFactor;
+            return UnitFloat(random.Next(seed));
         }
 
         /// <summary>
@@ -160,25 +160,25 @@ public static class PredictedRandomExtensions
         /// <param name="maxValue">Random value should be less than this value.</param>
         public float NextFloat(float maxValue)
         {
-            return random.NextFloat() * maxValue;
+            return MinMax(random.NextFloat(), 0f, maxValue);
         }
 
         /// <inheritdoc cref="NextFloat(IPredictedRandom, float)"/>
         public float NextFloat(EntityUid entity, float maxValue)
         {
-            return random.NextFloat() * maxValue;
+            return MinMax(random.NextFloat(entity), 0f, maxValue);
         }
 
         /// <inheritdoc cref="NextFloat(IPredictedRandom, float)"/>
         public float NextFloat(NetEntity netEntity, float maxValue)
         {
-            return random.NextFloat() * maxValue;
+            return MinMax(random.NextFloat(netEntity), 0f, maxValue);
         }
 
         /// <inheritdoc cref="NextFloat(IPredictedRandom, float)"/>
         public float NextFloat(long seed, float maxValue)
         {
-            return random.NextFloat() * maxValue;
+            return MinMax(random.NextFloat(seed), 0f, maxValue);
         }
 
         /// <summary>
@@ -278,7 +278,7 @@ public static class PredictedRandomExtensions
     }
 
     /// <param name="random">The <see cref="Xoroshiro64S">random</see> instance to run on.</param>
-    extension(Xoroshiro64S random)
+    extension(ref Xoroshiro64S random)
     {
         /// <inheritdoc cref="Next(IPredictedRandom, int, int)"/>
         public int Next(int minValue, int maxValue)
@@ -289,7 +289,7 @@ public static class PredictedRandomExtensions
         /// <inheritdoc cref="NextAngle(IPredictedRandom)"/>
         public Angle NextAngle()
         {
-            return NextFloat(random) * MathF.Tau;
+            return random.NextFloat() * MathF.Tau;
         }
 
         /// <inheritdoc cref="NextAngle(IPredictedRandom, Angle, Angle)"/>
@@ -307,13 +307,13 @@ public static class PredictedRandomExtensions
         /// <inheritdoc cref="NextFloat(IPredictedRandom)"/>
         public float NextFloat()
         {
-            return random.Next() * FloatFactor;
+            return UnitFloat(random.Next());
         }
 
         /// <inheritdoc cref="NextFloat(IPredictedRandom, float)"/>
         public float NextFloat(float maxValue)
         {
-            return random.NextFloat() * maxValue;
+            return MinMax(random.NextFloat(), 0f, maxValue);
         }
 
         /// <inheritdoc cref="NextFloat(IPredictedRandom, float, float)"/>
@@ -347,14 +347,21 @@ public static class PredictedRandomExtensions
         return value < chance;
     }
 
-    private static int MinMax(int value, int minValue, int maxValue)
-    {
-        return value * (maxValue - minValue) + minValue;
-    }
-
     private static float MinMax(float value, float minValue, float maxValue)
     {
-        return value * (maxValue - minValue) + minValue;
+        var result = (float) (minValue + value * ((double) maxValue - minValue));
+        return minValue < maxValue && result >= maxValue ? MathF.BitDecrement(maxValue) : result;
+    }
+
+    private static float UnitFloat(int value)
+    {
+        return (value >> 7) * (1f / (1 << 24));
+    }
+
+    private static int MinMax(int value, int minValue, int maxValue)
+    {
+        var width = (long) maxValue - minValue;
+        return (int) (minValue + value * width / SampleCount);
     }
 
     #endregion

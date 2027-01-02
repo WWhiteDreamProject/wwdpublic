@@ -9,7 +9,7 @@ public sealed class PredictedRandom : IPredictedRandom
 
     public Xoroshiro64S GetRandom()
     {
-        return new();
+        return GetRandom((long) _timing.CurTick.Value << 32);
     }
 
     public Xoroshiro64S GetRandom(EntityUid entity)

@@ -1,5 +1,13 @@
 ﻿namespace Content.Shared._White.Random;
 
+/// <summary>
+/// Creates deterministic generators from the current game tick, optionally combined with
+/// a network entity ID. An explicit seed is independent of the tick.
+/// </summary>
+/// <remarks>
+/// Each call starts a new sequence. Keep the generator returned by GetRandom()
+/// to draw multiple values in the same tick.
+/// </remarks>
 public interface IPredictedRandom
 {
     /// <summary>
@@ -43,7 +51,7 @@ public interface IPredictedRandom
     }
 
     /// <inheritdoc cref="Next()"/>
-    public int Next(Xoroshiro64S random)
+    public int Next(ref Xoroshiro64S random)
     {
         return random.Next();
     }
